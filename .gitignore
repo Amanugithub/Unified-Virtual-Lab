@@ -1,0 +1,38 @@
+# JavaScript dependencies, builds and test output
+node_modules/
+dist/
+build/
+.next/
+.vite/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local sources, extraction scratch space and binary bundles
+*.[pP][dD][fF]
+/tmp/
+/.extraction-cache/
+/references/textbooks/extracted/
+*.zip
+*.tar.gz
+*.7z
+*.mp4
+.DS_Store
