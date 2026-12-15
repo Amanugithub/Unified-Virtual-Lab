@@ -1,6 +1,6 @@
 # Project vision
 
-UVL aims to give Ethiopian Grade 11–12 students more opportunities to investigate relationships and interpret evidence alongside classroom teaching and physical laboratory work. The team still needs credible research to substantiate claims about laboratory access.
+UVL aims to give Ethiopian Grade 11–12 students more opportunities to investigate relationships and interpret evidence alongside classroom teaching and physical laboratory work. The [SRS](requirements/srs.md) summarizes evidence from Wolaita Zone. National claims about laboratory access require broader evidence.
 
 In Explore mode a learner can vary a parameter and inspect the result. In Experiment mode the learner follows objectives and instructions, records observations and interprets a graph or table. Both modes should reuse the same simulation and scientific model where applicable.
 

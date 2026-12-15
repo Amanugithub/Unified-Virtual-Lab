@@ -1,5 +1,6 @@
 # Contributor instructions
 
+- Start a fresh session with the [project handoff](docs/project-handoff.md) and Git status. Discuss consequential product and architecture decisions with the project lead. Commit or push only with authorization.
 - Before substantial work, read the [status](docs/project-status.md), [decision register](docs/decisions/decision-register.md), [SRS](docs/requirements/srs.md) and relevant subject or technical documents.
 - Respect established decisions. Label proposals and working decisions clearly and record the rationale for changes.
 - Use the simplest maintainable implementation. Justify new dependencies. Preserve user work and keep changes within the task.

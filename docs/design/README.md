@@ -1,0 +1,25 @@
+# TASK-008E–G · Design and readiness review
+
+The [first concepts](catalogue/index.html), [interactive studies](round-2/index.html) and [illustrated catalogue](round-3/index.html) are historical design references. Their sample topics and calculations are outside the release specification. The team lead requested a professional, rounded design with fewer illustrations and minimal glow. Use the running shell as the current design reference.
+
+## E · Catalogue and workspace
+
+Use a single panoramic free-fall scene to introduce a featured investigation. Follow with a searchable subject and grade list. Hide the feature during filtering to prevent nonmatching results. Give shared investigations one row with paired subject and grade labels. Keep search and filters when returning. Small subject symbols help scanning without repeating large thumbnails.
+
+Open an investigation by stable ID. Keep Explore and Experiment together in the workspace header. Reserve the largest area for one scene. Place settings or guided steps alongside it, with readings and observations below. On narrow screens stack the panels. Keep the current objective visible in Experiment. Avoid asking learners to sign in. Preserve a path back to the catalogue and a recovery action for invalid links.
+
+## F · Visual system
+
+Use a warm off-white canvas, white surfaces, deep green ink, evergreen actions and a restrained blue, violet or amber accent paired with each subject name. Use a local sans serif, mixed case headings and tabular numerals for measurements. Align content on a centered column. Use 4, 8, 12, 16, 24 and 32 px spacing, rounded containers, soft borders and pill-shaped primary controls. Keep illustrative work in the feature and scientific scenes. Reserve strong colour for meaning or interaction. Show focus, selected and empty states explicitly. Use native inputs, links, buttons and dialog semantics. Make transitions optional under reduced motion.
+
+## G · Readiness decision
+
+Proceed to TASK-009 per the project lead's instruction. The [architecture](../architecture/README.md) supports direct static hosting and three execution types. Use React, TypeScript, Vite, hash navigation and scoped CSS variables. For this small shell, plain CSS covers the component system. Defer Tailwind, plotting, 3D and extra state libraries until an integration needs them. Keep a typed catalogue separate from future model code. Test the metadata against the SRS and cover route recovery, keyboard use, filters and viewport changes.
+
+The first workspace is a layout preview. Mark sample readings as examples and avoid inactive playback or capture controls. Show content summaries for unimplemented modules. TASK-010 owns validated computations, input limits, playback, capture, attempts and session controls. Check the timed, static and chemistry examples before standardizing renderer interfaces. Actual device timings, subject review and learner evaluation are outstanding. This review permits scaffolding and makes no claim of user sign-off on individual screens.
+
+## TASK-009 · Implemented shell
+
+[Desktop catalogue](shell/library.png) · [Mobile catalogue](shell/mobile.png) · [Explore](shell/explore.png) · [Experiment](shell/experiment.png)
+
+The responsive navigation uses an in-memory filter state and hash links. The first module previews an initial state, two guided example heights and a reference table. The remaining 13 provide objectives. Run `npm run build` followed by `CAPTURE_DESIGN=1 npm run test:e2e -- --project=chromium` on a POSIX shell to refresh the screenshots. Font and icon attribution ships with the [runtime notices](../../public/THIRD-PARTY-NOTICES.txt).

@@ -4,18 +4,29 @@
 
 ## Current stage
 
-The team has registered the six local textbooks. Curriculum inventory and requirements definition come next. The repository currently contains planning and source-registration artifacts. The application stack and simulation backlog are open decisions.
+The team has [checked curriculum evidence and calculations](docs/curriculum/consolidated/verification-results.md) for the 14 target simulations and six alternatives. The [Grade 12 chemistry review](docs/curriculum/grade-12/chemistry/README.md) maps all five units. The [MVP backlog](docs/experiments/mvp-backlog.md) defines 14 required investigations. The [SRS](docs/requirements/srs.md) sets acceptance criteria for each investigation. The [architecture proposal](docs/architecture/README.md) covers browser delivery, simulation contracts and rendering. The [current design](docs/design/README.md) uses a single featured scene and a searchable list. All 14 entries have learning objectives. Free Fall previews both modes with fixed example readings. Live simulations begin in TASK-010.
+
+## Run locally
+
+Use Node 24 and npm from the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open the local address printed by Vite. Use `npm run check` for formatting, lint, tests, type checking and the production build. After building, `npm run preview` serves the static files in `dist/`. The host needs no backend or special route rewrites. See [contribution guidelines](CONTRIBUTING.md) for browser tests and conventions.
 
 ## Working in this repository
 
-1. Check [project status](docs/project-status.md), [scope](docs/scope.md) and the [decision register](docs/decisions/decision-register.md) before taking a task.
+1. Start with the [project handoff](docs/project-handoff.md). Check [project status](docs/project-status.md), [scope](docs/scope.md) and the [decision register](docs/decisions/decision-register.md) before taking a task.
 2. Use the [roadmap](docs/roadmap.md) to coordinate work across subjects. Follow [AGENTS.md](AGENTS.md) and the [curriculum guide](docs/curriculum/README.md) for contributions.
 3. Link each substantial change to a requirement, decision or source record. Include evidence and validation results in the review and update project status.
 
 | Location | Purpose |
 | --- | --- |
 | docs/project-vision.md | Educational goals and vocabulary |
-| docs/requirements/ | Draft software requirements specification (SRS) |
+| docs/requirements/ | Software requirements specification (SRS) and acceptance criteria |
 | docs/curriculum/, schemas/curriculum/, scripts/ | Textbook inventories, future schemas and extraction utilities |
 | references/textbooks/ | Local source PDFs, excluded from Git |
-| docs/architecture/, docs/experiments/, docs/testing/ | Framework design questions, selected simulation specifications and verification guidance |
+| docs/architecture/, docs/experiments/, docs/testing/ | Technical decisions and framework probes, selected simulation specifications and verification guidance |

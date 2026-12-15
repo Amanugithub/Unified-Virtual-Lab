@@ -1,12 +1,14 @@
-# One-month roadmap
+# Project roadmap
 
-Relative weeks are planning assumptions. The seven-plus-member team can divide the six textbooks among subject pairs, with another contributor coordinating the SRS, integration and review. Review partners can rotate between grades.
+The project lead manages scheduling and team availability. TASK-001 through TASK-009 are complete. The [MVP backlog](experiments/mvp-backlog.md) defines required and optional investigations.
 
-| Week | Curriculum and learning design | Engineering and verification | Requirements and delivery |
-| --- | --- | --- | --- |
-| 1 | Pilot one unit, cross-review page references and extract all six books in parallel | Evaluate stack options and sketch model boundaries using sample records | Document stakeholders, open questions and core workflows |
-| 2 | Review inventory coverage, consolidate opportunities, prioritize feasible candidates | After stack and candidate decisions, integrate one model with controls, visualization and data capture | Agree on backlog, review draft SRS and define acceptance examples |
-| 3 | Prepare guided activities and check model assumptions | Implement selected simulations in parallel against the reviewed interface and test known cases | Trace simulations to topics and requirements, review usability |
-| 4 | Resolve coverage gaps affecting selected simulations | Integrate, exercise both modes, correct defects and rehearse the demo | Deliver reviewed SRS and working product with verification evidence |
+| Milestone | Subject and requirements work | Engineering and delivery |
+| --- | --- | --- |
+| Complete · TASK-008A–D | Map the [SRS](requirements/srs.md) to 14 investigations and three execution types. | [Architecture and probes](architecture/README.md) cover the stack, lifecycle and visualization choices. |
+| Complete · TASK-008E–G | [Design and review](design/README.md) cover library, modes, visual system and readiness. | Chose one featured scene and a compact catalogue. |
+| Complete · TASK-009 | All 14 investigations have entries and objectives. | Browser application shell, test tools and CI configured. |
+| Now · TASK-010 | Trace ACT-01 from prediction through observation and interpretation. | Implement free fall, then derivatives and pH. Demonstrate framework reuse and record actual test outcomes. |
+| Parallel development and integration | Subject contributors own their activities, source records and model tests. Cross-review another subject’s assumptions and results. | Coordinate shared UI, data tools and integration. Merge and exercise workflows throughout development. Treat any additions beyond 14 as optional. |
+| Delivery | Close requirements traceability, review limitations and prepare the SRS and defense examples. | Test scientific edge cases, accessibility and performance. Deploy, check the deployed workflows and rehearse the demonstration. |
 
-If inventory review takes longer, continue independent SRS and framework evaluation work. Revisit breadth before committing implementation effort to additional simulations.
+Seven contributors could cover three subjects, framework, visualization, integration and quality assurance. Each contributor maintains evidence for their work.

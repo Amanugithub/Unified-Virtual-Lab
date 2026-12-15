@@ -1,0 +1,2157 @@
+[
+  {
+    "group": "SIM-PH-03",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 5,
+      "reuse": 5,
+      "demo": 4
+    },
+    "weighted": 4.9,
+    "incremental_person_days": 3,
+    "release": "MVP candidate",
+    "rationale": "Adjust initial conditions and match motion with slopes and areas. Keep free-fall sign conventions explicit. Test reversal of motion and time zero.",
+    "candidate_disposition": {
+      "PH-03": "Lead candidate",
+      "PH-04": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-17",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 5,
+      "demo": 5
+    },
+    "weighted": 4.8,
+    "incremental_person_days": 3,
+    "release": "MVP candidate",
+    "rationale": "Drag endpoints and compare a parallelogram with component addition. Keep coordinate conventions and physical units visible. Verify whether 3D is in scope before extending.",
+    "candidate_disposition": {
+      "M-17": "Lead candidate",
+      "PH-01": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-26",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 5,
+      "demo": 5
+    },
+    "weighted": 4.8,
+    "incremental_person_days": 4,
+    "release": "MVP candidate",
+    "rationale": "Move constraints and sweep an objective across the feasible region. Separate inequality graphing from optimization. Test infeasible, unbounded and multiple optima.",
+    "candidate_disposition": {
+      "M-26": "Lead candidate",
+      "M12-22": "Merged",
+      "M12-23": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M12-06",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 5,
+      "demo": 5
+    },
+    "weighted": 4.8,
+    "incremental_person_days": 3,
+    "release": "MVP candidate",
+    "rationale": "Bring two probes together and compare the limiting slope with a tangent. Test corners and vertical normals. Keep formal differentiability separate from numerical appearance.",
+    "candidate_disposition": {
+      "M12-06": "Lead candidate",
+      "M12-07": "Merged",
+      "M12-08": "Merged",
+      "M12-11": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH12-04",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 5,
+      "demo": 5
+    },
+    "weighted": 4.8,
+    "incremental_person_days": 4,
+    "release": "MVP candidate",
+    "rationale": "Compare a virtual ball’s path with sampled positions and times. Keep ideal predictions and instrument readings separate. Ramp calibration is a distinct activity.",
+    "candidate_disposition": {
+      "PH12-04": "Lead candidate",
+      "PH12-05": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH12-17",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 5,
+      "demo": 5
+    },
+    "weighted": 4.8,
+    "incremental_person_days": 4,
+    "release": "MVP candidate",
+    "rationale": "Immerse an object and compare the scale reading with displaced liquid. Preserve free floating versus suspended measurements and distinguish mass from apparent weight.",
+    "candidate_disposition": {
+      "PH12-17": "Lead candidate",
+      "PH12-18": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-01",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 5,
+      "reuse": 5,
+      "demo": 5
+    },
+    "weighted": 4.75,
+    "incremental_person_days": 3,
+    "release": "MVP candidate",
+    "rationale": "Change coefficients and probe a branch or discontinuity. Distinguish a removable hole from a pole. Restrict initial families to verified textbook cases.",
+    "candidate_disposition": {
+      "M-01": "Lead candidate",
+      "M-04": "Merged"
+    }
+  },
+  {
+    "group": "SIM-CH-04",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.65,
+    "incremental_person_days": 3,
+    "release": "MVP candidate",
+    "rationale": "Choose two allowed levels and match the transition with a spectral line. Retain emission and absorption tasks. Confirm the scope of quantitative energies in physics.",
+    "candidate_disposition": {
+      "CH-04": "Lead candidate",
+      "PH12-02": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-10",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 5,
+      "reuse": 5,
+      "demo": 4
+    },
+    "weighted": 4.65,
+    "incremental_person_days": 3,
+    "release": "MVP candidate",
+    "rationale": "Move one observation and compare the distributions and dispersion. Keep grouped approximations distinct from raw values. Verify denominators, skewness conventions and empty classes.",
+    "candidate_disposition": {
+      "M-10": "Lead candidate",
+      "M-11": "Merged",
+      "M12-18": "Merged",
+      "M12-19": "Merged",
+      "M12-20": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-13",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 5,
+      "reuse": 5,
+      "demo": 4
+    },
+    "weighted": 4.65,
+    "incremental_person_days": 2,
+    "release": "MVP candidate",
+    "rationale": "Compare observed frequencies across repeated trials with theoretical probabilities. Confirm independence and replacement assumptions for each activity.",
+    "candidate_disposition": {
+      "M-13": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-13",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.65,
+    "incremental_person_days": 3,
+    "release": "MVP candidate",
+    "rationale": "Mix virtual samples and infer heat capacity from the final reading. Verify calorimeter heat capacity and the isolated-system assumption.",
+    "candidate_disposition": {
+      "PH-13": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-02",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 5,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.6,
+    "incremental_person_days": 2,
+    "release": "MVP candidate",
+    "rationale": "Move a log-scale probe and compare indicator ranges. Confirm temperature-specific constants and indicator colours. Colour alone cannot convey the reading.",
+    "candidate_disposition": {
+      "CH12-02": "Lead candidate",
+      "CH12-06": "Merged"
+    }
+  },
+  {
+    "group": "SIM-CH-15",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 5,
+      "demo": 5
+    },
+    "weighted": 4.55,
+    "incremental_person_days": 4,
+    "release": "MVP candidate",
+    "rationale": "Change one state variable and record another at fixed temperature or pressure. Separate gas relations from qualitative liquid comparisons. Animation speed is illustrative.",
+    "candidate_disposition": {
+      "CH-15": "Lead candidate",
+      "PH12-11": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M12-15",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.55,
+    "incremental_person_days": 3,
+    "release": "Stretch candidate",
+    "rationale": "Refine partitions and compare signed area with area between curves. Check crossed bounds, sign changes and curve intersections.",
+    "candidate_disposition": {
+      "M12-15": "Lead candidate",
+      "M12-16": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH12-12",
+    "criteria": {
+      "education": 5,
+      "curriculum": 5,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.55,
+    "incremental_person_days": 4,
+    "release": "Stretch candidate",
+    "rationale": "Adjust fluid density or column height and compare absolute and gauge readings. Preserve reference levels and tabulated density conventions. Jets require a separate flow assumption.",
+    "candidate_disposition": {
+      "PH12-12": "Lead candidate",
+      "PH12-15": "Merged",
+      "PH12-16": "Merged"
+    }
+  },
+  {
+    "group": "SIM-CH-18",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.4,
+    "incremental_person_days": 4,
+    "release": "MVP candidate",
+    "rationale": "Perturb a system and compare the approach to a new steady composition. Choose a vetted reversible system. Distinguish rate effects from equilibrium shifts.",
+    "candidate_disposition": {
+      "CH-18": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-09",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.4,
+    "incremental_person_days": 4,
+    "release": "Stretch candidate",
+    "rationale": "Toggle inputs and compare equivalent truth tables. Keep propositional equivalence and signal tracing distinct. Verify source diagrams before use.",
+    "candidate_disposition": {
+      "M-09": "Lead candidate",
+      "PH12-34": "Merged",
+      "PH12-35": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH-06",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.4,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Adjust friction and inclination and compare force diagrams with motion. Handle the transition from static to sliding friction.",
+    "candidate_disposition": {
+      "PH-06": "Lead candidate",
+      "PH-07": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH-16",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.4,
+    "incremental_person_days": 4,
+    "release": "Future candidate",
+    "rationale": "Move a probe and compare force, field and potential. Exclude charge locations from field evaluation.",
+    "candidate_disposition": {
+      "PH-16": "Lead candidate",
+      "PH-17": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH-22",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.4,
+    "incremental_person_days": 3,
+    "release": "Stretch candidate",
+    "rationale": "Compare repeated small-sample traces with an expected decay curve. Keep a stochastic realization distinct from its expected value.",
+    "candidate_disposition": {
+      "PH-22": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-11",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.3,
+    "incremental_person_days": 3,
+    "release": "Stretch candidate",
+    "rationale": "Vary virtual current and time and compare mass readings. Check valence and current efficiency. Distinguish plating from copper refining and induction.",
+    "candidate_disposition": {
+      "CH12-11": "Lead candidate",
+      "CH12-12": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M12-01",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.3,
+    "incremental_person_days": 4,
+    "release": "Stretch candidate",
+    "rationale": "Compare recurrence and explicit terms then accumulate a series. Keep finite totals distinct from limiting sums. Restrict convergence claims to proven cases.",
+    "candidate_disposition": {
+      "M12-01": "Lead candidate",
+      "M12-02": "Merged",
+      "M12-03": "Merged",
+      "M12-04": "Merged",
+      "M12-05": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH-09",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.3,
+    "incremental_person_days": 4,
+    "release": "Future candidate",
+    "rationale": "Compare energy changes along a path with accumulated work. Preserve nonconservative work and power as distinct quantities.",
+    "candidate_disposition": {
+      "PH-09": "Lead candidate",
+      "PH-10": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH12-23",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 4.2,
+    "incremental_person_days": 4,
+    "release": "Future candidate",
+    "rationale": "Compare flux changes with induced voltage. Verify orientation and sign convention. Electrolysis has a different model.",
+    "candidate_disposition": {
+      "PH12-23": "Lead candidate",
+      "PH12-24": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH12-08",
+    "criteria": {
+      "education": 5,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 3,
+      "demo": 5
+    },
+    "weighted": 4.05,
+    "incremental_person_days": 6,
+    "release": "Future candidate",
+    "rationale": "Compare traced orbits and swept areas over time. Validate time-step drift. Keep empirical laws distinct from numerical trajectories.",
+    "candidate_disposition": {
+      "PH12-08": "Lead candidate",
+      "PH12-09": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-02",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 4,
+    "release": "Future candidate",
+    "rationale": "Compose presets and test candidate inverses by tracing coordinates. Restrict domains and check injectivity. A symbolic editor adds separate scope.",
+    "candidate_disposition": {
+      "M-02": "Lead candidate",
+      "M-03": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-20",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Move an angle and inspect traces, inverse branches or equation solutions. Keep inverse domains, reciprocal poles and multi-valued solutions distinct.",
+    "candidate_disposition": {
+      "M-20": "Lead candidate",
+      "M-21": "Merged",
+      "M-22": "Merged",
+      "M-23": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M12-26",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Compare deposits, interest and loan repayments on a schedule. Preserve timing of annuities and rotating savings rules. Confirm rounding.",
+    "candidate_disposition": {
+      "M12-26": "Lead candidate",
+      "M12-27": "Merged",
+      "M12-28": "Merged",
+      "M12-29": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH-08",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Equilibrium of Concurrent Forces using the controls at catalogue line 574. Check force arrows and underdetermined cases separately.",
+    "candidate_disposition": {
+      "PH-08": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-03",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Stability and tipping: centre of mass over the base using the controls at catalogue line 562. Check tipping boundaries and the rigid-body assumption.",
+    "candidate_disposition": {
+      "PH12-03": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-13",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Density, relative density and layering using the controls at catalogue line 687. Check the plotted source points against the image of Figure 3.31.",
+    "candidate_disposition": {
+      "PH12-13": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-20",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Pressure vessels and safety valves using the controls at catalogue line 771. Keep the learning task conceptual and verify its textbook boundaries.",
+    "candidate_disposition": {
+      "PH12-20": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-27",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 4.0,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Electric bell and reed relay using the controls at catalogue line 858. A schematic contact sequence needs its own timing assumptions.",
+    "candidate_disposition": {
+      "PH12-27": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-14",
+    "criteria": {
+      "education": 5,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 5
+    },
+    "weighted": 3.95,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Select virtual half-cells and compare readings to standard predictions. Image-based tables and concentration conventions need review. Keep standard conditions distinct.",
+    "candidate_disposition": {
+      "CH12-14": "Lead candidate",
+      "CH12-15": "Merged",
+      "CH12-16": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M12-25",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.9,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Ratio, Rate, Proportion and Percentage Lab using the controls at catalogue line 461. Distinguish percent change from percentage-point change.",
+    "candidate_disposition": {
+      "M12-25": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-14",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.9,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Thermal Expansion using the controls at catalogue line 646. Check coefficient units and the range of constant-coefficient validity.",
+    "candidate_disposition": {
+      "PH-14": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-24",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.9,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Radiation Safety (time, distance, shielding) using the controls at catalogue line 763. A teaching visualization needs a clear domain of applicability.",
+    "candidate_disposition": {
+      "PH-24": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-01",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.9,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Echo ranging: radar and ultrasound using the controls at catalogue line 537. Propagation speed depends on medium and signal.",
+    "candidate_disposition": {
+      "PH12-01": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-10",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.9,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Universal gravitation and surface gravity using the controls at catalogue line 648. Compare constants and radius conventions across examples.",
+    "candidate_disposition": {
+      "PH12-10": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-11",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.85,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Metallic Bonding (electron-sea model) using the controls at catalogue line 891. Keep the electron-sea picture qualitative.",
+    "candidate_disposition": {
+      "CH-11": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-19",
+    "criteria": {
+      "education": 5,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.85,
+    "incremental_person_days": 6,
+    "release": "Future candidate",
+    "rationale": "Inspect a composition table and compare qualitative process trade-offs. Preserve process-specific stages. Industrial quantitative yield requires licensed temperature-dependent constants.",
+    "candidate_disposition": {
+      "CH-19": "Lead candidate",
+      "CH12-19": "Merged",
+      "CH12-22": "Merged"
+    }
+  },
+  {
+    "group": "SIM-M-18",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Vectors with Lines and Circles using the controls at catalogue line 364. Preserve parameter direction and distinguish a locus from a displacement.",
+    "candidate_disposition": {
+      "M-18": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-25",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Simple Harmonic Motion and Refraction (trigonometric applications) using the controls at catalogue line 448. These are two applications with distinct physical assumptions. Choose one for a first activity.",
+    "candidate_disposition": {
+      "M-25": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M12-10",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 4,
+    "release": "Future candidate",
+    "rationale": "Vary costs and compare endpoints with stationary points. Separate profit from average cost. The road example mixes units.",
+    "candidate_disposition": {
+      "M12-10": "Lead candidate",
+      "M12-13": "Merged",
+      "M12-14": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH-02",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Vector Products (dot and cross) using the controls at catalogue line 502. Verify coverage of the cross product before adding 3D.",
+    "candidate_disposition": {
+      "PH-02": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-05",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Uniform Circular Motion using the controls at catalogue line 538. Distinguish tangential velocity from radial acceleration.",
+    "candidate_disposition": {
+      "PH-05": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-11",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Impulse, Momentum and Collisions Lab using the controls at catalogue line 610. Distinguish conserved momentum from kinetic energy in a collision.",
+    "candidate_disposition": {
+      "PH-11": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-15",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Phase Change and Latent Heat using the controls at catalogue line 658. A phase plateau depends on the pressure and model assumptions.",
+    "candidate_disposition": {
+      "PH-15": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-19",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Capacitor Lab using the controls at catalogue line 706. Confirm whether timed RC charging belongs to the source scope.",
+    "candidate_disposition": {
+      "PH-19": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-21",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Nucleus Builder and Binding Energy using the controls at catalogue line 727. Verify isotope mass conventions and source data.",
+    "candidate_disposition": {
+      "PH-21": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-23",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Nuclear Reactions and Mass–Energy using the controls at catalogue line 751. Restrict evaluation to reviewed conceptual examples.",
+    "candidate_disposition": {
+      "PH-23": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-07",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Torque, moment of inertia and rotational dynamics using the controls at catalogue line 612. Review the reported disagreement between Example 2.15 and its figure.",
+    "candidate_disposition": {
+      "PH12-07": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-14",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Pascal's principle and the hydraulic press using the controls at catalogue line 699. Keep area and force ratios distinct from displacement ratios.",
+    "candidate_disposition": {
+      "PH12-14": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-19",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Pipe flow: flow rate, continuity and streamlines using the controls at catalogue line 759. Quantitative Bernoulli and turbulence claims need separate scope checks.",
+    "candidate_disposition": {
+      "PH12-19": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-21",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Magnetic field lines of magnets and the Earth using the controls at catalogue line 785. Field-line density and compass deflection need clearly stated assumptions.",
+    "candidate_disposition": {
+      "PH12-21": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-22",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Magnetic field of a straight wire and an electromagnet using the controls at catalogue line 797. Verify the exponent in the reported permeability printing error.",
+    "candidate_disposition": {
+      "PH12-22": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-26",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.8,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate DC motor and AC generator using the controls at catalogue line 846. Confirm whether the motor torque formula is a curriculum extension.",
+    "candidate_disposition": {
+      "PH12-26": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-02",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.75,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Isotopes and Average Atomic Mass using the controls at catalogue line 792. Distinguish isotope mass from integer mass number.",
+    "candidate_disposition": {
+      "CH-02": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-23",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.75,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Solvay process for sodium carbonate using the controls at catalogue line 1265. Separate recycling streams from net consumption.",
+    "candidate_disposition": {
+      "CH12-23": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-06",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.75,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Line and Distance Explorer using the controls at catalogue line 220. Vertical lines need a representation independent of slope.",
+    "candidate_disposition": {
+      "M-06": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-03",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.7,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Weak acids and bases: Ka, Kb, percent ionisation using the controls at catalogue line 1002. Review the approximation limits at low concentration.",
+    "candidate_disposition": {
+      "CH12-03": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-04",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.7,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Common-ion effect and buffer lab using the controls at catalogue line 1014. Check inconsistent rounding and reported pKa values.",
+    "candidate_disposition": {
+      "CH12-04": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-12",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.7,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Heat Transfer Mechanisms using the controls at catalogue line 622. Conduction, convection and radiation need distinct explanatory models.",
+    "candidate_disposition": {
+      "PH-12": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-20",
+    "criteria": {
+      "education": 3,
+      "curriculum": 4,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.7,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Household Circuit Components (resistor colour code, lamp efficiency) using the controls at catalogue line 717. Decoding a label and measuring lamp efficiency need separate tasks.",
+    "candidate_disposition": {
+      "PH-20": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-06",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.7,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Rotational kinematics and the linear–angular analogy using the controls at catalogue line 600. Keep radians, revolutions and conversion of time units explicit.",
+    "candidate_disposition": {
+      "PH12-06": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-25",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.7,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Transformer using the controls at catalogue line 834. Distinguish ideal power balance from losses.",
+    "candidate_disposition": {
+      "PH12-25": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-28",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 3,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.65,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Semiconductors: lattice, doping and carriers using the controls at catalogue line 872. Distinguish dopants from moving charge carriers.",
+    "candidate_disposition": {
+      "PH12-28": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-07",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.6,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Acid–base titration virtual lab (Exp 1.1) using the controls at catalogue line 1050. The catalogue reports a definition but no printed titration curve.",
+    "candidate_disposition": {
+      "CH12-07": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-01",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.55,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Cathode-Ray Tube and Rutherford Scattering using the controls at catalogue line 781. The two historical experiments require distinct model assumptions.",
+    "candidate_disposition": {
+      "CH-01": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-13",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.55,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Industrial electrolysis cells: aluminium and chlor-alkali using the controls at catalogue line 1133. Some named processes lack descriptive source material.",
+    "candidate_disposition": {
+      "CH12-13": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-17",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.55,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Batteries and hydrogen–oxygen fuel cell using the controls at catalogue line 1183. Keep ideal cell voltage distinct from output under load.",
+    "candidate_disposition": {
+      "CH12-17": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-27",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.55,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Nutrient cycles and fertiliser fate in soil using the controls at catalogue line 1320. Confirm alignment to both industrial and environmental sections.",
+    "candidate_disposition": {
+      "CH12-27": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-16",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.55,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Complex Plane Lab using the controls at catalogue line 340. Confirm whether roots and powers lie in the textbook scope.",
+    "candidate_disposition": {
+      "M-16": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-19",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.55,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Plane Transformation Studio using the controls at catalogue line 376. Check the order of composition and the scope of arbitrary reflection axes.",
+    "candidate_disposition": {
+      "M-19": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-24",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.55,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Triangle Solver (sine and cosine rules) using the controls at catalogue line 436. Handle the ambiguous two-solution sine-rule case.",
+    "candidate_disposition": {
+      "M-24": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-29",
+    "criteria": {
+      "education": 5,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.5,
+    "incremental_person_days": 6,
+    "release": "Future candidate",
+    "rationale": "Change bias and compare current-voltage traces. LED and light-sensitive devices need additional source data.",
+    "candidate_disposition": {
+      "PH12-29": "Lead candidate",
+      "PH12-31": "Merged"
+    }
+  },
+  {
+    "group": "SIM-PH12-30",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.5,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Rectifiers and smoothing: half-wave, bridge, capacitor using the controls at catalogue line 896. A nonlinear transient model needs convergence tests beyond steady-state DC.",
+    "candidate_disposition": {
+      "PH12-30": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH12-32",
+    "criteria": {
+      "education": 5,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.5,
+    "incremental_person_days": 6,
+    "release": "Future candidate",
+    "rationale": "Vary bias and compare input with output. Carrier explanations and empirical curves need different views.",
+    "candidate_disposition": {
+      "PH12-32": "Lead candidate",
+      "PH12-33": "Merged"
+    }
+  },
+  {
+    "group": "SIM-CH-03",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Electromagnetic Radiation and the Photoelectric Effect using the controls at catalogue line 802. Separate intensity from frequency when testing the threshold.",
+    "candidate_disposition": {
+      "CH-03": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-05",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Quantum Numbers and Orbital Shapes using the controls at catalogue line 824. Surface boundaries depend on a chosen probability contour.",
+    "candidate_disposition": {
+      "CH-05": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-07",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Periodic Table and Periodic Trends Explorer using the controls at catalogue line 845. Element properties require consistent units and a licensed dataset.",
+    "candidate_disposition": {
+      "CH-07": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-08",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Ionic Bonding and Properties Lab using the controls at catalogue line 857. Separate observations of solid and dissolved material.",
+    "candidate_disposition": {
+      "CH-08": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-16",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Liquids: Vapor Pressure, Boiling and Energy Changes using the controls at catalogue line 944. Quantitative curves require substance-specific data.",
+    "candidate_disposition": {
+      "CH-16": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-20",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Organic Molecule Builder and IUPAC Naming Trainer using the controls at catalogue line 990. Branching and functional-group precedence expand the rule set.",
+    "candidate_disposition": {
+      "CH-20": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-18",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Iron corrosion and protection using the controls at catalogue line 1195. Rate data would require an external source and validation.",
+    "candidate_disposition": {
+      "CH12-18": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-26",
+    "criteria": {
+      "education": 3,
+      "curriculum": 3,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Materials manufacturing line stepper (glass, ceramics, cement) using the controls at catalogue line 1306. Review partially read industrial passages before designing checkpoints.",
+    "candidate_disposition": {
+      "CH12-26": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-31",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Greenhouse effect and climate chemistry using the controls at catalogue line 1374. Verify Table 5.2 and the provenance of any external atmospheric data.",
+    "candidate_disposition": {
+      "CH12-31": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-32",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Water quality: dissolved oxygen, BOD, eutrophication using the controls at catalogue line 1386. Temperature-dependent saturation requires verified water-quality data.",
+    "candidate_disposition": {
+      "CH12-32": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-33",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Atmospheric chemistry: acid rain, NOx and CFC ozone loss using the controls at catalogue line 1398. Quantitative rates require licensed inputs beyond the catalogue.",
+    "candidate_disposition": {
+      "CH12-33": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-08",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Cone Slicing 3D Demonstration using the controls at catalogue line 244. Camera motion must be distinguishable from moving the cutting plane.",
+    "candidate_disposition": {
+      "M-08": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M12-12",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Applied Rates of Change: Motion and Quantities using the controls at catalogue line 302. Distinguish average rates, instantaneous rates and their units.",
+    "candidate_disposition": {
+      "M12-12": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M12-17",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Applications of Integration using the controls at catalogue line 361. Check physical units and bounds for each application.",
+    "candidate_disposition": {
+      "M12-17": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-PH-18",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.45,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate DC Circuit Builder using the controls at catalogue line 694. Test open circuits and singular networks before enabling arbitrary wiring.",
+    "candidate_disposition": {
+      "PH-18": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-28",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.4,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Addition (chain-growth) polymerisation using the controls at catalogue line 1334. Distinguish simulated distributions from measured material properties.",
+    "candidate_disposition": {
+      "CH12-28": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-13",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Molecular Orbital Diagram Builder using the controls at catalogue line 911. Verify energy ordering before predicting bond order.",
+    "candidate_disposition": {
+      "CH-13": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-21",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Organic Reactions and Preparations Virtual Lab using the controls at catalogue line 1001. Review the stated observations separately for each source activity.",
+    "candidate_disposition": {
+      "CH-21": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-01",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Acid–base concepts: Arrhenius, Brønsted–Lowry, Lewis using the controls at catalogue line 978. Chart 1.1 is an image. Verify the source classification.",
+    "candidate_disposition": {
+      "CH12-01": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-05",
+    "criteria": {
+      "education": 4,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Salt hydrolysis predictor using the controls at catalogue line 1026. Review the reported ammonium classification inconsistency.",
+    "candidate_disposition": {
+      "CH12-05": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-07",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Conic Explorer using the controls at catalogue line 232. Degenerate parameter values can change the type of locus.",
+    "candidate_disposition": {
+      "M-07": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-15",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Linear Systems Visualizer and Solver using the controls at catalogue line 328. Distinguish inconsistent and underdetermined systems.",
+    "candidate_disposition": {
+      "M-15": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-27",
+    "criteria": {
+      "education": 3,
+      "curriculum": 3,
+      "feasibility": 4,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 3,
+    "release": "Future candidate",
+    "rationale": "Investigate Business Mathematics Calculators using the controls at catalogue line 472. Confirm source tax tables and distinguish historical data from current rates.",
+    "candidate_disposition": {
+      "M-27": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M12-24",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 4
+    },
+    "weighted": 3.35,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate LP Applications Workshop and Spreadsheet-Solver Model using the controls at catalogue line 447. A spreadsheet interface and simplex solver exceed graphical LP scope.",
+    "candidate_disposition": {
+      "M12-24": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-12",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.3,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Counting and Binomial Lab using the controls at catalogue line 292. Distinguish ordered choices from unordered outcomes.",
+    "candidate_disposition": {
+      "M-12": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-14",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 3,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.3,
+    "incremental_person_days": 5,
+    "release": "Future candidate",
+    "rationale": "Investigate Matrix Lab using the controls at catalogue line 316. Check which determinant methods the book teaches.",
+    "candidate_disposition": {
+      "M-14": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-10",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.25,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Intermolecular Forces and Covalent Compound Properties using the controls at catalogue line 880. Do not infer quantitative boiling points from a schematic force diagram.",
+    "candidate_disposition": {
+      "CH-10": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-25",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.25,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Ethanol by fermentation and distillation (Exp 3.5) using the controls at catalogue line 1292. Verify the printed molecular formula and inconsistent reported limits.",
+    "candidate_disposition": {
+      "CH12-25": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M12-09",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.25,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Differentiation Rules Workshop using the controls at catalogue line 268. A step checker needs a defined expression grammar and verified rules.",
+    "candidate_disposition": {
+      "M12-09": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M12-21",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 4,
+      "demo": 3
+    },
+    "weighted": 3.25,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Sampling Techniques Simulator using the controls at catalogue line 411. Distinguish sampling variability from systematic selection bias.",
+    "candidate_disposition": {
+      "M12-21": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-09",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.2,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Lewis Structures and Molecular Geometry (VSEPR) using the controls at catalogue line 869. Distinguish electron-pair arrangements and molecular shapes.",
+    "candidate_disposition": {
+      "CH-09": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-12",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.2,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Hybridization (Valence Bond Theory) Visualizer using the controls at catalogue line 900. Distinguish orbital diagrams from measured molecular geometry.",
+    "candidate_disposition": {
+      "CH-12": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-14",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.2,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Crystal Structures and Unit Cells using the controls at catalogue line 921. Check which lattice types and cell properties the book covers.",
+    "candidate_disposition": {
+      "CH-14": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-17",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.2,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Reaction Rate Lab and Collision Theory using the controls at catalogue line 956. Keep schematic collisions separate from quantitative rate-law fitting.",
+    "candidate_disposition": {
+      "CH-17": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-09",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.2,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Conductivity test virtual lab (Exp 2.1) using the controls at catalogue line 1078. An apparatus reading requires a calibration model.",
+    "candidate_disposition": {
+      "CH12-09": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-29",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.2,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Nylon and condensation polymerisation lab (Exp 4.1) using the controls at catalogue line 1346. Verify monomer naming against the page image.",
+    "candidate_disposition": {
+      "CH12-29": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-30",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 4
+    },
+    "weighted": 3.2,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Polymer structure, classification and properties viewer using the controls at catalogue line 1360. Separate schematic chains from validated physical property predictions.",
+    "candidate_disposition": {
+      "CH12-30": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH-06",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.1,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Electron Configuration Builder using the controls at catalogue line 834. Review configuration exceptions and shell ordering.",
+    "candidate_disposition": {
+      "CH-06": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-08",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.1,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Redox balancing step engine using the controls at catalogue line 1066. Balance atoms and charge independently of any example answer.",
+    "candidate_disposition": {
+      "CH12-08": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-10",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.1,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Electrolysis and preferential discharge lab (Exp 2.2) using the controls at catalogue line 1092. Review the reported mismatch between concentration and example interpretation.",
+    "candidate_disposition": {
+      "CH12-10": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-20",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.1,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Ammonia preparation and fountain lab (Exp 3.1, 3.2) using the controls at catalogue line 1222. Source observations support qualitative discussion. Quantitative solubility needs data.",
+    "candidate_disposition": {
+      "CH12-20": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-21",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.1,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Nitric acid: Ostwald process and lab (Exp 3.3, 3.4) using the controls at catalogue line 1237. Verify whether the textbook examples assume different conditions.",
+    "candidate_disposition": {
+      "CH12-21": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-24",
+    "criteria": {
+      "education": 4,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.1,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Soap and detergent lab (Exp 3.6, 3.7) using the controls at catalogue line 1277. Verify the reported experiment-numbering error.",
+    "candidate_disposition": {
+      "CH12-24": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M-05",
+    "criteria": {
+      "education": 3,
+      "curriculum": 4,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 3.05,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Rational Algebra Stepper using the controls at catalogue line 208. Preserve excluded denominator roots after cancellation.",
+    "candidate_disposition": {
+      "M-05": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-CH12-34",
+    "criteria": {
+      "education": 3,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 2.8,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Atom economy calculator using the controls at catalogue line 1410. Distinguish theoretical atom economy from experimental yield.",
+    "candidate_disposition": {
+      "CH12-34": "Lead candidate"
+    }
+  },
+  {
+    "group": "SIM-M12-30",
+    "criteria": {
+      "education": 3,
+      "curriculum": 3,
+      "feasibility": 2,
+      "reuse": 3,
+      "demo": 3
+    },
+    "weighted": 2.8,
+    "incremental_person_days": 7,
+    "release": "Future candidate",
+    "rationale": "Investigate Tax Calculator using the controls at catalogue line 516. Verify scanned thresholds and label the example year.",
+    "candidate_disposition": {
+      "M12-30": "Lead candidate"
+    }
+  }
+]

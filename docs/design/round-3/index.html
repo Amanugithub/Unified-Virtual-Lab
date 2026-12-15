@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explore · Unified Virtual Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193636;background:#f8f9f6;font:16px Inter,system-ui,sans-serif}
+button,select,input,a{font:inherit;color:inherit}button,select,a{cursor:pointer;background:none;border:none;text-decoration:none}button:hover,a:hover{color:#116556}
+header,main{max-width:1380px;width:88%;margin:auto}header,.brand,.controls,nav,.row,.search,footer{display:flex;align-items:center}header,.controls,.row,footer{justify-content:space-between}header{height:92px}.brand{font-size:22px;font-weight:750;letter-spacing:-1px;gap:11px}
+.search{background:#fff;border:1px solid #dae4dd;border-radius:32px;padding:13px 20px;gap:12px;color:#546966}.search input{width:265px;border:0;background:transparent;font-size:15px}.search input:focus{outline:0}.search:focus-within{outline:2px solid teal}
+h1{font-size:clamp(40px,4.5vw,68px);font-weight:690;letter-spacing:-.064em;margin:35px 0 27px}h1 span{color:#278571}.controls{margin-bottom:26px}nav{gap:10px;flex-wrap:wrap}nav button,select{font-size:14px;font-weight:580;background:#fff;padding:13px 21px;border-radius:32px;box-shadow:0 1px 4px #26473910}nav button[aria-pressed=true]{background:#174d45;color:white}nav button b{display:inline-block;width:10px;height:10px;border-radius:100%;margin-right:9px}select{border:1px solid #dfe7df;padding:12px 18px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+article{border-radius:30px;background:white;overflow:hidden;box-shadow:0 8px 24px #193e3110,0 2px 5px #193e3105;position:relative;transition:.2s}article:hover{transform:translateY(-4px);box-shadow:0 10px 28px #193e311a}article>svg{display:block;width:100%;aspect-ratio:1.78}.info{padding:22px 24px 26px}small{font-weight:570;color:#5b716f;display:flex;align-items:center;gap:12px}small span{border-radius:16px;padding:6px 11px;font-size:12px}h2{font-size:clamp(19px,1.7vw,27px);letter-spacing:-.045em;margin:12px 0 0;font-weight:670}.row a,.row button{border-radius:50%;background:#f0f5f1;width:44px;height:44px;display:grid;place-items:center;flex-shrink:0}.row :is(a,button):after{content:'';position:absolute;inset:0}.row :is(a,button):hover{background:#d5ede5}footer{margin:32px 0 60px;color:#516c65;font-size:14px}dialog{width:min(445px,92vw);border:0;border-radius:30px;padding:32px;color:inherit}dialog::backdrop{background:#11252555}dialog button{float:right;font-size:24px}dialog p{line-height:1.65}
+@media(max-width:1000px){#grid{grid-template-columns:repeat(2,1fr)}.controls{align-items:start;gap:10px}nav button,select{padding:11px 14px}}
+@media(max-width:700px){#grid{grid-template-columns:1fr;gap:18px}header,.controls{flex-direction:column;align-items:stretch;height:auto;gap:18px}header{padding-top:22px}.brand{font-size:20px}.search input{width:90%}h1{margin:24px 0;font-size:38px}nav{gap:7px}nav button{font-size:13px}.info{padding:18px 20px}}
+</style>
+<header><div class="brand"><svg width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" rx="16" fill="#17574d"/><path d="M11 13v10a11 11 0 0022 0V13M19 13v10a3 3 0 006 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="25" cy="14" r="4" fill="#ffc178"/></svg>Unified Virtual Lab</div>
+<label class="search"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.5"/><path d="M13 13l6 6"/></svg><input type="search" placeholder="Search simulations" aria-label="Search simulations"></label></header>
+<main><h1>Explore the <span>lab.</span></h1><div class="controls"><nav aria-label="Subjects"></nav><select aria-label="Grade"><option value="">All grades</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></div><div id="grid"></div><footer><div role="status"></div><button id="reset">Clear filters</button></footer></main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2></h2><p></p><small>Catalogue preview · Activity coming later</small></dialog>
+<script>
+const $=s=>document.querySelector(s)
+const series=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const svg=(body,view='0 0 400 225')=>'<svg aria-hidden="true" viewBox="'+view+'" preserveAspectRatio="none">'+body+'</svg>'
+const stop=(...a)=>a.map((c,i)=>'<stop offset="'+i/(a.length-1)+'" stop-color="'+c+'"/>').join('')
+function valley(){
+return svg(`<defs>
+<linearGradient id="sky" x2="0" y2="1">${stop('#aee0e2','#e2f3df','#ffcf91')}</linearGradient>
+<radialGradient id="ball" cx=".32" cy=".2" r=".78">${stop('#ffbf74','#fc5421','#be3015')}</radialGradient>
+<pattern id="truss" width="86" height="99" patternUnits="userSpaceOnUse"><path d="M0 0L86 99M0 99L86 0M0 0H86" stroke="#244e48" stroke-width="7"/></pattern>
+<g id="tree"><path d="M0 0L-3-49l-14-14 18 11 14-8L3-45 7 0" fill="#173f38"/><path d="M-50-58Q-44-70-29-69Q-12-87 12-76Q39-79 48-63Q68-48 16-52Q-3-60-31-53Z" fill="#245444"/></g>
+</defs><path fill="url(#sky)" d="M0 0h1400v720H0z"/>
+<circle cx="1130" cy="280" r="136" fill="#fff6c9"/>
+<g fill="#fffce7" opacity=".85"><path d="M565 241q9-12 32-12 37-42 91-4 48-2 66 16zM1148 201q37-32 77-23 36-48 90-11 40-5 85 34zM0 397q48-37 87-18 39-50 125 18z"/></g>
+<path fill="#9fc6ac" d="M0 500L240 471 406 480 639 358 750 345 813 389 990 375 1230 334 1400 247V720H0"/>
+<path fill="#76ada0" d="M0 498L322 510 584 456 735 467 909 403 951 401 1012 365 1086 359 1130 402 1275 339 1400 328V720H0"/>
+<path fill="#518f82" d="M0 495L165 525 320 519 523 561 672 517 755 515 928 459 1099 494 1217 452 1400 422V720H0"/>
+<path fill="#347366" d="M0 560Q405 545 670 644L991 570 1254 487 1400 456V720H0"/>
+<path fill="#1c5045" d="M0 546Q215 553 385 620T826 666L1400 532V720H0"/>
+<use href="#tree" transform="translate(128 588) scale(1.36)"/><use href="#tree" transform="translate(280 620) scale(.72)"/><use href="#tree" transform="translate(1300 571) scale(1.5)"/>
+<path d="M0 650Q322 708 767 624L1400 591V720H0" fill="#123d40"/>
+<path d="M666 646L1400 610V636L649 660Z" fill="#f6ba65"/>
+<g stroke="#234f48" stroke-width="7"><path fill="url(#truss)" d="M1032 156h86v454h-86z"/><path d="M923 161h234v14H923zM961 175l71 65v-65" fill="#254a40"/><path d="M1032 156v-40h86v40m-43-40v40" fill="none" stroke-width="4"/></g>
+<path d="M1118 115V60" stroke="#244e48" stroke-width="4"/><path d="M1120 60l62 13-62 17z" fill="#fa5424"/>
+<path d="M887 206v411" stroke="#153e41" stroke-width="2" stroke-dasharray="5 8"/>
+<g fill="#123d40" font-family="monospace" font-size="0" text-anchor="end">${series(5,i=>`<path d="M806 ${206+102*i}h28" stroke="#123d40" stroke-width="2"/><text x="795" y="${212+102*i}">${(19.6-4.9*i).toFixed(1)} m</text>`)}</g>
+<circle id="orb" cx="887" cy="206" r="35" fill="url(#ball)"/>
+<g fill="none" stroke="#163e3c" stroke-width="3"><path d="M617 163q13-2 20 9 6-13 18-16M673 188q8 0 12 5 4-9 13-9"/></g>
+<text id="time" x="840" y="689" fill="#fff6c9" font-family="monospace" font-size="0">0.00 s</text>`,'535 22 865 675')
+}
+function bench(){
+return svg(`<defs>
+<linearGradient id="glass">${stop('#c79296','#fffaff','#fff3e6','#bfa3aa','#fff7f0','#9e777e')}</linearGradient>
+<linearGradient id="back" x1="0" x2="1" y2="1">${stop('#fae5dc','#fae5dc','#ffcfb7')}</linearGradient>
+<linearGradient id="shade">${stop('#0005','#fff2','#fff0','#0003','#fff1')}</linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<path d="M0 0H1400V720H0z" fill="url(#back)"/>
+<path fill="#efb6ad" d="M638 555V369a341 265 0 01682 0v186z"/>
+<path fill="#ffd9b7" d="M803 555V346a212 212 0 01424 0v209z"/>
+<path fill="#f6c8ba" d="M0 574L1400 526V720H0z"/>
+<path d="M1140 0L677 526H780L1243 0M1270 0L807 526H890L1353 0" fill="#fff7da" opacity=".2"/>
+${['Methyl orange','Bromcresol green','Phenolphthalein'].map((name,i)=>`<g transform="translate(${748+i*230} ${[54,0,54][i]})">
+<ellipse cx="43" cy="526" rx="134" ry="19" fill="#793439" opacity=".38" filter="url(#soft)"/>
+<rect x="-85" y="198" width="170" height="330" rx="36" fill="url(#glass)" opacity=".54" stroke="white" stroke-width="4"/>
+<path fill="${['#ffbc16','#198cc4','#e84489'][i]}" d="M-78 330H78V486Q78 521 41 521H-41Q-78 521-78 486z"/>
+<path fill="url(#shade)" d="M-78 330H78V486Q78 521 41 521H-41Q-78 521-78 486z"/>
+<ellipse fill="${['#ffbc16','#198cc4','#e84489'][i]}" cy="330" rx="78" ry="17"/><ellipse cy="330" rx="78" ry="17" fill="#fff4" stroke="#fffa" stroke-width="2"/>
+<ellipse cy="208" rx="85" ry="21" fill="url(#glass)" stroke="#fff" stroke-width="3"/><ellipse cy="208" rx="76" ry="14" fill="#9d626766"/>
+<path d="M-64 238v241" stroke="#fffb" stroke-width="8" stroke-linecap="round"/>
+${series(8,j=>`<path d="M57 ${250+j*22}h${j%2?11:19}" stroke="#61374099" stroke-width="2"/>`)}
+<rect x="-42" y="388" width="84" height="28" fill="#fff5de" rx="6"/><text text-anchor="middle" font-size="0" fill="#522739" font-weight="700" y="407">${name}</text>
+<text class="result" text-anchor="middle" font-size="0" y="427" fill="#522739"></text></g>`).join('')}
+<text x="979" y="662" font-size="0" font-weight="600" fill="#522739" text-anchor="middle">25 °C   ·   Illustrative colours</text>`,'534 65 866 640')
+}
+const titles=['Free Fall','pH & Indicators','Secants & Tangents','Ball Trajectory','Gas Laws','Planar Vectors','Function Families','Distribution & Spread','Linear Programming','Probability','Calorimetry','Buoyancy','Hydrogen Spectra','Dynamic Equilibrium']
+const pairs=['P11','C12','M12','P12','C11 P12','M11 P11','M11','M11 M12','M12','M11','P11','P12','C11 P12','C11']
+const notes=['','','','Measure how speed and launch angle affect flight time.','Compare pressure and volume at a fixed temperature.','Add two vectors in either order and compare the result.','Probe jumps, holes and asymptotes.','Compare raw and grouped observations.','Move a constraint to find the best feasible solution.','Compare repeated trials with theoretical probability.','Infer specific heat from a mixing experiment.','Compare the weight of an object in air and water.','Explore the colours of hydrogen transitions.','Compare forward and reverse reaction rates.']
+const subjects={A:'All labs',P:'Physics',C:'Chemistry',M:'Mathematics'},colors={P:['#e6f3fd','#225b82','#649edc'],C:['#fff0e2','#914720','#ec9761'],M:['#eeebff','#564397','#9481de']}
+const diagram=(bg,d)=>svg(`<rect fill="${bg}" width="400" height="225"/><g stroke-linecap="round" stroke-linejoin="round">${d}</g>`)
+function plane(d){return diagram('#e2dafa',`<path stroke="#cbbff0" d="${series(14,i=>'M'+30*i+' 0v225M0 '+30*i+'h400')}"/><path d="M0 173H400M160 0V225" stroke="#a794d6" stroke-width="2"/>${d}`)}
+function art(i){
+ if(i===0)return valley()
+ if(i===1)return bench()
+ if(i===2)return plane('<path d="M10 -18Q160 364 310 -18" fill="none" stroke="#6147b0" stroke-width="9"/><path d="M127 223L321 14" stroke="#e16b40" stroke-width="5"/><path d="M98 214L318 69" stroke="white" stroke-width="4" stroke-dasharray="8 9"/><circle cx="199" cy="160" r="10" fill="#39296d" stroke="white" stroke-width="4"/><circle cx="249" cy="92" r="10" fill="#f4934f" stroke="white" stroke-width="4"/>')
+ if(i===3)return diagram('#b3daf3','<circle cx="312" cy="52" r="25" fill="#fff8c3"/><path d="M0 130Q98 85 227 152T400 93V225H0" fill="#76ab9e"/><path d="M0 125Q244 220 400 119V225H0" fill="#307961"/><path d="M0 169H400V225H0" fill="#80b95c"/><path d="M35 177Q202 -118 365 177" stroke="#fff" fill="none" stroke-width="4" stroke-dasharray="6 10"/><circle cx="200" cy="30" r="18" fill="#e56b37"/><path d="M182 30h36M200 12q-12 18 0 36" stroke="#884027" stroke-width="2" fill="none"/>')
+ if(i===4)return diagram('#ffe4b6',`<ellipse cx="200" cy="201" rx="118" ry="12" fill="#db9a64"/><path d="M114 56v134q85 24 172 0V56" fill="#fff7e1" stroke="#c97d48" stroke-width="6"/><path d="M200 10V87M118 87H282" stroke="#536174" stroke-width="22"/><ellipse cx="200" cy="87" rx="86" ry="13" fill="#8797ad"/>${series(22,j=>'<circle cx="'+(131+j*47%134)+'" cy="'+(115+j*29%70)+'" r="6" fill="'+(j%2?'#df6232':'#33849a')+'"/>')}`)
+ if(i===5)return plane('<path d="M68 172L145 50 330 105Z" fill="#aa9be4" stroke="white" stroke-width="5" stroke-dasharray="8 9"/><path d="M68 172L145 50 118 61M145 50l1 30" stroke="#6d42bf" fill="none" stroke-width="8"/><path d="M68 172L330 105 300 94M330 105l-16 23" stroke="#ea7244" stroke-width="8" fill="none"/>')
+ if(i===6)return plane('<path d="M12 64L143 167 310 15M10 159H80V123H150V87H220V51H290" stroke="#6044b2" fill="none" stroke-width="7"/>')
+ if(i===7)return plane(series(8,j=>`<rect x="${52+38*j}" y="${175-[22,53,98,132,108,71,50,34][j]}" width="34" height="${[22,53,98,132,108,71,50,34][j]}" rx="5" fill="${j===3?'#f08550':'#785cc7'}"/>`))
+ if(i===8)return plane('<path d="M160 173V67L242 109 205 173Z" fill="#8874da"/><path d="M60 17L353 164M184 212L302 6" fill="none" stroke="white" stroke-width="5"/>')
+ if(i===9)return diagram('#e1dafa',[1,-1].map((j,n)=>`<g transform="translate(${200+j*58} 112) rotate(${j*18})"><rect x="-50" y="-50" width="100" height="100" rx="20" fill="${n?'#684fb5':'#fff'}"/>${series(n?5:3,k=>`<circle cx="${[0,26,-26,-26,26][k]}" cy="${[0,26,-26,26,-26][k]}" r="8" fill="${n?'white':'#f47b47'}"/>`)}</g>`).join(''))
+ if(i===10)return diagram('#ffdecb','<path d="M88 100H284L268 194H104Z" fill="#d26a49"/><ellipse cx="186" cy="100" rx="98" ry="18" fill="#a9dbed"/><path d="M208 105L249 23" stroke="#fff" stroke-width="22"/><path d="M208 105L240 41" stroke="#e74646" stroke-width="8"/>')
+ if(i===11)return diagram('#c0e2ff','<path d="M0 104Q100 75 200 104T400 104V225H0" fill="#338fc4"/><rect x="140" y="59" width="120" height="96" rx="8" fill="#f6a353"/><path d="M0 114Q110 75 200 110T400 108V225H0" fill="#2657b377"/>')
+ if(i===12)return diagram('#31435c',series(6,j=>`<path stroke="${['#ada1ff','#a891ff','#9696ff','#84baff','#72dddd','#ee7563'][j]}" stroke-width="7" d="M${50+j*j*12} 45v135"/>`))
+ return diagram('#ffd7c6',series(25,j=>`<circle cx="${46+j*61%316}" cy="${39+j*29%150}" r="13" fill="${j%3?'#e67352':'#327c73'}"/>`))
+}
+let subject='A'
+$('nav').innerHTML=Object.entries(subjects).map(([k,name])=>`<button data-key="${k}">${k==='A'?'':'<b style="background:'+colors[k][2]+'"></b>'}${name}</button>`).join('')
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){subject=b.dataset.key;show()}}
+function show(){
+ const grade=$('select').value, query=$('input').value.trim().toLowerCase()
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',subject===b.dataset.key))
+ let count=0
+ $('#grid').innerHTML=titles.map((t,i)=>{
+ const links=pairs[i].split(' ').filter(k=>(subject==='A'||subject===k[0])&&k.endsWith(grade)&&(t+' '+subjects[k[0]]).toLowerCase().includes(query))
+ if(!links.length)return ''
+ count++
+ const k=links[0][0], [bg,ink]=colors[k],tag=i<3?'a':'button'
+ return `<article>${art(i)}<div class="info"><div class="row"><div><small><span style="background:${bg};color:${ink}">${subjects[k]}</span>Grade ${links[0].slice(1)}${links.length>1?' +1':''}</small><h2>${t}</h2></div><${tag} aria-label="Open ${t}" ${i<3?'href="../round-2/index.html#'+'EFG'[i]+'"':'onclick="details('+i+')"'}><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16L16 4M5 4H16V15"/></svg></${tag}></div></div></article>`
+ }).join('')
+ $('[role=status]').textContent=count?count+' of 14 simulations':'No matches. Try another subject or grade.'
+}
+function details(i){$('dialog h2').textContent=titles[i];$('dialog p').textContent=notes[i];$('dialog').showModal()}
+$('select').onchange=$('input').oninput=show
+$('#reset').onclick=()=>{subject='A';$('input').value=$('select').value='';show()}
+show()
+</script></html>

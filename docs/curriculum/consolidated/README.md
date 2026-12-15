@@ -1,3 +1,3 @@
-# Cross-book analysis
+# Cross-book simulation analysis
 
-Record topic overlap, shared models and candidate prioritization here after reviewing the per-book inventories. Preserve links to source and opportunity IDs.
+Start with the [catalogue audit](catalogue-audit.md) and [candidate inventory](candidate-inventory.json) for provenance. Read the [overlap review](consolidation-analysis.md), [group index](simulation-groups.md) and [capability matrix](capability-matrix.md) for engineering judgments. The [release portfolios](release-portfolios.md) and [scores](prioritization.md) document selection. Use [verified examples and corrections](verification-results.md) alongside the [original verification plan](verification-plan.md).

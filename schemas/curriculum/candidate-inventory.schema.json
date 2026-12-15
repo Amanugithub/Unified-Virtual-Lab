@@ -1,0 +1,255 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 171,
+      "maxItems": 171,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(M|PH|CH)(12)?-[0-9]{2}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grade": {
+            "enum": [
+              11,
+              12
+            ]
+          },
+          "subject": {
+            "enum": [
+              "mathematics",
+              "chemistry",
+              "physics"
+            ]
+          },
+          "track_claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "track_status": {
+            "const": "unverified"
+          },
+          "textbook_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "book_refs_raw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "units_explicit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "sections_explicit": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "page_convention": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "proposal_field_lines": {
+            "type": "object",
+            "properties": {
+              "educational_purpose": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "interactions": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "controls": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "observable_outputs": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "method": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "expected_outcomes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "validation": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "assessment": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              }
+            },
+            "required": [
+              "educational_purpose",
+              "interactions",
+              "controls",
+              "observable_outputs",
+              "method",
+              "expected_outcomes",
+              "validation",
+              "assessment"
+            ],
+            "additionalProperties": false
+          },
+          "original_priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "original_effort": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_archetype": {
+            "type": "string",
+            "minLength": 1
+          },
+          "primary_archetype": {
+            "type": "string",
+            "minLength": 1
+          },
+          "secondary_archetypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "related_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "source_catalogue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "heading_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "verification_status": {
+            "const": "unverified catalogue claim"
+          },
+          "uncertainties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "grade",
+          "subject",
+          "track_claim",
+          "track_status",
+          "textbook_id",
+          "book_refs_raw",
+          "units_explicit",
+          "sections_explicit",
+          "page_convention",
+          "evidence_tags",
+          "proposal_field_lines",
+          "original_priority",
+          "original_effort",
+          "original_archetype",
+          "primary_archetype",
+          "secondary_archetypes",
+          "related_ids",
+          "source_catalogue",
+          "heading_line",
+          "verification_status",
+          "uncertainties"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sources",
+    "candidates"
+  ],
+  "additionalProperties": false
+}

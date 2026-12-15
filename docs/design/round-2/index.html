@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unified Virtual Lab · Try three directions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Inter,Arial,sans-serif;color:var(--ink);background:var(--bg)}button,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;padding:0}button:hover{opacity:.78}button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+body{--ink:#123d40;--bg:#bbe4e1;--accent:#ff6032;--paper:#fffdf4}
+body.F{--ink:#522739;--bg:#fae5dc;--accent:#b72a50;--paper:#fffaf7}
+body.G{--ink:#fbfaff;--bg:#392eb3;--accent:#e2fc63;--paper:#2c2399}
+main{position:relative;height:100svh;min-height:610px;overflow:hidden}
+header,nav,.flex,.brand{display:flex;align-items:center}header,nav{position:absolute;left:0;width:100%;justify-content:space-between;padding:0 5%;z-index:2}header{top:0;height:90px}.brand{font-size:21px;letter-spacing:-1.2px;font-weight:780;gap:11px}.brand svg{width:38px}.flex{gap:28px}header button{font-size:15px;font-weight:600}#all{display:flex;align-items:center;gap:10px}
+#art{position:absolute;inset:0 0 96px}#art>svg{width:100%;height:100%;display:block}
+section{position:absolute;top:19%;left:7%;width:36%;z-index:1}h1{font-size:clamp(72px,7.9vw,144px);letter-spacing:-.085em;line-height:.95;margin:22px 0;font-weight:800}p{font-size:clamp(17px,1.42vw,25px);letter-spacing:-.03em;max-width:21em;line-height:1.48;margin:0 0 28px}
+small{font-size:12px;font-weight:750;letter-spacing:.135em;text-transform:uppercase}
+#action{display:flex;align-items:center;gap:28px;background:var(--ink);color:var(--paper);padding:17px 26px;border-radius:30px;font-weight:650}
+#action b{font-size:20px}nav{bottom:0;height:96px;background:var(--paper);gap:4%}
+nav button{display:flex;align-items:center;text-align:left;gap:18px;flex:1;position:relative;height:100%;font-weight:680;letter-spacing:-.035em;font-size:18px}nav button.active:before{content:'';background:var(--accent);height:4px;position:absolute;top:0;width:100%}
+nav svg{width:51px;height:51px}nav em{display:block;font-size:12px;font-style:normal;letter-spacing:0;font-weight:500;opacity:.78;margin-bottom:5px}nav i{margin-left:auto;font-style:normal;font-size:22px}
+label{display:block;width:min(320px,100%);font-weight:650}output{float:right}input{display:block;width:100%;margin:18px 0;accent-color:var(--accent)}.E label,.F #action,.G #action{display:none}
+.F h1{font-size:6.6vw;font-family:"Trebuchet MS",Inter,sans-serif;letter-spacing:-.075em;font-weight:720}.F section{left:8%;top:20%}.F nav{border-top:1px solid #52273925}.G h1{font-size:6vw;font-weight:630}.G section{top:21%;left:6%}.G nav button{font-weight:520}.G header{border-bottom:1px solid #ffffff35}
+#list{width:min(580px,92%);background:var(--paper);color:inherit;border:0;border-radius:24px;padding:30px;max-height:85vh}#list::backdrop{background:#15123077}#list button{display:block;text-align:left;width:100%;padding:15px 0;border-bottom:1px solid #8885}#list h2{margin:0 0 10px}#list #close{float:right;width:auto;padding:0;font-size:26px;border:0}#list span{display:block;margin-top:16px;opacity:.8;font-size:14px}
+@media(max-aspect-ratio:1/1){header{height:66px}.brand{font-size:16px}.brand svg{width:28px}section,.F section,.G section{top:12%;width:90%;left:5%}h1,.G h1,.F h1{font-size:clamp(34px,8vw,65px);margin:10px 0}br{display:none}p{font-size:16px;margin-bottom:12px;max-width:90%}#art{inset:41% 0 83px -69%}nav{height:84px;gap:2%}nav button{font-size:13px;gap:0}nav i,nav svg{display:none}nav em{font-size:10px}#action{padding:10px 18px}#all{font-size:13px}label{font-size:14px}input{margin:7px 0}}
+</style>
+<main><header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4"><path d="M5 6v16a15 15 0 0030 0V6M14 6v16a6 6 0 0012 0"/><circle cx="26" cy="9" r="5" fill="var(--accent)" stroke="none"/></svg>Unified Virtual Lab</div><button id="all"><svg width="17" height="17" fill="currentColor"><path d="M0 0h7v7H0zm10 0h7v7h-7zM0 10h7v7H0zm10 0h7v7h-7z"/></svg>Browse labs</button></header>
+<div id="art" aria-hidden="true"></div><section><small id="eyebrow"></small><h1></h1><p></p><button id="action"></button><label><span id="param"></span><output></output><input type="range" id="control"></label></section><nav></nav></main>
+<dialog id="list"><button id="close" aria-label="Close">×</button><h2>Browse labs</h2><div></div><span>Three interactive previews from the 14-lab catalogue</span></dialog>
+<script>
+const $=s=>document.querySelector(s), series=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const svg=(body,view='0 0 1400 720')=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'" preserveAspectRatio="none">'+body+'</svg>'
+const stop=(...colors)=>colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')
+const labs=[
+['Free Fall','Physics','11','How long will the ball take to fall 19.6 metres? Try dropping it from the tower.','<circle cx="25" cy="25" r="25" fill="#ffd8ba"/><path d="M18 6v18m7-14v16m7-19v12" stroke="#f45625" stroke-width="2"/><circle cx="25" cy="31" r="10" fill="#f45625"/>'],
+['pH & Indicators','Chemistry','12','Change the pH and watch three indicators respond to the same solution.','<circle cx="25" cy="25" r="25" fill="#f7ccd9"/><path d="M19 9h12l-1 14 10 16H10l10-16z" fill="#b72a50"/><path d="M17 27h16" stroke="white" stroke-width="2"/>'],
+['Secants & Tangents','Mathematics','12','Bring the two points closer. How does the slope of the secant change?','<circle cx="25" cy="25" r="25" fill="#d4ccff"/><path d="M7 12Q25 62 43 12M14 42L43 11" stroke="#402bb4" stroke-width="3" fill="none"/><circle cx="31" cy="27" r="4" fill="#402bb4"/>']]
+function valley(){
+return svg(`<defs>
+<linearGradient id="sky" x2="0" y2="1">${stop('#aee0e2','#e2f3df','#ffcf91')}</linearGradient>
+<radialGradient id="ball" cx=".32" cy=".2" r=".78">${stop('#ffbf74','#fc5421','#be3015')}</radialGradient>
+<pattern id="truss" width="86" height="99" patternUnits="userSpaceOnUse"><path d="M0 0L86 99M0 99L86 0M0 0H86" stroke="#244e48" stroke-width="7"/></pattern>
+<g id="tree"><path d="M0 0L-3-49l-14-14 18 11 14-8L3-45 7 0" fill="#173f38"/><path d="M-50-58Q-44-70-29-69Q-12-87 12-76Q39-79 48-63Q68-48 16-52Q-3-60-31-53Z" fill="#245444"/></g>
+</defs><path fill="url(#sky)" d="M0 0h1400v720H0z"/>
+<circle cx="1130" cy="280" r="136" fill="#fff6c9"/>
+<g fill="#fffce7" opacity=".85"><path d="M565 241q9-12 32-12 37-42 91-4 48-2 66 16zM1148 201q37-32 77-23 36-48 90-11 40-5 85 34zM0 397q48-37 87-18 39-50 125 18z"/></g>
+<path fill="#9fc6ac" d="M0 500L240 471 406 480 639 358 750 345 813 389 990 375 1230 334 1400 247V720H0"/>
+<path fill="#76ada0" d="M0 498L322 510 584 456 735 467 909 403 951 401 1012 365 1086 359 1130 402 1275 339 1400 328V720H0"/>
+<path fill="#518f82" d="M0 495L165 525 320 519 523 561 672 517 755 515 928 459 1099 494 1217 452 1400 422V720H0"/>
+<path fill="#347366" d="M0 560Q405 545 670 644L991 570 1254 487 1400 456V720H0"/>
+<path fill="#1c5045" d="M0 546Q215 553 385 620T826 666L1400 532V720H0"/>
+<use href="#tree" transform="translate(128 588) scale(1.36)"/><use href="#tree" transform="translate(280 620) scale(.72)"/><use href="#tree" transform="translate(1300 571) scale(1.5)"/>
+<path d="M0 650Q322 708 767 624L1400 591V720H0" fill="#123d40"/>
+<path d="M666 646L1400 610V636L649 660Z" fill="#f6ba65"/>
+<g stroke="#234f48" stroke-width="7"><path fill="url(#truss)" d="M1032 156h86v454h-86z"/><path d="M923 161h234v14H923zM961 175l71 65v-65" fill="#254a40"/><path d="M1032 156v-40h86v40m-43-40v40" fill="none" stroke-width="4"/></g>
+<path d="M1118 115V60" stroke="#244e48" stroke-width="4"/><path d="M1120 60l62 13-62 17z" fill="#fa5424"/>
+<path d="M887 206v411" stroke="#153e41" stroke-width="2" stroke-dasharray="5 8"/>
+<g fill="#123d40" font-family="monospace" font-size="17" text-anchor="end">${series(5,i=>`<path d="M806 ${206+102*i}h28" stroke="#123d40" stroke-width="2"/><text x="795" y="${212+102*i}">${(19.6-4.9*i).toFixed(1)} m</text>`)}</g>
+<circle id="orb" cx="887" cy="206" r="21" fill="url(#ball)"/>
+<g fill="none" stroke="#163e3c" stroke-width="3"><path d="M617 163q13-2 20 9 6-13 18-16M673 188q8 0 12 5 4-9 13-9"/></g>
+<text id="time" x="840" y="689" fill="#fff6c9" font-family="monospace" font-size="28">0.00 s</text>`)
+}
+function bench(){
+return svg(`<defs>
+<linearGradient id="glass">${stop('#c79296','#fffaff','#fff3e6','#bfa3aa','#fff7f0','#9e777e')}</linearGradient>
+<linearGradient id="back" x1="0" x2="1" y2="1">${stop('#fae5dc','#fae5dc','#ffcfb7')}</linearGradient>
+<linearGradient id="shade">${stop('#0005','#fff2','#fff0','#0003','#fff1')}</linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<path d="M0 0H1400V720H0z" fill="url(#back)"/>
+<path fill="#efb6ad" d="M638 555V369a341 265 0 01682 0v186z"/>
+<path fill="#ffd9b7" d="M803 555V346a212 212 0 01424 0v209z"/>
+<path fill="#f6c8ba" d="M0 574L1400 526V720H0z"/>
+<path d="M1140 0L677 526H780L1243 0M1270 0L807 526H890L1353 0" fill="#fff7da" opacity=".2"/>
+${['Methyl orange','Bromcresol green','Phenolphthalein'].map((name,i)=>`<g transform="translate(${748+i*230} ${[54,0,54][i]})">
+<ellipse cx="43" cy="526" rx="134" ry="19" fill="#793439" opacity=".38" filter="url(#soft)"/>
+<rect x="-85" y="198" width="170" height="330" rx="36" fill="url(#glass)" opacity=".54" stroke="white" stroke-width="4"/>
+<path class="liquid" d="M-78 330H78V486Q78 521 41 521H-41Q-78 521-78 486z"/>
+<path fill="url(#shade)" d="M-78 330H78V486Q78 521 41 521H-41Q-78 521-78 486z"/>
+<ellipse class="liquid" cy="330" rx="78" ry="17"/><ellipse cy="330" rx="78" ry="17" fill="#fff4" stroke="#fffa" stroke-width="2"/>
+<ellipse cy="208" rx="85" ry="21" fill="url(#glass)" stroke="#fff" stroke-width="3"/><ellipse cy="208" rx="76" ry="14" fill="#9d626766"/>
+<path d="M-64 238v241" stroke="#fffb" stroke-width="8" stroke-linecap="round"/>
+${series(8,j=>`<path d="M57 ${250+j*22}h${j%2?11:19}" stroke="#61374099" stroke-width="2"/>`)}
+<rect x="-79" y="381" width="158" height="62" fill="#fff5de" rx="6"/><text text-anchor="middle" font-size="15" fill="#522739" font-weight="700" y="407">${name}</text>
+<text class="result" text-anchor="middle" font-size="14" y="427" fill="#522739"></text></g>`).join('')}
+<text x="979" y="662" font-size="17" font-weight="600" fill="#522739" text-anchor="middle">25 °C   ·   Illustrative colours</text>`)
+}
+function graph(){
+return svg(`<defs><pattern id="grid" width="47.5" height="47.5" patternUnits="userSpaceOnUse" x="855" y="580"><path d="M0 47.5V0H47.5" fill="none" stroke="#ffffff35" stroke-width="1.5"/></pattern><clipPath id="plot"><rect x="579" y="100" width="821" height="590" rx="34"/></clipPath></defs>
+<g clip-path="url(#plot)"><path fill="url(#grid)" d="M570 100H1400V700H570z"/>
+<path stroke="#fff7" stroke-width="2" d="M584 580H1400M855 100V690"/>
+<path d="M475 -180Q855 1340 1235 -180" fill="none" stroke="#ffa9d1" stroke-width="9"/>
+<path stroke="#fff" stroke-dasharray="9 8" stroke-width="3" d="M855 675L1140 105"/>
+<path id="line" stroke="#e2fc63" stroke-width="5"/>
+<circle cx="950" cy="485" r="11" stroke="#392eb3" stroke-width="4" fill="white"/>
+<circle id="point" r="15" fill="#e2fc63" stroke="#392eb3" stroke-width="4"/>
+<g font-size="19" fill="#fff"><text x="632" y="161" font-size="30" fill="#ffa9d1" font-weight="650">y = x²</text>
+<text x="946" y="609">1</text><text x="1041" y="609">2</text><text x="834" y="605">0</text><text x="1365" y="611">x</text><text x="827" y="131">y</text>
+<text x="611" y="667" fill="#e2fc63" id="slope"></text><text x="1069" y="667">– –  Tangent slope  2</text></g></g>`)
+}
+let frame
+function render(){
+ cancelAnimationFrame(frame)
+ const i=Math.max(0,'EFG'.indexOf(location.hash.slice(1)[0])),lab=labs[i]
+ document.body.className='EFG'[i]
+ $('#art').innerHTML=[valley,bench,graph][i]()
+ $('h1').innerHTML=[lab[0],'pH &amp; <br>Indicators','Secants &amp; <br>Tangents'][i]
+ $('#eyebrow').textContent=lab[1]+'   /   Grade '+lab[2]
+ $('p').textContent=lab[3]
+ $('nav').innerHTML=labs.map(([name,sub,,desc,icon],j)=>`<button class="${i===j?'active':''}" onclick="location.hash='EFG'[${j}]">${svg(icon,'0 0 50 50')}<span><em>${sub}</em>${name}</span><i>${i===j?'●':'↗'}</i></button>`).join('')
+ $('#action').innerHTML='Drop the ball <b>↓</b>'
+ $('#action').onclick=()=>{
+ cancelAnimationFrame(frame)
+ const start=performance.now()
+ function tick(now){
+ const t=Math.min(2,(now-start)/1000)
+ $('#orb').setAttribute('cy',206+102*t*t)
+ $('#time').textContent=t.toFixed(2)+' s'
+ if(t<2)frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+ $('#action').innerHTML='Drop again <b>↻</b>'
+ }
+ if(!i)return
+ const c=$('#control')
+ Object.assign(c,i===1?{min:0,max:14,step:.1,value:8.6}:{min:-.95,max:1.15,step:.1,value:.95})
+ $('#param').textContent=i===1?'Solution pH':'Step size h'
+ c.oninput=()=>{
+ let x=+c.value
+ $('output').textContent=x.toFixed(i===1?1:2)
+ if(i===1){
+ const colors=[[3.2,4.4,'#e93846','#ff8b34','#ffcc13','Red','Orange','Yellow'],[3.8,5.4,'#ffcf13','#6ab648','#2965c5','Yellow','Green','Blue'],[8.2,10,'#fffcf16b','#fa86bb','#e70078','Colourless','Pale pink','Pink']]
+ colors.forEach(([lo,hi,...a],j)=>{
+ let k=x<lo?0:x>hi?2:1
+ document.querySelectorAll('.liquid')[2*j].setAttribute('fill',a[k])
+ document.querySelectorAll('.liquid')[2*j+1].setAttribute('fill',a[k])
+ document.querySelectorAll('.result')[j].textContent=a[3+k]})
+ }else{
+ $('#point').setAttribute('cx',950+95*x)
+ $('#point').setAttribute('cy',580-95*(1+x)**2)
+ $('#line').setAttribute('d','M550 '+(485+400*(2+x))+'L1400 '+(485-450*(2+x)))
+ $('#slope').textContent='━━   Secant slope   '+(2+x).toFixed(2)
+ }}
+ c.oninput()
+}
+$('#list div').innerHTML=labs.map(([name,subject],i)=>`<button onclick="document.querySelector('dialog').close();location.hash='EFG'[${i}]">${name} · ${subject}</button>`).join('')
+$('#all').onclick=()=>$('dialog').showModal()
+$('#close').onclick=()=>$('dialog').close()
+window.onhashchange=render
+render()
+</script></html>

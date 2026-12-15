@@ -1,0 +1,11 @@
+docs/
+references/
+schemas/
+scripts/
+package-lock.json
+dist/
+node_modules/
+test-results/
+playwright-report/
+*.md
+public/

@@ -1,21 +1,43 @@
 # Project status
 
-## Completed — TASK-001
+UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. The application shell is working. Scientific simulation implementation begins in TASK-010. See the [handoff](project-handoff.md).
 
-Initialized project documentation, the decision register, draft SRS and curriculum workspaces. Registered all six local PDFs with SHA-256, byte size, page count and front-matter evidence. Original PDFs are excluded from Git.
+## Completed
 
-## Current work
+TASK-001 registered six textbooks and established the planning documents. TASK-002 imported 171 preliminary simulation candidates from two AI-assisted catalogues. TASK-003 mapped them to 124 proposed groups and identified shared tools, domain models and review risks. TASK-004 scored all groups and compared portfolios of 10, 14 and 20 distinct investigations. The [balanced portfolio](curriculum/consolidated/release-portfolios.md) provided the selected groups. Further simulations are optional.
 
-Curriculum inventory is ready to start. Detailed requirements are open for stakeholder review. Simulation selection follows cross-book analysis.
+## TASK-005 · Targeted review complete
 
-## Pending decisions
+The [Grade 12 chemistry review](curriculum/grade-12/chemistry/README.md) covers all five units and maps 34 candidate topics to the local PDF. The [evidence report](curriculum/grade-12/chemistry/extraction-report.md) includes source checks and calculated examples for pH and indicator transitions, plus discrepancies across the book. Only that pH group currently counts toward the 14 from Grade 12 chemistry.
 
-DEC-010 covers the technology stack, DEC-011 the selected simulation backlog and DEC-012 the detailed SRS. The 12–18 simulation estimate remains provisional.
+The [verification results](curriculum/consolidated/verification-results.md) cover the 14 selected groups and six alternatives. Thirty of the balanced portfolio’s 31 original candidate links have local topic evidence. Grade 11 mathematics has eight units. Credit linear programming and the reserve logic investigation to Grade 12 mathematics and Grade 12 physics respectively. Preserve the original catalogue IDs.
 
-## Blockers and uncertainties
+## TASK-006 · Backlog established
 
-No source file is missing. The inspected publication pages give a first-publication year, but a named or numbered edition remains unverified for each book. Some pages require visual inspection because the embedded text is incomplete. Research supporting the project’s laboratory-access problem statement is pending.
+The [MVP backlog](experiments/mvp-backlog.md) defines 14 simulations and 14 guided investigations, with acceptance examples and scope boundaries. Linear programming is Grade 12 only. The statistics activity compares raw and grouped data. Dynamic equilibrium uses synthetic rates. Electrolysis and area accumulation are optional additions.
 
-## Recommended next task
+## TASK-007 · Requirements baseline complete
 
-Pilot structure extraction on one unit. Agree on stable record IDs and page fields, independently check the records against the PDF, then apply the reviewed format across the six textbooks in parallel.
+The [SRS](requirements/srs.md) defines 14 functional requirements, 10 quality requirements and acceptance cases for all 14 investigations. DEC-012 and DEC-015 record working decisions. Guest learners and teachers share a workflow. Observations survive reset and in-app navigation until cleared or the page session ends. Stakeholder review, device measurements and full acceptance tests remain outstanding.
+
+## TASK-008A–D · Architecture and technical evaluation complete
+
+The [architecture records](architecture/README.md) cover the stack, browser-only release, extension points and views for all 14 investigations. Strict TypeScript examples passed for timed, static and seeded batch models, row isolation and registry checks. The [library probes](architecture/technology.md) measured isolated imports and tested an explicitly segmented graph in headless Chromium. See TASK-009 for initial bundle and integration checks. Device benchmarking remains open.
+
+## TASK-008E–G · Design and readiness complete
+
+The [design review](design/README.md) records the catalogue iterations, professional rounded layout, learning modes and readiness decision. Use the current shell for design review. Earlier explorations remain reference material.
+
+## TASK-009 · Application scaffold complete
+
+The [React and TypeScript shell](../src/app/App.tsx) serves all 14 entries with search, grade and subject filters, objective pages and a Free Fall workspace preview. It uses example data only. The [verification log](testing/README.md) records clean local build and browser results. CI is configured and has yet to run remotely.
+
+## Next · TASK-010
+
+Replace the example Free Fall workspace with the ACT-01 model, synchronized views, validated controls, recording and guided completion. Verify capture, retention, reset and session boundaries. Follow with ACT-02 and ACT-03. Keep model tests independent of rendering.
+
+## Decisions and open evidence
+
+The project lead owns scheduling and team availability. DEC-010 records the scaffold stack. DEC-019 records the visual direction. DEC-016 establishes the delivery boundary. See the [decision register](decisions/decision-register.md).
+
+The catalogue importer and schema checks passed. The 171 candidates partition into 124 groups. Topic placement, model checks and independent human review are separate milestones. Human review and named textbook editions remain open. The SRS cites local laboratory-access evidence. Broader claims require additional research.

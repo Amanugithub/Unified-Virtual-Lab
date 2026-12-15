@@ -1,0 +1,1048 @@
+{
+  "textbook_id": "grade-12-chemistry",
+  "items": [
+    {
+      "id": "CH12-activity-1.1-p3",
+      "kind": "activity",
+      "label": "1.1",
+      "printed_page": "3",
+      "pdf_page": 11
+    },
+    {
+      "id": "CH12-exercise-1.1-p4",
+      "kind": "exercise",
+      "label": "1.1",
+      "printed_page": "4",
+      "pdf_page": 12
+    },
+    {
+      "id": "CH12-activity-1.2-p5",
+      "kind": "activity",
+      "label": "1.2",
+      "printed_page": "5",
+      "pdf_page": 13
+    },
+    {
+      "id": "CH12-example-1.1-p7",
+      "kind": "example",
+      "label": "1.1",
+      "printed_page": "7",
+      "pdf_page": 15
+    },
+    {
+      "id": "CH12-exercise-1.2-p8",
+      "kind": "exercise",
+      "label": "1.2",
+      "printed_page": "8",
+      "pdf_page": 16
+    },
+    {
+      "id": "CH12-exercise-1.3-p11",
+      "kind": "exercise",
+      "label": "1.3",
+      "printed_page": "11",
+      "pdf_page": 19
+    },
+    {
+      "id": "CH12-activity-1.3-p11",
+      "kind": "activity",
+      "label": "1.3",
+      "printed_page": "11",
+      "pdf_page": 19
+    },
+    {
+      "id": "CH12-example-1.2-p13",
+      "kind": "example",
+      "label": "1.2",
+      "printed_page": "13",
+      "pdf_page": 21
+    },
+    {
+      "id": "CH12-exercise-1.4-p14",
+      "kind": "exercise",
+      "label": "1.4",
+      "printed_page": "14",
+      "pdf_page": 22
+    },
+    {
+      "id": "CH12-activity-1.4-p17",
+      "kind": "activity",
+      "label": "1.4",
+      "printed_page": "17",
+      "pdf_page": 25
+    },
+    {
+      "id": "CH12-example-1.3-p17",
+      "kind": "example",
+      "label": "1.3",
+      "printed_page": "17",
+      "pdf_page": 25
+    },
+    {
+      "id": "CH12-exercise-1.5-p18",
+      "kind": "exercise",
+      "label": "1.5",
+      "printed_page": "18",
+      "pdf_page": 26
+    },
+    {
+      "id": "CH12-activity-1.5-p20",
+      "kind": "activity",
+      "label": "1.5",
+      "printed_page": "20",
+      "pdf_page": 28
+    },
+    {
+      "id": "CH12-example-1.4-p21",
+      "kind": "example",
+      "label": "1.4",
+      "printed_page": "21",
+      "pdf_page": 29
+    },
+    {
+      "id": "CH12-exercise-1.6-p22",
+      "kind": "exercise",
+      "label": "1.6",
+      "printed_page": "22",
+      "pdf_page": 30
+    },
+    {
+      "id": "CH12-activity-1.6-p23",
+      "kind": "activity",
+      "label": "1.6",
+      "printed_page": "23",
+      "pdf_page": 31
+    },
+    {
+      "id": "CH12-example-1.5-p25",
+      "kind": "example",
+      "label": "1.5",
+      "printed_page": "25",
+      "pdf_page": 33
+    },
+    {
+      "id": "CH12-exercise-1.7-p28",
+      "kind": "exercise",
+      "label": "1.7",
+      "printed_page": "28",
+      "pdf_page": 36
+    },
+    {
+      "id": "CH12-example-1.6-p30",
+      "kind": "example",
+      "label": "1.6",
+      "printed_page": "30",
+      "pdf_page": 38
+    },
+    {
+      "id": "CH12-exercise-1.8-p31",
+      "kind": "exercise",
+      "label": "1.8",
+      "printed_page": "31",
+      "pdf_page": 39
+    },
+    {
+      "id": "CH12-activity-1.7-p32",
+      "kind": "activity",
+      "label": "1.7",
+      "printed_page": "32",
+      "pdf_page": 40
+    },
+    {
+      "id": "CH12-example-1.7-p33",
+      "kind": "example",
+      "label": "1.7",
+      "printed_page": "33",
+      "pdf_page": 41
+    },
+    {
+      "id": "CH12-exercise-1.9-p34",
+      "kind": "exercise",
+      "label": "1.9",
+      "printed_page": "34",
+      "pdf_page": 42
+    },
+    {
+      "id": "CH12-example-1.8-p37",
+      "kind": "example",
+      "label": "1.8",
+      "printed_page": "37",
+      "pdf_page": 45
+    },
+    {
+      "id": "CH12-exercise-1.10-p38",
+      "kind": "exercise",
+      "label": "1.10",
+      "printed_page": "38",
+      "pdf_page": 46
+    },
+    {
+      "id": "CH12-activity-1.8-p40",
+      "kind": "activity",
+      "label": "1.8",
+      "printed_page": "40",
+      "pdf_page": 48
+    },
+    {
+      "id": "CH12-activity-1.9-p41",
+      "kind": "activity",
+      "label": "1.9",
+      "printed_page": "41",
+      "pdf_page": 49
+    },
+    {
+      "id": "CH12-example-1.10-p43",
+      "kind": "example",
+      "label": "1.10",
+      "printed_page": "43",
+      "pdf_page": 51
+    },
+    {
+      "id": "CH12-activity-1.10-p44",
+      "kind": "activity",
+      "label": "1.10",
+      "printed_page": "44",
+      "pdf_page": 52
+    },
+    {
+      "id": "CH12-example-1.10-p45",
+      "kind": "example",
+      "label": "1.10",
+      "printed_page": "45",
+      "pdf_page": 53
+    },
+    {
+      "id": "CH12-experiment-1.1-p47",
+      "kind": "experiment",
+      "label": "1.1",
+      "printed_page": "47",
+      "pdf_page": 55
+    },
+    {
+      "id": "CH12-activity-2.1-p58",
+      "kind": "activity",
+      "label": "2.1",
+      "printed_page": "58",
+      "pdf_page": 66
+    },
+    {
+      "id": "CH12-example-2.1-p60",
+      "kind": "example",
+      "label": "2.1",
+      "printed_page": "60",
+      "pdf_page": 68
+    },
+    {
+      "id": "CH12-exercise-2.1-p61",
+      "kind": "exercise",
+      "label": "2.1",
+      "printed_page": "61",
+      "pdf_page": 69
+    },
+    {
+      "id": "CH12-example-2.2-p62",
+      "kind": "example",
+      "label": "2.2",
+      "printed_page": "62",
+      "pdf_page": 70
+    },
+    {
+      "id": "CH12-exercise-2.2-p65",
+      "kind": "exercise",
+      "label": "2.2",
+      "printed_page": "65",
+      "pdf_page": 73
+    },
+    {
+      "id": "CH12-activity-2.2-p66",
+      "kind": "activity",
+      "label": "2.2",
+      "printed_page": "66",
+      "pdf_page": 74
+    },
+    {
+      "id": "CH12-exercise-2.3-p68",
+      "kind": "exercise",
+      "label": "2.3",
+      "printed_page": "68",
+      "pdf_page": 76
+    },
+    {
+      "id": "CH12-experiment-2.1-p68",
+      "kind": "experiment",
+      "label": "2.1",
+      "printed_page": "68",
+      "pdf_page": 76
+    },
+    {
+      "id": "CH12-activity-2.3-p69",
+      "kind": "activity",
+      "label": "2.3",
+      "printed_page": "69",
+      "pdf_page": 77
+    },
+    {
+      "id": "CH12-exercise-2.4-p74",
+      "kind": "exercise",
+      "label": "2.4",
+      "printed_page": "74",
+      "pdf_page": 82
+    },
+    {
+      "id": "CH12-activity-2.4-p74",
+      "kind": "activity",
+      "label": "2.4",
+      "printed_page": "74",
+      "pdf_page": 82
+    },
+    {
+      "id": "CH12-activity-2.5-p76",
+      "kind": "activity",
+      "label": "2.5",
+      "printed_page": "76",
+      "pdf_page": 84
+    },
+    {
+      "id": "CH12-experiment-2.2-p77",
+      "kind": "experiment",
+      "label": "2.2",
+      "printed_page": "77",
+      "pdf_page": 85
+    },
+    {
+      "id": "CH12-activity-2.6-p79",
+      "kind": "activity",
+      "label": "2.6",
+      "printed_page": "79",
+      "pdf_page": 87
+    },
+    {
+      "id": "CH12-exercise-2.5-p80",
+      "kind": "exercise",
+      "label": "2.5",
+      "printed_page": "80",
+      "pdf_page": 88
+    },
+    {
+      "id": "CH12-example-2.3-p82",
+      "kind": "example",
+      "label": "2.3",
+      "printed_page": "82",
+      "pdf_page": 90
+    },
+    {
+      "id": "CH12-example-2.4-p82",
+      "kind": "example",
+      "label": "2.4",
+      "printed_page": "82",
+      "pdf_page": 90
+    },
+    {
+      "id": "CH12-exercise-2.6-p83",
+      "kind": "exercise",
+      "label": "2.6",
+      "printed_page": "83",
+      "pdf_page": 91
+    },
+    {
+      "id": "CH12-example-2.5-p85",
+      "kind": "example",
+      "label": "2.5",
+      "printed_page": "85",
+      "pdf_page": 93
+    },
+    {
+      "id": "CH12-exercise-2.7-p85",
+      "kind": "exercise",
+      "label": "2.7",
+      "printed_page": "85",
+      "pdf_page": 93
+    },
+    {
+      "id": "CH12-activity-2.7-p87",
+      "kind": "activity",
+      "label": "2.7",
+      "printed_page": "87",
+      "pdf_page": 95
+    },
+    {
+      "id": "CH12-activity-2.8-p88",
+      "kind": "activity",
+      "label": "2.8",
+      "printed_page": "88",
+      "pdf_page": 96
+    },
+    {
+      "id": "CH12-experiment-2.3-p90",
+      "kind": "experiment",
+      "label": "2.3",
+      "printed_page": "90",
+      "pdf_page": 98
+    },
+    {
+      "id": "CH12-activity-2.9-p91",
+      "kind": "activity",
+      "label": "2.9",
+      "printed_page": "91",
+      "pdf_page": 99
+    },
+    {
+      "id": "CH12-activity-2.10-p92",
+      "kind": "activity",
+      "label": "2.10",
+      "printed_page": "92",
+      "pdf_page": 100
+    },
+    {
+      "id": "CH12-example-2.6-p96",
+      "kind": "example",
+      "label": "2.6",
+      "printed_page": "96",
+      "pdf_page": 104
+    },
+    {
+      "id": "CH12-exercise-2.8-p96",
+      "kind": "exercise",
+      "label": "2.8",
+      "printed_page": "96",
+      "pdf_page": 104
+    },
+    {
+      "id": "CH12-example-2.7-p106",
+      "kind": "example",
+      "label": "2.7",
+      "printed_page": "106",
+      "pdf_page": 114
+    },
+    {
+      "id": "CH12-experiment-2.4-p107",
+      "kind": "experiment",
+      "label": "2.4",
+      "printed_page": "107",
+      "pdf_page": 115
+    },
+    {
+      "id": "CH12-exercise-2.9-p109",
+      "kind": "exercise",
+      "label": "2.9",
+      "printed_page": "109",
+      "pdf_page": 117
+    },
+    {
+      "id": "CH12-activity-2.11-p109",
+      "kind": "activity",
+      "label": "2.11",
+      "printed_page": "109",
+      "pdf_page": 117
+    },
+    {
+      "id": "CH12-example-2.8-p112",
+      "kind": "example",
+      "label": "2.8",
+      "printed_page": "112",
+      "pdf_page": 120
+    },
+    {
+      "id": "CH12-example-2.9-p113",
+      "kind": "example",
+      "label": "2.9",
+      "printed_page": "113",
+      "pdf_page": 121
+    },
+    {
+      "id": "CH12-example-2.10-p114",
+      "kind": "example",
+      "label": "2.10",
+      "printed_page": "114",
+      "pdf_page": 122
+    },
+    {
+      "id": "CH12-example-2.11-p114",
+      "kind": "example",
+      "label": "2.11",
+      "printed_page": "114",
+      "pdf_page": 122
+    },
+    {
+      "id": "CH12-exercise-2.10-p115",
+      "kind": "exercise",
+      "label": "2.10",
+      "printed_page": "115",
+      "pdf_page": 123
+    },
+    {
+      "id": "CH12-exercise-2.11-p118",
+      "kind": "exercise",
+      "label": "2.11",
+      "printed_page": "118",
+      "pdf_page": 126
+    },
+    {
+      "id": "CH12-activity-2.12-p120",
+      "kind": "activity",
+      "label": "2.12",
+      "printed_page": "120",
+      "pdf_page": 128
+    },
+    {
+      "id": "CH12-exercise-2.12-p122",
+      "kind": "exercise",
+      "label": "2.12",
+      "printed_page": "122",
+      "pdf_page": 130
+    },
+    {
+      "id": "CH12-exercise-2.13-p125",
+      "kind": "exercise",
+      "label": "2.13",
+      "printed_page": "125",
+      "pdf_page": 133
+    },
+    {
+      "id": "CH12-activity-2.13-p125",
+      "kind": "activity",
+      "label": "2.13",
+      "printed_page": "125",
+      "pdf_page": 133
+    },
+    {
+      "id": "CH12-activity-3.1-p136",
+      "kind": "activity",
+      "label": "3.1",
+      "printed_page": "136",
+      "pdf_page": 144
+    },
+    {
+      "id": "CH12-exercise-3.1-p138",
+      "kind": "exercise",
+      "label": "3.1",
+      "printed_page": "138",
+      "pdf_page": 146
+    },
+    {
+      "id": "CH12-activity-3.2-p138",
+      "kind": "activity",
+      "label": "3.2",
+      "printed_page": "138",
+      "pdf_page": 146
+    },
+    {
+      "id": "CH12-activity-3.3-p140",
+      "kind": "activity",
+      "label": "3.3",
+      "printed_page": "140",
+      "pdf_page": 148
+    },
+    {
+      "id": "CH12-exercise-3.2-p141",
+      "kind": "exercise",
+      "label": "3.2",
+      "printed_page": "141",
+      "pdf_page": 149
+    },
+    {
+      "id": "CH12-activity-3.4-p143",
+      "kind": "activity",
+      "label": "3.4",
+      "printed_page": "143",
+      "pdf_page": 151
+    },
+    {
+      "id": "CH12-experiment-3.1-p146",
+      "kind": "experiment",
+      "label": "3.1",
+      "printed_page": "146",
+      "pdf_page": 154
+    },
+    {
+      "id": "CH12-experiment-3.2-p149",
+      "kind": "experiment",
+      "label": "3.2",
+      "printed_page": "149",
+      "pdf_page": 157
+    },
+    {
+      "id": "CH12-exercise-3.3-p151",
+      "kind": "exercise",
+      "label": "3.3",
+      "printed_page": "151",
+      "pdf_page": 159
+    },
+    {
+      "id": "CH12-activity-3.5-p152",
+      "kind": "activity",
+      "label": "3.5",
+      "printed_page": "152",
+      "pdf_page": 160
+    },
+    {
+      "id": "CH12-experiment-3.3-p155",
+      "kind": "experiment",
+      "label": "3.3",
+      "printed_page": "155",
+      "pdf_page": 163
+    },
+    {
+      "id": "CH12-experiment-3.4-p156",
+      "kind": "experiment",
+      "label": "3.4",
+      "printed_page": "156",
+      "pdf_page": 164
+    },
+    {
+      "id": "CH12-exercise-3.4-p157",
+      "kind": "exercise",
+      "label": "3.4",
+      "printed_page": "157",
+      "pdf_page": 165
+    },
+    {
+      "id": "CH12-activity-3.6-p158",
+      "kind": "activity",
+      "label": "3.6",
+      "printed_page": "158",
+      "pdf_page": 166
+    },
+    {
+      "id": "CH12-exercise-3.5-p162",
+      "kind": "exercise",
+      "label": "3.5",
+      "printed_page": "162",
+      "pdf_page": 170
+    },
+    {
+      "id": "CH12-activity-3.7-p162",
+      "kind": "activity",
+      "label": "3.7",
+      "printed_page": "162",
+      "pdf_page": 170
+    },
+    {
+      "id": "CH12-activity-3.8-p163",
+      "kind": "activity",
+      "label": "3.8",
+      "printed_page": "163",
+      "pdf_page": 171
+    },
+    {
+      "id": "CH12-exercise-3.6-p164",
+      "kind": "exercise",
+      "label": "3.6",
+      "printed_page": "164",
+      "pdf_page": 172
+    },
+    {
+      "id": "CH12-activity-3.9-p165",
+      "kind": "activity",
+      "label": "3.9",
+      "printed_page": "165",
+      "pdf_page": 173
+    },
+    {
+      "id": "CH12-exercise-3.7-p169",
+      "kind": "exercise",
+      "label": "3.7",
+      "printed_page": "169",
+      "pdf_page": 177
+    },
+    {
+      "id": "CH12-activity-3.10-p170",
+      "kind": "activity",
+      "label": "3.10",
+      "printed_page": "170",
+      "pdf_page": 178
+    },
+    {
+      "id": "CH12-exercise-3.8-p172",
+      "kind": "exercise",
+      "label": "3.8",
+      "printed_page": "172",
+      "pdf_page": 180
+    },
+    {
+      "id": "CH12-activity-3.11-p172",
+      "kind": "activity",
+      "label": "3.11",
+      "printed_page": "172",
+      "pdf_page": 180
+    },
+    {
+      "id": "CH12-exercise-3.9-p174",
+      "kind": "exercise",
+      "label": "3.9",
+      "printed_page": "174",
+      "pdf_page": 182
+    },
+    {
+      "id": "CH12-activity-3.12-p175",
+      "kind": "activity",
+      "label": "3.12",
+      "printed_page": "175",
+      "pdf_page": 183
+    },
+    {
+      "id": "CH12-activity-3.13-p175",
+      "kind": "activity",
+      "label": "3.13",
+      "printed_page": "175",
+      "pdf_page": 183
+    },
+    {
+      "id": "CH12-exercise-3.10-p177",
+      "kind": "exercise",
+      "label": "3.10",
+      "printed_page": "177",
+      "pdf_page": 185
+    },
+    {
+      "id": "CH12-activity-3.14-p178",
+      "kind": "activity",
+      "label": "3.14",
+      "printed_page": "178",
+      "pdf_page": 186
+    },
+    {
+      "id": "CH12-activity-3.15-p180",
+      "kind": "activity",
+      "label": "3.15",
+      "printed_page": "180",
+      "pdf_page": 188
+    },
+    {
+      "id": "CH12-activity-3.16-p183",
+      "kind": "activity",
+      "label": "3.16",
+      "printed_page": "183",
+      "pdf_page": 191
+    },
+    {
+      "id": "CH12-exercise-3.11-p184",
+      "kind": "exercise",
+      "label": "3.11",
+      "printed_page": "184",
+      "pdf_page": 192
+    },
+    {
+      "id": "CH12-activity-3.17-p185",
+      "kind": "activity",
+      "label": "3.17",
+      "printed_page": "185",
+      "pdf_page": 193
+    },
+    {
+      "id": "CH12-activity-3.18-p187",
+      "kind": "activity",
+      "label": "3.18",
+      "printed_page": "187",
+      "pdf_page": 195
+    },
+    {
+      "id": "CH12-activity-3.19-p189",
+      "kind": "activity",
+      "label": "3.19",
+      "printed_page": "189",
+      "pdf_page": 197
+    },
+    {
+      "id": "CH12-activity-3.20-p189",
+      "kind": "activity",
+      "label": "3.20",
+      "printed_page": "189",
+      "pdf_page": 197
+    },
+    {
+      "id": "CH12-activity-3.21-p190",
+      "kind": "activity",
+      "label": "3.21",
+      "printed_page": "190",
+      "pdf_page": 198
+    },
+    {
+      "id": "CH12-activity-3.22-p191",
+      "kind": "activity",
+      "label": "3.22",
+      "printed_page": "191",
+      "pdf_page": 199
+    },
+    {
+      "id": "CH12-experiment-3.5-p193",
+      "kind": "experiment",
+      "label": "3.5",
+      "printed_page": "193",
+      "pdf_page": 201
+    },
+    {
+      "id": "CH12-activity-3.23-p198",
+      "kind": "activity",
+      "label": "3.23",
+      "printed_page": "198",
+      "pdf_page": 206
+    },
+    {
+      "id": "CH12-example-3.1-p199",
+      "kind": "example",
+      "label": "3.1",
+      "printed_page": "199",
+      "pdf_page": 207
+    },
+    {
+      "id": "CH12-experiment-3.6-p201",
+      "kind": "experiment",
+      "label": "3.6",
+      "printed_page": "201",
+      "pdf_page": 209
+    },
+    {
+      "id": "CH12-experiment-3.7-p202",
+      "kind": "experiment",
+      "label": "3.7",
+      "printed_page": "202",
+      "pdf_page": 210
+    },
+    {
+      "id": "CH12-exercise-3.12-p204",
+      "kind": "exercise",
+      "label": "3.12",
+      "printed_page": "204",
+      "pdf_page": 212
+    },
+    {
+      "id": "CH12-activity-4.1-p214",
+      "kind": "activity",
+      "label": "4.1",
+      "printed_page": "214",
+      "pdf_page": 222
+    },
+    {
+      "id": "CH12-example-4.1-p215",
+      "kind": "example",
+      "label": "4.1",
+      "printed_page": "215",
+      "pdf_page": 223
+    },
+    {
+      "id": "CH12-example-4.2-p215",
+      "kind": "example",
+      "label": "4.2",
+      "printed_page": "215",
+      "pdf_page": 223
+    },
+    {
+      "id": "CH12-activity-4.2-p216",
+      "kind": "activity",
+      "label": "4.2",
+      "printed_page": "216",
+      "pdf_page": 224
+    },
+    {
+      "id": "CH12-example-4.3-p217",
+      "kind": "example",
+      "label": "4.3",
+      "printed_page": "217",
+      "pdf_page": 225
+    },
+    {
+      "id": "CH12-example-4.4-p219",
+      "kind": "example",
+      "label": "4.4",
+      "printed_page": "219",
+      "pdf_page": 227
+    },
+    {
+      "id": "CH12-exercise-4.1-p220",
+      "kind": "exercise",
+      "label": "4.1",
+      "printed_page": "220",
+      "pdf_page": 228
+    },
+    {
+      "id": "CH12-experiment-4.1-p222",
+      "kind": "experiment",
+      "label": "4.1",
+      "printed_page": "222",
+      "pdf_page": 230
+    },
+    {
+      "id": "CH12-exercise-4.2-p223",
+      "kind": "exercise",
+      "label": "4.2",
+      "printed_page": "223",
+      "pdf_page": 231
+    },
+    {
+      "id": "CH12-activity-4.3-p224",
+      "kind": "activity",
+      "label": "4.3",
+      "printed_page": "224",
+      "pdf_page": 232
+    },
+    {
+      "id": "CH12-activity-4.4-p225",
+      "kind": "activity",
+      "label": "4.4",
+      "printed_page": "225",
+      "pdf_page": 233
+    },
+    {
+      "id": "CH12-activity-4.5-p226",
+      "kind": "activity",
+      "label": "4.5",
+      "printed_page": "226",
+      "pdf_page": 234
+    },
+    {
+      "id": "CH12-activity-4.6-p228",
+      "kind": "activity",
+      "label": "4.6",
+      "printed_page": "228",
+      "pdf_page": 236
+    },
+    {
+      "id": "CH12-activity-4.7-p232",
+      "kind": "activity",
+      "label": "4.7",
+      "printed_page": "232",
+      "pdf_page": 240
+    },
+    {
+      "id": "CH12-exercise-4.3-p233",
+      "kind": "exercise",
+      "label": "4.3",
+      "printed_page": "233",
+      "pdf_page": 241
+    },
+    {
+      "id": "CH12-activity-5.1-p241",
+      "kind": "activity",
+      "label": "5.1",
+      "printed_page": "241",
+      "pdf_page": 249
+    },
+    {
+      "id": "CH12-activity-5.2-p242",
+      "kind": "activity",
+      "label": "5.2",
+      "printed_page": "242",
+      "pdf_page": 250
+    },
+    {
+      "id": "CH12-activity-5.3-p247",
+      "kind": "activity",
+      "label": "5.3",
+      "printed_page": "247",
+      "pdf_page": 255
+    },
+    {
+      "id": "CH12-activity-5.4-p253",
+      "kind": "activity",
+      "label": "5.4",
+      "printed_page": "253",
+      "pdf_page": 261
+    },
+    {
+      "id": "CH12-exercise-5.1-p254",
+      "kind": "exercise",
+      "label": "5.1",
+      "printed_page": "254",
+      "pdf_page": 262
+    },
+    {
+      "id": "CH12-activity-5.5-p255",
+      "kind": "activity",
+      "label": "5.5",
+      "printed_page": "255",
+      "pdf_page": 263
+    },
+    {
+      "id": "CH12-activity-5.6-p256",
+      "kind": "activity",
+      "label": "5.6",
+      "printed_page": "256",
+      "pdf_page": 264
+    },
+    {
+      "id": "CH12-activity-5.7-p259",
+      "kind": "activity",
+      "label": "5.7",
+      "printed_page": "259",
+      "pdf_page": 267
+    },
+    {
+      "id": "CH12-activity-5.8-p260",
+      "kind": "activity",
+      "label": "5.8",
+      "printed_page": "260",
+      "pdf_page": 268
+    },
+    {
+      "id": "CH12-activity-5.9-p262",
+      "kind": "activity",
+      "label": "5.9",
+      "printed_page": "262",
+      "pdf_page": 270
+    },
+    {
+      "id": "CH12-activity-5.10-p263",
+      "kind": "activity",
+      "label": "5.10",
+      "printed_page": "263",
+      "pdf_page": 271
+    },
+    {
+      "id": "CH12-exercise-5.2-p264",
+      "kind": "exercise",
+      "label": "5.2",
+      "printed_page": "264",
+      "pdf_page": 272
+    },
+    {
+      "id": "CH12-activity-5.11-p265",
+      "kind": "activity",
+      "label": "5.11",
+      "printed_page": "265",
+      "pdf_page": 273
+    },
+    {
+      "id": "CH12-activity-5.12-p267",
+      "kind": "activity",
+      "label": "5.12",
+      "printed_page": "267",
+      "pdf_page": 275
+    },
+    {
+      "id": "CH12-exercise-5.3-p269",
+      "kind": "exercise",
+      "label": "5.3",
+      "printed_page": "269",
+      "pdf_page": 277
+    },
+    {
+      "id": "CH12-activity-5.13-p270",
+      "kind": "activity",
+      "label": "5.13",
+      "printed_page": "270",
+      "pdf_page": 278
+    },
+    {
+      "id": "CH12-activity-5.14-p271",
+      "kind": "activity",
+      "label": "5.14",
+      "printed_page": "271",
+      "pdf_page": 279
+    },
+    {
+      "id": "CH12-activity-5.15-p277",
+      "kind": "activity",
+      "label": "5.15",
+      "printed_page": "277",
+      "pdf_page": 285
+    },
+    {
+      "id": "CH12-exercise-5.4-p280",
+      "kind": "exercise",
+      "label": "5.4",
+      "printed_page": "280",
+      "pdf_page": 288
+    }
+  ]
+}

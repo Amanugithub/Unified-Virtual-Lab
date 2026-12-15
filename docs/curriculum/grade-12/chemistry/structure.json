@@ -1,0 +1,540 @@
+{
+  "textbook_id": "grade-12-chemistry",
+  "sha256": "5659265bdf78ef11ef478d9353bb73e4abdc4c678b35bffed95e56ca4e8937e9",
+  "contents_pdf_pages": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "units": [
+    {
+      "unit": 1,
+      "title": "Acid–base equilibria",
+      "start": {
+        "printed_page": "1",
+        "pdf_page": 9
+      },
+      "end": {
+        "printed_page": "55",
+        "pdf_page": 63
+      },
+      "summary": {
+        "printed_page": "49",
+        "pdf_page": 57
+      },
+      "review": {
+        "printed_page": "52",
+        "pdf_page": 60
+      }
+    },
+    {
+      "unit": 2,
+      "title": "Electrochemistry",
+      "start": {
+        "printed_page": "56",
+        "pdf_page": 64
+      },
+      "end": {
+        "printed_page": "134",
+        "pdf_page": 142
+      },
+      "summary": {
+        "printed_page": "127",
+        "pdf_page": 135
+      },
+      "review": {
+        "printed_page": "131",
+        "pdf_page": 139
+      }
+    },
+    {
+      "unit": 3,
+      "title": "Industrial chemistry",
+      "start": {
+        "printed_page": "135",
+        "pdf_page": 143
+      },
+      "end": {
+        "printed_page": "212",
+        "pdf_page": 220
+      },
+      "summary": {
+        "printed_page": "205",
+        "pdf_page": 213
+      },
+      "review": {
+        "printed_page": "208",
+        "pdf_page": 216
+      }
+    },
+    {
+      "unit": 4,
+      "title": "Polymers",
+      "start": {
+        "printed_page": "213",
+        "pdf_page": 221
+      },
+      "end": {
+        "printed_page": "239",
+        "pdf_page": 247
+      },
+      "summary": {
+        "printed_page": "234",
+        "pdf_page": 242
+      },
+      "review": {
+        "printed_page": "237",
+        "pdf_page": 245
+      }
+    },
+    {
+      "unit": 5,
+      "title": "Environmental chemistry",
+      "start": {
+        "printed_page": "240",
+        "pdf_page": 248
+      },
+      "end": {
+        "printed_page": "287",
+        "pdf_page": 295
+      },
+      "summary": {
+        "printed_page": "281",
+        "pdf_page": 289
+      },
+      "review": {
+        "printed_page": "284",
+        "pdf_page": 292
+      }
+    }
+  ],
+  "sections": [
+    {
+      "section": "1.1",
+      "title": "Acid–base definitions",
+      "printed_page": "3",
+      "pdf_page": 11
+    },
+    {
+      "section": "1.1.1",
+      "title": "Arrhenius",
+      "printed_page": "3",
+      "pdf_page": 11
+    },
+    {
+      "section": "1.1.2",
+      "title": "Brønsted–Lowry",
+      "printed_page": "5",
+      "pdf_page": 13
+    },
+    {
+      "section": "1.1.3",
+      "title": "Lewis",
+      "printed_page": "11",
+      "pdf_page": 19
+    },
+    {
+      "section": "1.2",
+      "title": "Weak acid and base equilibria",
+      "printed_page": "14",
+      "pdf_page": 22
+    },
+    {
+      "section": "1.2.1",
+      "title": "Water ionization and pH",
+      "printed_page": "15",
+      "pdf_page": 23
+    },
+    {
+      "section": "1.2.2",
+      "title": "Acid and base strength",
+      "printed_page": "22",
+      "pdf_page": 30
+    },
+    {
+      "section": "1.3",
+      "title": "Common ions and buffers",
+      "printed_page": "31",
+      "pdf_page": 39
+    },
+    {
+      "section": "1.3.1",
+      "title": "Common-ion effect",
+      "printed_page": "32",
+      "pdf_page": 40
+    },
+    {
+      "section": "1.3.2",
+      "title": "Buffer solutions",
+      "printed_page": "34",
+      "pdf_page": 42
+    },
+    {
+      "section": "1.4",
+      "title": "Salt hydrolysis",
+      "printed_page": "39",
+      "pdf_page": 47
+    },
+    {
+      "section": "1.4.1",
+      "title": "Strong acid and strong base",
+      "printed_page": "39",
+      "pdf_page": 47
+    },
+    {
+      "section": "1.4.2",
+      "title": "Weak acid and strong base",
+      "printed_page": "40",
+      "pdf_page": 48
+    },
+    {
+      "section": "1.4.3",
+      "title": "Strong acid and weak base",
+      "printed_page": "40",
+      "pdf_page": 48
+    },
+    {
+      "section": "1.4.4",
+      "title": "Weak acid and weak base",
+      "printed_page": "41",
+      "pdf_page": 49
+    },
+    {
+      "section": "1.5",
+      "title": "Indicators and titrations",
+      "printed_page": "42",
+      "pdf_page": 50
+    },
+    {
+      "section": "1.5.1",
+      "title": "Indicators",
+      "printed_page": "42",
+      "pdf_page": 50
+    },
+    {
+      "section": "1.5.2",
+      "title": "Equivalents",
+      "printed_page": "44",
+      "pdf_page": 52
+    },
+    {
+      "section": "1.5.3",
+      "title": "Titrations",
+      "printed_page": "45",
+      "pdf_page": 53
+    },
+    {
+      "section": "2.1",
+      "title": "Redox reactions",
+      "printed_page": "57",
+      "pdf_page": 65
+    },
+    {
+      "section": "2.1.1",
+      "title": "Oxidation",
+      "printed_page": "57",
+      "pdf_page": 65
+    },
+    {
+      "section": "2.1.2",
+      "title": "Reduction",
+      "printed_page": "58",
+      "pdf_page": 66
+    },
+    {
+      "section": "2.1.3",
+      "title": "Redox balancing",
+      "printed_page": "59",
+      "pdf_page": 67
+    },
+    {
+      "section": "2.2",
+      "title": "Aqueous electrolysis",
+      "printed_page": "66",
+      "pdf_page": 74
+    },
+    {
+      "section": "2.2.1",
+      "title": "Electrolytic cells",
+      "printed_page": "69",
+      "pdf_page": 77
+    },
+    {
+      "section": "2.2.2",
+      "title": "Preferential discharge",
+      "printed_page": "70",
+      "pdf_page": 78
+    },
+    {
+      "section": "2.2.3",
+      "title": "Selected aqueous solutions",
+      "printed_page": "74",
+      "pdf_page": 82
+    },
+    {
+      "section": "2.3",
+      "title": "Quantitative electrolysis",
+      "printed_page": "80",
+      "pdf_page": 88
+    },
+    {
+      "section": "2.3.1",
+      "title": "Faraday’s first law",
+      "printed_page": "81",
+      "pdf_page": 89
+    },
+    {
+      "section": "2.3.2",
+      "title": "Faraday’s second law",
+      "printed_page": "84",
+      "pdf_page": 92
+    },
+    {
+      "section": "2.4",
+      "title": "Industrial electrolysis",
+      "printed_page": "86",
+      "pdf_page": 94
+    },
+    {
+      "section": "2.5",
+      "title": "Voltaic cells and applications",
+      "printed_page": "92",
+      "pdf_page": 100
+    },
+    {
+      "section": "3.1",
+      "title": "Industrial chemistry introduction",
+      "printed_page": "136",
+      "pdf_page": 144
+    },
+    {
+      "section": "3.2",
+      "title": "Natural resources and industry",
+      "printed_page": "138",
+      "pdf_page": 146
+    },
+    {
+      "section": "3.2.1",
+      "title": "Raw materials",
+      "printed_page": "139",
+      "pdf_page": 147
+    },
+    {
+      "section": "3.2.2",
+      "title": "Industry",
+      "printed_page": "140",
+      "pdf_page": 148
+    },
+    {
+      "section": "3.3",
+      "title": "Chemical manufacturing",
+      "printed_page": "142",
+      "pdf_page": 150
+    },
+    {
+      "section": "3.3.1",
+      "title": "Ammonia",
+      "printed_page": "143",
+      "pdf_page": 151
+    },
+    {
+      "section": "3.3.2",
+      "title": "Nitric acid",
+      "printed_page": "152",
+      "pdf_page": 160
+    },
+    {
+      "section": "3.3.3",
+      "title": "Nitrogen fertilizers",
+      "printed_page": "158",
+      "pdf_page": 166
+    },
+    {
+      "section": "3.3.4",
+      "title": "Sulfuric acid",
+      "printed_page": "162",
+      "pdf_page": 170
+    },
+    {
+      "section": "3.3.5",
+      "title": "Pesticides and herbicides",
+      "printed_page": "165",
+      "pdf_page": 173
+    },
+    {
+      "section": "3.3.6",
+      "title": "Sodium carbonate",
+      "printed_page": "170",
+      "pdf_page": 178
+    },
+    {
+      "section": "3.3.7",
+      "title": "Sodium hydroxide",
+      "printed_page": "172",
+      "pdf_page": 180
+    },
+    {
+      "section": "3.4",
+      "title": "Ethiopian manufacturing",
+      "printed_page": "174",
+      "pdf_page": 182
+    },
+    {
+      "section": "3.4.1",
+      "title": "Glass",
+      "printed_page": "175",
+      "pdf_page": 183
+    },
+    {
+      "section": "3.4.2",
+      "title": "Ceramics",
+      "printed_page": "178",
+      "pdf_page": 186
+    },
+    {
+      "section": "3.4.3",
+      "title": "Cement",
+      "printed_page": "180",
+      "pdf_page": 188
+    },
+    {
+      "section": "3.4.4",
+      "title": "Sugar",
+      "printed_page": "183",
+      "pdf_page": 191
+    },
+    {
+      "section": "3.4.5",
+      "title": "Paper and pulp",
+      "printed_page": "185",
+      "pdf_page": 193
+    },
+    {
+      "section": "3.4.6",
+      "title": "Tannery",
+      "printed_page": "187",
+      "pdf_page": 195
+    },
+    {
+      "section": "3.4.7",
+      "title": "Food processing and preservation",
+      "printed_page": "189",
+      "pdf_page": 197
+    },
+    {
+      "section": "3.4.8",
+      "title": "Ethanol",
+      "printed_page": "191",
+      "pdf_page": 199
+    },
+    {
+      "section": "3.4.9",
+      "title": "Soap and detergent",
+      "printed_page": "198",
+      "pdf_page": 206
+    },
+    {
+      "section": "4.1",
+      "title": "Polymer fundamentals",
+      "printed_page": "214",
+      "pdf_page": 222
+    },
+    {
+      "section": "4.2",
+      "title": "Polymerization reactions",
+      "printed_page": "215",
+      "pdf_page": 223
+    },
+    {
+      "section": "4.3",
+      "title": "Polymer classification",
+      "printed_page": "224",
+      "pdf_page": 232
+    },
+    {
+      "section": "5.1",
+      "title": "Environmental chemistry introduction",
+      "printed_page": "241",
+      "pdf_page": 249
+    },
+    {
+      "section": "5.1.1",
+      "title": "Environmental components",
+      "printed_page": "242",
+      "pdf_page": 250
+    },
+    {
+      "section": "5.1.2",
+      "title": "Natural cycles",
+      "printed_page": "247",
+      "pdf_page": 255
+    },
+    {
+      "section": "5.1.3",
+      "title": "Environmental concepts",
+      "printed_page": "253",
+      "pdf_page": 261
+    },
+    {
+      "section": "5.2",
+      "title": "Pollution",
+      "printed_page": "255",
+      "pdf_page": 263
+    },
+    {
+      "section": "5.2.1",
+      "title": "Air",
+      "printed_page": "256",
+      "pdf_page": 264
+    },
+    {
+      "section": "5.2.2",
+      "title": "Water",
+      "printed_page": "260",
+      "pdf_page": 268
+    },
+    {
+      "section": "5.2.3",
+      "title": "Land",
+      "printed_page": "262",
+      "pdf_page": 270
+    },
+    {
+      "section": "5.3",
+      "title": "Warming and climate change",
+      "printed_page": "265",
+      "pdf_page": 273
+    },
+    {
+      "section": "5.3.1",
+      "title": "Climate change",
+      "printed_page": "265",
+      "pdf_page": 273
+    },
+    {
+      "section": "5.3.2",
+      "title": "Greenhouse gases",
+      "printed_page": "267",
+      "pdf_page": 275
+    },
+    {
+      "section": "5.4",
+      "title": "Green chemistry and cleaner production",
+      "printed_page": "269",
+      "pdf_page": 277
+    },
+    {
+      "section": "5.4.1",
+      "title": "Green chemistry principles",
+      "printed_page": "271",
+      "pdf_page": 279
+    },
+    {
+      "section": "5.4.2",
+      "title": "Cleaner production",
+      "printed_page": "277",
+      "pdf_page": 285
+    }
+  ]
+}

@@ -36,3 +36,7 @@ venv/
 *.7z
 *.mp4
 .DS_Store
+
+# Browser test artifacts
+/test-results/
+/playwright-report/

@@ -1,0 +1,27 @@
+# Unified Virtual Lab project handoff
+
+Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Science and Mathematics is a fourth-year software engineering capstone at Adama Science and Technology University, Ethiopia. The team of seven or more is delivering a working browser product and a Software Requirements Specification (SRS). The project lead manages deadlines and team availability. Use the [MVP backlog](experiments/mvp-backlog.md) for the 14 required simulations and guided investigations (DEC-011 and DEC-014).
+
+## Resume work
+
+Read [current status](project-status.md), the [decision register](decisions/decision-register.md), [roadmap](roadmap.md) and [working SRS](requirements/srs.md). Check Git status and the files relevant to the task. Prefer newer established decisions over historical suggestions. Record unresolved differences for discussion.
+
+Codex collaborates directly with the team on planning, research, design, implementation, testing, deployment and defense. Explain trade-offs, challenge costly assumptions and recommend the next decision. Discuss scope, backlog, stack, persistence, architecture, shared contract changes, deployment and consequential requirement changes with the project lead before implementation. Proceed independently on reversible details within agreed work. Update affected documents and retain rationale in the register. Preserve user changes and source files. Commits and pushes require authorization.
+
+## Product and engineering direction
+
+Read the [architecture records](architecture/README.md) before design or implementation. The first working version runs in the browser without a backend. Offline support is secondary. The [current design](design/README.md) and [contribution guide](../CONTRIBUTING.md) cover the scaffold. Keep workspace examples separate from the TASK-010 models.
+
+Students should be able to investigate a relationship, predict an outcome, vary a parameter and interpret evidence. Teachers may demonstrate activities. Prefer direct access to core learning. Establish an actual persistence or access requirement before adding accounts, servers or a database. See [vision and vocabulary](project-vision.md) and [feature priorities](scope.md).
+
+The working approach pairs free exploration with guided experimentation using the same model. Measure distinct simulations, learning activities and verified curriculum mappings separately. Treat a catalogue group as a proposal that may need narrowing. A single activity can cover only part of a group.
+
+Demonstrate reuse through a complete investigation followed by a contrasting model. Share registration, input validation, reset, observation capture and presentation where justified. A static relationship can respond to input changes without a clock. Time-dependent models must behave consistently across rendering rates. Keep scientific calculations testable outside the UI. Document which extensions fit existing interfaces and what had to change. Prefer lightweight browser execution, keyboard access and testing on representative hardware. Evaluate the team’s existing web and 3D skills alongside bundle cost, licensing and maintenance when comparing stacks.
+
+## Evidence and delivery
+
+DEC-013 superseded the full extraction pilot in DEC-008. The two Claude-assisted working catalogues guide discovery. Follow the [analysis index](curriculum/consolidated/README.md) and inspect relevant pages of the [registered textbooks](curriculum/textbook-manifest.json) on demand. The catalogue inventory is preliminary and potentially incomplete. Preserve original page references and record actual PDF positions and printed labels separately.
+
+For each shortlisted activity, trace the source claim to a learning objective, model, requirements and acceptance tests. Record assumptions, units, valid inputs, constants, edge cases and limitations. Check scientific correctness independently, especially when printed examples disagree. Prefer analytical solutions where suitable. Document numerical accuracy, stochastic seeds and justified tolerances where applicable. Distinguish AI-assisted source checks, automated tests and human review. See [specifications](experiments/README.md) and [testing](testing/README.md).
+
+Maintain the SRS alongside the product. Gather credible research on Ethiopian laboratory access and compare relevant educational platforms before making academic claims. Create original learning materials and record third-party licences and attribution. Retain evidence of model validation, framework reuse, accessibility, performance, deployment, demonstration workflows and known limitations for the defense.

@@ -1,0 +1,65 @@
+import { test, expect } from '@playwright/test'
+
+test('opens the featured workspace, switches modes and returns', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('listitem')).toHaveCount(14)
+  await page.getByText('Preview lab').press('Enter')
+  await expect(page.getByText('Initial conditions')).toBeVisible()
+  await page.getByRole('link', { name: 'Experiment' }).click()
+  await page.reload()
+  await expect(page.getByText('Compare two drops')).toBeVisible()
+  await page.getByText('Simulation library').click()
+  await page.getByRole('button', { name: 'Help' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).not.toBeVisible()
+  await page.goto('/#/lab/unknown/explore')
+  await expect(page.getByText('Lab not found')).toBeVisible()
+})
+test('filters shared topics without overflowing a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  const fits = async () =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  await expect(page.getByText('Gas Laws')).toBeVisible()
+  await fits()
+  await page.getByRole('button', { name: 'Chemistry' }).click()
+  await page.getByLabel('Grade', { exact: true }).selectOption('12')
+  await expect(page.getByRole('listitem')).toHaveCount(1)
+  await page.getByRole('searchbox').fill('gas')
+  await expect(page.getByText('No matching simulations')).toBeVisible()
+  await page.getByText('Clear filters').click()
+  await page.getByText('Preview lab').click()
+  await expect(page.getByText('Initial conditions')).toBeVisible()
+  await fits()
+})
+
+test('renders all summaries and curriculum routes', async ({ page }) => {
+  await page.goto('/')
+  const entries = await page
+    .getByRole('listitem')
+    .getByRole('link')
+    .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')!))
+  expect(new Set(entries).size).toBe(14)
+  for (const href of entries) {
+    await page.goto('/' + href)
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Lab not found')
+    await expect(page.getByRole('link', { name: 'Simulation library' })).toBeVisible()
+  }
+})
+
+if (process.env.CAPTURE_DESIGN === '1') {
+  test('renders design review views', async ({ page }) => {
+    for (const [name, route, width, height] of [
+      ['library', '/', 1366, 900],
+      ['mobile', '/', 390, 844],
+      ['explore', '/#/lab/SIM-PH-03/explore', 1366, 900],
+      ['experiment', '/#/lab/SIM-PH-03/experiment', 1366, 900],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      await page.goto(route)
+      await page.locator('h1').waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      await page.screenshot({ path: 'docs/design/shell/' + name + '.png' })
+    }
+  })
+}

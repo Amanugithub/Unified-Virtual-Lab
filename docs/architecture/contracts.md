@@ -1,0 +1,50 @@
+# C · Simulation contracts
+
+Proposed interfaces for TASK-010 trials. The [TypeScript probe](probes/contract.ts) defines data shapes. The [examples](probes/examples.ts) exercise a subset of the invariants below. The [SRS](../requirements/srs.md) governs observable behavior.
+
+## Registration and extension · FR-01, FR-02, FR-10, FR-11
+
+A registry entry pairs a Summary with a loader. Maintain one summary per SIM with ACT ID, title and explicit pair, topic and source links. Match all selected curriculum filters against the **same link**. A C11 and P12 entry must never appear as C12. Preserve the printed and PDF references in the verification record. Use its section in the workspace.
+
+Each loader resolves a module exposing the typed Definition, a view and any required custom editors. The view takes a read-only current snapshot, model-specific plot data, earlier rows and a command dispatcher. Bind the types inside the module before exposing the workspace to the router. Avoid a registry-wide union of every simulation’s inputs.
+
+1. Add the source record and acceptance example. Define the summary and one lazy import, then supply the model, activity, view and tests in the module folder.
+2. At build time load all definitions and reject duplicate or unresolved IDs, missing sources, mismatched summary IDs, unknown editor names, missing labels or units, invalid defaults and nonpositive time steps. Run field and cross-field checks on defaults. Report SIM, ACT and offending key. At runtime contain failures to the selected entry.
+3. Register a contrasting second module, run prior checks and inspect the diff. Registration, module, evidence and tests may change. A change to shared behavior requires documenting the capability gap and repeating the extension test with an already supported capability. AC-02 and NFR-09 require this evidence.
+4. Keep source IDs stable across display changes. Increment the model version for changes to equations, constants, sampling or generator behavior. Record the version with each observation.
+
+## Input and output boundary · FR-03, FR-07, FR-13
+
+Controls edit a draft. Parse a complete field, reject blank or nonfinite numbers and check declared bounds, choices and model-specific constraints before committing. Log controls require a positive minimum. Discrete levels and counts require integer validation. Use explicit unitless labels for ratios. A custom editor handles observations, constraint lists or draggable points and must expose keyboard actions using the same validation. Never evaluate arbitrary user expressions.
+
+On error pause execution, retain the previous valid result with a visible stale label, identify the field and correction, announce the error and disable capture. On correction commit one revision and update readings, diagram and curve from that revision. Use canonical units in the model, convert only at labelled boundaries, round at presentation and include constants and precision with recorded context. Undefined readings carry a reason. A zero vector is valid with undefined direction. A zero secant step is invalid.
+
+## Lifecycle · FR-06, FR-12
+
+| Kind | Commands | Determinism and boundaries |
+| --- | --- | --- |
+| Static | Edit, capture, reset | Evaluate once on valid change. No clock. A visual transition cannot change a reading. |
+| Timed | Play, pause, resume, step, edit, capture, reset and declared interventions | Use elapsed simulated seconds from a monotonic clock anchor. Sample the analytical state at that time. Clamp at duration. An open-ended process returns a null duration. |
+| Batch | Run, repeat, change settings, capture, reset | A positive bounded count, event, seed, distribution and generator version determine one ordered batch. Repeat from the initial seed. Compute frequencies from those outcomes. |
+
+For timed models, only one driver can run. Play records the current simulated time and wall-clock origin. Each callback samples the anchored elapsed interval, independent of frame count. Pause freezes time and cancels scheduling. Step advances one declared interval while paused. Hide, change mode or leave pauses automatically. Resume establishes a fresh anchor. Editing an initial condition returns to time zero, discarding future events. After contact require a new trial or reset.
+
+ACT-14 records additions and rate changes at the current simulated time in insertion order. Evaluate each segment from its post-intervention concentrations. With total T and positive forward and reverse constants f and r, B approaches fT/(f+r) with exponential factor exp(−(f+r)Δt). Compute A as T−B. A dose changes T once. Proportional rate changes preserve the limiting ratio. Display the immediate result before advancing. Keep this model synthetic.
+
+For ACT-08, allow capture only after a complete batch. Changing settings invalidates the current batch. A cancelled or superseded batch cannot publish a partial row. The replay probe uses a fixture generator. Select and document a tested generator and unbiased outcome mapping before product acceptance.
+
+## Evidence and progression · FR-04, FR-05, FR-08, FR-09, FR-14
+
+A capture takes a deep copy of one valid revision. Record order, mode, attempt, stage, SIM, ACT, version, inputs, units, constants, readings and execution context. Preserve full numerical precision. The plot reads those same values. Keep trial tables separate from live trajectory samples. A batch row includes the ordered outcomes. A timed row includes elapsed seconds and the intervention history. Earlier rows cannot change when a draft or unit changes.
+
+The guide supplies the objective, prediction, ordered steps, evidence rules and conclusion. The host tracks visited steps and filters rows to the active Experiment attempt. Require at least two distinct states. Compare canonical inputs, constants and execution context, excluding labels, row order, mode and step names. A new label or a repeated identical seed alone earns no additional credit. Ask the activity for missing comparisons and show them before conclusion acknowledgment. Examples include different heights for ACT-01, opposite step signs for ACT-02 and both neutral temperatures for ACT-03. ACT-14 requires initial balance, immediate response and later equilibrium under the SRS tolerance.
+
+| Action | Model | Rows | Guidance |
+| --- | --- | --- | --- |
+| Switch mode or revisit | Preserve, paused if timed | Preserve | Preserve |
+| Reset model | Defaults and ready | Preserve | Preserve |
+| Restart guidance | Preserve | Preserve | New attempt, first step |
+| Confirm clear table | Preserve | Remove this SIM only | Reset qualifying count and completion |
+| Confirm end session | Discard all | Remove all | Discard all attempts |
+
+Cancel leaves state unchanged. Explain loss on refresh before first capture. A fresh page starts empty. Recheck AC-01 through AC-14 and NFR-01 through NFR-10 against the integrated application.

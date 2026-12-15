@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bce1da"/><stop offset=".75" stop-color="#f9edc5"/></linearGradient>
+    <radialGradient id="sphere" cx=".3" cy=".2" r=".8"><stop stop-color="#ffc481"/><stop offset=".6" stop-color="#ed703c"/><stop offset="1" stop-color="#c2471a"/></radialGradient>
+    <g id="acacia"><path d="M-2 0V-19L-14-28L0-21L10-29L2-18L4 0" fill="#164b43"/><path d="M-31-25Q-28-32-19-31Q-8-40 8-37Q21-38 27-31Q36-26 24-25L6-26Q-6-29-18-25Z" fill="#20564b"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H780V320H0z"/>
+  <circle cx="596" cy="136" r="98" fill="#fff5cf"/>
+  <path fill="#fffbe8" opacity=".85" d="M160 109q12-8 27-8 30-29 63-6 29-3 45 14ZM639 73q15-13 42-14 19-27 53-5 34-3 46 19Z"/>
+  <path fill="#b0cead" d="M0 220L154 164 224 182 343 130 378 134 419 154 498 163 548 143 587 144 678 127 780 81V320H0"/>
+  <path fill="#85b6a3" d="M0 186L91 152 225 208 306 177 359 173 426 195 553 184 612 157 672 154 780 127V320H0"/>
+  <path fill="#569684" d="M0 244L209 208 263 224 427 196 480 207 610 204 719 170 780 156V320H0"/>
+  <path fill="#357967" d="M0 200Q216 228 326 279L602 222 670 220 780 198V320H0"/>
+  <path fill="#246054" d="M0 246Q205 212 352 283L780 233V320H0"/>
+  <use href="#acacia" transform="translate(674 258) scale(1.6)"/><use href="#acacia" transform="translate(734 248) scale(.8)"/>
+  <path fill="#164a43" d="M0 269Q260 322 420 284L780 246V320H0"/>
+  <path fill="#efb56d" d="M324 292L780 254V270L323 300Z"/>
+  <g stroke="#214c47" stroke-width="4">
+    <path d="M519 82v192m39-192v190M519 82l39 48-39 48 39 48-39 48m39-192-39 48 39 48-39 48 39 46M487 82l32 34"/>
+    <path d="M458 77h123v6H458z" fill="#214c47"/>
+    <path d="M519 78V58h39v19m-20-19v19m20-19V25" stroke-width="2.5"/>
+  </g>
+  <path d="M559 25l32 7-32 9z" fill="#ee7947"/>
+  <path d="M445 113V280" stroke="#204943" stroke-width="2" stroke-dasharray="3 6"/>
+  <circle cx="445" cy="99" r="14" fill="url(#sphere)"/>
+  <path d="M390 99h10m-10 45h10m-10 45h10m-10 45h10m-10 45h10" stroke="#214c47" stroke-width="2"/>
+  <path d="M292 64q9-2 14 6 4-9 13-11M327 82q6-1 9 4 3-6 9-7" stroke="#285b52" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,2921 @@
+[
+  {
+    "id": "SIM-M-17",
+    "name": "Vectors in the plane",
+    "members": [
+      "M-17",
+      "PH-01"
+    ],
+    "textbooks": [
+      "grade-11-mathematics",
+      "grade-11-physics"
+    ],
+    "activities": {
+      "M-17": "Vector Lab (2D, optional 3D)",
+      "PH-01": "Vector Addition and Resolution Lab"
+    },
+    "model": "Vector components and sums",
+    "interaction": "Drag endpoints and compare a parallelogram with component addition.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector"
+    ],
+    "differences_and_risks": "Keep coordinate conventions and physical units visible. Verify whether 3D is in scope before extending.",
+    "rationale": "The activities use the same core investigation: Drag endpoints and compare a parallelogram with component addition."
+  },
+  {
+    "id": "SIM-M-01",
+    "name": "Function families and rational graphs",
+    "members": [
+      "M-01",
+      "M-04"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-01": "Function Family Explorer",
+      "M-04": "Rational Function Grapher"
+    },
+    "model": "Parameterized real functions with domain masks",
+    "interaction": "Change coefficients and probe a branch or discontinuity.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Distinguish a removable hole from a pole. Restrict initial families to verified textbook cases.",
+    "rationale": "The activities use the same core investigation: Change coefficients and probe a branch or discontinuity."
+  },
+  {
+    "id": "SIM-M12-06",
+    "name": "Secants, tangents and rates",
+    "members": [
+      "M12-06",
+      "M12-07",
+      "M12-08",
+      "M12-11"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-06": "Average and Instantaneous Rate of Change",
+      "M12-07": "Secant-to-Tangent Gradient Lab (calculus toolkit reference)",
+      "M12-08": "Differentiability Explorer",
+      "M12-11": "Tangent and Normal Line Lab"
+    },
+    "model": "Difference quotient of a selected function",
+    "interaction": "Bring two probes together and compare the limiting slope with a tangent.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas"
+    ],
+    "differences_and_risks": "Test corners and vertical normals. Keep formal differentiability separate from numerical appearance.",
+    "rationale": "The activities use the same core investigation: Bring two probes together and compare the limiting slope with a tangent."
+  },
+  {
+    "id": "SIM-M-10",
+    "name": "Distribution and spread",
+    "members": [
+      "M-10",
+      "M-11",
+      "M12-18",
+      "M12-19",
+      "M12-20"
+    ],
+    "textbooks": [
+      "grade-11-mathematics",
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M-10": "Grouped Data and Charts Builder",
+      "M-11": "Central Tendency and Dispersion Explorer",
+      "M12-18": "Dispersion Measures Explorer",
+      "M12-19": "Relative Dispersion Comparator",
+      "M12-20": "Frequency Curve and Skewness Lab"
+    },
+    "model": "Observations, grouped counts and summaries",
+    "interaction": "Move one observation and compare the distributions and dispersion.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "stats"
+    ],
+    "differences_and_risks": "Keep grouped approximations distinct from raw values. Verify denominators, skewness conventions and empty classes.",
+    "rationale": "The activities use the same core investigation: Move one observation and compare the distributions and dispersion."
+  },
+  {
+    "id": "SIM-PH12-04",
+    "name": "Projectile trajectory and measurement",
+    "members": [
+      "PH12-04",
+      "PH12-05"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-04": "Projectile motion lab: horizontal and inclined launch",
+      "PH12-05": "Projectile virtual lab: launcher and ramp-track (measure mode)"
+    },
+    "model": "Ideal point trajectory in uniform gravity",
+    "interaction": "Compare a virtual ball’s path with sampled positions and times.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas",
+      "vector",
+      "clock",
+      "instruments"
+    ],
+    "differences_and_risks": "Keep ideal predictions and instrument readings separate. Ramp calibration is a distinct activity.",
+    "rationale": "The activities use the same core investigation: Compare a virtual ball’s path with sampled positions and times."
+  },
+  {
+    "id": "SIM-CH-15",
+    "name": "Gas laws and compressibility",
+    "members": [
+      "CH-15",
+      "PH12-11"
+    ],
+    "textbooks": [
+      "grade-11-chemistry",
+      "grade-12-physics"
+    ],
+    "activities": {
+      "CH-15": "Gas Laws Particle Simulator",
+      "PH12-11": "Fluids at the particle level: compressibility, gas pressure and the ideal-gas law"
+    },
+    "model": "Ideal gas state with a schematic particle view",
+    "interaction": "Change one state variable and record another at fixed temperature or pressure.",
+    "capabilities": [
+      "base",
+      "record",
+      "particles",
+      "plot"
+    ],
+    "differences_and_risks": "Separate gas relations from qualitative liquid comparisons. Animation speed is illustrative.",
+    "rationale": "The activities use the same core investigation: Change one state variable and record another at fixed temperature or pressure."
+  },
+  {
+    "id": "SIM-CH-04",
+    "name": "Hydrogen levels and spectra",
+    "members": [
+      "CH-04",
+      "PH12-02"
+    ],
+    "textbooks": [
+      "grade-11-chemistry",
+      "grade-12-physics"
+    ],
+    "activities": {
+      "CH-04": "Atomic Spectra and the Bohr Hydrogen Model",
+      "PH12-02": "Bohr hydrogen atom: emission and absorption"
+    },
+    "model": "Hydrogen energy-level differences",
+    "interaction": "Choose two allowed levels and match the transition with a spectral line.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas"
+    ],
+    "differences_and_risks": "Retain emission and absorption tasks. Confirm the scope of quantitative energies in physics.",
+    "rationale": "The activities use the same core investigation: Choose two allowed levels and match the transition with a spectral line."
+  },
+  {
+    "id": "SIM-CH12-02",
+    "name": "pH and indicator transitions",
+    "members": [
+      "CH12-02",
+      "CH12-06"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-02": "Water autoionisation, Kw, pH and pOH",
+      "CH12-06": "Indicator colour transition explorer"
+    },
+    "model": "Water ion product and indicator transition intervals",
+    "interaction": "Move a log-scale probe and compare indicator ranges.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Confirm temperature-specific constants and indicator colours. Colour alone cannot convey the reading.",
+    "rationale": "The activities use the same core investigation: Move a log-scale probe and compare indicator ranges."
+  },
+  {
+    "id": "SIM-PH-03",
+    "name": "Motion graphs and free fall",
+    "members": [
+      "PH-03",
+      "PH-04"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-03": "One-Dimensional Kinematics Lab",
+      "PH-04": "Free-Fall Lab"
+    },
+    "model": "Constant-acceleration position and velocity",
+    "interaction": "Adjust initial conditions and match motion with slopes and areas.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "clock"
+    ],
+    "differences_and_risks": "Keep free-fall sign conventions explicit. Test reversal of motion and time zero.",
+    "rationale": "The activities use the same core investigation: Adjust initial conditions and match motion with slopes and areas."
+  },
+  {
+    "id": "SIM-PH-13",
+    "name": "Calorimetry",
+    "members": [
+      "PH-13"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-13": "Specific Heat and Calorimetry Lab"
+    },
+    "model": "Thermal energy balance",
+    "interaction": "Mix virtual samples and infer heat capacity from the final reading.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "instruments"
+    ],
+    "differences_and_risks": "Verify calorimeter heat capacity and the isolated-system assumption.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-26",
+    "name": "Graphical linear programming",
+    "members": [
+      "M-26",
+      "M12-22",
+      "M12-23"
+    ],
+    "textbooks": [
+      "grade-11-mathematics",
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M-26": "Feasible Region and Linear Programming Optimizer",
+      "M12-22": "Linear Inequality Grapher",
+      "M12-23": "Linear Programming Corner-Point Lab with Sensitivity"
+    },
+    "model": "Half-plane intersection and vertex objective values",
+    "interaction": "Move constraints and sweep an objective across the feasible region.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "solver"
+    ],
+    "differences_and_risks": "Separate inequality graphing from optimization. Test infeasible, unbounded and multiple optima.",
+    "rationale": "The activities use the same core investigation: Move constraints and sweep an objective across the feasible region."
+  },
+  {
+    "id": "SIM-PH12-17",
+    "name": "Buoyancy and apparent weight",
+    "members": [
+      "PH12-17",
+      "PH12-18"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-17": "Buoyancy sandbox: floating, sinking and Archimedes' principle",
+      "PH12-18": "Archimedes weighing lab: apparent weight and density"
+    },
+    "model": "Displaced volume and hydrostatic buoyancy",
+    "interaction": "Immerse an object and compare the scale reading with displaced liquid.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "instruments"
+    ],
+    "differences_and_risks": "Preserve free floating versus suspended measurements and distinguish mass from apparent weight.",
+    "rationale": "The activities use the same core investigation: Immerse an object and compare the scale reading with displaced liquid."
+  },
+  {
+    "id": "SIM-M-13",
+    "name": "Probability experiments",
+    "members": [
+      "M-13"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-13": "Probability Experiment Lab"
+    },
+    "model": "Seeded finite-outcome trials",
+    "interaction": "Compare observed frequencies across repeated trials with theoretical probabilities.",
+    "capabilities": [
+      "base",
+      "record",
+      "rng",
+      "plot",
+      "stats"
+    ],
+    "differences_and_risks": "Confirm independence and replacement assumptions for each activity.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-18",
+    "name": "Equilibrium response",
+    "members": [
+      "CH-18"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-18": "Chemical Equilibrium Simulator and Le Chatelier's Principle"
+    },
+    "model": "Qualitative reversible reaction and concentration histories",
+    "interaction": "Perturb a system and compare the approach to a new steady composition.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "particles",
+      "clock"
+    ],
+    "differences_and_risks": "Choose a vetted reversible system. Distinguish rate effects from equilibrium shifts.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-09",
+    "name": "Boolean expressions and gate networks",
+    "members": [
+      "M-09",
+      "PH12-34",
+      "PH12-35"
+    ],
+    "textbooks": [
+      "grade-11-mathematics",
+      "grade-12-physics"
+    ],
+    "activities": {
+      "M-09": "Logic Lab",
+      "PH12-34": "Logic gate explorer: signals, gates and truth tables",
+      "PH12-35": "Logic circuit lab: combining gates and identifying equivalents"
+    },
+    "model": "Boolean expression tree and acyclic gate network",
+    "interaction": "Toggle inputs and compare equivalent truth tables.",
+    "capabilities": [
+      "base",
+      "record",
+      "logic",
+      "canvas"
+    ],
+    "differences_and_risks": "Keep propositional equivalence and signal tracing distinct. Verify source diagrams before use.",
+    "rationale": "The activities use the same core investigation: Toggle inputs and compare equivalent truth tables."
+  },
+  {
+    "id": "SIM-M12-15",
+    "name": "Area and accumulation",
+    "members": [
+      "M12-15",
+      "M12-16"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-15": "Riemann Sum and Area Lab",
+      "M12-16": "Definite Integral and Area Between Curves"
+    },
+    "model": "Rectangle sums and signed integrals",
+    "interaction": "Refine partitions and compare signed area with area between curves.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Check crossed bounds, sign changes and curve intersections.",
+    "rationale": "The activities use the same core investigation: Refine partitions and compare signed area with area between curves."
+  },
+  {
+    "id": "SIM-PH-22",
+    "name": "Radioactive decay and half-life",
+    "members": [
+      "PH-22"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-22": "Radioactive Decay and Half-Life Lab"
+    },
+    "model": "Independent random decay events",
+    "interaction": "Compare repeated small-sample traces with an expected decay curve.",
+    "capabilities": [
+      "base",
+      "record",
+      "rng",
+      "plot",
+      "clock"
+    ],
+    "differences_and_risks": "Keep a stochastic realization distinct from its expected value.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-12",
+    "name": "Pressure columns and manometers",
+    "members": [
+      "PH12-12",
+      "PH12-15",
+      "PH12-16"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-12": "Pressure, units, and absolute versus gauge pressure",
+      "PH12-15": "Hydrostatic pressure: depth, density, container shape and water jets",
+      "PH12-16": "Barometer, manometer and atmospheric pressure"
+    },
+    "model": "Hydrostatic pressure difference",
+    "interaction": "Adjust fluid density or column height and compare absolute and gauge readings.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "instruments"
+    ],
+    "differences_and_risks": "Preserve reference levels and tabulated density conventions. Jets require a separate flow assumption.",
+    "rationale": "The activities use the same core investigation: Adjust fluid density or column height and compare absolute and gauge readings."
+  },
+  {
+    "id": "SIM-CH12-11",
+    "name": "Current, time and deposited mass",
+    "members": [
+      "CH12-11",
+      "CH12-12"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-11": "Faraday's laws of electrolysis",
+      "CH12-12": "Electroplating and copper refining lab (Exp 2.3)"
+    },
+    "model": "Faraday charge balance",
+    "interaction": "Vary virtual current and time and compare mass readings.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "instruments"
+    ],
+    "differences_and_risks": "Check valence and current efficiency. Distinguish plating from copper refining and induction.",
+    "rationale": "The activities use the same core investigation: Vary virtual current and time and compare mass readings."
+  },
+  {
+    "id": "SIM-M12-01",
+    "name": "Sequences and partial sums",
+    "members": [
+      "M12-01",
+      "M12-02",
+      "M12-03",
+      "M12-04",
+      "M12-05"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-01": "Sequence Pattern Explorer",
+      "M12-02": "Arithmetic and Geometric Sequence Lab",
+      "M12-03": "Sigma Notation and Partial Sums Visualizer",
+      "M12-04": "Infinite Series Convergence Lab",
+      "M12-05": "Real-Life Sequences Lab"
+    },
+    "model": "Indexed terms and finite partial sums",
+    "interaction": "Compare recurrence and explicit terms then accumulate a series.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Keep finite totals distinct from limiting sums. Restrict convergence claims to proven cases.",
+    "rationale": "The activities use the same core investigation: Compare recurrence and explicit terms then accumulate a series."
+  },
+  {
+    "id": "SIM-M-02",
+    "name": "Function inverses and operations",
+    "members": [
+      "M-02",
+      "M-03"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-02": "Inverse Function Mirror",
+      "M-03": "Function Operations Lab (classification and composition)"
+    },
+    "model": "Function evaluation and composition",
+    "interaction": "Compose presets and test candidate inverses by tracing coordinates.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Restrict domains and check injectivity. A symbolic editor adds separate scope.",
+    "rationale": "The activities use the same core investigation: Compose presets and test candidate inverses by tracing coordinates."
+  },
+  {
+    "id": "SIM-CH-19",
+    "name": "Equilibrium constants and industrial applications",
+    "members": [
+      "CH-19",
+      "CH12-19",
+      "CH12-22"
+    ],
+    "textbooks": [
+      "grade-11-chemistry",
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH-19": "Equilibrium Constant Solver (ICE tables) and Industrial Equilibria",
+      "CH12-19": "Haber–Bosch ammonia loop",
+      "CH12-22": "Contact process for sulphuric acid"
+    },
+    "model": "Stoichiometric extent and equilibrium expressions",
+    "interaction": "Inspect a composition table and compare qualitative process trade-offs.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver",
+      "plot"
+    ],
+    "differences_and_risks": "Preserve process-specific stages. Industrial quantitative yield requires licensed temperature-dependent constants.",
+    "rationale": "The activities use the same core investigation: Inspect a composition table and compare qualitative process trade-offs."
+  },
+  {
+    "id": "SIM-CH12-14",
+    "name": "Electrochemical potential",
+    "members": [
+      "CH12-14",
+      "CH12-15",
+      "CH12-16"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-14": "Galvanic cell builder and Daniell cell lab (Exp 2.4)",
+      "CH12-15": "Standard electrode potentials and spontaneity predictor",
+      "CH12-16": "Nernst equation, concentration cells and pH electrode"
+    },
+    "model": "Electrode potentials and reaction quotient",
+    "interaction": "Select virtual half-cells and compare readings to standard predictions.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver",
+      "instruments"
+    ],
+    "differences_and_risks": "Image-based tables and concentration conventions need review. Keep standard conditions distinct.",
+    "rationale": "The activities use the same core investigation: Select virtual half-cells and compare readings to standard predictions."
+  },
+  {
+    "id": "SIM-PH12-08",
+    "name": "Gravitational orbits",
+    "members": [
+      "PH12-08",
+      "PH12-09"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-08": "Kepler's laws lab",
+      "PH12-09": "Newtonian orbit sandbox: gravity as the centripetal force"
+    },
+    "model": "Central-force orbital motion",
+    "interaction": "Compare traced orbits and swept areas over time.",
+    "capabilities": [
+      "base",
+      "record",
+      "integrator",
+      "canvas",
+      "clock"
+    ],
+    "differences_and_risks": "Validate time-step drift. Keep empirical laws distinct from numerical trajectories.",
+    "rationale": "The activities use the same core investigation: Compare traced orbits and swept areas over time."
+  },
+  {
+    "id": "SIM-PH-06",
+    "name": "Linear forces and friction",
+    "members": [
+      "PH-06",
+      "PH-07"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-06": "Newton's Laws Force Sandbox",
+      "PH-07": "Friction and Inclined Plane Lab"
+    },
+    "model": "Net force along a plane",
+    "interaction": "Adjust friction and inclination and compare force diagrams with motion.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector",
+      "clock"
+    ],
+    "differences_and_risks": "Handle the transition from static to sliding friction.",
+    "rationale": "The activities use the same core investigation: Adjust friction and inclination and compare force diagrams with motion."
+  },
+  {
+    "id": "SIM-PH-09",
+    "name": "Energy and work",
+    "members": [
+      "PH-09",
+      "PH-10"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-09": "Work, Energy and Power Lab",
+      "PH-10": "Mechanical Energy Conservation Explorer"
+    },
+    "model": "Work and mechanical-energy balance",
+    "interaction": "Compare energy changes along a path with accumulated work.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "clock"
+    ],
+    "differences_and_risks": "Preserve nonconservative work and power as distinct quantities.",
+    "rationale": "The activities use the same core investigation: Compare energy changes along a path with accumulated work."
+  },
+  {
+    "id": "SIM-PH-16",
+    "name": "Electric field and potential",
+    "members": [
+      "PH-16",
+      "PH-17"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-16": "Coulomb's Law Lab",
+      "PH-17": "Electric Field and Potential Mapper"
+    },
+    "model": "Point charge superposition",
+    "interaction": "Move a probe and compare force, field and potential.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector"
+    ],
+    "differences_and_risks": "Exclude charge locations from field evaluation.",
+    "rationale": "The activities use the same core investigation: Move a probe and compare force, field and potential."
+  },
+  {
+    "id": "SIM-M12-26",
+    "name": "Savings and borrowing",
+    "members": [
+      "M12-26",
+      "M12-27",
+      "M12-28",
+      "M12-29"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-26": "Interest Growth Lab (simple and compound)",
+      "M12-27": "Annuity and Iqub Simulator",
+      "M12-28": "Loan Amortization Schedule Visualizer",
+      "M12-29": "Saving, Investing and Borrowing Planner"
+    },
+    "model": "Period-by-period cash balance",
+    "interaction": "Compare deposits, interest and loan repayments on a schedule.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Preserve timing of annuities and rotating savings rules. Confirm rounding.",
+    "rationale": "The activities use the same core investigation: Compare deposits, interest and loan repayments on a schedule."
+  },
+  {
+    "id": "SIM-M12-10",
+    "name": "Derivatives in optimization",
+    "members": [
+      "M12-10",
+      "M12-13",
+      "M12-14"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-10": "Maximum and Minimum Explorer",
+      "M12-13": "Cost, Revenue and Profit Optimizer",
+      "M12-14": "Running-Cost Optimization (average cost per mile)"
+    },
+    "model": "Stationary points of a bounded objective",
+    "interaction": "Vary costs and compare endpoints with stationary points.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Separate profit from average cost. The road example mixes units.",
+    "rationale": "The activities use the same core investigation: Vary costs and compare endpoints with stationary points."
+  },
+  {
+    "id": "SIM-PH12-29",
+    "name": "PN junction and diode applications",
+    "members": [
+      "PH12-29",
+      "PH12-31"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-29": "P–N junction and diode characteristics (curve-tracer lab)",
+      "PH12-31": "Diode applications: LED, photodiode, protection"
+    },
+    "model": "Diode response and external load",
+    "interaction": "Change bias and compare current-voltage traces.",
+    "capabilities": [
+      "base",
+      "record",
+      "circuit",
+      "plot",
+      "instruments"
+    ],
+    "differences_and_risks": "LED and light-sensitive devices need additional source data.",
+    "rationale": "The activities use the same core investigation: Change bias and compare current-voltage traces."
+  },
+  {
+    "id": "SIM-PH12-32",
+    "name": "Transistor bias and amplification",
+    "members": [
+      "PH12-32",
+      "PH12-33"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-32": "Bipolar transistor: structure, bias and carrier flow",
+      "PH12-33": "Common-emitter transistor lab: current gain, characteristics, amplifier and switch"
+    },
+    "model": "Transistor operating point and gain",
+    "interaction": "Vary bias and compare input with output.",
+    "capabilities": [
+      "base",
+      "record",
+      "circuit",
+      "plot"
+    ],
+    "differences_and_risks": "Carrier explanations and empirical curves need different views.",
+    "rationale": "The activities use the same core investigation: Vary bias and compare input with output."
+  },
+  {
+    "id": "SIM-PH12-23",
+    "name": "Flux and induction",
+    "members": [
+      "PH12-23",
+      "PH12-24"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-23": "Magnetic flux and Faraday's law",
+      "PH12-24": "Magnet and coil experiment: induction and Lenz's law"
+    },
+    "model": "Time derivative of linked magnetic flux",
+    "interaction": "Compare flux changes with induced voltage.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas",
+      "clock"
+    ],
+    "differences_and_risks": "Verify orientation and sign convention. Electrolysis has a different model.",
+    "rationale": "The activities use the same core investigation: Compare flux changes with induced voltage."
+  },
+  {
+    "id": "SIM-M-20",
+    "name": "Trigonometric graphs",
+    "members": [
+      "M-20",
+      "M-21",
+      "M-22",
+      "M-23"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-20": "Unit Circle and Trigonometric Graph Linker (with reciprocal functions)",
+      "M-21": "Inverse Trigonometric Functions Explorer",
+      "M-22": "Trigonometric Graph Transformer",
+      "M-23": "Trigonometric Equation Grapher"
+    },
+    "model": "Unit-circle coordinates and trigonometric functions",
+    "interaction": "Move an angle and inspect traces, inverse branches or equation solutions.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas"
+    ],
+    "differences_and_risks": "Keep inverse domains, reciprocal poles and multi-valued solutions distinct.",
+    "rationale": "The activities use the same core investigation: Move an angle and inspect traces, inverse branches or equation solutions."
+  },
+  {
+    "id": "SIM-M-05",
+    "name": "Rational Algebra Stepper",
+    "members": [
+      "M-05"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-05": "Rational Algebra Stepper"
+    },
+    "model": "Rational expression equivalence",
+    "interaction": "Investigate Rational Algebra Stepper using the controls at catalogue line 208.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules"
+    ],
+    "differences_and_risks": "Preserve excluded denominator roots after cancellation.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-06",
+    "name": "Line and Distance Explorer",
+    "members": [
+      "M-06"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-06": "Line and Distance Explorer"
+    },
+    "model": "Cartesian lines and perpendicular distances",
+    "interaction": "Investigate Line and Distance Explorer using the controls at catalogue line 220.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Vertical lines need a representation independent of slope.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-07",
+    "name": "Conic Explorer",
+    "members": [
+      "M-07"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-07": "Conic Explorer"
+    },
+    "model": "Conic loci and coordinate equations",
+    "interaction": "Investigate Conic Explorer using the controls at catalogue line 232.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "plot"
+    ],
+    "differences_and_risks": "Degenerate parameter values can change the type of locus.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-08",
+    "name": "Cone Slicing 3D Demonstration",
+    "members": [
+      "M-08"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-08": "Cone Slicing 3D Demonstration"
+    },
+    "model": "Plane intersection with a double cone",
+    "interaction": "Investigate Cone Slicing 3D Demonstration using the controls at catalogue line 244.",
+    "capabilities": [
+      "base",
+      "record",
+      "volume"
+    ],
+    "differences_and_risks": "Camera motion must be distinguishable from moving the cutting plane.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-12",
+    "name": "Counting and Binomial Lab",
+    "members": [
+      "M-12"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-12": "Counting and Binomial Lab"
+    },
+    "model": "Finite counting and binomial coefficients",
+    "interaction": "Investigate Counting and Binomial Lab using the controls at catalogue line 292.",
+    "capabilities": [
+      "base",
+      "record",
+      "stats"
+    ],
+    "differences_and_risks": "Distinguish ordered choices from unordered outcomes.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-14",
+    "name": "Matrix Lab",
+    "members": [
+      "M-14"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-14": "Matrix Lab"
+    },
+    "model": "Exact matrix arithmetic",
+    "interaction": "Investigate Matrix Lab using the controls at catalogue line 316.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver"
+    ],
+    "differences_and_risks": "Check which determinant methods the book teaches.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-15",
+    "name": "Linear Systems Visualizer and Solver",
+    "members": [
+      "M-15"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-15": "Linear Systems Visualizer and Solver"
+    },
+    "model": "Linear systems and row operations",
+    "interaction": "Investigate Linear Systems Visualizer and Solver using the controls at catalogue line 328.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver",
+      "canvas"
+    ],
+    "differences_and_risks": "Distinguish inconsistent and underdetermined systems.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-16",
+    "name": "Complex Plane Lab",
+    "members": [
+      "M-16"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-16": "Complex Plane Lab"
+    },
+    "model": "Complex arithmetic in the plane",
+    "interaction": "Investigate Complex Plane Lab using the controls at catalogue line 340.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Confirm whether roots and powers lie in the textbook scope.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-18",
+    "name": "Vectors with Lines and Circles",
+    "members": [
+      "M-18"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-18": "Vectors with Lines and Circles"
+    },
+    "model": "Vector representations of lines and circles",
+    "interaction": "Investigate Vectors with Lines and Circles using the controls at catalogue line 364.",
+    "capabilities": [
+      "base",
+      "record",
+      "vector",
+      "canvas"
+    ],
+    "differences_and_risks": "Preserve parameter direction and distinguish a locus from a displacement.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-19",
+    "name": "Plane Transformation Studio",
+    "members": [
+      "M-19"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-19": "Plane Transformation Studio"
+    },
+    "model": "Affine transformations of plane figures",
+    "interaction": "Investigate Plane Transformation Studio using the controls at catalogue line 376.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Check the order of composition and the scope of arbitrary reflection axes.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-24",
+    "name": "Triangle Solver (sine and cosine rules)",
+    "members": [
+      "M-24"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-24": "Triangle Solver (sine and cosine rules)"
+    },
+    "model": "Trigonometric triangle relations",
+    "interaction": "Investigate Triangle Solver (sine and cosine rules) using the controls at catalogue line 436.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Handle the ambiguous two-solution sine-rule case.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-25",
+    "name": "Simple Harmonic Motion and Refraction (trigonometric applications)",
+    "members": [
+      "M-25"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-25": "Simple Harmonic Motion and Refraction (trigonometric applications)"
+    },
+    "model": "Sinusoidal displacement and refraction angles",
+    "interaction": "Investigate Simple Harmonic Motion and Refraction (trigonometric applications) using the controls at catalogue line 448.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas"
+    ],
+    "differences_and_risks": "These are two applications with distinct physical assumptions. Choose one for a first activity.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M-27",
+    "name": "Business Mathematics Calculators",
+    "members": [
+      "M-27"
+    ],
+    "textbooks": [
+      "grade-11-mathematics"
+    ],
+    "activities": {
+      "M-27": "Business Mathematics Calculators"
+    },
+    "model": "Interest, depreciation and business calculations",
+    "interaction": "Investigate Business Mathematics Calculators using the controls at catalogue line 472.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Confirm source tax tables and distinguish historical data from current rates.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-02",
+    "name": "Vector Products (dot and cross)",
+    "members": [
+      "PH-02"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-02": "Vector Products (dot and cross)"
+    },
+    "model": "Scalar and vector products",
+    "interaction": "Investigate Vector Products (dot and cross) using the controls at catalogue line 502.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector"
+    ],
+    "differences_and_risks": "Verify coverage of the cross product before adding 3D.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-05",
+    "name": "Uniform Circular Motion",
+    "members": [
+      "PH-05"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-05": "Uniform Circular Motion"
+    },
+    "model": "Uniform circular kinematics",
+    "interaction": "Investigate Uniform Circular Motion using the controls at catalogue line 538.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "clock",
+      "vector"
+    ],
+    "differences_and_risks": "Distinguish tangential velocity from radial acceleration.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-08",
+    "name": "Equilibrium of Concurrent Forces",
+    "members": [
+      "PH-08"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-08": "Equilibrium of Concurrent Forces"
+    },
+    "model": "Planar force balance",
+    "interaction": "Investigate Equilibrium of Concurrent Forces using the controls at catalogue line 574.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector",
+      "solver"
+    ],
+    "differences_and_risks": "Check force arrows and underdetermined cases separately.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-11",
+    "name": "Impulse, Momentum and Collisions Lab",
+    "members": [
+      "PH-11"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-11": "Impulse, Momentum and Collisions Lab"
+    },
+    "model": "Impulse and linear momentum balance",
+    "interaction": "Investigate Impulse, Momentum and Collisions Lab using the controls at catalogue line 610.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "clock",
+      "plot"
+    ],
+    "differences_and_risks": "Distinguish conserved momentum from kinetic energy in a collision.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-12",
+    "name": "Heat Transfer Mechanisms",
+    "members": [
+      "PH-12"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-12": "Heat Transfer Mechanisms"
+    },
+    "model": "Thermal transfer mechanisms",
+    "interaction": "Investigate Heat Transfer Mechanisms using the controls at catalogue line 622.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Conduction, convection and radiation need distinct explanatory models.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-14",
+    "name": "Thermal Expansion",
+    "members": [
+      "PH-14"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-14": "Thermal Expansion"
+    },
+    "model": "Linear thermal expansion",
+    "interaction": "Investigate Thermal Expansion using the controls at catalogue line 646.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Check coefficient units and the range of constant-coefficient validity.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-15",
+    "name": "Phase Change and Latent Heat",
+    "members": [
+      "PH-15"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-15": "Phase Change and Latent Heat"
+    },
+    "model": "Sensible and latent heat accounting",
+    "interaction": "Investigate Phase Change and Latent Heat using the controls at catalogue line 658.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "particles"
+    ],
+    "differences_and_risks": "A phase plateau depends on the pressure and model assumptions.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-18",
+    "name": "DC Circuit Builder",
+    "members": [
+      "PH-18"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-18": "DC Circuit Builder"
+    },
+    "model": "Steady-state DC network",
+    "interaction": "Investigate DC Circuit Builder using the controls at catalogue line 694.",
+    "capabilities": [
+      "base",
+      "record",
+      "circuit",
+      "instruments"
+    ],
+    "differences_and_risks": "Test open circuits and singular networks before enabling arbitrary wiring.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-19",
+    "name": "Capacitor Lab",
+    "members": [
+      "PH-19"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-19": "Capacitor Lab"
+    },
+    "model": "Capacitance and stored energy",
+    "interaction": "Investigate Capacitor Lab using the controls at catalogue line 706.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas"
+    ],
+    "differences_and_risks": "Confirm whether timed RC charging belongs to the source scope.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-20",
+    "name": "Household Circuit Components (resistor colour code, lamp efficiency)",
+    "members": [
+      "PH-20"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-20": "Household Circuit Components (resistor colour code, lamp efficiency)"
+    },
+    "model": "Resistor-band decoding and lamp energy balance",
+    "interaction": "Investigate Household Circuit Components (resistor colour code, lamp efficiency) using the controls at catalogue line 717.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Decoding a label and measuring lamp efficiency need separate tasks.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-21",
+    "name": "Nucleus Builder and Binding Energy",
+    "members": [
+      "PH-21"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-21": "Nucleus Builder and Binding Energy"
+    },
+    "model": "Nuclear composition and mass defect",
+    "interaction": "Investigate Nucleus Builder and Binding Energy using the controls at catalogue line 727.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot",
+      "canvas"
+    ],
+    "differences_and_risks": "Verify isotope mass conventions and source data.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-23",
+    "name": "Nuclear Reactions and Mass–Energy",
+    "members": [
+      "PH-23"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-23": "Nuclear Reactions and Mass–Energy"
+    },
+    "model": "Conservation of charge, nucleon count and energy",
+    "interaction": "Investigate Nuclear Reactions and Mass–Energy using the controls at catalogue line 751.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Restrict evaluation to reviewed conceptual examples.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH-24",
+    "name": "Radiation Safety (time, distance, shielding)",
+    "members": [
+      "PH-24"
+    ],
+    "textbooks": [
+      "grade-11-physics"
+    ],
+    "activities": {
+      "PH-24": "Radiation Safety (time, distance, shielding)"
+    },
+    "model": "Illustrative attenuation and distance effects",
+    "interaction": "Investigate Radiation Safety (time, distance, shielding) using the controls at catalogue line 763.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "A teaching visualization needs a clear domain of applicability.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-01",
+    "name": "Cathode-Ray Tube and Rutherford Scattering",
+    "members": [
+      "CH-01"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-01": "Cathode-Ray Tube and Rutherford Scattering"
+    },
+    "model": "Charged-particle deflection and scattering",
+    "interaction": "Investigate Cathode-Ray Tube and Rutherford Scattering using the controls at catalogue line 781.",
+    "capabilities": [
+      "base",
+      "record",
+      "particles",
+      "canvas"
+    ],
+    "differences_and_risks": "The two historical experiments require distinct model assumptions.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-02",
+    "name": "Isotopes and Average Atomic Mass",
+    "members": [
+      "CH-02"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-02": "Isotopes and Average Atomic Mass"
+    },
+    "model": "Isotope abundance weighted mean",
+    "interaction": "Investigate Isotopes and Average Atomic Mass using the controls at catalogue line 792.",
+    "capabilities": [
+      "base",
+      "record",
+      "stats"
+    ],
+    "differences_and_risks": "Distinguish isotope mass from integer mass number.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-03",
+    "name": "Electromagnetic Radiation and the Photoelectric Effect",
+    "members": [
+      "CH-03"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-03": "Electromagnetic Radiation and the Photoelectric Effect"
+    },
+    "model": "Photon energy and threshold response",
+    "interaction": "Investigate Electromagnetic Radiation and the Photoelectric Effect using the controls at catalogue line 802.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Separate intensity from frequency when testing the threshold.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-05",
+    "name": "Quantum Numbers and Orbital Shapes",
+    "members": [
+      "CH-05"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-05": "Quantum Numbers and Orbital Shapes"
+    },
+    "model": "Orbital probability surfaces",
+    "interaction": "Investigate Quantum Numbers and Orbital Shapes using the controls at catalogue line 824.",
+    "capabilities": [
+      "base",
+      "record",
+      "volume"
+    ],
+    "differences_and_risks": "Surface boundaries depend on a chosen probability contour.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-06",
+    "name": "Electron Configuration Builder",
+    "members": [
+      "CH-06"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-06": "Electron Configuration Builder"
+    },
+    "model": "Orbital occupancy rules",
+    "interaction": "Investigate Electron Configuration Builder using the controls at catalogue line 834.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules"
+    ],
+    "differences_and_risks": "Review configuration exceptions and shell ordering.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-07",
+    "name": "Periodic Table and Periodic Trends Explorer",
+    "members": [
+      "CH-07"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-07": "Periodic Table and Periodic Trends Explorer"
+    },
+    "model": "Tabulated periodic properties",
+    "interaction": "Investigate Periodic Table and Periodic Trends Explorer using the controls at catalogue line 845.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Element properties require consistent units and a licensed dataset.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-08",
+    "name": "Ionic Bonding and Properties Lab",
+    "members": [
+      "CH-08"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-08": "Ionic Bonding and Properties Lab"
+    },
+    "model": "Ionic structures and qualitative properties",
+    "interaction": "Investigate Ionic Bonding and Properties Lab using the controls at catalogue line 857.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench",
+      "particles"
+    ],
+    "differences_and_risks": "Separate observations of solid and dissolved material.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-09",
+    "name": "Lewis Structures and Molecular Geometry (VSEPR)",
+    "members": [
+      "CH-09"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-09": "Lewis Structures and Molecular Geometry (VSEPR)"
+    },
+    "model": "Electron-domain geometry",
+    "interaction": "Investigate Lewis Structures and Molecular Geometry (VSEPR) using the controls at catalogue line 869.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules",
+      "volume"
+    ],
+    "differences_and_risks": "Distinguish electron-pair arrangements and molecular shapes.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-10",
+    "name": "Intermolecular Forces and Covalent Compound Properties",
+    "members": [
+      "CH-10"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-10": "Intermolecular Forces and Covalent Compound Properties"
+    },
+    "model": "Intermolecular attraction and property comparisons",
+    "interaction": "Investigate Intermolecular Forces and Covalent Compound Properties using the controls at catalogue line 880.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench",
+      "plot"
+    ],
+    "differences_and_risks": "Do not infer quantitative boiling points from a schematic force diagram.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-11",
+    "name": "Metallic Bonding (electron-sea model)",
+    "members": [
+      "CH-11"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-11": "Metallic Bonding (electron-sea model)"
+    },
+    "model": "Delocalized electrons in a metal",
+    "interaction": "Investigate Metallic Bonding (electron-sea model) using the controls at catalogue line 891.",
+    "capabilities": [
+      "base",
+      "record",
+      "particles"
+    ],
+    "differences_and_risks": "Keep the electron-sea picture qualitative.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-12",
+    "name": "Hybridization (Valence Bond Theory) Visualizer",
+    "members": [
+      "CH-12"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-12": "Hybridization (Valence Bond Theory) Visualizer"
+    },
+    "model": "Valence-bond hybrid orbital geometry",
+    "interaction": "Investigate Hybridization (Valence Bond Theory) Visualizer using the controls at catalogue line 900.",
+    "capabilities": [
+      "base",
+      "record",
+      "volume"
+    ],
+    "differences_and_risks": "Distinguish orbital diagrams from measured molecular geometry.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-13",
+    "name": "Molecular Orbital Diagram Builder",
+    "members": [
+      "CH-13"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-13": "Molecular Orbital Diagram Builder"
+    },
+    "model": "Molecular orbital occupancy",
+    "interaction": "Investigate Molecular Orbital Diagram Builder using the controls at catalogue line 911.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules",
+      "canvas"
+    ],
+    "differences_and_risks": "Verify energy ordering before predicting bond order.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-14",
+    "name": "Crystal Structures and Unit Cells",
+    "members": [
+      "CH-14"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-14": "Crystal Structures and Unit Cells"
+    },
+    "model": "Cubic lattice occupancy",
+    "interaction": "Investigate Crystal Structures and Unit Cells using the controls at catalogue line 921.",
+    "capabilities": [
+      "base",
+      "record",
+      "volume"
+    ],
+    "differences_and_risks": "Check which lattice types and cell properties the book covers.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-16",
+    "name": "Liquids: Vapor Pressure, Boiling and Energy Changes",
+    "members": [
+      "CH-16"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-16": "Liquids: Vapor Pressure, Boiling and Energy Changes"
+    },
+    "model": "Vapour-pressure curves and boiling condition",
+    "interaction": "Investigate Liquids: Vapor Pressure, Boiling and Energy Changes using the controls at catalogue line 944.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Quantitative curves require substance-specific data.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-17",
+    "name": "Reaction Rate Lab and Collision Theory",
+    "members": [
+      "CH-17"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-17": "Reaction Rate Lab and Collision Theory"
+    },
+    "model": "Collision probability and reaction-rate trends",
+    "interaction": "Investigate Reaction Rate Lab and Collision Theory using the controls at catalogue line 956.",
+    "capabilities": [
+      "base",
+      "record",
+      "rng",
+      "particles",
+      "clock"
+    ],
+    "differences_and_risks": "Keep schematic collisions separate from quantitative rate-law fitting.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-20",
+    "name": "Organic Molecule Builder and IUPAC Naming Trainer",
+    "members": [
+      "CH-20"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-20": "Organic Molecule Builder and IUPAC Naming Trainer"
+    },
+    "model": "Molecular graphs and systematic names",
+    "interaction": "Investigate Organic Molecule Builder and IUPAC Naming Trainer using the controls at catalogue line 990.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules",
+      "volume"
+    ],
+    "differences_and_risks": "Branching and functional-group precedence expand the rule set.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH-21",
+    "name": "Organic Reactions and Preparations Virtual Lab",
+    "members": [
+      "CH-21"
+    ],
+    "textbooks": [
+      "grade-11-chemistry"
+    ],
+    "activities": {
+      "CH-21": "Organic Reactions and Preparations Virtual Lab"
+    },
+    "model": "Scripted qualitative organic transformations",
+    "interaction": "Investigate Organic Reactions and Preparations Virtual Lab using the controls at catalogue line 1001.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench"
+    ],
+    "differences_and_risks": "Review the stated observations separately for each source activity.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M12-09",
+    "name": "Differentiation Rules Workshop",
+    "members": [
+      "M12-09"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-09": "Differentiation Rules Workshop"
+    },
+    "model": "Symbolic differentiation on bounded expressions",
+    "interaction": "Investigate Differentiation Rules Workshop using the controls at catalogue line 268.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules",
+      "plot"
+    ],
+    "differences_and_risks": "A step checker needs a defined expression grammar and verified rules.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M12-12",
+    "name": "Applied Rates of Change: Motion and Quantities",
+    "members": [
+      "M12-12"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-12": "Applied Rates of Change: Motion and Quantities"
+    },
+    "model": "Derivatives of time-varying quantities",
+    "interaction": "Investigate Applied Rates of Change: Motion and Quantities using the controls at catalogue line 302.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Distinguish average rates, instantaneous rates and their units.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M12-17",
+    "name": "Applications of Integration",
+    "members": [
+      "M12-17"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-17": "Applications of Integration"
+    },
+    "model": "Integral accumulation in applied contexts",
+    "interaction": "Investigate Applications of Integration using the controls at catalogue line 361.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Check physical units and bounds for each application.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M12-21",
+    "name": "Sampling Techniques Simulator",
+    "members": [
+      "M12-21"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-21": "Sampling Techniques Simulator"
+    },
+    "model": "Sampling designs on a finite population",
+    "interaction": "Investigate Sampling Techniques Simulator using the controls at catalogue line 411.",
+    "capabilities": [
+      "base",
+      "record",
+      "rng",
+      "stats",
+      "plot"
+    ],
+    "differences_and_risks": "Distinguish sampling variability from systematic selection bias.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M12-24",
+    "name": "LP Applications Workshop and Spreadsheet-Solver Model",
+    "members": [
+      "M12-24"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-24": "LP Applications Workshop and Spreadsheet-Solver Model"
+    },
+    "model": "Constrained multivariable optimization",
+    "interaction": "Investigate LP Applications Workshop and Spreadsheet-Solver Model using the controls at catalogue line 447.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver",
+      "canvas"
+    ],
+    "differences_and_risks": "A spreadsheet interface and simplex solver exceed graphical LP scope.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M12-25",
+    "name": "Ratio, Rate, Proportion and Percentage Lab",
+    "members": [
+      "M12-25"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-25": "Ratio, Rate, Proportion and Percentage Lab"
+    },
+    "model": "Proportional relationships and relative changes",
+    "interaction": "Investigate Ratio, Rate, Proportion and Percentage Lab using the controls at catalogue line 461.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Distinguish percent change from percentage-point change.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-M12-30",
+    "name": "Tax Calculator",
+    "members": [
+      "M12-30"
+    ],
+    "textbooks": [
+      "grade-12-mathematics"
+    ],
+    "activities": {
+      "M12-30": "Tax Calculator"
+    },
+    "model": "Piecewise tax schedule",
+    "interaction": "Investigate Tax Calculator using the controls at catalogue line 516.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules"
+    ],
+    "differences_and_risks": "Verify scanned thresholds and label the example year.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-01",
+    "name": "Echo ranging: radar and ultrasound",
+    "members": [
+      "PH12-01"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-01": "Echo ranging: radar and ultrasound"
+    },
+    "model": "Round-trip travel time",
+    "interaction": "Investigate Echo ranging: radar and ultrasound using the controls at catalogue line 537.",
+    "capabilities": [
+      "base",
+      "record",
+      "clock",
+      "plot"
+    ],
+    "differences_and_risks": "Propagation speed depends on medium and signal.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-03",
+    "name": "Stability and tipping: centre of mass over the base",
+    "members": [
+      "PH12-03"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-03": "Stability and tipping: centre of mass over the base"
+    },
+    "model": "Centre of mass and support polygon",
+    "interaction": "Investigate Stability and tipping: centre of mass over the base using the controls at catalogue line 562.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Check tipping boundaries and the rigid-body assumption.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-06",
+    "name": "Rotational kinematics and the linear–angular analogy",
+    "members": [
+      "PH12-06"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-06": "Rotational kinematics and the linear–angular analogy"
+    },
+    "model": "Angular displacement and velocity",
+    "interaction": "Investigate Rotational kinematics and the linear–angular analogy using the controls at catalogue line 600.",
+    "capabilities": [
+      "base",
+      "record",
+      "clock",
+      "plot"
+    ],
+    "differences_and_risks": "Keep radians, revolutions and conversion of time units explicit.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-07",
+    "name": "Torque, moment of inertia and rotational dynamics",
+    "members": [
+      "PH12-07"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-07": "Torque, moment of inertia and rotational dynamics"
+    },
+    "model": "Rotational inertia and torque",
+    "interaction": "Investigate Torque, moment of inertia and rotational dynamics using the controls at catalogue line 612.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector",
+      "clock"
+    ],
+    "differences_and_risks": "Review the reported disagreement between Example 2.15 and its figure.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-10",
+    "name": "Universal gravitation and surface gravity",
+    "members": [
+      "PH12-10"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-10": "Universal gravitation and surface gravity"
+    },
+    "model": "Inverse-square gravitation",
+    "interaction": "Investigate Universal gravitation and surface gravity using the controls at catalogue line 648.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Compare constants and radius conventions across examples.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-13",
+    "name": "Density, relative density and layering",
+    "members": [
+      "PH12-13"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-13": "Density, relative density and layering"
+    },
+    "model": "Density from mass and volume",
+    "interaction": "Investigate Density, relative density and layering using the controls at catalogue line 687.",
+    "capabilities": [
+      "base",
+      "record",
+      "instruments",
+      "canvas"
+    ],
+    "differences_and_risks": "Check the plotted source points against the image of Figure 3.31.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-14",
+    "name": "Pascal's principle and the hydraulic press",
+    "members": [
+      "PH12-14"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-14": "Pascal's principle and the hydraulic press"
+    },
+    "model": "Transmission of pressure in a hydraulic system",
+    "interaction": "Investigate Pascal's principle and the hydraulic press using the controls at catalogue line 699.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "instruments"
+    ],
+    "differences_and_risks": "Keep area and force ratios distinct from displacement ratios.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-19",
+    "name": "Pipe flow: flow rate, continuity and streamlines",
+    "members": [
+      "PH12-19"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-19": "Pipe flow: flow rate, continuity and streamlines"
+    },
+    "model": "Steady volume flow through a varying section",
+    "interaction": "Investigate Pipe flow: flow rate, continuity and streamlines using the controls at catalogue line 759.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "particles"
+    ],
+    "differences_and_risks": "Quantitative Bernoulli and turbulence claims need separate scope checks.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-20",
+    "name": "Pressure vessels and safety valves",
+    "members": [
+      "PH12-20"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-20": "Pressure vessels and safety valves"
+    },
+    "model": "Qualitative pressure relief",
+    "interaction": "Investigate Pressure vessels and safety valves using the controls at catalogue line 771.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Keep the learning task conceptual and verify its textbook boundaries.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-21",
+    "name": "Magnetic field lines of magnets and the Earth",
+    "members": [
+      "PH12-21"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-21": "Magnetic field lines of magnets and the Earth"
+    },
+    "model": "Schematic magnetic field superposition",
+    "interaction": "Investigate Magnetic field lines of magnets and the Earth using the controls at catalogue line 785.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector"
+    ],
+    "differences_and_risks": "Field-line density and compass deflection need clearly stated assumptions.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-22",
+    "name": "Magnetic field of a straight wire and an electromagnet",
+    "members": [
+      "PH12-22"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-22": "Magnetic field of a straight wire and an electromagnet"
+    },
+    "model": "Current-dependent magnetic field",
+    "interaction": "Investigate Magnetic field of a straight wire and an electromagnet using the controls at catalogue line 797.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "vector"
+    ],
+    "differences_and_risks": "Verify the exponent in the reported permeability printing error.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-25",
+    "name": "Transformer",
+    "members": [
+      "PH12-25"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-25": "Transformer"
+    },
+    "model": "Ideal transformer ratios",
+    "interaction": "Investigate Transformer using the controls at catalogue line 834.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Distinguish ideal power balance from losses.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-26",
+    "name": "DC motor and AC generator",
+    "members": [
+      "PH12-26"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-26": "DC motor and AC generator"
+    },
+    "model": "Electromechanical conversion",
+    "interaction": "Investigate DC motor and AC generator using the controls at catalogue line 846.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "clock",
+      "plot"
+    ],
+    "differences_and_risks": "Confirm whether the motor torque formula is a curriculum extension.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-27",
+    "name": "Electric bell and reed relay",
+    "members": [
+      "PH12-27"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-27": "Electric bell and reed relay"
+    },
+    "model": "Switching sequence in a relay",
+    "interaction": "Investigate Electric bell and reed relay using the controls at catalogue line 858.",
+    "capabilities": [
+      "base",
+      "record",
+      "clock",
+      "canvas"
+    ],
+    "differences_and_risks": "A schematic contact sequence needs its own timing assumptions.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-28",
+    "name": "Semiconductors: lattice, doping and carriers",
+    "members": [
+      "PH12-28"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-28": "Semiconductors: lattice, doping and carriers"
+    },
+    "model": "Semiconductor carrier populations",
+    "interaction": "Investigate Semiconductors: lattice, doping and carriers using the controls at catalogue line 872.",
+    "capabilities": [
+      "base",
+      "record",
+      "particles"
+    ],
+    "differences_and_risks": "Distinguish dopants from moving charge carriers.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-PH12-30",
+    "name": "Rectifiers and smoothing: half-wave, bridge, capacitor",
+    "members": [
+      "PH12-30"
+    ],
+    "textbooks": [
+      "grade-12-physics"
+    ],
+    "activities": {
+      "PH12-30": "Rectifiers and smoothing: half-wave, bridge, capacitor"
+    },
+    "model": "Time-dependent rectifier and capacitor response",
+    "interaction": "Investigate Rectifiers and smoothing: half-wave, bridge, capacitor using the controls at catalogue line 896.",
+    "capabilities": [
+      "base",
+      "record",
+      "circuit",
+      "clock",
+      "plot"
+    ],
+    "differences_and_risks": "A nonlinear transient model needs convergence tests beyond steady-state DC.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-01",
+    "name": "Acid–base concepts: Arrhenius, Brønsted–Lowry, Lewis",
+    "members": [
+      "CH12-01"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-01": "Acid–base concepts: Arrhenius, Brønsted–Lowry, Lewis"
+    },
+    "model": "Acid-base classification by reaction context",
+    "interaction": "Investigate Acid–base concepts: Arrhenius, Brønsted–Lowry, Lewis using the controls at catalogue line 978.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules"
+    ],
+    "differences_and_risks": "Chart 1.1 is an image. Verify the source classification.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-03",
+    "name": "Weak acids and bases: Ka, Kb, percent ionisation",
+    "members": [
+      "CH12-03"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-03": "Weak acids and bases: Ka, Kb, percent ionisation"
+    },
+    "model": "Weak acid and base equilibrium",
+    "interaction": "Investigate Weak acids and bases: Ka, Kb, percent ionisation using the controls at catalogue line 1002.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver",
+      "plot"
+    ],
+    "differences_and_risks": "Review the approximation limits at low concentration.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-04",
+    "name": "Common-ion effect and buffer lab",
+    "members": [
+      "CH12-04"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-04": "Common-ion effect and buffer lab"
+    },
+    "model": "Buffer mass and charge balance",
+    "interaction": "Investigate Common-ion effect and buffer lab using the controls at catalogue line 1014.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver",
+      "plot"
+    ],
+    "differences_and_risks": "Check inconsistent rounding and reported pKa values.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-05",
+    "name": "Salt hydrolysis predictor",
+    "members": [
+      "CH12-05"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-05": "Salt hydrolysis predictor"
+    },
+    "model": "Salt hydrolysis equilibria",
+    "interaction": "Investigate Salt hydrolysis predictor using the controls at catalogue line 1026.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules",
+      "solver"
+    ],
+    "differences_and_risks": "Review the reported ammonium classification inconsistency.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-07",
+    "name": "Acid–base titration virtual lab (Exp 1.1)",
+    "members": [
+      "CH12-07"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-07": "Acid–base titration virtual lab (Exp 1.1)"
+    },
+    "model": "Neutralization and aqueous speciation",
+    "interaction": "Investigate Acid–base titration virtual lab (Exp 1.1) using the controls at catalogue line 1050.",
+    "capabilities": [
+      "base",
+      "record",
+      "solver",
+      "plot",
+      "instruments"
+    ],
+    "differences_and_risks": "The catalogue reports a definition but no printed titration curve.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-08",
+    "name": "Redox balancing step engine",
+    "members": [
+      "CH12-08"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-08": "Redox balancing step engine"
+    },
+    "model": "Mass and charge conservation",
+    "interaction": "Investigate Redox balancing step engine using the controls at catalogue line 1066.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules",
+      "solver"
+    ],
+    "differences_and_risks": "Balance atoms and charge independently of any example answer.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-09",
+    "name": "Conductivity test virtual lab (Exp 2.1)",
+    "members": [
+      "CH12-09"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-09": "Conductivity test virtual lab (Exp 2.1)"
+    },
+    "model": "Qualitative solution conductivity",
+    "interaction": "Investigate Conductivity test virtual lab (Exp 2.1) using the controls at catalogue line 1078.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench",
+      "instruments"
+    ],
+    "differences_and_risks": "An apparatus reading requires a calibration model.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-10",
+    "name": "Electrolysis and preferential discharge lab (Exp 2.2)",
+    "members": [
+      "CH12-10"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-10": "Electrolysis and preferential discharge lab (Exp 2.2)"
+    },
+    "model": "Electrode product prediction",
+    "interaction": "Investigate Electrolysis and preferential discharge lab (Exp 2.2) using the controls at catalogue line 1092.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench",
+      "rules"
+    ],
+    "differences_and_risks": "Review the reported mismatch between concentration and example interpretation.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-13",
+    "name": "Industrial electrolysis cells: aluminium and chlor-alkali",
+    "members": [
+      "CH12-13"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-13": "Industrial electrolysis cells: aluminium and chlor-alkali"
+    },
+    "model": "Industrial electrolysis process diagrams",
+    "interaction": "Investigate Industrial electrolysis cells: aluminium and chlor-alkali using the controls at catalogue line 1133.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Some named processes lack descriptive source material.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-17",
+    "name": "Batteries and hydrogen–oxygen fuel cell",
+    "members": [
+      "CH12-17"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-17": "Batteries and hydrogen–oxygen fuel cell"
+    },
+    "model": "Cell reaction and energy accounting",
+    "interaction": "Investigate Batteries and hydrogen–oxygen fuel cell using the controls at catalogue line 1183.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "plot"
+    ],
+    "differences_and_risks": "Keep ideal cell voltage distinct from output under load.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-18",
+    "name": "Iron corrosion and protection",
+    "members": [
+      "CH12-18"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-18": "Iron corrosion and protection"
+    },
+    "model": "Qualitative corrosion and protection",
+    "interaction": "Investigate Iron corrosion and protection using the controls at catalogue line 1195.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Rate data would require an external source and validation.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-20",
+    "name": "Ammonia preparation and fountain lab (Exp 3.1, 3.2)",
+    "members": [
+      "CH12-20"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-20": "Ammonia preparation and fountain lab (Exp 3.1, 3.2)"
+    },
+    "model": "Virtual gas-solubility observation",
+    "interaction": "Investigate Ammonia preparation and fountain lab (Exp 3.1, 3.2) using the controls at catalogue line 1222.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench"
+    ],
+    "differences_and_risks": "Source observations support qualitative discussion. Quantitative solubility needs data.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-21",
+    "name": "Nitric acid: Ostwald process and lab (Exp 3.3, 3.4)",
+    "members": [
+      "CH12-21"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-21": "Nitric acid: Ostwald process and lab (Exp 3.3, 3.4)"
+    },
+    "model": "Industrial process sequence and observations",
+    "interaction": "Investigate Nitric acid: Ostwald process and lab (Exp 3.3, 3.4) using the controls at catalogue line 1237.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench"
+    ],
+    "differences_and_risks": "Verify whether the textbook examples assume different conditions.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-23",
+    "name": "Solvay process for sodium carbonate",
+    "members": [
+      "CH12-23"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-23": "Solvay process for sodium carbonate"
+    },
+    "model": "Industrial material-flow accounting",
+    "interaction": "Investigate Solvay process for sodium carbonate using the controls at catalogue line 1265.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Separate recycling streams from net consumption.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-24",
+    "name": "Soap and detergent lab (Exp 3.6, 3.7)",
+    "members": [
+      "CH12-24"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-24": "Soap and detergent lab (Exp 3.6, 3.7)"
+    },
+    "model": "Soap formation and property observations",
+    "interaction": "Investigate Soap and detergent lab (Exp 3.6, 3.7) using the controls at catalogue line 1277.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench"
+    ],
+    "differences_and_risks": "Verify the reported experiment-numbering error.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-25",
+    "name": "Ethanol by fermentation and distillation (Exp 3.5)",
+    "members": [
+      "CH12-25"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-25": "Ethanol by fermentation and distillation (Exp 3.5)"
+    },
+    "model": "Fermentation and separation as qualitative stages",
+    "interaction": "Investigate Ethanol by fermentation and distillation (Exp 3.5) using the controls at catalogue line 1292.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench",
+      "plot"
+    ],
+    "differences_and_risks": "Verify the printed molecular formula and inconsistent reported limits.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-26",
+    "name": "Materials manufacturing line stepper (glass, ceramics, cement)",
+    "members": [
+      "CH12-26"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-26": "Materials manufacturing line stepper (glass, ceramics, cement)"
+    },
+    "model": "Manufacturing process stages",
+    "interaction": "Investigate Materials manufacturing line stepper (glass, ceramics, cement) using the controls at catalogue line 1306.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas"
+    ],
+    "differences_and_risks": "Review partially read industrial passages before designing checkpoints.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-27",
+    "name": "Nutrient cycles and fertiliser fate in soil",
+    "members": [
+      "CH12-27"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-27": "Nutrient cycles and fertiliser fate in soil"
+    },
+    "model": "Nutrient reservoirs and transfers",
+    "interaction": "Investigate Nutrient cycles and fertiliser fate in soil using the controls at catalogue line 1320.",
+    "capabilities": [
+      "base",
+      "record",
+      "canvas",
+      "plot"
+    ],
+    "differences_and_risks": "Confirm alignment to both industrial and environmental sections.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-28",
+    "name": "Addition (chain-growth) polymerisation",
+    "members": [
+      "CH12-28"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-28": "Addition (chain-growth) polymerisation"
+    },
+    "model": "Stochastic chain growth",
+    "interaction": "Investigate Addition (chain-growth) polymerisation using the controls at catalogue line 1334.",
+    "capabilities": [
+      "base",
+      "record",
+      "rng",
+      "particles"
+    ],
+    "differences_and_risks": "Distinguish simulated distributions from measured material properties.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-29",
+    "name": "Nylon and condensation polymerisation lab (Exp 4.1)",
+    "members": [
+      "CH12-29"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-29": "Nylon and condensation polymerisation lab (Exp 4.1)"
+    },
+    "model": "Condensation polymer formation",
+    "interaction": "Investigate Nylon and condensation polymerisation lab (Exp 4.1) using the controls at catalogue line 1346.",
+    "capabilities": [
+      "base",
+      "record",
+      "bench",
+      "particles"
+    ],
+    "differences_and_risks": "Verify monomer naming against the page image.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-30",
+    "name": "Polymer structure, classification and properties viewer",
+    "members": [
+      "CH12-30"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-30": "Polymer structure, classification and properties viewer"
+    },
+    "model": "Polymer structures and qualitative properties",
+    "interaction": "Investigate Polymer structure, classification and properties viewer using the controls at catalogue line 1360.",
+    "capabilities": [
+      "base",
+      "record",
+      "volume"
+    ],
+    "differences_and_risks": "Separate schematic chains from validated physical property predictions.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-31",
+    "name": "Greenhouse effect and climate chemistry",
+    "members": [
+      "CH12-31"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-31": "Greenhouse effect and climate chemistry"
+    },
+    "model": "Qualitative atmospheric energy balance",
+    "interaction": "Investigate Greenhouse effect and climate chemistry using the controls at catalogue line 1374.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Verify Table 5.2 and the provenance of any external atmospheric data.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-32",
+    "name": "Water quality: dissolved oxygen, BOD, eutrophication",
+    "members": [
+      "CH12-32"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-32": "Water quality: dissolved oxygen, BOD, eutrophication"
+    },
+    "model": "Dissolved oxygen and biological oxygen demand",
+    "interaction": "Investigate Water quality: dissolved oxygen, BOD, eutrophication using the controls at catalogue line 1386.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Temperature-dependent saturation requires verified water-quality data.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-33",
+    "name": "Atmospheric chemistry: acid rain, NOx and CFC ozone loss",
+    "members": [
+      "CH12-33"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-33": "Atmospheric chemistry: acid rain, NOx and CFC ozone loss"
+    },
+    "model": "Atmospheric reaction pathways",
+    "interaction": "Investigate Atmospheric chemistry: acid rain, NOx and CFC ozone loss using the controls at catalogue line 1398.",
+    "capabilities": [
+      "base",
+      "record",
+      "plot"
+    ],
+    "differences_and_risks": "Quantitative rates require licensed inputs beyond the catalogue.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  },
+  {
+    "id": "SIM-CH12-34",
+    "name": "Atom economy calculator",
+    "members": [
+      "CH12-34"
+    ],
+    "textbooks": [
+      "grade-12-chemistry"
+    ],
+    "activities": {
+      "CH12-34": "Atom economy calculator"
+    },
+    "model": "Stoichiometric atom economy",
+    "interaction": "Investigate Atom economy calculator using the controls at catalogue line 1410.",
+    "capabilities": [
+      "base",
+      "record",
+      "rules"
+    ],
+    "differences_and_risks": "Distinguish theoretical atom economy from experimental yield.",
+    "rationale": "Independent investigation with its own model or learning task. Share the listed tools."
+  }
+]
