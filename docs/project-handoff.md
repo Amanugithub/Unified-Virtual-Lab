@@ -4,6 +4,8 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 ## Resume work
 
+TASK-012 adds [five mathematics investigations](testing/mathematics.md). TASK-013 adds [Ball Trajectory](testing/ball-trajectory.md). TASK-014 through TASK-018 add [five physics and chemistry investigations](testing/investigations.md). All 14 core investigations are implemented. The remaining work includes independent review, classroom checks and delivery measurements.
+
 Read [current status](project-status.md), the [decision register](decisions/decision-register.md), [roadmap](roadmap.md) and [working SRS](requirements/srs.md). Check Git status and the files relevant to the task. Prefer newer established decisions over historical suggestions. Record unresolved differences for discussion.
 
 Codex collaborates directly with the team on planning, research, design, implementation, testing, deployment and defense. Explain trade-offs, challenge costly assumptions and recommend the next decision. Discuss scope, backlog, stack, persistence, architecture, shared contract changes, deployment and consequential requirement changes with the project lead before implementation. Proceed independently on reversible details within agreed work. Update affected documents and retain rationale in the register. Preserve user changes and source files. Commits and pushes require authorization.

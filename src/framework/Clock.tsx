@@ -40,7 +40,7 @@ export function Clock({
     <div className="transport">
       <button
         className="primary"
-        disabled={disabled}
+        disabled={disabled || duration === 0}
         onClick={() => {
           if (origin) start(null)
           else {
@@ -51,7 +51,7 @@ export function Clock({
         }}
       >
         {origin ? <Pause size={16} /> : <Play size={16} />}
-        {origin ? 'Pause' : time === duration ? 'Replay' : time ? 'Resume' : 'Play'}
+        {origin ? 'Pause' : duration > 0 && time === duration ? 'Replay' : time ? 'Resume' : 'Play'}
       </button>
       <button
         disabled={disabled || !!origin || time >= duration}
@@ -78,7 +78,7 @@ export function Clock({
         min="0"
         max={duration}
         value={time}
-        disabled={disabled}
+        disabled={disabled || duration === 0}
         onChange={(e) => {
           start(null)
           seek(Number(e.target.value))

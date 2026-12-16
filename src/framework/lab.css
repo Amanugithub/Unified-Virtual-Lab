@@ -456,3 +456,87 @@ button:disabled {
     gap: 6px;
   }
 }
+.plane {
+  display: block;
+  width: min(100%, 480px);
+  margin: 12px auto;
+  fill: #35534e;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.math-view {
+  overflow-wrap: anywhere;
+}
+.math-view table {
+  width: 100%;
+  font-size: 14px;
+}
+.math-view :is(td, th) {
+  padding: 8px;
+  white-space: normal;
+}
+.math-view details {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.math-view summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .math-view {
+    padding: 14px;
+  }
+}
+.frequency {
+  max-height: 260px;
+  overflow: auto;
+}
+.compact-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.compact-fields .field {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  align-content: end;
+}
+.compact-fields .field label {
+  font-size: 13px;
+}
+.compact-fields .field input {
+  min-width: 0;
+  width: 100%;
+}
+.compact-fields .field:only-child,
+.compact-fields .field:first-child:nth-last-child(odd) {
+  grid-column: 1/-1;
+}
+.batch-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.field:has(select) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sequences {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.sequences details {
+  margin: 8px 12px;
+}
+.sequences summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+}

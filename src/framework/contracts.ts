@@ -12,7 +12,11 @@ export type Field = {
   options?: string[]
   reject?: (n: number) => string | undefined
 }
+export type Intervention = { time: number; kind: string; value: number }
+export type Batch = { outcomes: readonly number[]; run: number }
 export type Row = {
+  events?: readonly Intervention[]
+  batch?: Batch
   sim: string
   activity: `ACT-${string}`
   version: string
@@ -36,10 +40,17 @@ export interface Definition {
   notes: string
   fields: Field[]
   presets: { label: string; apply: (p: Inputs) => Inputs }[]
-  clock?: { duration: (p: Inputs) => number; step: number }
+  batch?: (inputs: Inputs) => number[]
+  clock?: {
+    duration: (p: Inputs, events?: readonly Intervention[]) => number
+    step: number
+    actions?: { label: string; kind: string; value: number }[]
+  }
   view: (
     inputs: Inputs,
     time: number,
+    batch?: Batch,
+    events?: readonly Intervention[],
   ) => { scene: ReactNode; extraCells?: Record<string, string>; readings: Record<string, string> }
   analysis?: (rows: Row[]) => ReactNode
   guide: {
@@ -64,6 +75,7 @@ export function validate(field: Field, raw: string) {
 }
 export function checkDefinition(def: Definition, id: string, activity: string) {
   if (
+    (def.batch && def.clock) ||
     def.id !== id ||
     def.activity !== activity ||
     !def.fields.length ||
@@ -100,6 +112,8 @@ export function checkDefinition(def: Definition, id: string, activity: string) {
   }
 }
 export type Session = {
+  events?: readonly Intervention[]
+  batch?: Batch
   inputs: Inputs
   time: number
   rows: Row[]
@@ -124,11 +138,17 @@ export function evidence(def: Definition, rows: Row[], attempt: number) {
       row.activity !== def.activity
     )
       continue
-    const key = JSON.stringify([row.time, ...def.fields.map((field) => row.inputs[field.key])])
+    const key = JSON.stringify([
+      row.time,
+      row.events,
+      ...def.fields.map((field) => row.inputs[field.key]),
+    ])
     if (seen.has(key)) continue
-    seen.add(key)
     const match = matches.find((m) => !m.row && m.target.accepts(row))
-    if (match) match.row = row
+    if (match) {
+      seen.add(key)
+      match.row = row
+    }
   }
   return matches
 }

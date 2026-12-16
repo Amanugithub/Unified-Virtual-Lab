@@ -1,0 +1,133 @@
+import { fmt, type Definition } from '../../framework/contracts'
+import { choice, fixed, target } from '../math'
+import { mix } from './model'
+const base = { sample: 0.05, water: 0.4, hot: 200, cold: 20, material: 0 }
+const double = { ...base, water: 0.8 }
+const y = (t: number) => 222 - 2 * t
+export default {
+  id: 'SIM-PH-13',
+  activity: 'ACT-10',
+  version: '1',
+  source: 'Physics 11 §§5.3, 5.6 · Example 5.7',
+  notes:
+    'Insulated mixing with negligible vessel capacity and no phase change. Water has c = 4186 J/(kg·K). The mystery sample is calibrated to the example’s measured 22.4 °C. The other samples use illustrative constant capacities. The thermometer reads equilibrium from 0 to 100 °C.',
+  fields: [
+    choice('material', 'Sample material', [
+      'Mystery sample',
+      'Metal A · 390 J/(kg·K)',
+      'Metal B · 900 J/(kg·K)',
+    ]),
+    { key: 'sample', label: 'Sample mass (kg)', min: 0.01, max: 0.1, initial: 0.05, step: 0.01 },
+    { key: 'water', label: 'Water mass (kg)', min: 0.2, max: 1, initial: 0.4, step: 0.01 },
+    { key: 'hot', label: 'Sample start (°C)', min: 0, max: 200, initial: 200, step: 1 },
+    { key: 'cold', label: 'Water start (°C)', min: 0, max: 60, initial: 20, step: 1 },
+  ],
+  presets: [
+    fixed('Example 5.7', base),
+    fixed('Double water', double),
+    fixed('Equal temperatures', { ...base, hot: 20 }),
+  ],
+  view(p) {
+    const { heat, capacity, final } = mix(p)
+    const level = 183 - p.water * 100
+    return {
+      scene: (
+        <div className="math-view">
+          <strong>Insulated mixture</strong>
+          <p>
+            Sample {p.hot} °C · Water {p.cold} °C
+          </p>
+          <svg
+            className="plane"
+            viewBox="0 0 410 278"
+            role="img"
+            aria-label={'Mixture at ' + fmt(final) + ' °C, starting water at ' + p.cold + ' °C'}
+          >
+            <rect width="410" height="278" rx="18" fill="#eff7f4" />
+            <ellipse cx="143" cy="237" rx="106" ry="9" fill="#d3e7df" />
+            <path
+              d="M48 62V215Q48 233 65 233H220Q238 233 238 215V62"
+              fill="white"
+              stroke="#45766d"
+              strokeWidth="8"
+            />
+            <path
+              d={`M54 ${level}q44 -7 88 0t90 0V214Q232 227 218 227H68Q54 227 54 214Z`}
+              fill="#91d6e2"
+            />
+            <rect
+              x={143 - 80 * Math.sqrt(p.sample)}
+              width={160 * Math.sqrt(p.sample)}
+              y={226 - 150 * Math.sqrt(p.sample)}
+              height={150 * Math.sqrt(p.sample)}
+              rx="5"
+              fill="#536974"
+            />
+            <rect x="39" y="50" width="208" height="17" rx="7" fill="#164c45" />
+            <text x="143" y="38" textAnchor="middle">
+              {fmt(p.water)} kg water
+            </text>
+            <path d="M290 226V22" stroke="#bdd9d4" strokeWidth="19" strokeLinecap="round" />
+            <path d="M290 226V22" stroke="white" strokeWidth="12" strokeLinecap="round" />
+            <path
+              d={'M290 226V' + y(final)}
+              stroke="#c35031"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
+            <circle cx="290" cy="231" r="12" fill="#c35031" />
+            {[0, 20, 40, 60, 80, 100].map((t) => (
+              <g key={t}>
+                <path d={'M304 ' + y(t) + 'h11'} stroke="#34554d" />
+                <text x="323" y={y(t) + 5}>
+                  {t} °C
+                </text>
+              </g>
+            ))}
+            <path
+              d={'M264 ' + y(p.cold) + 'h36'}
+              stroke="#166594"
+              strokeWidth="3"
+              strokeDasharray="4 2"
+            />
+            <text x="205" y="265" textAnchor="middle">
+              Dashed mark · initial water temperature
+            </text>
+          </svg>
+          <p className="quotient">
+            {heat === 0
+              ? 'No net heat transfer'
+              : heat > 0
+                ? 'Sample loses heat → water gains heat'
+                : 'Water loses heat → sample gains heat'}
+          </p>
+          <p>
+            Divide the heat gained by water by the sample mass and its temperature drop to infer
+            specific heat.
+          </p>
+        </div>
+      ),
+      readings: {
+        'Final (°C)': fmt(final),
+        'Water heat (J)': fmt(heat),
+        'Sample heat (J)': fmt(-heat),
+        'Inferred c (J/kg·K)':
+          capacity === null ? 'Indeterminate (no temperature change)' : fmt(capacity),
+      },
+    }
+  },
+  guide: {
+    title: 'How much heat did the water absorb?',
+    predict: 'Will twice as much water warm by the same amount?',
+    steps: [
+      'Select Example 5.7. Record the final temperature and heat transfer.',
+      'Select Double water. Record again and compare the inferred specific heat.',
+    ],
+    conclude:
+      'Why does the final temperature change while the sample’s specific heat stays the same?',
+    targets: [
+      target('0.40 kg water', base, 'Final (°C)'),
+      target('0.80 kg water', double, 'Final (°C)'),
+    ],
+  },
+} satisfies Definition

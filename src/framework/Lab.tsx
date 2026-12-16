@@ -37,7 +37,7 @@ export function Lab({
     const timer = window.setTimeout(() => setRecorded(0), 1200)
     return () => window.clearTimeout(timer)
   }, [recorded])
-  const { inputs, time, rows, attempt, step, complete } = state
+  const { inputs, time, events = [], batch, rows, attempt, step, complete } = state
   const { fields, guide, clock } = def
   const invalid = fields.some((f) => validate(f, raw[f.key]))
   const seek = useCallback((time: number) => set((s) => ({ ...s, time })), [])
@@ -50,10 +50,22 @@ export function Lab({
     resetClock((n) => n + 1)
     if (!fields.some((f) => validate(f, values[f.key]))) {
       const next = Object.fromEntries(fields.map((f) => [f.key, Number(values[f.key])]))
-      set((s) => ({ ...s, inputs: next, time: 0 }))
+      set((s) => ({ ...s, inputs: next, time: 0, events: [], batch: undefined }))
     }
   }
-  const { scene, readings, extraCells } = def.view(inputs, time)
+  function runBatch() {
+    if (!def.batch || invalid) return
+    const outcomes = def.batch(inputs)
+    setRecorded(0)
+    set((s) => ({ ...s, batch: { outcomes, run: (s.batch?.run ?? 0) + 1 } }))
+  }
+  const history = events.filter((e) => e.time <= time)
+  function intervene(kind: string, value: number) {
+    setRecorded(0)
+    resetClock((n) => n + 1)
+    set((s) => ({ ...s, time, events: [...history, { time, kind, value }] }))
+  }
+  const { scene, readings, extraCells } = def.view(inputs, time, batch, events)
   const targets = useMemo(() => evidence(def, rows, attempt), [def, rows, attempt])
   const earned = targets.filter((t) => t.row).length
   const missing = earned < targets.length
@@ -64,6 +76,8 @@ export function Lab({
   const last = step === guide.steps.length - 1
   function capture() {
     const row: Row = {
+      batch: batch && { ...batch, outcomes: [...batch.outcomes] },
+      events: history.map((e) => ({ ...e })),
       sim: def.id,
       activity: def.activity,
       version: def.version,
@@ -79,6 +93,7 @@ export function Lab({
             f.options?.[(inputs[f.key] - f.min) / f.step] ?? String(inputs[f.key]),
           ]),
         ),
+        ...(batch ? { Run: String(batch.run) } : {}),
         ...readings,
         ...extraCells,
       },
@@ -173,7 +188,7 @@ export function Lab({
           {clock && (
             <Clock
               key={revision}
-              duration={clock.duration(inputs)}
+              duration={clock.duration(inputs, events)}
               step={clock.step}
               seek={seek}
               time={time}
@@ -197,15 +212,17 @@ export function Lab({
               Reset
             </button>
           </div>
-          {fields.map((f) => (
-            <FieldInput
-              key={f.key}
-              field={f}
-              value={raw[f.key]}
-              inputs={inputs}
-              edit={(key, v) => change({ ...raw, [key]: v })}
-            />
-          ))}
+          <div className={fields.length > 6 ? 'compact-fields' : undefined}>
+            {fields.map((f) => (
+              <FieldInput
+                key={f.key}
+                field={f}
+                value={raw[f.key]}
+                inputs={inputs}
+                edit={(key, v) => change({ ...raw, [key]: v })}
+              />
+            ))}
+          </div>
           <div className="presets">
             {def.presets.map((p) => (
               <button key={p.label} onClick={() => change(drafts(p.apply(inputs)))}>
@@ -213,7 +230,38 @@ export function Lab({
               </button>
             ))}
           </div>
-          <button className="primary record" disabled={invalid} onClick={capture}>
+          {clock?.actions && (
+            <>
+              <strong>Change at {time.toFixed(2)} s</strong>
+              <div className="presets">
+                {clock.actions.map((a) => (
+                  <button
+                    disabled={invalid}
+                    key={a.label}
+                    onClick={() => intervene(a.kind, a.value)}
+                  >
+                    {a.label}
+                  </button>
+                ))}
+              </div>
+              <p className="retention">
+                Changes pause playback. Editing an earlier time replaces later changes.
+              </p>
+            </>
+          )}
+          {def.batch && (
+            <div className="batch-actions">
+              <button className="primary" disabled={invalid} onClick={runBatch}>
+                {batch ? 'Repeat batch' : 'Run batch'}
+              </button>
+              <span role="status">{batch ? 'Run ' + batch.run + ' complete' : 'Ready'}</span>
+            </div>
+          )}
+          <button
+            className="primary record"
+            disabled={invalid || (!!def.batch && !batch)}
+            onClick={capture}
+          >
             <span className="record-label" style={{ opacity: recorded ? 0 : 1 }}>
               <Plus size={17} aria-hidden="true" />
               Record observation

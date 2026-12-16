@@ -1,0 +1,135 @@
+import { type Definition, fmt } from '../../framework/contracts'
+import { Plane, plane } from '../../framework/Plane'
+import { choice, fixed, target, whole } from '../math'
+import { probe, graph } from './model'
+const names = ['Absolute value', 'Floor', 'Reciprocal', 'Removable hole']
+const jump = { family: 1, h: 0, k: 0, x: -1.2 }
+const examples = [
+  { family: 0, h: 2, k: 1, x: 2 },
+  jump,
+  { family: 2, h: 2, k: 0, x: 2 },
+  { family: 3, h: 1, k: 0, x: 1 },
+]
+const grid = plane(-7, 7)
+const trials = [1, 3, 2].flatMap((i) =>
+  [-1, 1].map((sign) => {
+    const p = examples[i]
+    return {
+      label: names[i] + (sign < 0 ? ' left' : ' right'),
+      values: { ...p, x: (i === 1 ? -1 : p.h) + 0.2 * sign },
+    }
+  }),
+)
+export default {
+  id: 'SIM-M-01',
+  activity: 'ACT-05',
+  version: '1',
+  source: 'Mathematics 11 §§1.3, 2.3',
+  notes:
+    'Whole-unit shifts. Probe x continuously using the number box. The graph window clips values outside ±7. A hollow point excludes that value. The removable example simplifies to u + 2 + k only where u ≠ 0.',
+  fields: [
+    choice('family', 'Family', names),
+    whole('h', 'Horizontal shift h', 2, -3, 3),
+    whole('k', 'Vertical shift k', 1, -3, 3),
+    {
+      key: 'x',
+      label: 'Probe x',
+      initial: 2,
+      min: -6,
+      max: 6,
+      step: 0.1,
+      reject: (n) =>
+        Math.abs(n * 1e6 - Math.round(n * 1e6)) > 1e-8 || (n !== 0 && Math.abs(n) < 1e-6)
+          ? 'Use at most six decimal places.'
+          : undefined,
+    },
+  ],
+  presets: [
+    ...examples.map((p, i) => fixed(names[i], p)),
+    ...trials.map((t) => fixed(t.label, t.values)),
+  ],
+  view(p) {
+    const { x, h, k, family } = p
+    const { segments, open, closed } = graph(p)
+    const y = probe(p)
+    const domain = family < 2 ? 'All real x' : 'x ≠ ' + h
+    const rule = ['|u| + k', '⌊u⌋ + k', '1/u + k', '((u + 1)² − 1)/u + k'][family]
+    const reading = y === null ? 'Undefined (' + (family === 2 ? 'pole' : 'hole') + ')' : fmt(y)
+    return {
+      scene: (
+        <div className="math-view">
+          <strong>f(x) = {rule}</strong>
+          <p>
+            u = x − ({h}) · k = {k}
+          </p>
+          <Plane grid={grid} label={names[family] + ', x = ' + x + ', f(x) = ' + reading}>
+            {family === 2 && (
+              <path
+                stroke="#6a55af"
+                strokeDasharray="6 4"
+                d={`M${grid.x(h)} 18v320 M45 ${grid.y(k)}h320`}
+              />
+            )}
+            {segments.map((s, i) => (
+              <polyline
+                key={i}
+                points={s.map(grid.point).join(' ')}
+                stroke="#125c50"
+                strokeWidth="2.6"
+                fill="none"
+              />
+            ))}
+            {[open, closed].map((list, i) =>
+              list.map(([a, b]) => (
+                <circle
+                  key={a}
+                  cx={grid.x(a)}
+                  cy={grid.y(b)}
+                  r="4"
+                  stroke="#125c50"
+                  strokeWidth="2"
+                  fill={i ? '#125c50' : 'white'}
+                />
+              )),
+            )}
+            <path stroke="#b84914" strokeDasharray="3 4" d={'M' + grid.x(x) + ' 18v320'} />
+            {y !== null && Math.abs(y) <= 7 && (
+              <circle
+                cx={grid.x(x)}
+                cy={grid.y(y)}
+                r="6"
+                fill="#cb5116"
+                stroke="white"
+                strokeWidth="1.5"
+              />
+            )}
+          </Plane>
+          <p>
+            {
+              [
+                'The vertex is at (' + h + ', ' + k + ').',
+                'Solid left ends belong to each step. Hollow right ends are excluded.',
+                'Dashed asymptotes at x = ' + h + ' and y = ' + k + '.',
+                'Open circle at (' + h + ', ' + (2 + k) + ').',
+              ][family]
+            }{' '}
+            {y !== null && Math.abs(y) > 7 ? 'Probe lies outside the vertical window.' : ''}
+          </p>
+        </div>
+      ),
+      readings: { x: String(x), 'f(x)': reading, Domain: domain },
+      extraCells: { Rule: rule },
+    }
+  },
+  guide: {
+    title: 'What happens at a break?',
+    predict: 'Which graphs approach one finite value from both sides?',
+    steps: [
+      'Record Floor left and Floor right around −1. Test −1 itself.',
+      'Record Removable hole left and right. Select Removable hole to check x = 1.',
+      'Record Reciprocal left and right. Move closer to 2 from each side.',
+    ],
+    conclude: 'How do the nearby values distinguish a jump, a missing point and a pole?',
+    targets: trials.map((t) => target(t.label, t.values, 'f(x)')),
+  },
+} satisfies Definition

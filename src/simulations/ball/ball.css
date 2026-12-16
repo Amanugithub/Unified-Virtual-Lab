@@ -1,0 +1,64 @@
+.ball-field {
+  position: relative;
+  background: #ccece8;
+}
+.ball-field svg {
+  width: 100%;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.ball-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 0;
+  font-size: 14px;
+  color: #16473f;
+}
+.ball-caption strong {
+  padding: 5px 12px;
+  background: #ffffffcc;
+  border-radius: 18px;
+}
+.ball-components {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ball-components strong {
+  display: block;
+  font-size: 18px;
+  color: #125c50;
+  font-variant-numeric: tabular-nums;
+}
+.ball-components div:last-child strong {
+  color: #6550a1;
+}
+.ground-note {
+  padding: 12px 20px;
+  background: #fff1d4;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .ball-components {
+    grid-template-columns: 54px 1fr 1fr;
+    padding: 8px 12px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .ball-components strong {
+    font-size: 14px;
+  }
+  .ball-caption {
+    padding: 10px 12px 0;
+    font-size: 13px;
+  }
+}
+/* The two component presets retain their precise angles. */
+.field:has(#angle) {
+  grid-template-columns: auto minmax(0, 1fr);
+}
