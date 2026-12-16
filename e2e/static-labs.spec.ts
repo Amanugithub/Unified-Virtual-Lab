@@ -41,3 +41,10 @@ investigation(
   'Equal temperatures',
   'Indeterminate',
 )
+investigation(
+  'SIM-PH12-17',
+  ['Weigh in air', 'Immerse in water'],
+  '19.6',
+  'Coin in water',
+  '10.3976',
+)
