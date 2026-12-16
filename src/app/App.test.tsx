@@ -18,7 +18,7 @@ it('recovers from an empty search and preserves a filter on return', async () =>
   await user.click(screen.getByText('Clear filters'))
   await user.click(screen.getByRole('button', { name: 'Chemistry' }))
   await user.click(screen.getByText('Gas Laws'))
-  expect(screen.getByText('Learning objective')).toBeTruthy()
+  expect(await screen.findByText('Parameters')).toBeTruthy()
   await user.click(screen.getByRole('link', { name: 'Simulation library' }))
   expect(screen.getByRole('button', { name: 'Chemistry' }).getAttribute('aria-pressed')).toBe(
     'true',

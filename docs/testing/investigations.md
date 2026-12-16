@@ -9,3 +9,7 @@ Pass. With a 0.05 kg sample at 200 °C and 0.40 kg of water at 20 °C the calibr
 ## ACT-11 · TASK-015 · Buoyancy
 
 Pass. A 2 kg object of volume 0.001 m³ at g = 9.8 m/s² reads 19.6 N in air and 9.8 N in water. The linear balance scale spans at least the air weight. Free release at 0.5 kg gives half immersion. Forced full immersion gives a slack string. Separate coin tests convert the 8.630 g and 7.800 g equivalents to 10.40 g/cm³ to two decimals.
+
+## ACT-12 · TASK-016 · Gas Laws
+
+Pass. At 300 K, 1 mol and R = 8.314 J/(mol·K), halving 0.024942 m³ doubled pressure from 100 to 200 kPa. At 100 kPa the 600 K state reached 0.049884 m³, twice the 300 K volume. The piston uses a linear litre scale. The depth shading and short particle movement are schematic. Nonpositive inputs are rejected.

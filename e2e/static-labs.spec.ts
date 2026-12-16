@@ -48,3 +48,10 @@ investigation(
   'Coin in water',
   '10.3976',
 )
+investigation(
+  'SIM-CH-15',
+  ['Start volume', 'Half volume', '100 kPa · 300 K', '100 kPa · 600 K'],
+  '100',
+  'Half volume',
+  '200',
+)

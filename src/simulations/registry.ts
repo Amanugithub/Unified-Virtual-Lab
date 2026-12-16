@@ -6,6 +6,7 @@ export const registry: Partial<Record<string, () => Promise<{ default: Definitio
   'SIM-PH12-17': () => import('./buoyancy'),
   'SIM-M12-06': () => import('./derivatives'),
   'SIM-CH12-02': () => import('./ph'),
+  'SIM-CH-15': () => import('./gas'),
   'SIM-M-17': () => import('./vectors'),
   'SIM-M-01': () => import('./functions'),
   'SIM-M-10': () => import('./statistics'),
