@@ -3,7 +3,15 @@ export function slopes(absolute: boolean, a: number, h: number) {
     throw RangeError('Invalid point or step')
   const f = absolute ? Math.abs : (x: number) => x * x
   // Expand the quadratic quotient to avoid subtracting nearly equal squares.
-  const secant = absolute ? (f(a + h) - f(a)) / h : 2 * a + h
+  // On a single branch of |x| the slope is exact, even for very small steps.
+  const b = a + h
+  const secant = !absolute
+    ? 2 * a + h
+    : a >= 0 && b >= 0
+      ? 1
+      : a <= 0 && b <= 0
+        ? -1
+        : (f(b) - f(a)) / h
   const tangent = absolute ? (a === 0 ? null : Math.sign(a)) : 2 * a
   const normal: number | 'vertical' | null =
     tangent === null ? null : tangent === 0 ? 'vertical' : -1 / tangent

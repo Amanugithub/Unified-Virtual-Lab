@@ -16,6 +16,10 @@ Shell version 0.1.0 on Linux with Node 24.22.2 and npm 12.2.2. A clean offline i
 
 [Review screenshots](../design/README.md) came from a separate Chromium export. These checks cover portions of the requirements. They do not establish model accuracy, guided completion, accessibility compliance or performance on school equipment. GitHub Actions is configured for pushes and pull requests. No remote workflow was run in this task.
 
+## TASK-011 · Reference review
+
+The [review record](reference-review.md) reports 18 unit and component tests and 32 Playwright results across Chromium and Firefox. The extension fixture exercises a fourth test-only module, with no additional shipped activity.
+
 ## Implementation and test records
 
 TASK-010 passed 16 unit and component checks and 20 production browser checks across Chromium and Firefox. See the [reference lab report](reference-labs.md) for limits and remaining review. As each behavior is implemented, add a row per case and build. Link the evidence record containing the section 8 fields. Include ACT and SIM identifiers for individual investigations. Keep the reference calculations in the [verification results](../curriculum/consolidated/verification-results.md) separate from observed product outputs.

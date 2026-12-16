@@ -14,7 +14,7 @@ export type Field = {
 }
 export type Row = {
   sim: string
-  activity: string
+  activity: `ACT-${string}`
   version: string
   mode: 'experiment' | 'explore'
   attempt: number
@@ -23,9 +23,14 @@ export type Row = {
   time: number
   cells: Record<string, string>
 }
+export interface Target {
+  label: string
+  accepts: (row: Row) => boolean
+  summary: (row: Row) => string
+}
 export interface Definition {
-  id: string
-  activity: string
+  id: `SIM-${string}`
+  activity: `ACT-${string}`
   version: string
   source: string
   notes: string
@@ -42,7 +47,7 @@ export interface Definition {
     predict: string
     steps: string[]
     conclude: string
-    missing: (rows: Row[]) => string[]
+    targets: Target[]
   }
 }
 
@@ -63,13 +68,36 @@ export function checkDefinition(def: Definition, id: string, activity: string) {
     def.activity !== activity ||
     !def.fields.length ||
     !def.guide.steps.length ||
+    def.guide.targets.some((t) => !t.label.trim()) ||
+    def.guide.targets.length < 2 ||
+    new Set(def.guide.targets.map((t) => t.label)).size !== def.guide.targets.length ||
+    new Set(def.fields.map((f) => f.label)).size !== def.fields.length ||
     !def.version ||
     !def.source ||
     new Set(def.fields.map((f) => f.key)).size !== def.fields.length ||
-    def.fields.some((f) => !f.label || !f.key || !(f.step > 0) || validate(f, String(f.initial))) ||
-    (def.clock && !(def.clock.step > 0))
+    def.fields.some(
+      (f) =>
+        !f.label ||
+        !f.key ||
+        ![f.min, f.max, f.step].every(Number.isFinite) ||
+        f.min >= f.max ||
+        (f.log && f.min <= 0) ||
+        !(f.step > 0) ||
+        validate(f, String(f.initial)),
+    ) ||
+    (def.clock && (!Number.isFinite(def.clock.step) || !(def.clock.step > 0)))
   )
     throw Error('Invalid definition for ' + id + ' / ' + activity)
+  const initial = defaults(def)
+  for (const preset of def.presets) {
+    const values = preset.apply(initial)
+    const bad = def.fields.find((f) => validate(f, String(values[f.key])))
+    if (bad) throw Error(id + ' · ' + preset.label + ' · invalid ' + bad.key)
+  }
+  if (def.clock) {
+    const duration = def.clock.duration(initial)
+    if (!Number.isFinite(duration) || duration <= 0) throw Error(id + ' · invalid duration')
+  }
 }
 export type Session = {
   inputs: Inputs
@@ -83,9 +111,25 @@ export function fresh(def: Definition): Session {
   return { inputs: defaults(def), time: 0, rows: [], attempt: 1, step: 0, complete: false }
 }
 export type Sessions = Map<string, Session>
-export function evidence(def: Definition, state: Session) {
-  return def.guide.missing(
-    state.rows.filter((r) => r.mode === 'experiment' && r.attempt === state.attempt),
-  )
+// Every captured state can satisfy at most one comparison in this attempt.
+export function evidence(def: Definition, rows: Row[], attempt: number) {
+  const matches = def.guide.targets.map((target) => ({ target, row: undefined as Row | undefined }))
+  const seen = new Set<string>()
+  for (const row of rows) {
+    if (
+      row.mode !== 'experiment' ||
+      row.attempt !== attempt ||
+      row.sim !== def.id ||
+      row.version !== def.version ||
+      row.activity !== def.activity
+    )
+      continue
+    const key = JSON.stringify([row.time, ...def.fields.map((field) => row.inputs[field.key])])
+    if (seen.has(key)) continue
+    seen.add(key)
+    const match = matches.find((m) => !m.row && m.target.accepts(row))
+    if (match) match.row = row
+  }
+  return matches
 }
 export const fmt = (value: number) => Number(value.toPrecision(6)).toString()

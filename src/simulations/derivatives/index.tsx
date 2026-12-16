@@ -4,7 +4,7 @@ import { slopes } from './model'
 const def: Definition = {
   id: 'SIM-M12-06',
   activity: 'ACT-02',
-  version: '1.0',
+  version: '1.1',
   source: 'Mathematics 12 · Unit 2 · Activities 2.3, 2.6 and 2.14',
   notes:
     'Both axes are unitless. The secant slope is [f(a + h) − f(a)] / h. For x² the tangent slope is 2a. For |x| the one-sided slopes disagree at zero. A horizontal tangent has a vertical normal.',
@@ -33,6 +33,7 @@ const def: Definition = {
   presets: [
     { label: 'From left', apply: () => ({ curve: 0, a: 1, h: -0.1 }) },
     { label: 'From right', apply: () => ({ curve: 0, a: 1, h: 0.1 }) },
+    { label: 'Switch sides', apply: (p) => ({ ...p, h: -p.h }) },
     { label: 'Corner', apply: () => ({ curve: 1, a: 0, h: -0.5 }) },
     { label: 'Vertical normal', apply: () => ({ curve: 0, a: 0, h: 1 }) },
   ],
@@ -84,8 +85,8 @@ const def: Definition = {
               ...(tangent === null
                 ? []
                 : [
-                    { points: line(tangent), dashed: true, color: '#4b49bc' },
-                    { points: normals, dashed: true, color: '#557284' },
+                    { points: line(tangent), dash: '8 5', color: '#4b49bc' },
+                    { points: normals, dash: '2 4', color: '#557284' },
                   ]),
               { points: [[a, f(a)]], dots: true },
             ]}
@@ -101,10 +102,15 @@ const def: Definition = {
               </>
             )}
           </div>
+          <div className="quotient">
+            Secant slope = Δy / Δx = {fmt(f(b) - f(a))} / {fmt(h)} ≈ {fmt(secant)}
+          </div>
           <p>
             {tangent === null
               ? 'At the corner the left slope is −1 and the right slope is +1.'
-              : 'The secant passes through both points. The dashed lines meet at the fixed point.'}
+              : tangent === secant
+                ? 'Both points lie on the same straight branch. The secant and tangent coincide.'
+                : 'The secant joins the two points. The tangent and normal meet at a right angle.'}
           </p>
         </div>
       ),
@@ -124,13 +130,14 @@ const def: Definition = {
     steps: [
       'Use From left. Record the secant for x² at a = 1 with h = −0.1.',
       'Use From right and record h = 0.1. Try smaller steps on both sides.',
-      'Choose Corner and compare negative and positive steps at zero.',
+      'Choose Corner, then Switch sides. Compare the two slopes at zero.',
     ],
     conclude: 'Why does x² have a tangent at zero while |x| does not?',
-    missing: (rows) =>
-      [-0.1, 0.1]
-        .filter((h) => !rows.some(({ inputs: p }) => p.curve === 0 && p.a === 1 && p.h === h))
-        .map((h) => 'Record x² at a = 1 with h = ' + h + '.'),
+    targets: [-0.1, 0.1].map((h) => ({
+      label: 'x² at 1, h = ' + h,
+      accepts: ({ inputs: p }) => p.curve === 0 && p.a === 1 && p.h === h,
+      summary: (row) => 'slope ' + row.cells['Secant slope'],
+    })),
   },
 }
 export default def

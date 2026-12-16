@@ -16,7 +16,12 @@ function analysis(rows: Row[]) {
   const first = points[0],
     last = points.at(-1)
   if (!last || last[0] === first[0])
-    return <p>Record two ideal drops from different heights at impact to estimate gravity.</p>
+    return (
+      <p>
+        Record two drops from different heights at ground contact, starting from rest with g = 9.8
+        m/s².
+      </p>
+    )
   const slope = (last[1] - first[1]) / (last[0] - first[0])
   return (
     <div className="analysis">
@@ -61,10 +66,26 @@ const def: Definition = {
       scene: (
         <>
           <div className="drop-scene" role="img" aria-label={'Ball at ' + fmt(y) + ' metres'}>
-            <div className="drop-track">
+            <div className="drop-track" data-impact={t >= duration}>
               <span style={{ bottom: (y / peak) * 100 + '%' }} />
             </div>
-            <strong>{t === duration ? 'Ground contact' : fmt(y) + ' m'}</strong>
+            <div className="scale-labels">
+              <span>{fmt(peak)} m</span>
+              <span>0 m</span>
+            </div>
+            <strong>
+              {t === duration
+                ? 'Ground contact'
+                : fmt(y) +
+                  ' m · ' +
+                  (Math.abs(v) < 1e-10
+                    ? t === 0
+                      ? 'At rest'
+                      : 'At the peak'
+                    : v > 0
+                      ? 'Rising'
+                      : 'Falling')}
+            </strong>
           </div>
           <div className="plots">
             <Chart
@@ -73,6 +94,7 @@ const def: Definition = {
               x={[0, duration]}
               y={[0, peak]}
               lines={[{ points: series('y') }]}
+              cursor
               marker={[t, y]}
             />
             <Chart
@@ -81,6 +103,7 @@ const def: Definition = {
               x={[0, duration]}
               y={[sample(duration).v, Math.max(0, p.velocity)]}
               lines={[{ points: series('v'), color: '#40559a' }]}
+              cursor
               marker={[t, v]}
             />
           </div>
@@ -104,10 +127,15 @@ const def: Definition = {
       'Compare the height versus time squared plot below. Use twice its slope to estimate gravity.',
     ],
     conclude: 'How did fall time change? Why does negative velocity reduce height?',
-    missing: (rows) =>
-      [4.9, 19.6]
-        .filter((h) => !ideal(rows).some((r) => r.inputs.height === h))
-        .map((h) => 'Record the ' + h + ' m ideal drop at ground contact.'),
+    targets: [4.9, 19.6].map((height) => ({
+      label: height + ' m at impact',
+      accepts: ({ inputs, time }) =>
+        inputs.height === height &&
+        inputs.velocity === 0 &&
+        inputs.gravity === 9.8 &&
+        time === flight(inputs).duration,
+      summary: (row) => fmt(row.time) + ' s',
+    })),
   },
 }
 export default def

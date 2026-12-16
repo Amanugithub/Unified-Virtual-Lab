@@ -3,7 +3,7 @@ export type Point = [number, number]
 interface Series {
   points: Point[]
   color?: string
-  dashed?: boolean
+  dash?: string
   dots?: boolean
 }
 const tallHeight = 290
@@ -16,6 +16,7 @@ export function Chart({
   lines,
   marker,
   tall = false,
+  cursor = false,
 }: {
   title: string
   xLabel: string
@@ -24,6 +25,7 @@ export function Chart({
   lines: Series[]
   marker?: Point
   tall?: boolean
+  cursor?: boolean
 }) {
   const h = tall ? tallHeight : 140
   const px = (v: number) => 54 + (388 * (v - x[0])) / (x[1] - x[0])
@@ -63,13 +65,13 @@ export function Chart({
         >
           {y[0] < 0 && y[1] > 0 && <path stroke="#9aafab" d={'M54 ' + py(0) + 'h388'} />}
           {x[0] < 0 && x[1] > 0 && <path stroke="#9aafab" d={'M' + px(0) + ' 20v' + (h - 56)} />}
-          {lines.map(({ points, color = '#125c50', dashed, dots }, i) => (
+          {lines.map(({ points, color = '#125c50', dash, dots }, i) => (
             <g key={i}>
               <polyline
                 points={points.map(coord).join(' ')}
                 stroke={color}
                 strokeWidth="2.8"
-                strokeDasharray={dashed ? '7 5' : undefined}
+                strokeDasharray={dash}
                 fill="none"
               />
               {dots &&
@@ -79,6 +81,17 @@ export function Chart({
             </g>
           ))}
         </svg>
+        {cursor && marker && (
+          <line
+            x1={px(marker[0])}
+            x2={px(marker[0])}
+            y1={20}
+            y2={h - 36}
+            stroke="#96502a"
+            strokeDasharray="4 3"
+            strokeWidth={1.7}
+          />
+        )}
         {marker && (
           <circle
             cx={px(marker[0])}
