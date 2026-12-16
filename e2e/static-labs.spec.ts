@@ -1,0 +1,43 @@
+import { test, expect } from '@playwright/test'
+function investigation(
+  id: string,
+  presets: string[],
+  initial: string,
+  edge: string,
+  result: string,
+) {
+  test(id + ' validates, records distinct trials and restarts on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 })
+    await page.goto('/#/lab/' + id + '/explore')
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    const record = button('Record observation')
+    await expect(page.locator('.metrics')).toContainText(initial)
+    await button(edge).click()
+    await expect(page.locator('.metrics')).toContainText(result)
+    await page.getByRole('spinbutton').first().fill('')
+    await expect(record).toBeDisabled()
+    await button('Reset').click()
+    await page.getByRole('link', { name: 'Experiment' }).click()
+    for (const [i, name] of presets.entries()) {
+      await button(name).press('Enter')
+      await record.press('Enter')
+      if (!i) await record.press('Enter')
+      await expect(page.locator('.earned')).toHaveCount(i + 1)
+    }
+    while (await button('Next step').count()) await button('Next step').press('Enter')
+    await button('I’ve answered the question').press('Enter')
+    await expect(page.getByText('Completed', { exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+    await button('Restart guide').press('Enter')
+    await expect(page.locator('.earned')).toHaveCount(0)
+    await page.getByRole('link', { name: 'Explore' }).click()
+    await expect(page.locator('.readings tbody tr')).toHaveCount(presets.length + 1)
+  })
+}
+investigation(
+  'SIM-PH-13',
+  ['Example 5.7', 'Double water'],
+  '22.4',
+  'Equal temperatures',
+  'Indeterminate',
+)
