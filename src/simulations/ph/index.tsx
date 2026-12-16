@@ -1,0 +1,119 @@
+import { type Definition } from '../../framework/contracts'
+import { solution, waterConstant } from './model'
+const colours: Record<string, string> = {
+  Red: '#bd3449',
+  Blue: '#3277cc',
+  Pink: '#ee6da7',
+  Yellow: '#f2cb44',
+  Violet: '#8245b5',
+  Colourless: '#fff',
+}
+const neutral = (temperature: number) => ({ temperature, h: Math.sqrt(waterConstant(temperature)) })
+const def: Definition = {
+  id: 'SIM-CH12-02',
+  activity: 'ACT-03',
+  version: '1.0',
+  source: 'Chemistry 12 · §§1.2.1 and 1.5.1 · Activity 1.5',
+  notes:
+    'Dilute aqueous model using concentration in mol/L. pH = −log₁₀[H₃O⁺] and [OH⁻] = Kw / [H₃O⁺]. Equal concentrations define neutrality. Colour transitions are illustrative and cannot determine exact pH. Only the two tabulated temperatures are supported.',
+  fields: [
+    {
+      key: 'temperature',
+      label: 'Temperature (°C)',
+      min: 25,
+      max: 37,
+      step: 12,
+      initial: 25,
+      options: ['25', '37'],
+    },
+    { key: 'h', label: 'H₃O⁺ (mol/L)', min: 1e-14, max: 1, step: 0.01, initial: 1e-7, log: true },
+  ],
+  presets: [
+    { label: 'Neutral 25 °C', apply: () => neutral(25) },
+    { label: 'Neutral 37 °C', apply: () => neutral(37) },
+    { label: 'pH 4 at 25 °C', apply: () => ({ temperature: 25, h: 1e-4 }) },
+  ],
+  view({ temperature, h }) {
+    const { ph, kw, oh, poh, kind, bands } = solution(h, temperature)
+    return {
+      scene: (
+        <div className="chem-view">
+          <div className="settings-head">
+            <h2>pH {ph.toFixed(3)}</h2>
+            <strong>{kind}</strong>
+          </div>
+          <div className="scale" aria-hidden="true">
+            <i style={{ left: (ph / 14) * 100 + '%' }} />
+          </div>
+          <div className="settings-head">
+            <small>0</small>
+            <small>7</small>
+            <small>14</small>
+          </div>
+          {bands.length ? (
+            <>
+              <h3>Indicators at 25 °C</h3>
+              {bands.map(({ name, low, high, start, end, result }) => (
+                <div className="indicator" key={name}>
+                  <div>
+                    <b>{name}</b>
+                    <small>
+                      {start} → {end} · pH {low.toFixed(1)}–{high.toFixed(1)}
+                    </small>
+                  </div>
+                  <span>
+                    <i
+                      style={{
+                        background:
+                          result === 'Transition'
+                            ? 'linear-gradient(90deg,' + colours[start] + ',' + colours[end] + ')'
+                            : colours[result],
+                      }}
+                    />
+                    {result}
+                  </span>
+                </div>
+              ))}
+              <small>Illustrative colours · A gradient marks the transition interval.</small>
+            </>
+          ) : (
+            <p>
+              The textbook indicator intervals apply at 25 °C. Return to 25 °C to compare colours.
+            </p>
+          )}
+        </div>
+      ),
+      readings: {
+        pH: ph.toFixed(3),
+        pOH: poh.toFixed(3),
+        'OH⁻ (mol/L)': oh.toExponential(4),
+        'Kw (mol²/L²)': kw.toExponential(1),
+        Classification: kind,
+      },
+      extraCells: {
+        Indicators:
+          bands.map((b) => b.name + ' · ' + b.result).join(', ') || 'Unavailable at 37 °C',
+      },
+    }
+  },
+  guide: {
+    title: 'Find the neutral point',
+    predict: 'Will equal ion concentrations give pH 7 at both temperatures?',
+    steps: [
+      'Choose Neutral 25 °C and record the reading.',
+      'Choose Neutral 37 °C and record the new neutral pH.',
+      'Use pH 4 at 25 °C. Compare methyl orange with bromcresol green.',
+    ],
+    conclude: 'Why does the neutral point shift? What can you infer from a transition colour?',
+    missing: (rows) =>
+      [25, 37]
+        .filter(
+          (t) =>
+            !rows.some(
+              ({ inputs: p }) => p.temperature === t && solution(p.h, t).kind === 'Neutral',
+            ),
+        )
+        .map((t) => 'Record neutral water at ' + t + ' °C.'),
+  },
+}
+export default def

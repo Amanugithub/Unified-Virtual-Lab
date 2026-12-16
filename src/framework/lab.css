@@ -1,0 +1,378 @@
+.header-actions,
+.actions,
+.transport,
+.presets,
+.settings-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.header-actions button:first-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+.live-label {
+  font-size: 11px;
+  font-weight: 620;
+  background: #def3e8;
+  color: #155849;
+  border-radius: 20px;
+  padding: 3px 8px;
+  margin-left: 9px;
+  vertical-align: middle;
+}
+.live {
+  grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
+  align-items: start;
+}
+.display {
+  overflow: hidden;
+  min-width: 0;
+}
+.drop-scene {
+  position: relative;
+  background: #d8eee3 url('/tower.svg') center center/100% 100% no-repeat;
+  aspect-ratio: 780/320;
+}
+.drop-track {
+  position: absolute;
+  inset: 22% auto 14% 57.05%;
+  width: 1px;
+}
+.drop-track span {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  width: clamp(14px, 2vw, 26px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffc481, #ed703c 54%, #b73e18);
+  box-shadow: 0 2px 4px #15303233;
+}
+.drop-scene strong {
+  position: absolute;
+  top: 7%;
+  left: 4%;
+  background: #ffffffe0;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.plots,
+.guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.plots,
+.metrics,
+.transport {
+  padding: 15px 20px;
+}
+.chart {
+  min-width: 0;
+}
+.chart strong {
+  font-size: 14px;
+}
+.chart svg {
+  width: 100%;
+  display: block;
+}
+.chart text {
+  fill: #375252;
+  font-size: 14px;
+}
+.plots text {
+  font-size: 17px;
+}
+.metrics {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #f1f7f4;
+}
+.metrics div {
+  display: block;
+  flex: auto;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.metrics dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.metrics dd {
+  font-size: 19px;
+  margin-top: 3px;
+}
+.transport {
+  border-top: 1px solid var(--line);
+}
+.live .primary,
+.actions .primary {
+  margin: 0;
+  gap: 8px;
+}
+.transport input {
+  flex: 1;
+  min-width: 70px;
+}
+.transport output {
+  font-size: 14px;
+}
+input[type='range'] {
+  accent-color: var(--green);
+  cursor: pointer;
+  min-height: 22px;
+}
+.settings-head {
+  justify-content: space-between;
+}
+.settings-head h2 {
+  margin: 0;
+}
+.settings-head button,
+.actions button:not(.primary) {
+  color: var(--green);
+  min-height: 36px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.field {
+  display: grid;
+  grid-template-columns: 1fr minmax(98px, 39%);
+  align-items: center;
+  gap: 5px 12px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.field label {
+  font-weight: 580;
+}
+.field input[type='number'],
+.field select {
+  border: 1px solid #b9cbc6;
+  background: #fff;
+  padding: 7px 9px;
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+  font-size: 15px;
+  appearance: auto;
+}
+.field input:focus-visible,
+.transport input:focus-visible {
+  outline: 3px solid #156bb1;
+  outline-offset: 2px;
+}
+.field small,
+.field input[type='range'] {
+  grid-column: 1/-1;
+  color: var(--muted);
+}
+.field [aria-invalid='true'] {
+  border-color: #a42124;
+}
+.error,
+.field .error {
+  color: #942b24;
+}
+.presets {
+  gap: 7px;
+  margin: 16px 0;
+}
+.presets button {
+  padding: 8px 11px;
+  border: 1px solid #c9ded8;
+  color: var(--green);
+  border-radius: 19px;
+  font-size: 13px;
+}
+.presets button:hover {
+  background: #eff6f2;
+}
+.record {
+  width: 100%;
+  justify-content: center;
+}
+.live .retention,
+.settings [role='status'] {
+  font-size: 13px;
+  color: var(--muted);
+}
+.guide {
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  border-color: #c6dfd6;
+  background: #eff8f4;
+  font-size: 14px;
+}
+.guide h2,
+.guide p,
+.actions,
+.readings .notice {
+  margin: 8px 0;
+}
+.scroll-table {
+  overflow: auto;
+}
+.scroll-table th,
+.scroll-table td {
+  padding-right: 24px;
+  white-space: nowrap;
+}
+.analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-top: 20px;
+}
+.model {
+  margin: 26px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.model p {
+  margin-top: 6px;
+}
+@media (max-width: 940px) {
+  .live,
+  .guide,
+  .analysis {
+    grid-template-columns: 1fr;
+  }
+  .guide {
+    gap: 4px;
+  }
+}
+@media (max-width: 600px) {
+  .header-actions {
+    gap: 8px;
+  }
+  .header-actions button {
+    font-size: 12px;
+  }
+  .header-actions svg {
+    display: none;
+  }
+  .plots {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .bar {
+    height: auto;
+    padding: 9px 0;
+    flex-wrap: wrap;
+  }
+  .transport input {
+    order: 4;
+    flex-basis: 100%;
+  }
+  .metrics dd {
+    font-size: 16px;
+  }
+  .metrics div {
+    flex-basis: 42%;
+  }
+  .live .settings {
+    padding: 16px;
+  }
+}
+.math-view,
+.chem-view {
+  padding: 24px;
+}
+.math-view p,
+.chem-view p,
+.chem-view small {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.legend,
+.legend span,
+.indicator,
+.indicator span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend {
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.legend span:before {
+  content: '';
+  width: 22px;
+  border-top: 3px solid var(--green);
+}
+.legend span:nth-child(2):before {
+  border-color: #c95823;
+}
+.legend span:nth-child(3):before {
+  border-top: 3px dashed #4b49bc;
+}
+.legend span:nth-child(4):before {
+  border-top: 3px dashed #557284;
+}
+.indicator {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 14px;
+}
+.indicator small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+}
+.indicator i {
+  display: inline-block;
+  width: 34px;
+  height: 17px;
+  border-radius: 8px;
+  border: 1px solid #203d4326;
+}
+.scale {
+  position: relative;
+  margin-top: 19px;
+  height: 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #d15347, #edb440, #73a95a, #318aca, #754fb3);
+}
+.scale i {
+  position: absolute;
+  width: 8px;
+  height: 26px;
+  top: -6px;
+  transform: translateX(-50%);
+  background: #162f33;
+  border: 2px solid white;
+  border-radius: 5px;
+}
+@media (max-width: 560px) {
+  .math-view,
+  .chem-view {
+    padding: 16px;
+  }
+  .indicator span {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+.scroll-table td:last-child,
+.scroll-table td:nth-last-child(2) {
+  max-width: 300px;
+  white-space: normal;
+  min-width: 115px;
+}
+.scroll-table td:last-child {
+  min-width: 220px;
+}

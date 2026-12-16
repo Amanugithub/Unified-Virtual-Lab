@@ -1,14 +1,14 @@
 # Project roadmap
 
-The project lead manages scheduling and team availability. TASK-001 through TASK-009 are complete. The [MVP backlog](experiments/mvp-backlog.md) defines required and optional investigations.
+The project lead manages scheduling and team availability. TASK-001 through TASK-010 are complete. The [MVP backlog](experiments/mvp-backlog.md) defines required and optional investigations.
 
 | Milestone | Subject and requirements work | Engineering and delivery |
 | --- | --- | --- |
 | Complete · TASK-008A–D | Map the [SRS](requirements/srs.md) to 14 investigations and three execution types. | [Architecture and probes](architecture/README.md) cover the stack, lifecycle and visualization choices. |
 | Complete · TASK-008E–G | [Design and review](design/README.md) cover library, modes, visual system and readiness. | Chose one featured scene and a compact catalogue. |
 | Complete · TASK-009 | All 14 investigations have entries and objectives. | Browser application shell, test tools and CI configured. |
-| Now · TASK-010 | Trace ACT-01 from prediction through observation and interpretation. | Implement free fall, then derivatives and pH. Demonstrate framework reuse and record actual test outcomes. |
-| Parallel development and integration | Subject contributors own their activities, source records and model tests. Cross-review another subject’s assumptions and results. | Coordinate shared UI, data tools and integration. Merge and exercise workflows throughout development. Treat any additions beyond 14 as optional. |
+| Complete · TASK-010 | Trace ACT-01 from prediction through observation and interpretation. | [Tested the three reference labs](testing/reference-labs.md) with shared controls and guided workflows. |
+| Next · Parallel development and integration | Subject contributors own their activities, source records and model tests. Cross-review another subject’s assumptions and results. | Coordinate shared UI, data tools and integration. Merge and exercise workflows throughout development. Treat any additions beyond 14 as optional. |
 | Delivery | Close requirements traceability, review limitations and prepare the SRS and defense examples. | Test scientific edge cases, accessibility and performance. Deploy, check the deployed workflows and rehearse the demonstration. |
 
 Seven contributors could cover three subjects, framework, visualization, integration and quality assurance. Each contributor maintains evidence for their work.
