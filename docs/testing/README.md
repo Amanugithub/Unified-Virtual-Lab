@@ -38,5 +38,5 @@ TASK-010 passed 16 unit and component checks and 20 production browser checks ac
 | FR-14, NFR-01 | AC-14 · ACT-10 · SIM-PH-13 | [Module](../../src/simulations/calorimetry/) | [Model](../../src/simulations/calorimetry/model.test.ts) and [workflow](../../e2e/static-labs.spec.ts) | [TASK-014](investigations.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-11 · SIM-PH12-17 | [Module](../../src/simulations/buoyancy/) | [Model](../../src/simulations/buoyancy/model.test.ts) and [workflow](../../e2e/static-labs.spec.ts) | [TASK-015](investigations.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-12 · SIM-CH-15 | [Module](../../src/simulations/gas/) | [Model](../../src/simulations/gas/model.test.ts) and [workflow](../../e2e/static-labs.spec.ts) | [TASK-016](investigations.md) | Reference checks passed |
-| FR-14, NFR-01 | AC-14 · ACT-13 · SIM-CH-04 | Pending | SRS §7.2 · ACT-13 and backlog workflow | Pending | Untested |
+| FR-14, NFR-01 | AC-14 · ACT-13 · SIM-CH-04 | [Module](../../src/simulations/spectra/) | [Model](../../src/simulations/spectra/model.test.ts) and [workflow](../../e2e/static-labs.spec.ts) | [TASK-017](investigations.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-14 · SIM-CH-18 | Pending | SRS §7.2 · ACT-14 and backlog workflow | Pending | Untested |

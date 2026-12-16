@@ -4,7 +4,7 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 ## Resume work
 
-TASK-012 adds [five mathematics investigations](testing/mathematics.md). TASK-013 adds [Ball Trajectory](testing/ball-trajectory.md). 12 of the 14 investigations are live through TASK-016.
+TASK-012 adds [five mathematics investigations](testing/mathematics.md). TASK-013 adds [Ball Trajectory](testing/ball-trajectory.md). 13 of the 14 investigations are live through TASK-017.
 
 Read [current status](project-status.md), the [decision register](decisions/decision-register.md), [roadmap](roadmap.md) and [working SRS](requirements/srs.md). Check Git status and the files relevant to the task. Prefer newer established decisions over historical suggestions. Record unresolved differences for discussion.
 

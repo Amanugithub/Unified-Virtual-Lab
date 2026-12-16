@@ -55,3 +55,4 @@ investigation(
   'Half volume',
   '200',
 )
+investigation('SIM-CH-04', ['3 → 2', 'Reverse'], '656.', 'Same level', 'No photon')

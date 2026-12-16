@@ -13,3 +13,7 @@ Pass. A 2 kg object of volume 0.001 m³ at g = 9.8 m/s² reads 19.6 N in air and
 ## ACT-12 · TASK-016 · Gas Laws
 
 Pass. At 300 K, 1 mol and R = 8.314 J/(mol·K), halving 0.024942 m³ doubled pressure from 100 to 200 kPa. At 100 kPa the 600 K state reached 0.049884 m³, twice the 300 K volume. The piston uses a linear litre scale. The depth shading and short particle movement are schematic. Nonpositive inputs are rejected.
+
+## ACT-13 · TASK-017 · Hydrogen Spectra
+
+Pass. Levels 3 and 2 give 656.917 nm in either direction with the textbook constants. The atomic energy change reverses sign while photon energy remains positive. Level 2 to 1 is ultraviolet and 4 to 3 is infrared. Equal levels show no photon or line. The model check compares against 656.92 nm to two decimals, within the textbook’s 1 nm allowance.

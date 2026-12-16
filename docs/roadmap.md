@@ -1,6 +1,6 @@
 # Project roadmap
 
-The project lead manages scheduling and team availability. TASK-001 through TASK-016 are complete. The [MVP backlog](experiments/mvp-backlog.md) defines required and optional investigations.
+The project lead manages scheduling and team availability. TASK-001 through TASK-017 are complete. The [MVP backlog](experiments/mvp-backlog.md) defines required and optional investigations.
 
 | Milestone | Subject and requirements work | Engineering and delivery |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ The project lead manages scheduling and team availability. TASK-001 through TASK
 | Complete · TASK-014 | Calorimetry, ACT-10. | [Investigation checks](testing/investigations.md) cover the model and guided workflow. |
 | Complete · TASK-015 | Buoyancy, ACT-11. | [Investigation checks](testing/investigations.md) cover the model and guided workflow. |
 | Complete · TASK-016 | Gas Laws, ACT-12. | [Investigation checks](testing/investigations.md) cover the model and guided workflow. |
+| Complete · TASK-017 | Hydrogen Spectra, ACT-13. | [Investigation checks](testing/investigations.md) cover the model and guided workflow. |
 | Parallel development and integration | Subject contributors own their activities, source records and model tests. Cross-review another subject’s assumptions and results. | Coordinate shared UI, data tools and integration. Merge and exercise workflows throughout development. Treat any additions beyond 14 as optional. |
 | Delivery | Close requirements traceability, review limitations and prepare the SRS and defense examples. | Test scientific edge cases, accessibility and performance. Deploy, check the deployed workflows and rehearse the demonstration. |
 
