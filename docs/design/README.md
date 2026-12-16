@@ -22,4 +22,10 @@ The first workspace is a layout preview. Mark sample readings as examples and av
 
 [Desktop catalogue](shell/library.png) · [Mobile catalogue](shell/mobile.png) · [Explore](shell/explore.png) · [Experiment](shell/experiment.png)
 
-The responsive navigation uses an in-memory filter state and hash links. The first module previews an initial state, two guided example heights and a reference table. The remaining 13 provide objectives. Run `npm run build` followed by `CAPTURE_DESIGN=1 npm run test:e2e -- --project=chromium` on a POSIX shell to refresh the screenshots. Font and icon attribution ships with the [runtime notices](../../public/THIRD-PARTY-NOTICES.txt).
+The responsive navigation uses an in-memory filter state and hash links. The first module previews an initial state, two guided example heights and a reference table. The remaining 13 provide objectives.
+
+## TASK-010 · Live reference labs
+
+[Library](reference-labs/library.png) · [Mobile](reference-labs/mobile.png) · [Free Fall](reference-labs/explore.png) · [Guided experiment](reference-labs/experiment.png) · [Secants & Tangents](reference-labs/derivatives.png) · [pH & Indicators](reference-labs/indicators.png)
+
+The three live modules share the settings panel, observation table and guided progression. Run `npm run build` followed by `CAPTURE_DESIGN=1 npm run test:e2e -- --project=chromium --grep "renders design review"` to regenerate the current screenshots. Font and icon attribution ships with the [runtime notices](../../public/THIRD-PARTY-NOTICES.txt).

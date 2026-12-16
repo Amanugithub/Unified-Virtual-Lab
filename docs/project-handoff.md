@@ -10,7 +10,7 @@ Codex collaborates directly with the team on planning, research, design, impleme
 
 ## Product and engineering direction
 
-Read the [architecture records](architecture/README.md) before design or implementation. The first working version runs in the browser without a backend. Offline support is secondary. The [current design](design/README.md) and [contribution guide](../CONTRIBUTING.md) cover the scaffold. Keep workspace examples separate from the TASK-010 models.
+Read the [architecture records](architecture/README.md) before design or implementation. The first working version runs in the browser without a backend. Offline support is secondary. The [current design](design/README.md) and [contribution guide](../CONTRIBUTING.md) cover the scaffold. Use the [reference labs](testing/reference-labs.md) and their pure models as examples for subsequent work.
 
 Students should be able to investigate a relationship, predict an outcome, vary a parameter and interpret evidence. Teachers may demonstrate activities. Prefer direct access to core learning. Establish an actual persistence or access requirement before adding accounts, servers or a database. See [vision and vocabulary](project-vision.md) and [feature priorities](scope.md).
 

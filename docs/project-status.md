@@ -1,6 +1,6 @@
 # Project status
 
-UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. The application shell is working. Scientific simulation implementation begins in TASK-010. See the [handoff](project-handoff.md).
+UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. Free Fall, Secants & Tangents and pH & Indicators are live. Eleven entries have objectives only. See the [handoff](project-handoff.md).
 
 ## Completed
 
@@ -30,11 +30,15 @@ The [design review](design/README.md) records the catalogue iterations, professi
 
 ## TASK-009 · Application scaffold complete
 
-The [React and TypeScript shell](../src/app/App.tsx) serves all 14 entries with search, grade and subject filters, objective pages and a Free Fall workspace preview. It uses example data only. The [verification log](testing/README.md) records clean local build and browser results. CI is configured and has yet to run remotely.
+The [React and TypeScript shell](../src/app/App.tsx) serves all 14 entries with search, grade and subject filters, objective pages and a Free Fall workspace preview. That checkpoint used example data only. The [verification log](testing/README.md) records clean local build and browser results. CI is configured and has yet to run remotely.
 
-## Next · TASK-010
+## TASK-010 · Three reference investigations implemented
 
-Replace the example Free Fall workspace with the ACT-01 model, synchronized views, validated controls, recording and guided completion. Verify capture, retention, reset and session boundaries. Follow with ACT-02 and ACT-03. Keep model tests independent of rendering.
+ACT-01, ACT-02 and ACT-03 run in Explore and Experiment. The [integration record](architecture/contracts.md) describes shared controls, session data, lazy registration, time sampling and capture. The [verification record](testing/reference-labs.md) covers reference calculations, browser checks and outstanding release criteria.
+
+## Next · Remaining investigations
+
+Begin with ACT-04 planar vectors, then reuse coordinate tools for later investigations. Keep catalogue scope at 14. Add evidence alongside each working activity.
 
 ## Decisions and open evidence
 

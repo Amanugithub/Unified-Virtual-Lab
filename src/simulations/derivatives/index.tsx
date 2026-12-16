@@ -1,0 +1,136 @@
+import { Chart, plotRatio, type Point } from '../../framework/Chart'
+import { fmt, type Definition } from '../../framework/contracts'
+import { slopes } from './model'
+const def: Definition = {
+  id: 'SIM-M12-06',
+  activity: 'ACT-02',
+  version: '1.0',
+  source: 'Mathematics 12 · Unit 2 · Activities 2.3, 2.6 and 2.14',
+  notes:
+    'Both axes are unitless. The secant slope is [f(a + h) − f(a)] / h. For x² the tangent slope is 2a. For |x| the one-sided slopes disagree at zero. A horizontal tangent has a vertical normal.',
+  fields: [
+    {
+      key: 'curve',
+      label: 'Function',
+      min: 0,
+      max: 1,
+      step: 1,
+      initial: 0,
+      options: ['x²', '|x|'],
+    },
+    { key: 'a', label: 'Fixed point a', initial: 1, min: -3, max: 3, step: 0.1 },
+    {
+      key: 'h',
+      label: 'Signed step h',
+      initial: 0.5,
+      min: -2,
+      max: 2,
+      step: 0.01,
+      reject: (n) =>
+        Math.abs(n) < 0.0001 ? 'Use a nonzero step with magnitude at least 0.0001.' : undefined,
+    },
+  ],
+  presets: [
+    { label: 'From left', apply: () => ({ curve: 0, a: 1, h: -0.1 }) },
+    { label: 'From right', apply: () => ({ curve: 0, a: 1, h: 0.1 }) },
+    { label: 'Corner', apply: () => ({ curve: 1, a: 0, h: -0.5 }) },
+    { label: 'Vertical normal', apply: () => ({ curve: 0, a: 0, h: 1 }) },
+  ],
+  view({ curve, a, h }) {
+    const { f, secant, tangent, normal } = slopes(curve === 1, a, h)
+    const b = a + h
+    // Match units per pixel so a normal is perpendicular on screen.
+    const halfHeight = Math.max(1.6, Math.abs(f(b) - f(a)) * 0.7, Math.abs(h))
+    const radius = halfHeight * plotRatio
+    const centerX = (a + b) / 2,
+      centerY = (f(a) + f(b)) / 2
+    const left = centerX - radius,
+      right = centerX + radius
+    const x: Point = [left, right],
+      y: Point = [centerY - halfHeight, centerY + halfHeight]
+    const path: Point[] = Array.from({ length: 161 }, (_, i) => {
+      const u = left + (2 * radius * i) / 160
+      return [u, f(u)]
+    })
+    if (curve && left < 0 && right > 0)
+      path.splice(
+        path.findIndex(([u]) => u >= 0),
+        0,
+        [0, 0],
+      )
+    const line = (m: number): Point[] => x.map((u) => [u, f(a) + m * (u - a)])
+    const lines = [{ points: path, color: '#125c50' }]
+    const normals: Point[] =
+      normal === 'vertical'
+        ? [
+            [a, y[0]],
+            [a, y[1]],
+          ]
+        : typeof normal === 'number'
+          ? y.map((v) => [a + (v - f(a)) / normal, v] as Point)
+          : []
+    return {
+      scene: (
+        <div className="math-view">
+          <Chart
+            title={curve ? 'f(x) = |x|' : 'f(x) = x²'}
+            xLabel="x"
+            x={x}
+            y={y}
+            tall
+            lines={[
+              ...lines,
+              { points: line(secant), color: '#c95823' },
+              ...(tangent === null
+                ? []
+                : [
+                    { points: line(tangent), dashed: true, color: '#4b49bc' },
+                    { points: normals, dashed: true, color: '#557284' },
+                  ]),
+              { points: [[a, f(a)]], dots: true },
+            ]}
+            marker={[b, f(b)]}
+          />
+          <div className="legend">
+            <span>Function</span>
+            <span>Secant</span>
+            {tangent !== null && (
+              <>
+                <span>Tangent</span>
+                <span>Normal</span>
+              </>
+            )}
+          </div>
+          <p>
+            {tangent === null
+              ? 'At the corner the left slope is −1 and the right slope is +1.'
+              : 'The secant passes through both points. The dashed lines meet at the fixed point.'}
+          </p>
+        </div>
+      ),
+      readings: {
+        'Fixed point': '(' + fmt(a) + ', ' + fmt(f(a)) + ')',
+        'Moving point': '(' + fmt(b) + ', ' + fmt(f(b)) + ')',
+        'Secant slope': fmt(secant),
+        'Tangent slope': tangent === null ? 'Undefined' : fmt(tangent),
+        'Normal slope':
+          normal === null ? 'Undefined' : normal === 'vertical' ? 'Vertical' : fmt(normal),
+      },
+    }
+  },
+  guide: {
+    title: 'Approach from both sides',
+    predict: 'Will the secant slopes approach the same value from each side of x = 1?',
+    steps: [
+      'Use From left. Record the secant for x² at a = 1 with h = −0.1.',
+      'Use From right and record h = 0.1. Try smaller steps on both sides.',
+      'Choose Corner and compare negative and positive steps at zero.',
+    ],
+    conclude: 'Why does x² have a tangent at zero while |x| does not?',
+    missing: (rows) =>
+      [-0.1, 0.1]
+        .filter((h) => !rows.some(({ inputs: p }) => p.curve === 0 && p.a === 1 && p.h === h))
+        .map((h) => 'Record x² at a = 1 with h = ' + h + '.'),
+  },
+}
+export default def

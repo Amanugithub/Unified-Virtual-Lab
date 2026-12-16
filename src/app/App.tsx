@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router'
+import { Link, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { CircleHelp, X } from 'lucide-react'
 import { initialFilters } from '../simulations/catalogue'
 import { Catalogue } from './Catalogue'
 import { Workspace, UnknownRoute } from './Workspace'
 
-function Header() {
+import type { Sessions } from '../framework/contracts'
+
+function Header({ end }: { end: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <header>
@@ -14,9 +16,12 @@ function Header() {
           <img src="./brand.svg" alt="" width="37" height="37" />
           Unified Virtual Lab
         </Link>
-        <button className="help" onClick={() => dialog.current?.showModal()}>
-          <CircleHelp size={19} /> Help
-        </button>
+        <div className="header-actions">
+          <button onClick={end}>End session</button>
+          <button className="help" onClick={() => dialog.current?.showModal()}>
+            <CircleHelp size={19} /> Help
+          </button>
+        </div>
         <dialog ref={dialog} aria-labelledby="help-title">
           <form method="dialog">
             <button aria-label="Close">
@@ -25,14 +30,17 @@ function Header() {
           </form>
           <h2 id="help-title">Using the lab</h2>
           <p>
-            Search by name or topic, or choose a subject and grade. Open a lab to see its learning
-            objective.
+            Choose a live lab from the library. Explore freely or switch to Experiment for guided
+            steps. Both modes share settings and observations.
           </p>
           <p>
-            Free Fall includes a preview of Explore and Experiment. The readings are examples. Live
-            simulations and recording are coming later.
+            Record at least two different trials in Experiment. Only the current attempt counts
+            toward completion. Answer prompts aloud or on paper.
           </p>
-          <p>No sign-in is needed. Refreshing clears your filters.</p>
+          <p>
+            Reset restores model settings. Clear table removes this lab’s observations. Refresh or
+            end session clears all work in this tab.
+          </p>
         </dialog>
       </div>
     </header>
@@ -40,6 +48,9 @@ function Header() {
 }
 
 export function App() {
+  // A new key prevents the previous workspace from writing into a fresh session during navigation.
+  const [session, setSession] = useState(() => ({ id: 0, labs: new Map() as Sessions }))
+  const navigate = useNavigate()
   const [filters, setFilters] = useState(initialFilters)
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
@@ -61,11 +72,21 @@ export function App() {
       >
         Skip to content
       </a>
-      <Header />
+      <Header
+        end={() => {
+          if (
+            !window.confirm('End this session and clear all observations, settings and progress?')
+          )
+            return
+          setSession((previous) => ({ id: previous.id + 1, labs: new Map() }))
+          setFilters(initialFilters)
+          navigate('/', { replace: true })
+        }}
+      />
       <main ref={main} className="wrap" tabIndex={-1} id="content">
-        <Routes>
+        <Routes key={session.id}>
           <Route path="/" element={<Catalogue filters={filters} onChange={setFilters} />} />
-          <Route path="/lab/:id/:mode" element={<Workspace />} />
+          <Route path="/lab/:id/:mode" element={<Workspace sessions={session.labs} />} />
           <Route path="*" element={<UnknownRoute />} />
         </Routes>
       </main>

@@ -48,3 +48,11 @@ The guide supplies the objective, prediction, ordered steps, evidence rules and 
 | Confirm end session | Discard all | Remove all | Discard all attempts |
 
 Cancel leaves state unchanged. Explain loss on refresh before first capture. A fresh page starts empty. Recheck AC-01 through AC-14 and NFR-01 through NFR-10 against the integrated application.
+
+## TASK-010 · Implemented subset
+
+[Definition](../../src/framework/contracts.ts) is the running interface. The earlier probe remains a design study. Register a literal dynamic import keyed by the SIM ID in the [registry](../../src/simulations/registry.ts). Supply the matching ACT, source, version, field bounds, presets, view, evidence checks and guide. The router discards abandoned loads. Unit tests validate the loaded metadata against the catalogue.
+
+[Lab](../../src/framework/Lab.tsx) holds the valid numeric settings and draft strings separately. A view calls a pure model and returns its scene, labelled readings and any supplementary capture cells. Each record retains the inputs, exact elapsed time, module version, displayed values, mode, attempt and stage. The optional clock samples by elapsed time. The optional analysis renders a comparison from saved rows. Static modules omit the clock. Use the same field and observation controls for another module with these capabilities. A batch implementation remains future work.
+
+The three live modules use local SVG coordinate transforms for the required linear plots. The small set of line, point and axis primitives did not warrant an additional runtime dependency. Reassess plotting libraries for discontinuities, dense data and geometric interactions. The secant plot uses equal pixels per unit on both axes. The free-fall trace uses physical seconds and independently labelled scales.

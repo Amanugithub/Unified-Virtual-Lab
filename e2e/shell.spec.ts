@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test'
 test('opens the featured workspace, switches modes and returns', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('listitem')).toHaveCount(14)
-  await page.getByText('Preview lab').press('Enter')
+  await page.getByText('Open lab').press('Enter')
   await expect(page.getByText('Initial conditions')).toBeVisible()
   await page.getByRole('link', { name: 'Experiment' }).click()
   await page.reload()
@@ -28,7 +28,7 @@ test('filters shared topics without overflowing a narrow screen', async ({ page 
   await page.getByRole('searchbox').fill('gas')
   await expect(page.getByText('No matching simulations')).toBeVisible()
   await page.getByText('Clear filters').click()
-  await page.getByText('Preview lab').click()
+  await page.getByText('Open lab').click()
   await expect(page.getByText('Initial conditions')).toBeVisible()
   await fits()
 })
@@ -54,12 +54,20 @@ if (process.env.CAPTURE_DESIGN === '1') {
       ['mobile', '/', 390, 844],
       ['explore', '/#/lab/SIM-PH-03/explore', 1366, 900],
       ['experiment', '/#/lab/SIM-PH-03/experiment', 1366, 900],
+      ['derivatives', '/#/lab/SIM-M12-06/explore', 1366, 900],
+      ['indicators', '/#/lab/SIM-CH12-02/explore', 1366, 900],
     ] as const) {
       await page.setViewportSize({ width, height })
       await page.goto(route)
-      await page.locator('h1').waitFor()
+      await page.locator(route === '/' ? 'h1' : '.display').waitFor()
+      if (name === 'experiment') await expect(page.getByText('Compare two drops')).toBeVisible()
+      if (name === 'derivatives') await expect(page.locator('.math-view')).toBeVisible()
+      if (name === 'indicators') await expect(page.locator('.chem-view')).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
-      await page.screenshot({ path: 'docs/design/shell/' + name + '.png' })
+      await page.screenshot({
+        fullPage: route !== '/',
+        path: 'docs/design/reference-labs/' + name + '.png',
+      })
     }
   })
 }

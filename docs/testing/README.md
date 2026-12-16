@@ -18,13 +18,13 @@ Shell version 0.1.0 on Linux with Node 24.22.2 and npm 12.2.2. A clean offline i
 
 ## Implementation and test records
 
-All ACT-level product checks remain untested at TASK-009. As each behavior is implemented, add a row per case and build. Link the evidence record containing the section 8 fields. Include ACT and SIM identifiers for individual investigations. Keep the reference calculations in the [verification results](../curriculum/consolidated/verification-results.md) separate from observed product outputs.
+TASK-010 passed 16 unit and component checks and 20 production browser checks across Chromium and Firefox. See the [reference lab report](reference-labs.md) for limits and remaining review. As each behavior is implemented, add a row per case and build. Link the evidence record containing the section 8 fields. Include ACT and SIM identifiers for individual investigations. Keep the reference calculations in the [verification results](../curriculum/consolidated/verification-results.md) separate from observed product outputs.
 
 | Requirement | Case and activity | Implementation path | Test path or manual procedure | Build and evidence | Result |
 | --- | --- | --- | --- | --- | --- |
-| FR-14, NFR-01 | AC-14 · ACT-01 · SIM-PH-03 | Pending | SRS §7.2 · ACT-01 and backlog workflow | Pending | Untested |
-| FR-14, NFR-01 | AC-14 · ACT-02 · SIM-M12-06 | Pending | SRS §7.2 · ACT-02 and backlog workflow | Pending | Untested |
-| FR-14, NFR-01 | AC-14 · ACT-03 · SIM-CH12-02 | Pending | SRS §7.2 · ACT-03 and backlog workflow | Pending | Untested |
+| FR-14, NFR-01 | AC-14 · ACT-01 · SIM-PH-03 | [Module](../../src/simulations/free-fall/) | [Model checks](../../src/simulations/reference.test.ts) and [workflow](../../e2e/labs.spec.ts) | [TASK-010](reference-labs.md) | Reference checks passed |
+| FR-14, NFR-01 | AC-14 · ACT-02 · SIM-M12-06 | [Module](../../src/simulations/derivatives/) | [Model checks](../../src/simulations/reference.test.ts) and [workflow](../../e2e/labs.spec.ts) | [TASK-010](reference-labs.md) | Reference checks passed |
+| FR-14, NFR-01 | AC-14 · ACT-03 · SIM-CH12-02 | [Module](../../src/simulations/ph/) | [Model checks](../../src/simulations/reference.test.ts) and [workflow](../../e2e/labs.spec.ts) | [TASK-010](reference-labs.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-04 · SIM-M-17 | Pending | SRS §7.2 · ACT-04 and backlog workflow | Pending | Untested |
 | FR-14, NFR-01 | AC-14 · ACT-05 · SIM-M-01 | Pending | SRS §7.2 · ACT-05 and backlog workflow | Pending | Untested |
 | FR-14, NFR-01 | AC-14 · ACT-06 · SIM-M-10 | Pending | SRS §7.2 · ACT-06 and backlog workflow | Pending | Untested |

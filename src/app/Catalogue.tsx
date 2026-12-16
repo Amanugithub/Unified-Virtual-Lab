@@ -1,3 +1,4 @@
+import { registry } from '../simulations/registry'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -43,7 +44,7 @@ export function Catalogue({
           <h2>Free Fall</h2>
           <p>How does release height affect the time it takes a ball to fall?</p>
           <Link className="primary" to="/lab/SIM-PH-03/explore">
-            Preview lab <ArrowRight size={17} />
+            Open lab <ArrowRight size={17} />
           </Link>
         </section>
       )}
@@ -108,6 +109,7 @@ export function Catalogue({
                   </span>
                   <div>
                     <strong>{lab.title}</strong>
+                    {registry[lab.id] && <span className="live-label">Live</span>}
                     <span className="topic">{lab.topic}</span>
                   </div>
                   <Curriculum pairs={lab.pairs} />
