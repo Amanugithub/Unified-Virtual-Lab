@@ -62,3 +62,9 @@ The three live modules use local SVG coordinate transforms for the required line
 Use [the module guide](../experiments/developing-a-simulation.md) for new development. Each guide declares its required comparisons in `targets`. Matching uses the current SIM, ACT, version, attempt, raw field values and time. Each captured state supplies at most one match. The same matches drive progress feedback and completion. The batch event, seed and count are fields in that same identity. Only a matched target consumes the identity. This allows a replay requirement without double credit for identical runs.
 
 Observation columns are aligned by field name, including optional cells that appear only in later trials. The table and analysis are memoized independently of the playback clock. Explore analysis uses all rows. Experiment analysis uses only the active attempt. Draft controls can display invalid values while the model retains the last valid state.
+
+## TASK-018 · Timed changes
+
+A timed definition may supply labelled actions with a kind and numeric value. An action pauses the clock at the displayed time and appends a timestamped event. Seeking replays the same timeline. Making a change after seeking back keeps events through that time and replaces later ones. An edit to initial conditions or reset starts a fresh timeline. Each observation copies only the event history through its timestamp. The evidence key includes the copied events so observations before and immediately after an addition can both count at the same time.
+
+The equilibrium module uses a finite viewing window ending five simulated seconds after the latest change. A further intervention extends that window. Only the model calculates concentrations and rates. The trace includes both sides of each change and the plots mark event times.

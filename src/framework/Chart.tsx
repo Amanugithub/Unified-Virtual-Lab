@@ -17,6 +17,7 @@ export function Chart({
   marker,
   tall = false,
   cursor = false,
+  marks = [],
 }: {
   title: string
   xLabel: string
@@ -26,6 +27,7 @@ export function Chart({
   marker?: Point
   tall?: boolean
   cursor?: boolean
+  marks?: number[]
 }) {
   const h = tall ? tallHeight : 140
   const px = (v: number) => 54 + (388 * (v - x[0])) / (x[1] - x[0])
@@ -65,6 +67,18 @@ export function Chart({
         >
           {y[0] < 0 && y[1] > 0 && <path stroke="#9aafab" d={'M54 ' + py(0) + 'h388'} />}
           {x[0] < 0 && x[1] > 0 && <path stroke="#9aafab" d={'M' + px(0) + ' 20v' + (h - 56)} />}
+          {marks.map((v, i) => (
+            <line
+              key={i}
+              x1={px(v)}
+              x2={px(v)}
+              y1={20}
+              y2={h - 36}
+              stroke="#9b502e"
+              strokeWidth="2"
+              strokeDasharray="3 3"
+            />
+          ))}
           {lines.map(({ points, color = '#125c50', dash, dots }, i) => (
             <g key={i}>
               <polyline

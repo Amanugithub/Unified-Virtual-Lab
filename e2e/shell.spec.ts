@@ -33,8 +33,9 @@ test('filters shared topics without overflowing a narrow screen', async ({ page 
   await fits()
 })
 
-test('renders all summaries and curriculum routes', async ({ page }) => {
+test('opens all 14 live investigations in Explore and Experiment', async ({ page }) => {
   await page.goto('/')
+  await expect(page.locator('.live-label')).toHaveCount(14)
   const entries = await page
     .getByRole('listitem')
     .getByRole('link')
@@ -42,7 +43,11 @@ test('renders all summaries and curriculum routes', async ({ page }) => {
   expect(new Set(entries).size).toBe(14)
   for (const href of entries) {
     await page.goto('/' + href)
-    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Lab not found')
+    await expect(page.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', href)
+    await expect(page.locator('.display .metrics')).toBeVisible()
+    await page.getByRole('link', { name: 'Experiment' }).click()
+    await expect(page.locator('.guide .instruction')).toBeVisible()
+    await expect(page.locator('.display .metrics')).toBeVisible()
     await expect(page.getByRole('link', { name: 'Simulation library' })).toBeVisible()
   }
 })

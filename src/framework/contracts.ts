@@ -12,8 +12,10 @@ export type Field = {
   options?: string[]
   reject?: (n: number) => string | undefined
 }
+export type Intervention = { time: number; kind: string; value: number }
 export type Batch = { outcomes: readonly number[]; run: number }
 export type Row = {
+  events?: readonly Intervention[]
   batch?: Batch
   sim: string
   activity: `ACT-${string}`
@@ -39,11 +41,16 @@ export interface Definition {
   fields: Field[]
   presets: { label: string; apply: (p: Inputs) => Inputs }[]
   batch?: (inputs: Inputs) => number[]
-  clock?: { duration: (p: Inputs) => number; step: number }
+  clock?: {
+    duration: (p: Inputs, events?: readonly Intervention[]) => number
+    step: number
+    actions?: { label: string; kind: string; value: number }[]
+  }
   view: (
     inputs: Inputs,
     time: number,
     batch?: Batch,
+    events?: readonly Intervention[],
   ) => { scene: ReactNode; extraCells?: Record<string, string>; readings: Record<string, string> }
   analysis?: (rows: Row[]) => ReactNode
   guide: {
@@ -105,6 +112,7 @@ export function checkDefinition(def: Definition, id: string, activity: string) {
   }
 }
 export type Session = {
+  events?: readonly Intervention[]
   batch?: Batch
   inputs: Inputs
   time: number
@@ -130,7 +138,11 @@ export function evidence(def: Definition, rows: Row[], attempt: number) {
       row.activity !== def.activity
     )
       continue
-    const key = JSON.stringify([row.time, ...def.fields.map((field) => row.inputs[field.key])])
+    const key = JSON.stringify([
+      row.time,
+      row.events,
+      ...def.fields.map((field) => row.inputs[field.key]),
+    ])
     if (seen.has(key)) continue
     const match = matches.find((m) => !m.row && m.target.accepts(row))
     if (match) {
