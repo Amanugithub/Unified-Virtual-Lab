@@ -20,3 +20,15 @@ The project lead manages scheduling and team availability. TASK-001 through TASK
 | Delivery | Close requirements traceability, review limitations and prepare the SRS and defense examples. | Test scientific edge cases, accessibility and performance. Deploy, check the deployed workflows and rehearse the demonstration. |
 
 Seven contributors could cover three subjects, framework, visualization, integration and quality assurance. Each contributor maintains evidence for their work.
+
+## From working labs to release
+
+The [SRS evaluation profiles and acceptance criteria](requirements/srs.md) govern these phases. Keep results tied to the tested build. Label browser emulation, independent review and real learner sessions separately. Retain unresolved checks in the [verification records](testing/README.md).
+
+| Phase | Goals | Evidence needed to close |
+| --- | --- | --- |
+| TASK-019 · Interface and accessibility | Make finding a lab, following a guide and comparing two observations easy in every investigation. Preserve keyboard focus, labels, measurement units and reduced motion. | Open and edit all 14 labs, record and compare trials in Chromium and Firefox. Check keyboard operation, 360 × 800 touch layouts and 200% zoom. Verify 4.5 to 1 text contrast and assistive technology in ACT-01 through ACT-03. Record untested device checks. |
+| TASK-020 · Scientific review | Verify each of the 14 model versions against an independently derived reference and a boundary case. Check signs, units, constants, graphs, rounding and guide credit. | Link every ACT to the local textbook section, expected calculation, tolerance, observed output and regression test. Check 30 and 60 Hz sampling and seeded repeatability. Track independent subject review separately. |
+| TASK-021 · Performance, reliability and privacy | Measure the production build using SRS profiles D and L. Verify guest data stays in memory. | In each browser achieve 4 of 5 cold catalogue loads within 5 s and reference lab opens within 4 s. With 20 rows, at least 19 of 20 updates per reference lab must paint within 200 ms. Retain 50 ordered rows through reset, ten mode changes and navigation. Inspect requests, storage and logs before and after session end. |
+| TASK-022 · Classroom evaluation | Prepare a neutral task sheet, observe five representative learners and prioritize obstacles. | At least four of five independently find a specified lab, record two trials and explain the comparison within ten minutes each. Keep anonymous results, identify proxy participants and retest fixes. |
+| TASK-023 · Release and defense | Assemble the release candidate, reproducible build, hosting instructions, rollback procedure, traceability report and demonstration. | Run the full suite on a clean checkout. Smoke-test direct links, assets and recovery on the intended host. Rehearse a demonstration of all three execution types. Report outstanding risks and obtain deployment authorization before public release. |
