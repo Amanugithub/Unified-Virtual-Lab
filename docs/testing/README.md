@@ -34,7 +34,7 @@ TASK-010 passed 16 unit and component checks and 20 production browser checks ac
 | FR-14, NFR-01 | AC-14 · ACT-06 · SIM-M-10 | [Module](../../src/simulations/statistics/) | [Model](../../src/simulations/statistics/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-07 · SIM-M-26 | [Module](../../src/simulations/linear/) | [Model](../../src/simulations/linear/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-08 · SIM-M-13 | [Module](../../src/simulations/probability/) | [Model](../../src/simulations/probability/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
-| FR-14, NFR-01 | AC-14 · ACT-09 · SIM-PH12-04 | Pending | SRS §7.2 · ACT-09 and backlog workflow | Pending | Untested |
+| FR-14, NFR-01 | AC-14 · ACT-09 · SIM-PH12-04 | [Module](../../src/simulations/ball/) | [Model checks](../../src/simulations/ball/model.test.ts) and [workflow](../../e2e/ball.spec.ts) | [TASK-013](ball-trajectory.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-10 · SIM-PH-13 | Pending | SRS §7.2 · ACT-10 and backlog workflow | Pending | Untested |
 | FR-14, NFR-01 | AC-14 · ACT-11 · SIM-PH12-17 | Pending | SRS §7.2 · ACT-11 and backlog workflow | Pending | Untested |
 | FR-14, NFR-01 | AC-14 · ACT-12 · SIM-CH-15 | Pending | SRS §7.2 · ACT-12 and backlog workflow | Pending | Untested |

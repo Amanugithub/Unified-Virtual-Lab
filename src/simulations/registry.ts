@@ -1,6 +1,7 @@
 import type { Definition } from '../framework/contracts'
 export const registry: Partial<Record<string, () => Promise<{ default: Definition }>>> = {
   'SIM-PH-03': () => import('./free-fall'),
+  'SIM-PH12-04': () => import('./ball'),
   'SIM-M12-06': () => import('./derivatives'),
   'SIM-CH12-02': () => import('./ph'),
   'SIM-M-17': () => import('./vectors'),
