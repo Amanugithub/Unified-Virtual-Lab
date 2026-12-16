@@ -29,11 +29,11 @@ TASK-010 passed 16 unit and component checks and 20 production browser checks ac
 | FR-14, NFR-01 | AC-14 · ACT-01 · SIM-PH-03 | [Module](../../src/simulations/free-fall/) | [Model checks](../../src/simulations/reference.test.ts) and [workflow](../../e2e/labs.spec.ts) | [TASK-010](reference-labs.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-02 · SIM-M12-06 | [Module](../../src/simulations/derivatives/) | [Model checks](../../src/simulations/reference.test.ts) and [workflow](../../e2e/labs.spec.ts) | [TASK-010](reference-labs.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-03 · SIM-CH12-02 | [Module](../../src/simulations/ph/) | [Model checks](../../src/simulations/reference.test.ts) and [workflow](../../e2e/labs.spec.ts) | [TASK-010](reference-labs.md) | Reference checks passed |
-| FR-14, NFR-01 | AC-14 · ACT-04 · SIM-M-17 | Pending | SRS §7.2 · ACT-04 and backlog workflow | Pending | Untested |
-| FR-14, NFR-01 | AC-14 · ACT-05 · SIM-M-01 | Pending | SRS §7.2 · ACT-05 and backlog workflow | Pending | Untested |
-| FR-14, NFR-01 | AC-14 · ACT-06 · SIM-M-10 | Pending | SRS §7.2 · ACT-06 and backlog workflow | Pending | Untested |
-| FR-14, NFR-01 | AC-14 · ACT-07 · SIM-M-26 | Pending | SRS §7.2 · ACT-07 and backlog workflow | Pending | Untested |
-| FR-14, NFR-01 | AC-14 · ACT-08 · SIM-M-13 | Pending | SRS §7.2 · ACT-08 and backlog workflow | Pending | Untested |
+| FR-14, NFR-01 | AC-14 · ACT-04 · SIM-M-17 | [Module](../../src/simulations/vectors/) | [Model](../../src/simulations/vectors/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
+| FR-14, NFR-01 | AC-14 · ACT-05 · SIM-M-01 | [Module](../../src/simulations/functions/) | [Model](../../src/simulations/functions/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
+| FR-14, NFR-01 | AC-14 · ACT-06 · SIM-M-10 | [Module](../../src/simulations/statistics/) | [Model](../../src/simulations/statistics/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
+| FR-14, NFR-01 | AC-14 · ACT-07 · SIM-M-26 | [Module](../../src/simulations/linear/) | [Model](../../src/simulations/linear/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
+| FR-14, NFR-01 | AC-14 · ACT-08 · SIM-M-13 | [Module](../../src/simulations/probability/) | [Model](../../src/simulations/probability/model.test.ts) and [workflow](../../e2e/mathematics.spec.ts) | [TASK-012](mathematics.md) | Reference checks passed |
 | FR-14, NFR-01 | AC-14 · ACT-09 · SIM-PH12-04 | Pending | SRS §7.2 · ACT-09 and backlog workflow | Pending | Untested |
 | FR-14, NFR-01 | AC-14 · ACT-10 · SIM-PH-13 | Pending | SRS §7.2 · ACT-10 and backlog workflow | Pending | Untested |
 | FR-14, NFR-01 | AC-14 · ACT-11 · SIM-PH12-17 | Pending | SRS §7.2 · ACT-11 and backlog workflow | Pending | Untested |

@@ -1,6 +1,6 @@
 # Project roadmap
 
-The project lead manages scheduling and team availability. TASK-001 through TASK-011 are complete. The [MVP backlog](experiments/mvp-backlog.md) defines required and optional investigations.
+The project lead manages scheduling and team availability. TASK-001 through TASK-012 are complete. The [MVP backlog](experiments/mvp-backlog.md) defines required and optional investigations.
 
 | Milestone | Subject and requirements work | Engineering and delivery |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ The project lead manages scheduling and team availability. TASK-001 through TASK
 | Complete · TASK-009 | All 14 investigations have entries and objectives. | Browser application shell, test tools and CI configured. |
 | Complete · TASK-010 | Trace ACT-01 from prediction through observation and interpretation. | [Tested the three reference labs](testing/reference-labs.md) with shared controls and guided workflows. |
 | Complete · TASK-011 | [Reference lab review](testing/reference-review.md) and clearer trial comparisons. | Shared evidence checks, keyboard fixes, extension fixture and contributor guide. |
-| Next · TASK-012 | Planar vectors, function families, statistics, linear programming and probability. | Start with vectors. Check capability gaps before adding batch execution. |
+| Complete · TASK-012 | Planar vectors, function families, statistics, linear programming and probability. | [Mathematics checks](testing/mathematics.md) cover shared coordinate plots, guided comparisons and seeded batches. |
 | Parallel development and integration | Subject contributors own their activities, source records and model tests. Cross-review another subject’s assumptions and results. | Coordinate shared UI, data tools and integration. Merge and exercise workflows throughout development. Treat any additions beyond 14 as optional. |
 | Delivery | Close requirements traceability, review limitations and prepare the SRS and defense examples. | Test scientific edge cases, accessibility and performance. Deploy, check the deployed workflows and rehearse the demonstration. |
 

@@ -1,6 +1,6 @@
 # Project status
 
-UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. Free Fall, Secants & Tangents and pH & Indicators are live. Eleven entries have objectives only. See the [handoff](project-handoff.md).
+UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. Eight investigations are live in both modes. Six entries have objectives only. See the [handoff](project-handoff.md).
 
 ## Completed
 
@@ -40,9 +40,9 @@ ACT-01, ACT-02 and ACT-03 run in Explore and Experiment. The [integration record
 
 The [review record](testing/reference-review.md) covers all three reference labs, guided evidence, keyboard recovery and local regression tests. Use the [simulation development guide](experiments/developing-a-simulation.md) for new modules. Classroom evaluation and independent scientific review remain open.
 
-## Next · TASK-012 · Mathematics
+## TASK-012 · Mathematics implemented
 
-Begin with ACT-04 planar vectors, then reuse coordinate tools for later investigations. Keep catalogue scope at 14. Add evidence alongside each working activity.
+[ACT-04 through ACT-08](testing/mathematics.md) add planar vectors, function families, distribution and spread, graphical linear programming and seeded probability. The next backlog activity is ACT-09, ball trajectory and measurement.
 
 ## Decisions and open evidence
 
@@ -52,4 +52,4 @@ The catalogue importer and schema checks passed. The 171 candidates partition in
 
 ## Interaction polish after TASK-011
 
-The catalogue and all three reference labs now include [interaction feedback](design/README.md#interaction-and-motion). Keyboard replay and reduced motion have browser coverage in `e2e/motion.spec.ts`. TASK-012 remains pending.
+The catalogue and all three reference labs now include [interaction feedback](design/README.md#interaction-and-motion). Keyboard replay and reduced motion have browser coverage in `e2e/motion.spec.ts`.
