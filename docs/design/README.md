@@ -29,3 +29,9 @@ The responsive navigation uses an in-memory filter state and hash links. The fir
 [Library](reference-labs/library.png) · [Mobile](reference-labs/mobile.png) · [Free Fall](reference-labs/explore.png) · [Guided experiment](reference-labs/experiment.png) · [Secants & Tangents](reference-labs/derivatives.png) · [pH & Indicators](reference-labs/indicators.png)
 
 The three live modules share the settings panel, observation table and guided progression. Run `npm run build` followed by `CAPTURE_DESIGN=1 npm run test:e2e -- --project=chromium --grep "renders design review"` to regenerate the current screenshots. Font and icon attribution ships with the [runtime notices](../../public/THIRD-PARTY-NOTICES.txt).
+
+## Interaction and motion
+
+The featured drop runs once and can be replayed. The catalogue uses a short stagger capped at 210 ms. Mode selection slides between Explore and Experiment. Guide progress advances through the instructions and fills on completion. Recording briefly confirms the observation number on the button. The persistent count remains available to screen readers.
+
+Use CSS for presentation and leave the simulation clock, plots and numerical values synchronized. With reduced motion enabled, the landscape stays still, the preview replay button is hidden and feedback appears immediately. Learners can still play or step through Free Fall.

@@ -36,7 +36,11 @@ The [React and TypeScript shell](../src/app/App.tsx) serves all 14 entries with 
 
 ACT-01, ACT-02 and ACT-03 run in Explore and Experiment. The [integration record](architecture/contracts.md) describes shared controls, session data, lazy registration, time sampling and capture. The [verification record](testing/reference-labs.md) covers reference calculations, browser checks and outstanding release criteria.
 
-## Next · Remaining investigations
+## TASK-011 · Engineering review complete
+
+The [review record](testing/reference-review.md) covers all three reference labs, guided evidence, keyboard recovery and local regression tests. Use the [simulation development guide](experiments/developing-a-simulation.md) for new modules. Classroom evaluation and independent scientific review remain open.
+
+## Next · TASK-012 · Mathematics
 
 Begin with ACT-04 planar vectors, then reuse coordinate tools for later investigations. Keep catalogue scope at 14. Add evidence alongside each working activity.
 
@@ -45,3 +49,7 @@ Begin with ACT-04 planar vectors, then reuse coordinate tools for later investig
 The project lead owns scheduling and team availability. DEC-010 records the scaffold stack. DEC-019 records the visual direction. DEC-016 establishes the delivery boundary. See the [decision register](decisions/decision-register.md).
 
 The catalogue importer and schema checks passed. The 171 candidates partition into 124 groups. Topic placement, model checks and independent human review are separate milestones. Human review and named textbook editions remain open. The SRS cites local laboratory-access evidence. Broader claims require additional research.
+
+## Interaction polish after TASK-011
+
+The catalogue and all three reference labs now include [interaction feedback](design/README.md#interaction-and-motion). Keyboard replay and reduced motion have browser coverage in `e2e/motion.spec.ts`. TASK-012 remains pending.

@@ -65,6 +65,7 @@ if (process.env.CAPTURE_DESIGN === '1') {
       if (name === 'indicators') await expect(page.locator('.chem-view')).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
       await page.screenshot({
+        animations: 'disabled',
         fullPage: route !== '/',
         path: 'docs/design/reference-labs/' + name + '.png',
       })

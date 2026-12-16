@@ -132,12 +132,41 @@ main.wrap {
   padding: 30px 0 70px;
 }
 .feature {
-  background:
-    linear-gradient(90deg, #e1f2ea 42%, transparent 67%),
-    url('/valley.svg') no-repeat right center/auto 108%,
-    #e1f2ea;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e1f2ea;
   border-radius: 26px;
   padding: 31px 40px;
+}
+.feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #e1f2ea 42%, transparent 67%);
+}
+.feature-scene {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  bottom: -4%;
+  height: 108%;
+  width: auto;
+  aspect-ratio: 780/320;
+}
+.replay {
+  display: none;
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--green);
+  background: #ffffffeb;
+  box-shadow: 0 2px 8px #163b3426;
 }
 .eyebrow {
   font-size: 12px;
@@ -445,14 +474,13 @@ td {
   border-top: 1px solid var(--line);
 }
 @media (max-width: 940px) {
-  .feature {
-    background-position:
-      left,
-      right -80px bottom;
-    background-image: linear-gradient(90deg, #e1f2ea 40%, transparent 75%), url('/valley.svg');
-    background-size:
-      100% 100%,
-      auto 100%;
+  .feature-scene {
+    height: 100%;
+    bottom: 0;
+    right: -80px;
+  }
+  .feature::before {
+    background: linear-gradient(90deg, #e1f2ea 40%, transparent 75%);
   }
   .feature p {
     max-width: 45%;
@@ -500,13 +528,14 @@ td {
   }
   .feature {
     padding: 22px 20px 90px;
-    background-size:
-      100% 100%,
-      100% 155px;
-    background-position:
-      left,
-      right bottom;
-    background-image: linear-gradient(180deg, #e1f2ea 43%, transparent 75%), url('/valley.svg');
+  }
+  .feature-scene {
+    width: 100%;
+    height: 155px;
+    right: 0;
+  }
+  .feature::before {
+    background: linear-gradient(180deg, #e1f2ea 43%, transparent 75%);
   }
   .feature p {
     font-size: 14px;
@@ -565,14 +594,13 @@ td {
   }
 }
 @media (max-width: 760px) and (min-width: 480px) {
-  .feature {
-    background-image:
+  .feature-scene {
+    width: auto;
+  }
+  .feature::before {
+    background:
       linear-gradient(180deg, #e1f2ea 43%, transparent 75%),
-      linear-gradient(90deg, #e1f2ea 47%, transparent 68%), url('/valley.svg');
-    background-size:
-      100% 100%,
-      100% 100%,
-      auto 155px;
+      linear-gradient(90deg, #e1f2ea 47%, transparent 68%);
   }
 }
 @media (max-width: 480px) {

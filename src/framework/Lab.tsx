@@ -1,4 +1,5 @@
-import { useCallback, useLayoutEffect, useState } from 'react'
+import { Observations } from './Observations'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { RotateCcw, Plus, Check } from 'lucide-react'
 import {
   defaults,
@@ -30,6 +31,12 @@ export function Lab({
   const [state, set] = useState(() => sessions.get(def.id) ?? fresh(def))
   const [raw, setRaw] = useState(() => drafts(state.inputs))
   const [revision, resetClock] = useState(0)
+  const [recorded, setRecorded] = useState(0)
+  useEffect(() => {
+    if (!recorded) return
+    const timer = window.setTimeout(() => setRecorded(0), 1200)
+    return () => window.clearTimeout(timer)
+  }, [recorded])
   const { inputs, time, rows, attempt, step, complete } = state
   const { fields, guide, clock } = def
   const invalid = fields.some((f) => validate(f, raw[f.key]))
@@ -38,6 +45,7 @@ export function Lab({
     sessions.set(def.id, state)
   }, [sessions, def.id, state])
   function change(values: Record<string, string>) {
+    setRecorded(0)
     setRaw(values)
     resetClock((n) => n + 1)
     if (!fields.some((f) => validate(f, values[f.key]))) {
@@ -46,7 +54,13 @@ export function Lab({
     }
   }
   const { scene, readings, extraCells } = def.view(inputs, time)
-  const missing = guided ? evidence(def, state) : []
+  const targets = useMemo(() => evidence(def, rows, attempt), [def, rows, attempt])
+  const earned = targets.filter((t) => t.row).length
+  const missing = earned < targets.length
+  const clear = useCallback(() => {
+    setRecorded(0)
+    set((previous) => ({ ...previous, rows: [], complete: false }))
+  }, [])
   const last = step === guide.steps.length - 1
   function capture() {
     const row: Row = {
@@ -69,12 +83,20 @@ export function Lab({
         ...extraCells,
       },
     }
+    setRecorded(rows.length + 1)
     set((s) => ({ ...s, rows: [...s.rows, row] }))
   }
   return (
     <>
       {guided && (
         <section className="panel guide">
+          <span
+            className="guide-progress"
+            aria-hidden="true"
+            style={{
+              transform: 'scaleX(' + (complete ? 1 : (step + 1) / (guide.steps.length + 1)) + ')',
+            }}
+          />
           <div>
             <div className="eyebrow">
               {complete
@@ -88,25 +110,30 @@ export function Lab({
             </p>
           </div>
           <div>
-            <p>
+            <p key={step} className="instruction">
               <b>{guide.steps[step]}</b>
             </p>
             {last && <p>{guide.conclude}</p>}
-            {last && !complete && missing.map((m) => <p key={m}>{m}</p>)}
+            {last && !complete && missing && (
+              <p>Record the outstanding observations below to finish.</p>
+            )}
             <div className="actions">
-              <button disabled={!step} onClick={() => set({ ...state, step: step - 1 })}>
+              <button disabled={!step} onClick={() => set((s) => ({ ...s, step: s.step - 1 }))}>
                 Previous
               </button>
               {!last ? (
-                <button className="primary" onClick={() => set({ ...state, step: step + 1 })}>
+                <button
+                  className="primary"
+                  onClick={() => set((s) => ({ ...s, step: s.step + 1 }))}
+                >
                   Next step
                 </button>
               ) : (
                 !complete && (
                   <button
                     className="primary"
-                    disabled={!!missing.length || invalid}
-                    onClick={() => set({ ...state, complete: true })}
+                    disabled={missing || invalid}
+                    onClick={() => set((s) => ({ ...s, complete: true }))}
                   >
                     <Check size={16} />
                     I’ve answered the question
@@ -114,12 +141,25 @@ export function Lab({
                 )
               )}
               <button
-                onClick={() => set({ ...state, attempt: attempt + 1, step: 0, complete: false })}
+                onClick={() =>
+                  set((s) => ({ ...s, attempt: s.attempt + 1, step: 0, complete: false }))
+                }
               >
                 Restart guide
               </button>
             </div>
           </div>
+          <section className="targets" aria-label="Required observations" aria-live="polite">
+            <strong>
+              Required observations · {earned} of {targets.length}
+            </strong>
+            {targets.map(({ target, row }) => (
+              <span className={row ? 'earned' : ''} key={target.label}>
+                {row && <Check size={16} aria-hidden="true" />}
+                {target.label} · {row ? target.summary(row) : 'Pending'}
+              </span>
+            ))}
+          </section>
         </section>
       )}
       {invalid && (
@@ -174,77 +214,28 @@ export function Lab({
             ))}
           </div>
           <button className="primary record" disabled={invalid} onClick={capture}>
-            <Plus size={17} />
-            Record observation
+            <span className="record-label" style={{ opacity: recorded ? 0 : 1 }}>
+              <Plus size={17} aria-hidden="true" />
+              Record observation
+            </span>
+            {!!recorded && (
+              <span key={recorded} className="receipt" aria-hidden="true">
+                <Check size={18} />
+                Recorded · {recorded}
+              </span>
+            )}
           </button>
           <p className="retention">Saved only in this tab until refresh or session end.</p>
           <span role="status">
             {rows.length
               ? rows.length +
                 ' recorded · ' +
-                (guided
-                  ? rows.filter((r) => r.mode === 'experiment' && r.attempt === attempt).length +
-                    ' this attempt'
-                  : 'both modes')
+                (guided ? earned + ' of ' + targets.length + ' required readings' : 'in this lab')
               : 'No observations yet'}
           </span>
         </section>
       </div>
-      <section className="panel readings">
-        <div className="settings-head">
-          <h2>Observations ({rows.length})</h2>
-          {!!rows.length && (
-            <button
-              onClick={() => {
-                if (window.confirm('Clear all observations for this lab?'))
-                  set({ ...state, rows: [], complete: false })
-              }}
-            >
-              Clear table
-            </button>
-          )}
-        </div>
-        {!rows.length ? (
-          <p className="notice">
-            Record a reading to compare trials here. Reset keeps your observations.
-          </p>
-        ) : (
-          <>
-            <div
-              className="scroll-table"
-              tabIndex={0}
-              role="region"
-              aria-label="Recorded observations"
-            >
-              <table>
-                <thead>
-                  <tr>
-                    <th>Trial</th>
-                    <th>Mode</th>
-                    {Object.keys(rows[0].cells).map((k) => (
-                      <th key={k}>{k}</th>
-                    ))}
-                    <th>Stage</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r, i) => (
-                    <tr key={i}>
-                      <td>{i + 1}</td>
-                      <td>{r.mode === 'experiment' ? 'Experiment ' + r.attempt : 'Explore'}</td>
-                      {Object.values(r.cells).map((v, j) => (
-                        <td key={j}>{v}</td>
-                      ))}
-                      <td>{r.stage}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {def.analysis?.(rows)}
-          </>
-        )}
-      </section>
+      <Observations rows={rows} guided={guided} attempt={attempt} def={def} clear={clear} />
       <section className="model">
         <strong>Model &amp; assumptions</strong>
         <p>{def.notes}</p>

@@ -18,7 +18,10 @@ export function Clock({
   useEffect(() => {
     if (!origin) return
     let frame: number
-    const pause = () => start(null)
+    const pause = () => {
+      cancelAnimationFrame(frame)
+      start(null)
+    }
     function draw(now: number) {
       if (!origin) return
       const next = origin.time + Math.max(0, now - origin.now) / 1000
@@ -62,6 +65,14 @@ export function Clock({
       </button>
       <input
         aria-label="Elapsed time in seconds"
+        aria-valuetext={time.toFixed(3) + ' seconds of ' + duration.toFixed(3)}
+        onKeyDown={(e) => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+          e.preventDefault()
+          start(null)
+          const next = time + (e.key === 'ArrowRight' ? step : -step)
+          seek(next >= duration - 1e-12 ? duration : next < 1e-12 ? 0 : next)
+        }}
         type="range"
         step="any"
         min="0"

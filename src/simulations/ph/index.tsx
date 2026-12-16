@@ -34,7 +34,7 @@ const def: Definition = {
     { label: 'pH 4 at 25 °C', apply: () => ({ temperature: 25, h: 1e-4 }) },
   ],
   view({ temperature, h }) {
-    const { ph, kw, oh, poh, kind, bands } = solution(h, temperature)
+    const { ph, kw, neutralPH, oh, poh, kind, bands } = solution(h, temperature)
     return {
       scene: (
         <div className="chem-view">
@@ -43,6 +43,7 @@ const def: Definition = {
             <strong>{kind}</strong>
           </div>
           <div className="scale" aria-hidden="true">
+            <span className="neutral-mark" style={{ left: (neutralPH / 14) * 100 + '%' }} />
             <i style={{ left: (ph / 14) * 100 + '%' }} />
           </div>
           <div className="settings-head">
@@ -50,6 +51,14 @@ const def: Definition = {
             <small>7</small>
             <small>14</small>
           </div>
+          <p className="neutral-note">
+            Neutral at {temperature} °C · <b>pH {neutralPH.toFixed(3)}</b>.{' '}
+            {kind === 'Neutral'
+              ? 'Hydronium and hydroxide concentrations are equal.'
+              : kind === 'Acidic'
+                ? 'Hydronium exceeds hydroxide.'
+                : 'Hydroxide exceeds hydronium.'}
+          </p>
           {bands.length ? (
             <>
               <h3>Indicators at 25 °C</h3>
@@ -63,6 +72,7 @@ const def: Definition = {
                   </div>
                   <span>
                     <i
+                      key={result}
                       style={{
                         background:
                           result === 'Transition'
@@ -89,6 +99,7 @@ const def: Definition = {
         'OH⁻ (mol/L)': oh.toExponential(4),
         'Kw (mol²/L²)': kw.toExponential(1),
         Classification: kind,
+        'Neutral pH': neutralPH.toFixed(3),
       },
       extraCells: {
         Indicators:
@@ -105,15 +116,11 @@ const def: Definition = {
       'Use pH 4 at 25 °C. Compare methyl orange with bromcresol green.',
     ],
     conclude: 'Why does the neutral point shift? What can you infer from a transition colour?',
-    missing: (rows) =>
-      [25, 37]
-        .filter(
-          (t) =>
-            !rows.some(
-              ({ inputs: p }) => p.temperature === t && solution(p.h, t).kind === 'Neutral',
-            ),
-        )
-        .map((t) => 'Record neutral water at ' + t + ' °C.'),
+    targets: [25, 37].map((t) => ({
+      label: 'Neutral ' + t + ' °C',
+      accepts: ({ inputs: p }) => p.temperature === t && solution(p.h, t).kind === 'Neutral',
+      summary: (row) => 'pH ' + row.cells.pH,
+    })),
   },
 }
 export default def

@@ -1,3 +1,4 @@
+import { FeaturedScene } from '../components/FeaturedScene'
 import { registry } from '../simulations/registry'
 import { Link } from 'react-router'
 import {
@@ -38,6 +39,7 @@ export function Catalogue({
     <>
       {!active && (
         <section className="feature" aria-label="Featured lab">
+          <FeaturedScene />
           <div className="eyebrow">
             Featured lab <span>·</span> Physics 11
           </div>
@@ -98,11 +100,11 @@ export function Catalogue({
       </div>
       {rows.length ? (
         <ul className="panel catalogue">
-          {rows.map((lab) => {
+          {rows.map((lab, index) => {
             const subject = lab.pairs[0][0] as Subject
             const Icon = icons[subject]
             return (
-              <li key={lab.id}>
+              <li key={lab.id} style={{ animationDelay: Math.min(index, 6) * 35 + 'ms' }}>
                 <Link to={'/lab/' + lab.id + '/explore'}>
                   <span className={'symbol ' + subject}>
                     <Icon size={23} />

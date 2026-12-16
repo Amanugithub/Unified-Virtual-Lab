@@ -7,7 +7,7 @@ Use Node 24 and npm from the repository root. Install the pinned dependency tree
 - `src/app` owns routes, pages and page-level state. Use links for navigation, native controls for actions and labelled fields. Keep public URLs limited to the SIM ID and mode.
 - `src/components` holds shared presentation. Keep view-specific elements in the page until a second use justifies extraction. Use the visual rules in [design](docs/design/README.md).
 - `src/simulations/catalogue.ts` contains the approved SIM and ACT pairs. Keep one entry per simulation. Each curriculum link must identify a real grade–subject combination. Update the SRS mapping and tests together when scope changes.
-- For TASK-010 add a module under `src/simulations/<subject>/<slug>/`. Keep equations, units and validation independent of React. Separate model, activity and visualization. Link curriculum evidence and expected values. Extract shared behavior when a contrasting investigation confirms the need.
+- Follow the [simulation development guide](docs/experiments/developing-a-simulation.md) and its runnable extension test. Each module lives in `src/simulations/<slug>/`. Keep model functions pure and default-export only the registered definition from the module entry.
 - Use strict TypeScript, named exports, PascalCase components, camelCase values and explicit units for physical parameters. Keep fixtures out of production calculations. Prefer typed boundaries over casts. Add dependencies only with a stated use, licence review and loading cost. Update the lockfile and distributed notices for runtime dependency changes.
 
 ## Evidence for review

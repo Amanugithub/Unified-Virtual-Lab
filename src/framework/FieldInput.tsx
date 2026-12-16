@@ -16,6 +16,10 @@ export function FieldInput({
   const [focus, setFocus] = useState(false)
   const min = f.log ? Math.log10(f.min) : f.min
   const max = f.log ? Math.log10(f.max) : f.max
+  // Keep the thumb on an in-range draft (including an excluded zero) so
+  // keyboard users can continue through it. The model still uses valid inputs.
+  const draft = Number(value)
+  const cursor = value.trim() && draft >= f.min && draft <= f.max ? draft : inputs[f.key]
   const change = (v: string) => edit(f.key, v)
   return (
     <div className="field">
@@ -47,8 +51,10 @@ export function FieldInput({
             min={min}
             max={max}
             step={f.step}
-            value={f.log ? Math.log10(inputs[f.key]) : inputs[f.key]}
-            aria-valuetext={String(inputs[f.key])}
+            value={f.log ? Math.log10(cursor) : cursor}
+            aria-valuetext={String(cursor)}
+            aria-invalid={!!error}
+            aria-describedby={f.key + '-hint'}
             onFocus={() => setFocus(true)}
             onBlur={() => setFocus(false)}
             onChange={(e) => change(f.log ? String(10 ** Number(e.target.value)) : e.target.value)}
