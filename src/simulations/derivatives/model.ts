@@ -13,7 +13,13 @@ export function slopes(absolute: boolean, a: number, h: number) {
         ? -1
         : (f(b) - f(a)) / h
   const tangent = absolute ? (a === 0 ? null : Math.sign(a)) : 2 * a
-  const normal: number | 'vertical' | null =
-    tangent === null ? null : tangent === 0 ? 'vertical' : -1 / tangent
+  const normal =
+    tangent === null
+      ? null
+      : tangent === 0
+        ? 'vertical'
+        : Number.isFinite(-1 / tangent)
+          ? -1 / tangent
+          : 'reciprocal'
   return { f, secant, tangent, normal } as const
 }

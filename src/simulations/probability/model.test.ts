@@ -19,3 +19,19 @@ it('replays all outcomes, counts and running proportions from a seed', () => {
     expect(summarize(event, a).counts.reduce((s, c) => s + c.count, 0)).toBe(100)
   })
 })
+
+it.each([
+  [42, [16, 13, 18, 19, 15, 19], 53],
+  [73, [21, 11, 20, 16, 10, 22], 48],
+] as const)(
+  'pins the version 1 histogram and every running point for seed %d',
+  (seed, counts, hits) => {
+    const rolls = run({ event: 0, seed, count: 100 })
+    const result = summarize(0, rolls)
+    expect(result.counts.map((bin) => bin.count)).toEqual(counts)
+    expect(result.hits).toBe(hits)
+    expect(result.running).toEqual(
+      rolls.map((_, i) => rolls.slice(0, i + 1).filter((face) => face >= 4).length / (i + 1)),
+    )
+  },
+)

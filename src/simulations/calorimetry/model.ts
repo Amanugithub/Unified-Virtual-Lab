@@ -10,7 +10,15 @@ export function mix({ sample, water, hot, cold, material }: Inputs) {
   if (sample <= 0 || water <= 0) throw RangeError('Mass must be positive')
   const a = sample * capacities[material],
     b = water * waterHeat
-  const final = cold + ((hot - cold) * a) / (a + b)
-  const heat = b * (final - cold)
-  return { final, heat, capacity: infer(sample, water, hot, cold, final) }
+  // Cancel the common temperature difference before dividing. Even a tiny
+  // nonzero difference can disappear when the rise is added to the baseline.
+  const delta = hot - cold
+  const riseFraction = a / (a + b)
+  const dropFraction = b / (a + b)
+  const heatPerDegree = b * riseFraction
+  return {
+    final: cold + delta * riseFraction,
+    heat: delta * heatPerDegree,
+    capacity: delta === 0 ? null : heatPerDegree / (sample * dropFraction),
+  }
 }

@@ -7,7 +7,7 @@ const coin = { ...water, mass: 0.00863, volume: 0.00000083 }
 export default {
   id: 'SIM-PH12-17',
   activity: 'ACT-11',
-  version: '1',
+  version: '1.1',
   source: 'Physics 12 §3.3 · Activities 3.9–3.10 and Example 3.14',
   notes:
     'Air buoyancy and string volume are neglected. The spring reads force in N. Its equivalent mass is tension divided by g. For full suspension, density equals liquid density × air mass / apparent mass loss. A light object held fully under water needs a downward force. The upper string goes slack. Free sinking shows a fully submerged snapshot.',

@@ -35,3 +35,9 @@ The three live modules share the settings panel, observation table and guided pr
 The featured drop runs once and can be replayed. The catalogue uses a short stagger capped at 210 ms. Mode selection slides between Explore and Experiment. Guide progress advances through the instructions and fills on completion. Recording briefly confirms the observation number on the button. The persistent count remains available to screen readers.
 
 Use CSS for presentation and leave the simulation clock, plots and numerical values synchronized. With reduced motion enabled, the landscape stays still, the preview replay button is hidden and feedback appears immediately. Learners can still play or step through Free Fall.
+
+## TASK-019 · Comparing observations
+
+[Desktop comparison](trials-1366.png) · [Phone comparison](trials-360.png)
+
+After recording two observations, choose **Compare trials**. The latest pair opens first. Select any two different trial numbers and use **Differences only** to hide matching displayed values. Each trial retains its learning mode and attempt. The comparison reads the captured display values, so it keeps their units and precision. Return to **All trials** to inspect the complete table and guide stages.

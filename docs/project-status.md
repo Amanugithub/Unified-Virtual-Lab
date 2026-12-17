@@ -77,3 +77,15 @@ The catalogue and all three reference labs now include [interaction feedback](de
 ## TASK-018 · Dynamic Equilibrium
 
 [ACT-14](testing/investigations.md) is live in Explore and Experiment.
+
+## TASK-019 · Interface and accessibility
+
+All 14 investigations now support [trial comparison](design/README.md#task-019--comparing-observations). Guided navigation returns focus to the current instruction and completion message. [Keyboard, zoom and accessibility checks](testing/interface.md) passed the automated workflows. Human screen-reader and physical device checks remain open.
+
+## TASK-020 · Scientific review
+
+[Reference calculations and boundary checks](testing/scientific-review.md) passed for all 14 activities. The review corrected numerical edge cases in free fall, derivatives, calorimetry and buoyancy, clarified pH rounding and fixed vector guide credit. Independent human subject review remains open.
+
+## TASK-021 · Performance, reliability and privacy
+
+[Production measurements and guest-session checks](testing/performance.md) cover cold loads, edits, ordered retention, retry, session end and storage. Physical school devices remain unverified. TASK-022 is the classroom evaluation with five representative learners.

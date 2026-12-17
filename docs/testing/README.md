@@ -4,6 +4,18 @@ For each selected model, record a reference calculation, input units, expected o
 
 Verify each applicable lifecycle control, the mapping from observations to table rows and graph points, and agreement between Explore and Experiment modes under the same inputs. Use the SRS requirement ID and simulation specification to trace each acceptance result. The [SRS](../requirements/srs.md) defines evaluation profiles and thresholds in section 4, acceptance cases in section 7 and evidence fields in section 8. The [test stack](../architecture/technology.md) includes Vitest, React Testing Library and Playwright. Isolated design probes leave product acceptance results unchanged.
 
+## TASK-021 · Performance, reliability and privacy
+
+See [the benchmark and session checks](performance.md) for NFR-03, NFR-04, NFR-07 and NFR-08, the resource traces and the limits of desktop emulation.
+
+## TASK-020 · Scientific review
+
+See the [activity results](scientific-review.md) for reference derivations, boundary cases, cross-mode readings, frame sampling, seeded replay and pending subject reviews.
+
+## TASK-019 · Interface and accessibility
+
+See [the verification record](interface.md) for the 14 guided keyboard workflows, responsive trial comparison, actual browser zoom, contrast measurements and remaining checks.
+
 ## TASK-009 · Local verification, 15 December 2026
 
 Shell version 0.1.0 on Linux with Node 24.22.2 and npm 12.2.2. A clean offline installation from the lockfile in a separate directory passed `npm run check` including formatting, ESLint, strict TypeScript, four Vitest checks and a production Vite build. The generated application JavaScript was 274.40 kB before compression and 87.65 kB with gzip. This excludes CSS, fonts and images. No controlled load benchmark was performed.

@@ -9,7 +9,7 @@ export function trajectory(height: number, velocity: number, gravity: number) {
     const t = Math.min(duration, Math.max(0, seconds))
     return {
       t,
-      y: t === duration ? 0 : height + velocity * t - (gravity * t * t) / 2,
+      y: t === duration ? 0 : Math.max(0, height + velocity * t - (gravity * t * t) / 2),
       v: velocity - gravity * t,
     }
   }

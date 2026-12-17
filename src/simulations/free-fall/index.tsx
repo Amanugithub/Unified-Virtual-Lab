@@ -42,7 +42,7 @@ function analysis(rows: Row[]) {
 const def: Definition = {
   id: 'SIM-PH-03',
   activity: 'ACT-01',
-  version: '1.0',
+  version: '1.1',
   source: 'Physics 11 · Unit 3, §3.4 · Activity 3.5',
   notes:
     'Upward is positive. For constant downward gravity g, y = y₀ + v₀t − gt²/2 and v = v₀ − gt. No air resistance. Motion stops at first ground contact. The scene scales to the peak height.',

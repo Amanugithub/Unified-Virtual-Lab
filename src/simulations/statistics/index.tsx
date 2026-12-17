@@ -62,7 +62,7 @@ export default {
               {bins.length * p.width}
             </text>
           </svg>
-          <div className="frequency">
+          <div className="frequency" role="region" aria-label="Class frequencies" tabIndex={0}>
             <table aria-label="Frequency table">
               <thead>
                 <tr>

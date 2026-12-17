@@ -540,3 +540,234 @@ button:disabled {
   font-weight: 600;
   color: var(--green);
 }
+
+/* Keep the trial identifier visible when panning a wide set of measurements. */
+.scroll-table {
+  max-height: min(60vh, 32rem);
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.scroll-table table {
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.scroll-table :is(th, td) {
+  padding: 12px 14px;
+  vertical-align: top;
+}
+.scroll-table th {
+  position: sticky;
+  top: 0;
+  background: #eef6f2;
+  z-index: 1;
+  color: #375950;
+}
+.scroll-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.scroll-table th:first-child {
+  z-index: 2;
+}
+.scroll-table td:first-child {
+  background: white;
+  font-weight: 650;
+  color: var(--green);
+}
+.scroll-table tr:hover td {
+  background: #f6faf8;
+}
+.reading-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  width: fit-content;
+  border-radius: 24px;
+  background: #eef4f1;
+  margin: 14px 0;
+}
+.reading-views button {
+  border-radius: 22px;
+  padding: 0 15px;
+  min-height: 40px;
+  color: var(--green);
+}
+.reading-views [aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+}
+.comparison {
+  margin-top: 16px;
+}
+.pair-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  max-width: 530px;
+}
+.pair-pickers > svg {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 13px;
+  color: var(--muted);
+}
+.pair-pickers label {
+  position: relative;
+  display: block;
+}
+.pair-pickers select {
+  background: white;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #719088;
+  font-weight: 620;
+  padding: 0 32px 0 14px;
+}
+.pair-pickers label svg {
+  position: absolute;
+  top: 13px;
+  right: 10px;
+  pointer-events: none;
+}
+.pair-pickers small {
+  color: var(--muted);
+  display: block;
+  margin: 5px 0 0 4px;
+}
+.compare-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.compare-tools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+}
+.compare-tools input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
+}
+.compare-tools input:focus-visible {
+  outline: 3px solid #156bb1;
+  outline-offset: 3px;
+}
+.comparison-values {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.comparison-values :is(th, td) {
+  padding: 11px 14px;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.comparison-values thead th {
+  background: #eef6f2;
+  color: #375950;
+}
+.comparison-values tbody th {
+  border-top: 1px solid var(--line);
+}
+.comparison-values .different td {
+  font-weight: 650;
+  color: var(--green);
+  background: #f2faf6;
+}
+.comparison-values .different th {
+  color: var(--ink);
+  box-shadow: inset 3px 0 #23816b;
+}
+@media (max-width: 600px) {
+  .reading-views button {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .comparison-values :is(th, td) {
+    padding: 10px 7px;
+  }
+  .pair-pickers {
+    gap: 7px;
+  }
+  .pair-pickers select {
+    padding-left: 8px;
+    font-size: 14px;
+  }
+}
+.guide-return {
+  color: var(--green);
+  min-height: 40px;
+  margin-top: 4px;
+}
+.guide :is(.instruction, .eyebrow),
+.readings h2 {
+  scroll-margin-block: 64px;
+  border-radius: 4px;
+}
+.readings > :is(.comparison, .scroll-table) + p {
+  margin-top: 16px;
+}
+.frequency:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 520px) {
+  .comparison-values {
+    display: block;
+  }
+  .comparison-values :is(thead, tbody) {
+    display: block;
+  }
+  .comparison-values tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .comparison-values th:first-child {
+    grid-column: 1/-1;
+  }
+  .comparison-values thead th:first-child {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+  }
+  .comparison-values :is(th, td) {
+    padding-inline: 10px;
+  }
+  .comparison-values td {
+    border-top: 0;
+    padding-top: 5px;
+  }
+  .comparison-values tbody th {
+    padding-bottom: 4px;
+    font-weight: 650;
+  }
+  .comparison-values .different th {
+    background: #f2faf6;
+  }
+  .comparison-values .different td {
+    font-weight: 540;
+  }
+}
