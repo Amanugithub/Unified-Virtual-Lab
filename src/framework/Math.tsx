@@ -1,0 +1,179 @@
+import { memo } from 'react'
+import type { Inputs } from './contracts'
+import katex from 'katex'
+import 'katex/contrib/mhchem'
+import 'katex/dist/katex.min.css'
+import './math.css'
+
+// Preserve powers of ten when a calculated value is substituted into a formula.
+export function texNumber(value: string) {
+  return value.replace(
+    /^(-?[\d.]+)e([+-]?\d+)$/,
+    (_, mantissa, power) => mantissa + '\\times10^{' + Number(power) + '}',
+  )
+}
+
+export const Formula = memo(function Formula({ tex }: { tex: string }) {
+  return (
+    <span
+      className="formula"
+      dangerouslySetInnerHTML={{
+        __html: katex.renderToString(tex, {
+          trust: false,
+          throwOnError: true,
+          output: 'htmlAndMathml',
+        }),
+      }}
+    />
+  )
+})
+
+// Plain strings remain the storage format for observations and native controls.
+const symbols: Record<string, string> = {
+  'pH = −log₁₀[H₃O⁺]': String.raw`\mathrm{pH}=-\log_{10}[\ce{H3O+}]`,
+  '[OH⁻] = Kw / [H₃O⁺]': String.raw`[\ce{OH-}]=\frac{K_w}{[\ce{H3O+}]}`,
+  'Eₙ = −2.18 × 10⁻¹⁸/n² J': String.raw`E_n=-\frac{2.18\times10^{-18}}{n^2}\,\mathrm{J}`,
+  'hc/|ΔE|': String.raw`\frac{hc}{|\Delta E|}`,
+  'h = 6.63 × 10⁻³⁴ J·s': String.raw`h=6.63\times10^{-34}\,\mathrm{J\,s}`,
+  'c = 3.0 × 10⁸ m/s': String.raw`c=3.0\times10^8\,\mathrm{m/s}`,
+  'y = y₀ + v₀t − gt²/2': String.raw`y=y_0+v_0t-\tfrac12 gt^2`,
+  'v = v₀ − gt': 'v=v_0-gt',
+  '[f(a + h) − f(a)] / h': String.raw`\frac{f(a+h)-f(a)}{h}`,
+  '((u + 1)² − 1)/u + k': String.raw`\frac{(u+1)^2-1}{u}+k`,
+  '1/u + k': String.raw`\frac1u+k`,
+  '⌊u⌋ + k': String.raw`\lfloor u\rfloor+k`,
+  'A ⇌ B': String.raw`\ce{A <=> B}`,
+  'kf[A]': 'k_f[A]',
+  'kr[B]': 'k_r[B]',
+  'H₃O⁺': String.raw`\ce{H3O+}`,
+  'OH⁻': String.raw`\ce{OH-}`,
+  'Cu²⁺': String.raw`\ce{Cu^2+}`,
+  'Ag⁺': String.raw`\ce{Ag+}`,
+  ΔE: String.raw`\Delta E`,
+  Kw: 'K_w',
+  'PV = nRT': 'PV=nRT',
+  'm/s²': String.raw`\mathrm{m/s^2}`,
+  'm³': String.raw`\mathrm{m^3}`,
+  'cm³': String.raw`\mathrm{cm^3}`,
+  'mol²/L²': String.raw`\mathrm{mol^2/L^2}`,
+  's⁻¹': String.raw`\mathrm{s^{-1}}`,
+  's²': String.raw`\mathrm{s^2}`,
+
+  'x²': 'x^2',
+  '2^(−1/T)': '2^{-1/T}',
+  'F = 96,500 C/mol': String.raw`F=96{,}500\,\mathrm{C/mol}`,
+  'c = 4186 J/(kg·K)': String.raw`c=4186\,\mathrm{J/(kg\,K)}`,
+  'R = 8.314 J/(mol·K)': String.raw`R=8.314\,\mathrm{J/(mol\,K)}`,
+  'f(x) = x²': 'f(x)=x^2',
+  'f(x) = |x|': 'f(x)=|x|',
+  'h = −0.1': 'h=-0.1',
+  'h = -0.1': 'h=-0.1',
+  '−1': '-1',
+  'h = 0.1': 'h=0.1',
+  'a = 1': 'a=1',
+  'x = 1': 'x=1',
+  'x = 2': 'x=2',
+  'x, y ≥ 0': 'x,y\\ge0',
+  '0x + 0y ≤ 0': '0x+0y\\le0',
+  'n = 1 to 6': '1\\le n\\le 6',
+  'n = 8': 'n=8',
+
+  'J/kg·K': String.raw`\mathrm{J/(kg\,K)}`,
+  '−x²': '-x^2',
+  '|x|': '|x|',
+  '|u|': '|u|',
+  'f(x)': 'f(x)',
+  'x ≠ ': 'x\\ne ',
+  '≥': '\\ge',
+  '≤': '\\le',
+  '→': '\\to',
+  '×': '\\times',
+  '≈': '\\approx',
+}
+const matches = new RegExp(
+  '(' +
+    Object.keys(symbols)
+      .sort((a, b) => b.length - a.length)
+      .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|') +
+    ')',
+  'g',
+)
+export const Notation = memo(function Notation({ text }: { text: string }) {
+  if (['x', 'y', 'A', 'B', 'Y'].includes(text)) return <Formula tex={text} />
+  const field =
+    /^(Fixed point|Signed step|Horizontal shift|Vertical shift|Start|End|Probe|All real|Objective|Input) ([abhkxyAB])$/.exec(
+      text,
+    )
+  if (field)
+    return (
+      <>
+        {field[1]} <Formula tex={field[2]} />
+      </>
+    )
+  const component = /^(I{1,2}|A|B) · ([xy]) (coefficient|\(units\))$/.exec(text)
+  if (component)
+    return (
+      <>
+        {component[1]} · <Formula tex={component[2]} /> {component[3]}
+      </>
+    )
+  const number = texNumber(text)
+  if (number !== text) return <Formula tex={number} />
+  const degrees = /^(-?[\d.]+)°$/.exec(text)
+  if (degrees) return <Formula tex={degrees[1] + '^\\circ'} />
+  const reciprocal = /^−1 \/ \(([-\d.e+]+)\)$/.exec(text)
+  if (reciprocal) return <Formula tex={'-\\frac{1}{' + texNumber(reciprocal[1]) + '}'} />
+  if (/^\(-?[\d.]+, -?[\d.]+\)$/.test(text)) return <Formula tex={text} />
+  if (/^\d+ → \d+$/.test(text)) return <Formula tex={text.replace('→', '\\to')} />
+  const fraction = /^(\d+)\/(\d+) ≈ ([\d.]+)$/.exec(text)
+  if (fraction)
+    return <Formula tex={String.raw`\frac{${fraction[1]}}{${fraction[2]}}\approx ${fraction[3]}`} />
+  return (
+    <>{text.split(matches).map((s, i) => (i % 2 ? <Formula key={i} tex={symbols[s]} /> : s))}</>
+  )
+})
+
+const equations: Record<string, string[]> = {
+  'ACT-01': ['y=y_0+v_0t-\\tfrac12gt^2', 'v=v_0-gt'],
+  'ACT-02': ["f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}"],
+  'ACT-03': ['\\mathrm{pH}=-\\log_{10}[\\ce{H3O+}]', 'K_w=[\\ce{H3O+}][\\ce{OH-}]'],
+  'ACT-04': ['\\vec R=\\vec A+\\vec B', '|\\vec R|=\\sqrt{R_x^2+R_y^2}'],
+  'ACT-05': ['u=x-h', 'f(x)=g(u)+k'],
+  'ACT-06': ['\\bar x=\\frac{1}{n}\\sum_i x_i', '\\sigma^2=\\frac{1}{n}\\sum_i(x_i-\\bar x)^2'],
+  'ACT-07': ['\\max(ux+vy)', 'x,y\\ge0'],
+  'ACT-08': ['P(E)=\\frac{|E|}{|\\Omega|}', '\\hat p=\\frac{\\text{matches}}{\\text{trials}}'],
+  'ACT-09': ['x=v_{0x}t', 'y=y_0+v_{0y}t-\\tfrac12gt^2'],
+  'ACT-10': ['Q=mc\\Delta T', 'Q_{\\rm water}=-Q_{\\rm sample}'],
+  'ACT-11': ['F_B=\\rho_{\\rm liquid}gV_{\\rm displaced}', 'W=mg'],
+  'ACT-12': ['PV=nRT'],
+  'ACT-13': [
+    'E_n=-\\frac{2.18\\times10^{-18}}{n^2}\\,\\mathrm{J}',
+    '\\lambda=\\frac{hc}{|\\Delta E|}',
+  ],
+  'ACT-14': ['\\ce{A <=> B}', '\\frac{d[B]}{dt}=k_f[A]-k_r[B]'],
+  'ACT-15': ['Q=It', 'm=\\frac{QM}{zF}'],
+  'ACT-16': ['\\int_a^b f(x)\\,dx', 'A=\\int_{\\min(a,b)}^{\\max(a,b)}|f(x)|\\,dx'],
+  'ACT-17': ['p_g=\\rho g\\Delta h', 'p_{\\rm abs}=p_{\\rm atm}+p_g'],
+  'ACT-18': ['a_n=a_1+(n-1)d', 'a_n=a_1r^{n-1}', 'S_n=\\sum_{i=1}^n a_i'],
+  'ACT-19': ['\\text{OR}: A\\lor B', '\\text{AND}: A\\land B', '\\text{XOR}: A\\oplus B'],
+  'ACT-20': ['N(t)=N_0\\,2^{-t/T}', 'A=\\frac{\\ln 2}{T}N'],
+}
+export function Equations({ activity, inputs }: { activity: string; inputs: Inputs }) {
+  const all = equations[activity]
+  const formulas =
+    activity === 'ACT-18'
+      ? [all[inputs.kind], all[2]]
+      : activity === 'ACT-13' && inputs.from === inputs.to
+        ? [all[0]]
+        : all
+  return (
+    formulas && (
+      <div className="equations" aria-label="Model equations">
+        {formulas.map((tex) => (
+          <Formula key={tex} tex={tex} />
+        ))}
+      </div>
+    )
+  )
+}

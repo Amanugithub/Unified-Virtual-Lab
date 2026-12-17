@@ -30,6 +30,7 @@ for (const [id, presets] of [
       await button('Reset').click()
       await expect(field).toHaveValue(initial)
       await page.getByRole('link', { name: 'Experiment' }).click()
+      await expect(page.locator('.guide .instruction')).toBeVisible()
       const rows = page.getByRole('table', { name: 'Trial readings' }).locator('tbody tr')
       for (const [i, preset] of presets.entries()) {
         await button(preset).press('Enter')

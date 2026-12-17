@@ -1,3 +1,4 @@
+import { Notation, Equations } from './Math'
 import { Observations } from './Observations'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { RotateCcw, Plus, Check } from 'lucide-react'
@@ -127,17 +128,25 @@ export function Lab({
                 ? 'Completed'
                 : 'Experiment · Step ' + (step + 1) + ' of ' + guide.steps.length}
             </div>
-            <h2>{guide.title}</h2>
+            <h2>
+              <Notation text={guide.title} />
+            </h2>
             <p>{objective}</p>
             <p>
-              <b>Predict</b> · {guide.predict}
+              <b>Predict</b> · <Notation text={guide.predict} />
             </p>
           </div>
           <div>
             <p key={step} className="instruction" tabIndex={-1} ref={instruction}>
-              <b>{guide.steps[step]}</b>
+              <b>
+                <Notation text={guide.steps[step]} />
+              </b>
             </p>
-            {last && <p>{guide.conclude}</p>}
+            {last && (
+              <p>
+                <Notation text={guide.conclude} />
+              </p>
+            )}
             {last && !complete && missing && (
               <p>Record the outstanding observations below to finish.</p>
             )}
@@ -180,7 +189,8 @@ export function Lab({
             {targets.map(({ target, row }) => (
               <span className={row ? 'earned' : ''} key={target.label}>
                 {row && <Check size={16} aria-hidden="true" />}
-                {target.label} · {row ? target.summary(row) : 'Pending'}
+                <Notation text={target.label} /> ·{' '}
+                <Notation text={row ? target.summary(row) : 'Pending'} />
               </span>
             ))}
           </section>
@@ -207,11 +217,16 @@ export function Lab({
           <dl className="metrics">
             {Object.entries(readings).map(([key, v]) => (
               <div key={key}>
-                <dt>{key}</dt>
-                <dd>{v}</dd>
+                <dt aria-label={key}>
+                  <Notation text={key} />
+                </dt>
+                <dd aria-label={v}>
+                  <Notation text={v} />
+                </dd>
               </div>
             ))}
           </dl>
+          <Equations activity={def.activity} inputs={inputs} />
         </section>
         <section className="panel settings">
           <div className="settings-head">
@@ -234,8 +249,12 @@ export function Lab({
           </div>
           <div className="presets">
             {def.presets.map((p) => (
-              <button key={p.label} onClick={() => change(drafts(p.apply(inputs)))}>
-                {p.label}
+              <button
+                key={p.label}
+                aria-label={p.label}
+                onClick={() => change(drafts(p.apply(inputs)))}
+              >
+                <Notation text={p.label} />
               </button>
             ))}
           </div>
@@ -247,9 +266,10 @@ export function Lab({
                   <button
                     disabled={invalid}
                     key={a.label}
+                    aria-label={a.label}
                     onClick={() => intervene(a.kind, a.value)}
                   >
-                    {a.label}
+                    <Notation text={a.label} />
                   </button>
                 ))}
               </div>
@@ -300,7 +320,9 @@ export function Lab({
       <Observations rows={rows} guided={guided} attempt={attempt} def={def} clear={clear} />
       <section className="model">
         <strong>Model &amp; assumptions</strong>
-        <p>{def.notes}</p>
+        <p>
+          <Notation text={def.notes} />
+        </p>
         <p>
           {def.source} · {def.activity} · Model {def.version}
         </p>

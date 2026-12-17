@@ -6,6 +6,13 @@ const cases: Record<
   string,
   { button?: string; seconds?: number; expected: Record<string, string> }
 > = {
+  'ACT-17': { expected: { 'Gauge (Pa)': '4586.18', 'Absolute (Pa)': '100586.175' } },
+  'ACT-18': { expected: { 'Last term': '17', 'Partial sum': '57' } },
+  'ACT-19': { button: 'Inputs 01', expected: { 'First output': '1', 'Final output': '1' } },
+  'ACT-20': {
+    button: 'Run batch',
+    expected: { 'Expected survivors': '100', 'Expected activity (Bq)': '6.93147' },
+  },
   'ACT-01': {
     seconds: 2,
     expected: { 'Position (m)': '0', 'Velocity (m/s)': '-19.6', 'Elapsed (s)': '2' },
@@ -51,6 +58,17 @@ const cases: Record<
       Region: 'Visible',
     },
   },
+  'ACT-15': {
+    button: 'Copper · 96.5 C',
+    expected: { 'Charge (C)': '96.5', 'Deposit (g)': '0.03175' },
+  },
+  'ACT-16': {
+    expected: {
+      'Signed integral': '2.66667',
+      'Area (square units)': '2.66667',
+      'Rectangle sum': '2.625',
+    },
+  },
   'ACT-14': {
     button: 'Add 1 mol/L A',
     seconds: 3,
@@ -74,8 +92,8 @@ for (const { activity, id } of catalogue) {
           .evaluateAll((rows) =>
             Object.fromEntries(
               rows.map((row) => [
-                row.querySelector('dt')!.textContent,
-                row.querySelector('dd')!.textContent,
+                row.querySelector('dt')!.getAttribute('aria-label'),
+                row.querySelector('dd')!.getAttribute('aria-label'),
               ]),
             ),
           )

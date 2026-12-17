@@ -40,7 +40,13 @@ test('ACT-09 measures the example at 1.6 s and compares both recorded landings',
   await page.getByRole('link', { name: 'Explore' }).click()
   await expect(page.locator('.analysis')).toBeVisible()
   const table = page.getByRole('table', { name: 'Trial readings' })
-  const column = (await table.locator('th').allTextContents()).indexOf('Gravity (m/s²)')
+  const column = (
+    await table
+      .locator('th')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('data-column') ?? node.textContent),
+      )
+  ).indexOf('Gravity (m/s²)')
   await page.getByLabel('Gravity (m/s²)', { exact: true }).fill('9.8')
   await expect(table.locator('tbody tr').first().locator('td').nth(column)).toHaveText('10')
 })

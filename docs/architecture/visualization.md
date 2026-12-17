@@ -1,6 +1,15 @@
 # D · Visualization and measurement
 
-Start with semantic HTML controls, React-managed SVG and named imports from D3. Use Canvas for high-count schematic particles when profiling justifies it. Keep an accessible reading and keyboard alternative for each essential visual. Use the same coordinate transforms for drawing, pointer input and measurement. Keep scene embellishments separate from quantitative marks.
+Start with semantic HTML controls and React-managed SVG. Consider individual D3 helpers if future plots require more complex scales. Use Canvas for high-count schematic particles when profiling justifies it. Keep an accessible reading and keyboard alternative for each essential visual. Use the same coordinate transforms for drawing, pointer input and measurement. Keep scene embellishments separate from quantitative marks.
+
+## Interactive graphs and equations
+
+The production application uses React-managed SVG. [Chart](../../src/framework/Chart.tsx) draws series and markers. [Plane](../../src/framework/Plane.tsx) provides equal coordinate scales. Both share [Plot](../../src/framework/Plot.tsx) with specialized diagrams. Supply an accessible name, legend entries, plot bounds relative to the drawing and a readout in the same units as the axes.
+
+- Move the pointer to inspect, click or tap to pin and tap another position to move the probe. Keyboard users can focus a graph, use arrows, hold Shift for larger steps, jump with Home or End, pin with Enter or Space and clear with Escape. Clear probe also releases a pin.
+- Discrete series snap to whole indices. Continuous lines report interpolated values with an approximation sign between vertices. At a repeated timestamp the last point represents the post-intervention state. Custom probes use the actual function, histogram bin or trajectory. Inspecting a graph leaves the simulation time, inputs, recorded rows and guide credit unchanged.
+- [Formula and Notation](../../src/framework/Math.tsx) render local KaTeX with HTML and MathML, including chemical reactions through mhchem. Use authored TeX with trusted commands disabled and format computed numbers with texNumber before substitution. Keep plain values in observation records. Native controls use textual option names and accessible labels.
+- The workspace loads the shared lab components and the selected investigation together. The catalogue can open without downloading the math renderer. The package supplies the fonts, with no remote font service.
 
 ## Library decision
 

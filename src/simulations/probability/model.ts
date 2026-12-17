@@ -1,3 +1,4 @@
+import { words } from '../random'
 import type { Inputs } from '../../framework/contracts'
 export const events = [
   { label: 'Die · at least 4', sides: 6, win: (n: number) => n >= 4 },
@@ -22,14 +23,11 @@ export function label(n: number, sides: number) {
 // last block so every ordered outcome gets the same number of words.
 export function run({ event, count, seed }: Inputs) {
   const { sides } = events[event]
-  let state = seed
+  const next = words(seed)
   const limit = Math.floor(2 ** 32 / sides) * sides
   const results: number[] = []
   while (results.length < count) {
-    state = (state + 0x9e3779b9) >>> 0
-    let n = Math.imul(state ^ (state >>> 16), 0x85ebca6b)
-    n = Math.imul(n ^ (n >>> 13), 0xc2b2ae35)
-    n = (n ^ (n >>> 16)) >>> 0
+    const n = next()
     if (n < limit) results.push((n % sides) + 1)
   }
   return results

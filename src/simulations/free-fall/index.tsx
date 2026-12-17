@@ -1,3 +1,4 @@
+import { Formula } from '../../framework/Math'
 import { Chart, type Point } from '../../framework/Chart'
 import { fmt, type Inputs, type Definition, type Row } from '../../framework/contracts'
 import { trajectory } from './model'
@@ -18,8 +19,8 @@ function analysis(rows: Row[]) {
   if (!last || last[0] === first[0])
     return (
       <p>
-        Record two drops from different heights at ground contact, starting from rest with g = 9.8
-        m/s².
+        Record two drops from different heights at ground contact, starting from rest with{' '}
+        <Formula tex="g=9.8\,\mathrm{m/s^2}" />.
       </p>
     )
   const slope = (last[1] - first[1]) / (last[0] - first[0])
@@ -33,8 +34,9 @@ function analysis(rows: Row[]) {
         lines={[{ points, dots: true }]}
       />
       <p>
-        Ideal drops at impact · Slope between the lowest and highest releases is {fmt(slope)} m/s².
-        Estimated g = 2 × slope = <b>{fmt(2 * slope)} m/s²</b>.
+        Ideal drops at impact · Slope between the lowest and highest releases is {fmt(slope)}{' '}
+        <Formula tex="\mathrm{m/s^2}" />. Estimated g{' '}
+        <Formula tex={String.raw`=2\times\text{slope}=${fmt(2 * slope)}\,\mathrm{m/s^2}`} />.
       </p>
     </div>
   )

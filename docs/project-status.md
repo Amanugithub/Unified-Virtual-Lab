@@ -1,6 +1,6 @@
 # Project status
 
-UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 investigations are live in both modes. See the [handoff](project-handoff.md).
+UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 core investigations and six [additional labs](experiments/additions.md) are live in both modes. See the [handoff](project-handoff.md).
 
 ## Completed
 
@@ -88,4 +88,4 @@ All 14 investigations now support [trial comparison](design/README.md#task-019--
 
 ## TASK-021 · Performance, reliability and privacy
 
-[Production measurements and guest-session checks](testing/performance.md) cover cold loads, edits, ordered retention, retry, session end and storage. Physical school devices remain unverified. TASK-022 is the classroom evaluation with five representative learners.
+[Production measurements and guest-session checks](testing/performance.md) cover cold loads, edits, ordered retention, retry, session end and storage. Physical school devices remain unverified. Classroom evaluation is deferred. Current work focuses on adding investigations from the verified candidate backlog.

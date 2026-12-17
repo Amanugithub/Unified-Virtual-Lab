@@ -98,8 +98,8 @@ export default {
             {heat === 0
               ? 'No net heat transfer'
               : heat > 0
-                ? 'Sample loses heat → water gains heat'
-                : 'Water loses heat → sample gains heat'}
+                ? 'The sample transfers heat to the water'
+                : 'The water transfers heat to the sample'}
           </p>
           <p>
             Divide the heat gained by water by the sample mass and its temperature drop to infer

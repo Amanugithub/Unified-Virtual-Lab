@@ -1,3 +1,4 @@
+import { Notation } from './Math'
 import { useState } from 'react'
 import { type Field, type Inputs, validate } from './contracts'
 
@@ -23,9 +24,16 @@ export function FieldInput({
   const change = (v: string) => edit(f.key, v)
   return (
     <div className="field">
-      <label htmlFor={f.key}>{f.label}</label>
+      <label htmlFor={f.key}>
+        <Notation text={f.label} />
+      </label>
       {f.options ? (
-        <select id={f.key} value={value} onChange={(e) => change(e.target.value)}>
+        <select
+          id={f.key}
+          aria-label={f.label}
+          value={value}
+          onChange={(e) => change(e.target.value)}
+        >
           {f.options.map((label, i) => (
             <option key={label} value={f.min + i * f.step}>
               {label}
@@ -36,6 +44,7 @@ export function FieldInput({
         <>
           <input
             id={f.key}
+            aria-label={f.label}
             type="number"
             step="any"
             min={f.min}

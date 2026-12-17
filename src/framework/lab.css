@@ -294,33 +294,11 @@ button:disabled {
   color: var(--muted);
   margin-top: 14px;
 }
-.legend,
-.legend span,
 .indicator,
-.indicator span {
+.indicator > span {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.legend {
-  flex-wrap: wrap;
-  justify-content: center;
-  font-size: 14px;
-  margin-top: 12px;
-}
-.legend span:before {
-  content: '';
-  width: 22px;
-  border-top: 3px solid var(--green);
-}
-.legend span:nth-child(2):before {
-  border-color: #c95823;
-}
-.legend span:nth-child(3):before {
-  border-top: 3px dashed #4b49bc;
-}
-.legend span:nth-child(4):before {
-  border-top: 3px dotted #557284;
 }
 .indicator {
   justify-content: space-between;
@@ -362,7 +340,7 @@ button:disabled {
   .chem-view {
     padding: 16px;
   }
-  .indicator span {
+  .indicator > span {
     flex-direction: column;
     gap: 3px;
   }
@@ -389,7 +367,7 @@ button:disabled {
 .targets strong {
   font-size: 14px;
 }
-.targets span {
+.targets > span {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -770,4 +748,9 @@ button:disabled {
   .comparison-values .different td {
     font-weight: 540;
   }
+}
+
+.math-view tr[aria-current='true'] {
+  background: #ccece4;
+  font-weight: 700;
 }

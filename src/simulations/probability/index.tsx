@@ -44,8 +44,10 @@ export default {
             x={[0, count]}
             y={[0, 1]}
             tall
+            discrete
             lines={[
               {
+                name: 'Theoretical',
                 points: [
                   [0, probability],
                   [count, probability],
@@ -53,7 +55,7 @@ export default {
                 dash: '6 4',
                 color: '#7354a5',
               },
-              { points: running.map((n, i) => [i + 1, n]) },
+              { name: 'Observed', points: running.map((n, i) => [i + 1, n]) },
             ]}
             marker={observed === null ? undefined : [count, observed]}
           />

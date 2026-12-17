@@ -18,10 +18,15 @@ function investigation(
     await expect(record).toBeDisabled()
     await button('Reset').click()
     await page.getByRole('link', { name: 'Experiment' }).click()
+    await expect(page.locator('.guide .instruction')).toBeVisible()
     for (const [i, name] of presets.entries()) {
       await button(name).press('Enter')
       await record.press('Enter')
-      if (!i) await record.press('Enter')
+      await expect(page.locator('.readings tbody tr')).toHaveCount(i === 0 ? 1 : i + 2)
+      if (!i) {
+        await record.press('Enter')
+        await expect(page.locator('.readings tbody tr')).toHaveCount(2)
+      }
       await expect(page.locator('.earned')).toHaveCount(i + 1)
     }
     while (await button('Next step').count()) await button('Next step').press('Enter')

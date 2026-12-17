@@ -60,5 +60,5 @@ test('ACT-14 freezes interventions, replays changes, and replaces future events 
   await click('Add 0.5 mol/L A')
   await time.press('End')
   await expect(page.getByText(/Synthetic constants/)).toContainText('forward 2')
-  await expect(page.locator('tbody')).toContainText('rates ×2')
+  await expect(page.locator('tbody td').filter({ hasText: 'rates' })).toContainText(/rates .*×2/)
 })

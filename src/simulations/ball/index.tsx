@@ -35,7 +35,10 @@ function comparison(rows: Row[]) {
         x={[0, a.range]}
         y={[0, a.peak]}
         tall
-        lines={[{ points: curve(a) }, { points: curve(b), color: '#6550a1', dash: '7 4' }]}
+        lines={[
+          { name: 'High arc', points: curve(a) },
+          { name: 'Low arc', points: curve(b), color: '#6550a1', dash: '7 4' },
+        ]}
       />
       <div>
         <strong>Same distance, different flights</strong>
@@ -45,7 +48,10 @@ function comparison(rows: Row[]) {
         <p>
           Dashed · low arc reached {fmt(b.peak)} m and landed after {fmt(b.duration)} s.
         </p>
-        <p>Horizontal distance equals horizontal speed × time. Both travelled {fmt(a.range)} m.</p>
+        <p>
+          Horizontal distance is horizontal speed multiplied by time. Both travelled {fmt(a.range)}{' '}
+          m.
+        </p>
       </div>
     </div>
   )

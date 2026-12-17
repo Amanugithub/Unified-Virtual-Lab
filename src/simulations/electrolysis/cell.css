@@ -1,0 +1,35 @@
+.deposit-row {
+  display: grid;
+  grid-template-columns: 2em 1fr minmax(7em, auto);
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.deposit-row > div,
+.deposit-row > div > div {
+  border-radius: 10px;
+  background: #e3eeeb;
+  height: 12px;
+}
+.deposit-row > span:last-child {
+  text-align: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ion-flow {
+    animation: ion-drift 2.4s ease-in-out infinite;
+  }
+  @keyframes ion-drift {
+    0% {
+      transform: translateX(-9px);
+      opacity: 0.4;
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(12px);
+      opacity: 0.4;
+    }
+  }
+}
