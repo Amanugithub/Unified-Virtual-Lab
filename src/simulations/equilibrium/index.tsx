@@ -1,3 +1,4 @@
+import { Formula } from '../../framework/Math'
 import { Chart, type Point } from '../../framework/Chart'
 import { fmt, type Definition, type Row } from '../../framework/contracts'
 import { duration, reaction } from './model'
@@ -42,7 +43,7 @@ export default {
   version: '1',
   source: 'Chemistry 11 Unit 5 · Activities 5.2–5.3 and equilibrium shifts',
   notes:
-    'Illustrative A ⇌ B at fixed temperature and volume. All rate constants are synthetic. Forward rate = kf[A] and reverse rate = kr[B]. The limit for B is two thirds of the total. Particles show approximate proportions. Curves show the calculated path through five seconds after the last change. Each intervention pauses time. Reset clears the active timeline.',
+    'Illustrative A ⇌ B at fixed temperature and volume. All rate constants are synthetic. The two rates are kf[A] and kr[B]. The limit for B is two thirds of the total. Particles show approximate proportions. Curves show the calculated path through five seconds after the last change. Each intervention pauses time. Reset clears the active timeline.',
   fields: [
     { key: 'a', label: 'Initial A (mol/L)', min: 0, max: 5, initial: 1, step: 0.1 },
     { key: 'b', label: 'Initial B (mol/L)', min: 0, max: 5, initial: 2, step: 0.1 },
@@ -82,14 +83,15 @@ export default {
         <>
           <div className="math-view">
             <strong>
-              A ⇌ B · {stable ? 'Within equilibrium tolerance' : 'Approaching equilibrium'}
+              <Formula tex="\ce{A <=> B}" /> ·{' '}
+              {stable ? 'Within equilibrium tolerance' : 'Approaching equilibrium'}
             </strong>
             <p>
-              Synthetic constants · forward {2 * s.factor} s⁻¹ · reverse {s.factor} s⁻¹
+              Synthetic constants · forward {2 * s.factor} <Formula tex="\mathrm{s^{-1}}" /> ·
+              reverse {s.factor} <Formula tex="\mathrm{s^{-1}}" />
             </p>
             <Particles a={s.A} b={s.B} />
             <small>Circles A · squares B · schematic proportions</small>
-            <p>Solid lines show A and forward rate. Dashed lines show B and reverse rate.</p>
           </div>
           <div className="plots">
             <Chart
@@ -98,8 +100,8 @@ export default {
               x={[0, end]}
               y={[0, Math.max(1, trace[trace.length - 1].total)]}
               lines={[
-                { points: values('A') },
-                { points: values('B'), dash: '6 4', color: '#6950a4' },
+                { name: 'A', points: values('A') },
+                { name: 'B', points: values('B'), dash: '6 4', color: '#6950a4' },
               ]}
               marker={[time, s.B]}
               marks={marks}
@@ -111,8 +113,8 @@ export default {
               x={[0, end]}
               y={[0, trace.reduce((m, q) => Math.max(m, q.forward, q.reverse), 1) * 1.1]}
               lines={[
-                { points: values('forward') },
-                { points: values('reverse'), dash: '6 4', color: '#6950a4' },
+                { name: 'Forward', points: values('forward') },
+                { name: 'Reverse', points: values('reverse'), dash: '6 4', color: '#6950a4' },
               ]}
               marker={[time, s.reverse]}
               marks={marks}

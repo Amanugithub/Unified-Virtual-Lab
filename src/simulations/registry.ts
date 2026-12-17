@@ -1,5 +1,7 @@
 import type { Definition } from '../framework/contracts'
 export const registry: Partial<Record<string, () => Promise<{ default: Definition }>>> = {
+  'SIM-CH12-11': () => import('./electrolysis'),
+  'SIM-M12-15': () => import('./area'),
   'SIM-PH-03': () => import('./free-fall'),
   'SIM-PH12-04': () => import('./ball'),
   'SIM-PH-13': () => import('./calorimetry'),
@@ -14,4 +16,8 @@ export const registry: Partial<Record<string, () => Promise<{ default: Definitio
   'SIM-M-10': () => import('./statistics'),
   'SIM-M-26': () => import('./linear'),
   'SIM-M-13': () => import('./probability'),
+  'SIM-PH12-12': () => import('./pressure'),
+  'SIM-M12-01': () => import('./sequences'),
+  'SIM-M-09': () => import('./logic'),
+  'SIM-PH-22': () => import('./decay'),
 }

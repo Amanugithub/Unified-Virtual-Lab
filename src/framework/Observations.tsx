@@ -1,3 +1,4 @@
+import { Notation } from './Math'
 import { Columns2, Table2 } from 'lucide-react'
 import { CompareTrials, modeLabel } from './CompareTrials'
 import { memo, useState, useRef } from 'react'
@@ -73,7 +74,9 @@ export const Observations = memo(function Observations({
                     <th>Trial</th>
                     <th>Mode</th>
                     {columns.map((k) => (
-                      <th key={k}>{k}</th>
+                      <th key={k} data-column={k}>
+                        <Notation text={k} />
+                      </th>
                     ))}
                     <th>Stage</th>
                   </tr>
@@ -84,9 +87,13 @@ export const Observations = memo(function Observations({
                       <td>{i + 1}</td>
                       <td>{modeLabel(r)}</td>
                       {columns.map((key) => (
-                        <td key={key}>{r.cells[key] ?? '—'}</td>
+                        <td key={key}>
+                          <Notation text={r.cells[key] ?? '—'} />
+                        </td>
                       ))}
-                      <td>{r.stage}</td>
+                      <td>
+                        <Notation text={r.stage} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>

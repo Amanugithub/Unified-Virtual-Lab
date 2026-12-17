@@ -22,6 +22,15 @@ async function activate(page: Page, name: string, reverse = false) {
 }
 
 const workflows: Record<string, string[][]> = {
+  'SIM-CH12-11': [['Silver · 96.5 C'], ['Copper · 96.5 C']],
+  'SIM-M12-15': [['Above axis'], ['Below axis']],
+  'SIM-PH12-12': [['Open arm higher'], ['Gas arm higher']],
+  'SIM-M12-01': [['Halving'], ['Alternating']],
+  'SIM-M-09': [['Inputs 00'], ['Inputs 01'], ['Inputs 10'], ['Inputs 11']],
+  'SIM-PH-22': [
+    ['Seed 42', 'Run batch'],
+    ['Seed 73', 'Run batch'],
+  ],
   'SIM-PH-03': [
     ['4.9 m drop', 'Elapsed time in seconds'],
     ['19.6 m drop', 'Elapsed time in seconds'],

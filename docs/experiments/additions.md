@@ -1,0 +1,60 @@
+# Additional catalogue investigations
+
+These optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All six additions use the existing guest workflow.
+
+| Activity | Simulation | Pair | Candidates |
+| --- | --- | --- | --- |
+| ACT-15 | SIM-CH12-11 | C12 | CH12-11, CH12-12 |
+| ACT-16 | SIM-M12-15 | M12 | M12-15, M12-16 |
+| ACT-17 | SIM-PH12-12 | P12 | PH12-12, PH12-15, PH12-16 |
+| ACT-18 | SIM-M12-01 | M12 | M12-01 to M12-05 |
+| ACT-19 | SIM-M-09 | P12 | PH12-34, PH12-35 |
+| ACT-20 | SIM-PH-22 | P11 | PH-22 |
+
+## ACT-15 · Electrolysis
+
+[Preview the electrolysis cell](../design/electrolysis.png)
+
+Grade 12 Chemistry §§2.3–2.4, Example 2.5, printed pp. 80–91, local PDF pp. 88–99. [Model tests](../../src/simulations/electrolysis/model.test.ts) cover the ideal cathode deposit. The diagram is schematic. The two bars compare mass for equal charge, normalized to the silver result. No refining, coating thickness or competing reactions are modelled.
+
+Select a metal and set current from 0 to 5 A and duration from 0 to 600 s. At 1 A for 96.5 s or 2 A for 48.25 s the transferred charge is 96.5 C. Dividing by the textbook constant 96,500 C/mol gives 0.001 mol of electrons. This reduces 0.001 mol of silver ions at 108 g/mol or 0.0005 mol of copper ions at 63.5 g/mol. Record both deposits and explain why 0.108 g and 0.03175 g differ. Zero current or duration yields zero mass. Tests compare mass to 12 decimal places. The guide allows less than 10⁻¹⁰ C of numerical roundoff around the reference charge and requires both metals.
+
+## ACT-16 · Area & Accumulation
+
+[Preview the accumulation plot](../design/area.png)
+
+Grade 12 Mathematics §2.3, Activities 2.18 and 2.20, Example 2 and Exercise 2.28, printed pp. 127–148, local PDF pp. 137–158. [Model tests](../../src/simulations/area/model.test.ts) compare signed accumulation, geometric area and rectangle sums. Bounds range from −2 to 2. Choose 1–64 rectangles and left endpoints, right endpoints or midpoints.
+
+Record x² and −x² from 0 to 2. The primitives ±x³/3 give signed integrals ±8/3 but equal geometric areas of 8/3 square units. Reversing bounds changes the sign of the integral and sum. Equal bounds give zero. For x² − 1 from −2 to 2, splitting at ±1 gives 4/3 above the axis on each side and 4/3 below it in the middle. The integral is 4/3 and area is 4. The curve uses quadratic Bézier segments. Exact results come from the primitives independently of the drawn rectangles.
+
+For these quadratics the absolute midpoint error is the interval length cubed divided by 12 times the squared rectangle count. Doubling the count quarters the error. Four midpoints on [0,2] give 2.625 for x². At eight the error falls to 1/96. Tests check non-terminating values to 12 decimal places. Guide credit depends on the function and bounds, so changing the sampling method alone cannot earn the other observation.
+
+## ACT-17 · Pressure Columns
+
+[Preview the manometer](../design/pressure.png) · [Model tests](../../src/simulations/pressure/model.test.ts)
+
+Grade 12 Physics §§3.1–3.2, Example 3.11, printed pp. 76, 88–89 and 94–96, PDF pp. 82, 94–95 and 100–102. The open-arm height minus the gas-side height is signed. At 850 kg/m³, 9.81 m/s² and 0.55 m, the gauge reads 4,586.175 Pa. Adding atmospheric pressure of 96,000 Pa gives 100,586.175 Pa absolute. Reverse the levels to get 91,413.825 Pa absolute. Equal heights yield zero gauge pressure. The tests compare unrounded values to eight decimal places. The model assumes a stationary liquid of uniform density and equal tube sections.
+
+## ACT-18 · Sequences & Series
+
+[Preview alternating terms](../design/sequences.png) · [Model tests](../../src/simulations/sequences/model.test.ts)
+
+Grade 12 Mathematics Unit 1, Activities 1.1, 1.3 and 1.8, printed pp. 2, 9, 21, 24, 35, 44, PDF pp. 12, 19, 31, 34, 45, 54. Six terms starting at 2 with difference 3 end at 17 and sum to 57. Starting at 5,200 birr with a monthly increase of 320 gives 8,080 for month ten. In the guide, compare ratios 0.5 and −0.5 from 2. The limits are 4 and 4/3. The first six alternating terms sum to 1.3125. The limit test uses the ratio independently of the 1–20 displayed terms. A zero first term yields the zero series. Nonzero geometric series diverge at both ratio boundaries ±1.
+
+## ACT-19 · Boolean Networks
+
+[Preview the circuit](../design/logic.png) · [Model tests](../../src/simulations/logic/model.test.ts)
+
+Grade 12 Physics §5.6, Figure 5.31 and Exercises 5.1–5.3, printed pp. 163–165 and 170, PDF pp. 169–171 and 176. The group retains its catalogue ID SIM-M-09. Only the verified physics mapping appears in filters. For binary inputs 00, 01, 10, 11, the circuit (A OR B) AND B produces 0, 1, 0, 1. Record each case, then switch the first gate to XOR. The last output changes to zero. All truth values are exact. Feedback, propagation delays and analog thresholds are excluded.
+
+## ACT-20 · Radioactive Decay
+
+[Preview a pinned reading](../design/decay.png) · [Model tests](../../src/simulations/decay/model.test.ts)
+
+Grade 11 Physics §7.2, Activity 7.6 and Figure 7.10, printed pp. 307–309, PDF pp. 313–315. For 800 initial nuclei and a half-life of 10 seconds, the expectation at 30 seconds is 800/8 = 100. Positive activity is 100 ln(2)/10 ≈ 6.93147 Bq. Tests compare activity to nine decimal places and require identical integer histories for repeated seeds. The synthetic trial gives each survivor a fresh independent survival test once per second. The 32-bit threshold discretizes each survival probability by less than one part in 2³². Compare seeds 42 and 73 without requiring distinct final counts or exact agreement with the expectation.
+
+## Browser verification
+
+[Keyboard workflows](../../e2e/keyboard.spec.ts), [mode and geometry checks](../../e2e/science.spec.ts), [narrow-screen comparison](../../e2e/compare.spec.ts) and [boundary checks](../../e2e/additions.spec.ts) exercise the new entries. Model versions are 1. Independent human subject review is pending.
+
+The expansion passed 61 unit tests and 176 Playwright checks across Chromium and Firefox. After a mobile layout fix, all ten [graph and notation checks](../../e2e/graphs.spec.ts) passed in a focused rerun, including the new pH indicator regression in both browsers. These runs used desktop browsers with simulated touch and narrow viewports. Physical devices and classroom evaluation remain outstanding.

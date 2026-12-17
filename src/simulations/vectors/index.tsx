@@ -1,3 +1,4 @@
+import { Formula } from '../../framework/Math'
 import { useId } from 'react'
 import type { Point } from '../../framework/Chart'
 import { fmt, type Definition } from '../../framework/contracts'
@@ -10,11 +11,10 @@ const pair = (p: Point) => '(' + p.join(', ') + ')'
 const describe = (p: Point) => {
   const { direction, length } = magnitude(p)
   return (
-    pair(p) +
-    ' · ' +
-    fmt(length) +
-    ' units · ' +
-    (direction === null ? 'undefined direction' : fmt(direction) + '°')
+    <>
+      <Formula tex={pair(p)} /> · {fmt(length)} units ·{' '}
+      {direction === null ? 'undefined direction' : <Formula tex={fmt(direction) + '^\\circ'} />}
+    </>
   )
 }
 const components = { ax: 2, ay: 5, bx: 7, by: 3 }
@@ -94,10 +94,18 @@ export default {
       scene: (
         <div className="math-view">
           <strong>
-            {p.order ? 'B + A' : 'A + B'} = {pair(sum)}
+            <Formula tex={(p.order ? 'B+A' : 'A+B') + '=' + pair(sum)} />
           </strong>
           <Plane
             grid={grid}
+            keys={[
+              ['A', '#125c50'],
+              ['B', '#6150b7'],
+              ['Resultant', '#b84914', 'dashed'],
+            ]}
+            inspect={(x, y) =>
+              '(' + x + ', ' + y + ') · Distance from origin ' + fmt(Math.hypot(x, y))
+            }
             label={
               modes[p.diagram] +
               ': ' +
@@ -138,7 +146,10 @@ export default {
             <br />
             <b style={{ color: '#6150b7' }}>B</b> {describe(b)}
           </p>
-          <p>Dashed orange arrow · resultant. Angles start at +x and turn counterclockwise.</p>
+          <p>
+            Dashed orange arrow · resultant. Angles start at <Formula tex="+x" /> and turn
+            counterclockwise.
+          </p>
         </div>
       ),
       readings: {

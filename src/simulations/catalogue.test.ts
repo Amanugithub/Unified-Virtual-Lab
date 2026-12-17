@@ -6,10 +6,13 @@ it('matches every SRS activity, simulation and curriculum pair exactly once', ()
   const srs = readFileSync('docs/requirements/srs.md', 'utf8')
   const rows = [...srs.matchAll(/^\| (ACT-\d+) \| (SIM-\S+) \| ([PMC0-9, ]+) \|/gm)]
   expect(rows).toHaveLength(14)
+  const optional = readFileSync('docs/experiments/additions.md', 'utf8')
+  const additions = [...optional.matchAll(/^\| (ACT-\d+) \| (SIM-\S+) \| ([PMC0-9, ]+) \|/gm)]
+  expect(additions).toHaveLength(6)
   expect(new Set(catalogue.map((l) => l.id)).size).toBe(catalogue.length)
   expect(new Set(catalogue.map((l) => l.activity)).size).toBe(catalogue.length)
   expect(catalogue.map((l) => [l.activity, l.id, l.pairs])).toEqual(
-    rows.map((r) => [r[1], r[2], r[3].split(', ')]),
+    [...rows, ...additions].map((r) => [r[1], r[2], r[3].split(', ')]),
   )
 })
 it('requires the grade and subject to match on the same curriculum link', () => {

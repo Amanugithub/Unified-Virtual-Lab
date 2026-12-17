@@ -1,3 +1,4 @@
+import { Formula } from '../../framework/Math'
 import { type Definition, fmt } from '../../framework/contracts'
 import type { Point } from '../../framework/Chart'
 import { Plane, plane } from '../../framework/Plane'
@@ -51,17 +52,40 @@ export default {
     return {
       scene: (
         <div className="math-view">
-          <strong>Maximize {expression(p.u, p.v)}</strong>
+          <strong>
+            Maximize <Formula tex={expression(p.u, p.v)} />
+          </strong>
           <p>
             {constraints.map(([a, b, c], i) => (
               <span key={i}>
-                {i ? 'II (dashed)' : 'I (solid)'} · {expression(a, b)} ≤ {c}
+                {i ? 'II (dashed)' : 'I (solid)'} · <Formula tex={expression(a, b) + '\\le ' + c} />
                 <br />
               </span>
             ))}
-            x ≥ 0, y ≥ 0
+            <Formula tex="x,y\ge0" />
           </p>
-          <Plane grid={grid} label={status + '. Feasible vertices: ' + list}>
+          <Plane
+            grid={grid}
+            keys={[
+              ['I', '#155b4f'],
+              ['II', '#6648aa', 'dash'],
+              ['Feasible', '#217864'],
+              ['Optimum', '#bc4814'],
+            ]}
+            inspect={(x, y) =>
+              '(' +
+              x +
+              ', ' +
+              y +
+              ') · ' +
+              (constraints.every(([a, b, c]) => a * x + b * y <= c + 1e-9)
+                ? 'Feasible'
+                : 'Outside') +
+              ' · Objective ' +
+              fmt(p.u * x + p.v * y)
+            }
+            label={status + '. Feasible vertices: ' + list}
+          >
             {constraints.map((row, i) => (
               <polygon
                 key={i}

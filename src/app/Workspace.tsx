@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { registry } from '../simulations/registry'
-import { Lab } from '../framework/Lab'
+import type { Lab as LabComponent } from '../framework/Lab'
 import { checkDefinition, type Definition, type Sessions } from '../framework/contracts'
 import { Link, NavLink, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
@@ -80,15 +80,15 @@ function Loader({
   guided: boolean
   sessions: Sessions
 }) {
-  const [definition, ready] = useState<Definition>()
+  const [loaded, ready] = useState<{ definition: Definition; Lab: typeof LabComponent }>()
   const [error, fail] = useState(false)
   const [request, retry] = useState(0)
   useEffect(() => {
     let active = true
-    load()
-      .then(({ default: def }) => {
+    Promise.all([load(), import('../framework/Lab')])
+      .then(([{ default: def }, { Lab }]) => {
         checkDefinition(def, lab.id, lab.activity)
-        if (active) ready(def)
+        if (active) ready({ definition: def, Lab })
       })
       .catch(() => {
         if (active) fail(true)
@@ -112,11 +112,11 @@ function Loader({
         <Back />
       </div>
     )
-  if (!definition) return <p role="status">Loading {lab.title}…</p>
+  if (!loaded) return <p role="status">Loading {lab.title}…</p>
   return (
-    <Lab
+    <loaded.Lab
       key={String(guided)}
-      def={definition}
+      def={loaded.definition}
       sessions={sessions}
       guided={guided}
       objective={lab.objective}

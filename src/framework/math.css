@@ -1,0 +1,27 @@
+.formula {
+  display: inline-block;
+  vertical-align: baseline;
+  max-width: 100%;
+}
+.formula .katex {
+  font-size: 1.07em;
+  line-height: 1.35;
+}
+.equations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 26px;
+  padding: 14px 12px;
+  background: #f5f4ff;
+  color: #40377d;
+  border-top: 1px solid #dfdcf5;
+  align-items: center;
+  font-size: 16px;
+}
+.equations .formula,
+.quotient .formula {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+}

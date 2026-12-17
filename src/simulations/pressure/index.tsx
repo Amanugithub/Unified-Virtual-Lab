@@ -1,0 +1,117 @@
+import { Chart } from '../../framework/Chart'
+import { fmt, type Definition } from '../../framework/contracts'
+import { fixed, target } from '../math'
+import { pressure } from './model'
+const base = { density: 850, gravity: 9.81, atmosphere: 96000, level: 0.55 }
+const reverse = { ...base, level: -0.55 }
+export default {
+  id: 'SIM-PH12-12',
+  activity: 'ACT-17',
+  version: '1',
+  source: 'Physics 12 §§3.1–3.2 · Example 3.11',
+  notes:
+    'The left arm is connected to gas. The right is open to atmospheric pressure. Level difference is the open surface height minus the gas-side height. The liquid is static, with uniform density and equal arm cross sections.',
+  fields: [
+    { key: 'level', label: 'Level difference (m)', initial: 0.55, min: -1, max: 1, step: 0.01 },
+    {
+      key: 'density',
+      label: 'Liquid density (kg/m³)',
+      initial: 850,
+      min: 500,
+      max: 1500,
+      step: 10,
+    },
+    { key: 'gravity', label: 'Gravity (m/s²)', initial: 9.81, min: 1, max: 15, step: 0.01 },
+    {
+      key: 'atmosphere',
+      label: 'Atmosphere (Pa)',
+      initial: 96000,
+      min: 60000,
+      max: 110000,
+      step: 100,
+    },
+  ],
+  presets: [
+    fixed('Open arm higher', base),
+    fixed('Gas arm higher', reverse),
+    fixed('Level surfaces', { ...base, level: 0 }),
+  ],
+  view(p) {
+    const { gauge, absolute } = pressure(p)
+    const left = 116 + p.level * 60,
+      right = 116 - p.level * 60
+    const tube = 'M105 40V180Q105 221 148 221H272Q315 221 315 180V40'
+    return {
+      scene: (
+        <div className="math-view">
+          <strong>
+            {gauge === 0
+              ? 'Balanced pressure'
+              : gauge > 0
+                ? 'Gas above atmospheric pressure'
+                : 'Gas below atmospheric pressure'}
+          </strong>
+          <svg
+            className="plane"
+            role="img"
+            aria-label={'U-tube. Open minus gas level ' + p.level + ' metres'}
+            viewBox="0 0 420 254"
+          >
+            <rect width="420" height="254" rx="18" fill="#f1f7f6" />
+            <path d={tube} stroke="#557e80" strokeWidth="46" fill="none" />
+            <path d={tube} stroke="white" strokeWidth="40" fill="none" />
+            <path
+              d={`M105 ${left}V180Q105 221 148 221H272Q315 221 315 180V${right}`}
+              stroke="#379f99"
+              strokeWidth="40"
+              fill="none"
+            />
+            <g textAnchor="middle" fontWeight="bold">
+              <text x="105" y="25">
+                Gas
+              </text>
+              <text x="315" y="25">
+                Open air
+              </text>
+            </g>
+            <path d={`M85 ${left}H231M189 ${right}H335`} stroke="#274b49" strokeDasharray="5 3" />
+            <path d={`M210 ${left}V${right}`} stroke="#c45624" strokeWidth="3" />
+            <rect x="161" y="101" width="98" height="30" rx="12" fill="#fff1dd" />
+            <text x="210" y="121" textAnchor="middle">
+              {fmt(p.level)} m
+            </text>
+          </svg>
+          <Chart
+            title="Gauge pressure (Pa)"
+            xLabel="Level difference (m)"
+            x={[-1, 1]}
+            y={[-p.density * p.gravity, p.density * p.gravity]}
+            lines={[
+              {
+                points: [
+                  [-1, -p.density * p.gravity],
+                  [1, p.density * p.gravity],
+                ],
+              },
+            ]}
+            marker={[p.level, gauge]}
+          />
+        </div>
+      ),
+      readings: { 'Gauge (Pa)': fmt(gauge), 'Absolute (Pa)': String(+absolute.toFixed(6)) },
+    }
+  },
+  guide: {
+    title: 'Which side is pushing harder?',
+    predict: 'Which surface rises when gas pressure exceeds atmospheric pressure?',
+    steps: [
+      'Choose Open arm higher. Record the two pressure readings.',
+      'Choose Gas arm higher and record again. Try Level surfaces to find zero gauge pressure.',
+    ],
+    conclude: 'Why can gauge pressure be negative while absolute pressure remains positive?',
+    targets: [
+      target('Open arm higher', base, 'Gauge (Pa)'),
+      target('Gas arm higher', reverse, 'Gauge (Pa)'),
+    ],
+  },
+} satisfies Definition

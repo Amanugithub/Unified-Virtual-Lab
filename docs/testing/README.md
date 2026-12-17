@@ -4,6 +4,10 @@ For each selected model, record a reference calculation, input units, expected o
 
 Verify each applicable lifecycle control, the mapping from observations to table rows and graph points, and agreement between Explore and Experiment modes under the same inputs. Use the SRS requirement ID and simulation specification to trace each acceptance result. The [SRS](../requirements/srs.md) defines evaluation profiles and thresholds in section 4, acceptance cases in section 7 and evidence fields in section 8. The [test stack](../architecture/technology.md) includes Vitest, React Testing Library and Playwright. Isolated design probes leave product acceptance results unchanged.
 
+## Additional investigations
+
+See [the six additions](../experiments/additions.md) for ACT-15 through ACT-20. The [graph tests](../../e2e/graphs.spec.ts) check local KaTeX and MathML on all 20 entries, narrow layouts, labelled plots, touch, mouse and keyboard inspection. Historical TASK-019–021 results apply to the original 14.
+
 ## TASK-021 · Performance, reliability and privacy
 
 See [the benchmark and session checks](performance.md) for NFR-03, NFR-04, NFR-07 and NFR-08, the resource traces and the limits of desktop emulation.

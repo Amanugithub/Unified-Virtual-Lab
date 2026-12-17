@@ -6,13 +6,13 @@ for (const [width, height] of [
 ]) {
   test.describe('Observation comparison at ' + width + ' CSS pixels', () => {
     test.use({ viewport: { width, height }, hasTouch: width === 360, reducedMotion: 'reduce' })
-    test('edits and compares readings across all 14 investigations', async ({ page }) => {
+    test('edits and compares readings across all 20 investigations', async ({ page }) => {
       test.setTimeout(90000)
       await page.goto('/')
       const routes = await page
         .locator('.catalogue a')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
-      expect(routes).toHaveLength(14)
+      expect(routes).toHaveLength(20)
       for (const href of routes) {
         await test.step(href, async () => {
           await page.goto('/' + href)
@@ -21,15 +21,19 @@ for (const [width, height] of [
           const activate = async (name: string) =>
             width === 360 ? button(name).tap() : button(name).press('Enter')
           const capture = async () => {
-            if (href.includes('SIM-M-13/')) await activate('Run batch')
+            if (href.includes('SIM-M-13/') || href.includes('SIM-PH-22/'))
+              await activate('Run batch')
             await activate('Record observation')
           }
           await capture()
-          const slider = page.locator('.field input[type=range]').first()
-          const value = Number(await slider.inputValue())
-          await slider.press(
-            value >= Number(await slider.getAttribute('max')) ? 'ArrowLeft' : 'ArrowRight',
-          )
+          if (href.includes('SIM-M-09/')) await page.locator('#a').selectOption('1')
+          else {
+            const slider = page.locator('.field input[type=range]').first()
+            const value = Number(await slider.inputValue())
+            await slider.press(
+              value >= Number(await slider.getAttribute('max')) ? 'ArrowLeft' : 'ArrowRight',
+            )
+          }
           await capture()
           await activate('Compare trials')
           const comparison = page.getByRole('table', { name: 'Side by side readings' })

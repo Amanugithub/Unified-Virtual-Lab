@@ -1,3 +1,4 @@
+import { texNumber, Formula } from '../../framework/Math'
 import { Chart, plotRatio, type Point } from '../../framework/Chart'
 import { fmt, type Definition } from '../../framework/contracts'
 import { slopes } from './model'
@@ -16,7 +17,7 @@ const def: Definition = {
       max: 1,
       step: 1,
       initial: 0,
-      options: ['x²', '|x|'],
+      options: ['Square', 'Absolute value'],
     },
     { key: 'a', label: 'Fixed point a', initial: 1, min: -3, max: 3, step: 0.1 },
     {
@@ -60,7 +61,7 @@ const def: Definition = {
         [0, 0],
       )
     const line = (m: number): Point[] => x.map((u) => [u, f(a) + m * (u - a)])
-    const lines = [{ points: path, color: '#125c50' }]
+    const lines = [{ name: 'Function', points: path, color: '#125c50' }]
     // Use dx = −tangent × dy even when the reciprocal slope overflows.
     const normals: Point[] =
       tangent === null ? [] : y.map((v) => [a - (v - f(a)) * tangent, v] as Point)
@@ -75,29 +76,22 @@ const def: Definition = {
             tall
             lines={[
               ...lines,
-              { points: line(secant), color: '#c95823' },
+              { name: 'Secant', points: line(secant), color: '#c95823' },
               ...(tangent === null
                 ? []
                 : [
-                    { points: line(tangent), dash: '8 5', color: '#4b49bc' },
-                    { points: normals, dash: '2 4', color: '#557284' },
+                    { name: 'Tangent', points: line(tangent), dash: '8 5', color: '#4b49bc' },
+                    { name: 'Normal', points: normals, dash: '2 4', color: '#557284' },
                   ]),
-              { points: [[a, f(a)]], dots: true },
+              { name: 'Fixed point', points: [[a, f(a)]], dots: true },
             ]}
             marker={[b, f(b)]}
           />
-          <div className="legend">
-            <span>Function</span>
-            <span>Secant</span>
-            {tangent !== null && (
-              <>
-                <span>Tangent</span>
-                <span>Normal</span>
-              </>
-            )}
-          </div>
           <div className="quotient">
-            Secant slope = Δy / Δx = {fmt(f(b) - f(a))} / {fmt(h)} ≈ {fmt(secant)}
+            Secant slope{' '}
+            <Formula
+              tex={String.raw`\frac{\Delta y}{\Delta x}=\frac{${texNumber(fmt(f(b) - f(a)))}}{${texNumber(fmt(h))}}\approx ${texNumber(fmt(secant))}`}
+            />
           </div>
           <p>
             {tangent === null

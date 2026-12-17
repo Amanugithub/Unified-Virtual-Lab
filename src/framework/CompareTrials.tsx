@@ -1,3 +1,4 @@
+import { Notation } from './Math'
 import { useState } from 'react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import type { Row } from './contracts'
@@ -65,9 +66,15 @@ export function CompareTrials({ rows }: { rows: Row[] }) {
           <tbody>
             {visible.map((key) => (
               <tr key={key} className={changed.includes(key) ? 'different' : ''}>
-                <th scope="row">{key}</th>
-                <td>{a.cells[key] ?? '—'}</td>
-                <td>{b.cells[key] ?? '—'}</td>
+                <th scope="row">
+                  <Notation text={key} />
+                </th>
+                <td>
+                  <Notation text={a.cells[key] ?? '—'} />
+                </td>
+                <td>
+                  <Notation text={b.cells[key] ?? '—'} />
+                </td>
               </tr>
             ))}
           </tbody>

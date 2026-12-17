@@ -1,3 +1,4 @@
+import { Formula } from '../../framework/Math'
 import { type Definition, fmt } from '../../framework/contracts'
 import { Plane, plane } from '../../framework/Plane'
 import { choice, fixed, target, whole } from '../math'
@@ -58,11 +59,37 @@ export default {
     return {
       scene: (
         <div className="math-view">
-          <strong>f(x) = {rule}</strong>
+          <strong>
+            <Formula
+              tex={
+                'f(x)=' +
+                [
+                  String.raw`|u|+k`,
+                  String.raw`\lfloor u\rfloor+k`,
+                  String.raw`\frac1u+k`,
+                  String.raw`\frac{(u+1)^2-1}{u}+k`,
+                ][family]
+              }
+            />
+          </strong>
           <p>
-            u = x − ({h}) · k = {k}
+            <Formula tex={'u=x-(' + h + '),\\quad k=' + k} />
           </p>
-          <Plane grid={grid} label={names[family] + ', x = ' + x + ', f(x) = ' + reading}>
+          <Plane
+            grid={grid}
+            keys={[
+              ['Function', '#125c50'],
+              ['Probe', '#b84914', 'dash'],
+              ...(family === 2
+                ? [['Asymptotes', '#6a55af', 'dash'] as [string, string, string]]
+                : []),
+            ]}
+            inspect={(u) => {
+              const value = probe({ ...p, x: u })
+              return 'x = ' + u + ' · f(x) = ' + (value === null ? 'Undefined' : fmt(value))
+            }}
+            label={names[family] + ', x = ' + x + ', f(x) = ' + reading}
+          >
             {family === 2 && (
               <path
                 stroke="#6a55af"
@@ -107,10 +134,16 @@ export default {
           <p>
             {
               [
-                'The vertex is at (' + h + ', ' + k + ').',
+                <>
+                  The vertex is at <Formula tex={'(' + h + ',' + k + ')'} />.
+                </>,
                 'Solid left ends belong to each step. Hollow right ends are excluded.',
-                'Dashed asymptotes at x = ' + h + ' and y = ' + k + '.',
-                'Open circle at (' + h + ', ' + (2 + k) + ').',
+                <>
+                  Dashed asymptotes at <Formula tex={'x=' + h} /> and <Formula tex={'y=' + k} />.
+                </>,
+                <>
+                  Open circle at <Formula tex={'(' + h + ',' + (2 + k) + ')'} />.
+                </>,
               ][family]
             }{' '}
             {y !== null && Math.abs(y) > 7 ? 'Probe lies outside the vertical window.' : ''}

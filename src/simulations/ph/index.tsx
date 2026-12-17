@@ -1,3 +1,5 @@
+import { Formula } from '../../framework/Math'
+import { Plot } from '../../framework/Plot'
 import { type Definition } from '../../framework/contracts'
 import { solution, waterConstant } from './model'
 const colours: Record<string, string> = {
@@ -42,15 +44,38 @@ const def: Definition = {
             <h2>pH {ph.toFixed(3)}</h2>
             <strong>{kind}</strong>
           </div>
-          <div className="scale" aria-hidden="true">
-            <span className="neutral-mark" style={{ left: (neutralPH / 14) * 100 + '%' }} />
-            <i style={{ left: (ph / 14) * 100 + '%' }} />
-          </div>
-          <div className="settings-head">
-            <small>0</small>
-            <small>7</small>
-            <small>14</small>
-          </div>
+          <Plot
+            label="pH scale"
+            keys={[
+              ['Solution', '#162f33'],
+              ['Neutral', '#263531', 'dash'],
+            ]}
+            bounds={[0, 0, 1, 1]}
+            steps={140}
+            read={(u) => {
+              const value = 14 * u
+              const state = solution(10 ** -value, temperature)
+              return (
+                'pH ' +
+                value.toFixed(2) +
+                ' · ' +
+                state.kind +
+                ' · H₃O⁺ ' +
+                (10 ** -value).toPrecision(3) +
+                ' mol/L'
+              )
+            }}
+          >
+            <div className="scale" aria-hidden="true">
+              <span className="neutral-mark" style={{ left: (neutralPH / 14) * 100 + '%' }} />
+              <i style={{ left: (ph / 14) * 100 + '%' }} />
+            </div>
+            <div className="settings-head">
+              <small>0</small>
+              <small>7</small>
+              <small>14</small>
+            </div>
+          </Plot>
           <p className="neutral-note">
             Neutral at {temperature} °C · <b>pH {neutralPH.toFixed(3)}</b>.{' '}
             {kind === 'Neutral'
@@ -70,7 +95,7 @@ const def: Definition = {
                   <div>
                     <b>{name}</b>
                     <small>
-                      {start} → {end} · pH {low.toFixed(1)}–{high.toFixed(1)}
+                      {start} <Formula tex="\to" /> {end} · pH {low.toFixed(1)}–{high.toFixed(1)}
                     </small>
                   </div>
                   <span>

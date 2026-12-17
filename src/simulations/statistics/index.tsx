@@ -1,3 +1,5 @@
+import { Formula } from '../../framework/Math'
+import { Plot } from '../../framework/Plot'
 import { fmt, type Definition } from '../../framework/contracts'
 import { whole, fixed, target } from '../math'
 import { distribution } from './model'
@@ -27,41 +29,64 @@ export default {
         <div className="math-view">
           <strong>Frequency · 8 observations</strong>
           <p>{data.join(' · ')}</p>
-          <svg
-            className="plane"
-            viewBox="0 0 390 244"
-            role="img"
-            aria-label="Histogram of class counts, detailed in the frequency table"
+          <Plot
+            label="frequency histogram"
+            keys={[['Class interval · frequency', '#217864']]}
+            steps={bins.length}
+            bounds={[32 / 390, 18 / 268, 352 / 390, 210 / 268]}
+            read={(u) => {
+              const bin = bins[Math.min(bins.length - 1, Math.floor(u * bins.length))]
+              return (
+                '[' +
+                bin.low +
+                ', ' +
+                (bin.low + p.width) +
+                ') · Count ' +
+                bin.count +
+                ' · Midpoint ' +
+                (bin.low + p.width / 2)
+              )
+            }}
           >
-            {[0, 2, 4, 6, 8].map((n) => (
-              <g key={n}>
-                <text x="22" y={214 - 24 * n} textAnchor="end">
-                  {n}
-                </text>
-                <path d={'M32 ' + (210 - 24 * n) + 'h320'} stroke="#c9ded8" />
-              </g>
-            ))}
-            {bins.map(({ count, low }, i) => (
-              <g key={low}>
-                <rect
-                  x={32 + w * i}
-                  width={w}
-                  height={24 * count}
-                  y={210 - 24 * count}
-                  fill="#217864"
-                  stroke="white"
-                />
-                {i % Math.ceil(bins.length / 6) === 0 && (
-                  <text x={32 + w * i} y="231" textAnchor="middle">
-                    {low}
+            <svg
+              className="plane"
+              viewBox="0 0 390 268"
+              role="img"
+              aria-label="Histogram of class counts, detailed in the frequency table"
+            >
+              <text x="192" y="257" textAnchor="middle">
+                Class boundaries
+              </text>
+              {[0, 2, 4, 6, 8].map((n) => (
+                <g key={n}>
+                  <text x="22" y={214 - 24 * n} textAnchor="end">
+                    {n}
                   </text>
-                )}
-              </g>
-            ))}
-            <text x="352" y="231" textAnchor="middle">
-              {bins.length * p.width}
-            </text>
-          </svg>
+                  <path d={'M32 ' + (210 - 24 * n) + 'h320'} stroke="#c9ded8" />
+                </g>
+              ))}
+              {bins.map(({ count, low }, i) => (
+                <g key={low}>
+                  <rect
+                    x={32 + w * i}
+                    width={w}
+                    height={24 * count}
+                    y={210 - 24 * count}
+                    fill="#217864"
+                    stroke="white"
+                  />
+                  {i % Math.ceil(bins.length / 6) === 0 && (
+                    <text x={32 + w * i} y="231" textAnchor="middle">
+                      {low}
+                    </text>
+                  )}
+                </g>
+              ))}
+              <text x="352" y="231" textAnchor="middle">
+                {bins.length * p.width}
+              </text>
+            </svg>
+          </Plot>
           <div className="frequency" role="region" aria-label="Class frequencies" tabIndex={0}>
             <table aria-label="Frequency table">
               <thead>
@@ -75,7 +100,7 @@ export default {
                 {bins.map(({ low, count }) => (
                   <tr key={low}>
                     <td>
-                      [{low}, {low + p.width})
+                      <Formula tex={'[' + low + ',' + (low + p.width) + ')'} />
                     </td>
                     <td>{low + p.width / 2}</td>
                     <td>{count}</td>

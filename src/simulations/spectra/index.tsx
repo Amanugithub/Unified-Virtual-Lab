@@ -1,3 +1,5 @@
+import { Plot } from '../../framework/Plot'
+import { Formula, Notation } from '../../framework/Math'
 import { fmt, type Definition } from '../../framework/contracts'
 import { fixed, target, whole } from '../math'
 import { transition, energy } from './model'
@@ -37,92 +39,115 @@ export default {
       scene: (
         <div className="math-view">
           <strong>
-            {direction} · n = {from} → {to}
+            {direction} · <Formula tex={String.raw`n=${from}\to ${to}`} />
           </strong>
-          <svg
-            className="plane"
-            viewBox="0 0 440 365"
-            role="img"
-            aria-label={
-              direction + ' from level ' + from + ' to ' + to + '. ' + region + ' · ' + line
-            }
+          <Plot
+            label="hydrogen levels and visible band"
+            vertical
+            steps={100}
+            bounds={[77 / 440, 31 / 365, 363 / 440, 322 / 365]}
+            keys={[
+              ['Initial', '#166b56'],
+              ['Final', '#654fb2'],
+              ['Transition', '#a04119'],
+            ]}
+            read={(u, v) => {
+              const y = 31 + v * 291
+              const n = Math.max(1, Math.min(6, Math.round((265 - y) / 39)))
+              return y > 254
+                ? 'Visible band · ' + fmt(380 + 370 * u) + ' nm'
+                : 'Level ' + n + ' · ' + fmt(energy(n)) + ' J'
+            }}
           >
-            <defs>
-              <linearGradient id="visible-band">
-                {[
-                  '#7041bc',
-                  '#4252d1',
-                  '#32a3e5',
-                  '#2bbc77',
-                  '#f2dd42',
-                  '#ff893a',
-                  '#d02d39',
-                  '#822836',
-                ].map((color, i) => (
-                  <stop key={color} offset={i / 7} stopColor={color} />
-                ))}
-              </linearGradient>
-            </defs>
-            <rect width="440" height="254" rx="16" fill="#f0f7f5" />
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <g key={n} transform={'translate(0 ' + y(n) + ')'}>
-                <text x="14" y="5">
-                  n = {n}
+            <svg
+              className="plane"
+              viewBox="0 0 440 365"
+              role="img"
+              aria-label={
+                direction + ' from level ' + from + ' to ' + to + '. ' + region + ' · ' + line
+              }
+            >
+              <defs>
+                <linearGradient id="visible-band">
+                  {[
+                    '#7041bc',
+                    '#4252d1',
+                    '#32a3e5',
+                    '#2bbc77',
+                    '#f2dd42',
+                    '#ff893a',
+                    '#d02d39',
+                    '#822836',
+                  ].map((color, i) => (
+                    <stop key={color} offset={i / 7} stopColor={color} />
+                  ))}
+                </linearGradient>
+              </defs>
+              <rect width="440" height="254" rx="16" fill="#f0f7f5" />
+              {[1, 2, 3, 4, 5, 6].map((n) => (
+                <g key={n} transform={'translate(0 ' + y(n) + ')'}>
+                  <foreignObject x="10" y="-11" width="55" height="26">
+                    <Formula tex={'n=' + n} />
+                  </foreignObject>
+                  <path
+                    d="M65 0H296"
+                    stroke={n === from ? '#166b56' : n === to ? '#654fb2' : '#a8c4be'}
+                    strokeWidth={n === from || n === to ? 4 : 2}
+                  />
+                  <foreignObject x="303" y="-12" width="137" height="27">
+                    <Notation text={fmt(energy(n))} /> J
+                  </foreignObject>
+                </g>
+              ))}
+              {from !== to && (
+                <g stroke="#a04119" strokeWidth="4" fill="none">
+                  <path d={'M177 ' + y(from) + 'V' + tip} />
+                  <path
+                    d={
+                      'M168 ' +
+                      (tip + Math.sign(to - from) * 11) +
+                      'L177 ' +
+                      tip +
+                      'L186 ' +
+                      (tip + Math.sign(to - from) * 11)
+                    }
+                  />
+                </g>
+              )}
+              <circle cx="177" cy={y(from)} r="7" fill="#146455" stroke="white" strokeWidth="2" />
+              <rect y="265" width="440" height="100" rx="16" fill="#183238" />
+              <rect x="77" y="290" width="286" height="32" fill="url(#visible-band)" />
+              <g fill="white" textAnchor="middle">
+                <text x="40" y="311">
+                  UV
                 </text>
-                <path
-                  d="M65 0H296"
-                  stroke={n === from ? '#166b56' : n === to ? '#654fb2' : '#a8c4be'}
-                  strokeWidth={n === from || n === to ? 4 : 2}
-                />
-                <text x="308" y="5">
-                  {fmt(energy(n))} J
+                <text x="400" y="311">
+                  IR
+                </text>
+                <text x="77" y="345">
+                  380
+                </text>
+                <text x="220" y="345">
+                  Visible · nm
+                </text>
+                <text x="363" y="345">
+                  750
                 </text>
               </g>
-            ))}
-            {from !== to && (
-              <g stroke="#a04119" strokeWidth="4" fill="none">
-                <path d={'M177 ' + y(from) + 'V' + tip} />
-                <path
-                  d={
-                    'M168 ' +
-                    (tip + Math.sign(to - from) * 11) +
-                    'L177 ' +
-                    tip +
-                    'L186 ' +
-                    (tip + Math.sign(to - from) * 11)
-                  }
-                />
-              </g>
-            )}
-            <circle cx="177" cy={y(from)} r="7" fill="#146455" stroke="white" strokeWidth="2" />
-            <rect y="265" width="440" height="100" rx="16" fill="#183238" />
-            <rect x="77" y="290" width="286" height="32" fill="url(#visible-band)" />
-            <g fill="white" textAnchor="middle">
-              <text x="40" y="311">
-                UV
-              </text>
-              <text x="400" y="311">
-                IR
-              </text>
-              <text x="77" y="345">
-                380
-              </text>
-              <text x="220" y="345">
-                Visible · nm
-              </text>
-              <text x="363" y="345">
-                750
-              </text>
-            </g>
-            {wavelength !== null && (
-              <g transform={'translate(' + position + ' 0)'}>
-                <path d="M-7 276h14l-7 9Z" fill="white" />
-                {!outside && (
-                  <path d="M0 286V326" stroke={change < 0 ? 'white' : '#081817'} strokeWidth="4" />
-                )}
-              </g>
-            )}
-          </svg>
+              {wavelength !== null && (
+                <g transform={'translate(' + position + ' 0)'}>
+                  <path d="M-7 276h14l-7 9Z" fill="white" />
+                  {!outside && (
+                    <path
+                      d="M0 286V326"
+                      stroke={change < 0 ? 'white' : '#081817'}
+                      strokeWidth="4"
+                    />
+                  )}
+                </g>
+              )}
+            </svg>
+          </Plot>
           <p className="quotient">
             {region} · {line}
             {outside ? ' · outside the visible range' : ''}
