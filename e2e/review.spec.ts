@@ -84,12 +84,15 @@ for (const [id, field] of [
         await page.getByRole('button', { name: 'Play' }).click()
         await expect(page.locator('output')).not.toHaveText('0.000 s')
       }
+      const cells = page.locator('tbody tr td')
+      const original = await cells.allTextContents()
       await page.getByRole('button', { name: 'Reset' }).click()
       for (let i = 0; i < 10; i++)
         await page.getByRole('link', { name: i % 2 ? 'Explore' : 'Experiment' }).click()
       await page.getByRole('link', { name: 'Simulation library' }).click()
       await page.locator('li a[href="#/lab/' + id + '/explore"]').click()
       await expect(page.locator('tbody tr')).toHaveCount(50)
+      expect(await cells.allTextContents()).toEqual(original)
       const col = id === 'SIM-PH-03' ? 3 : 4
       expect(await page.locator('tbody td:nth-child(' + col + ')').allTextContents()).toEqual(
         values,

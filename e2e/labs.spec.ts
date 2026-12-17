@@ -123,12 +123,15 @@ test('preserves 50 independent observations across edits, mode changes and navig
     await h.fill(String(i / 100))
     await record(page)
   }
+  const cells = page.locator('tbody tr td')
+  const original = await cells.allTextContents()
   await click(page, 'Reset')
   for (let i = 0; i < 10; i++)
     await page.getByRole('link', { name: i % 2 ? 'Explore' : 'Experiment' }).click()
   await page.getByRole('link', { name: 'Simulation library' }).click()
   await page.getByText('Secants & Tangents', { exact: true }).click()
   await expect(page.locator('tbody tr')).toHaveCount(50)
+  expect(await cells.allTextContents()).toEqual(original)
   expect(await page.locator('tbody td:nth-child(5)').allTextContents()).toEqual(
     Array.from({ length: 50 }, (_, i) => String((i + 1) / 100)),
   )
