@@ -58,6 +58,9 @@ const def: Definition = {
               : kind === 'Acidic'
                 ? 'Hydronium exceeds hydroxide.'
                 : 'Hydroxide exceeds hydronium.'}
+            {kind !== 'Neutral' &&
+              ph.toFixed(3) === neutralPH.toFixed(3) &&
+              ' The displayed pH rounds to the neutral value. Classification uses unrounded concentrations.'}
           </p>
           {bands.length ? (
             <>

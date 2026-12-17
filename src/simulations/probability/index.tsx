@@ -63,7 +63,7 @@ export default {
               ? 'Run ' + batch.run + ' · ' + hits + ' matches in ' + count + ' trials.'
               : 'Run a batch to see the first sample.'}
           </p>
-          <div className="frequency">
+          <div className="frequency" role="region" aria-label="Outcome frequencies" tabIndex={0}>
             <table aria-label="Outcome counts">
               <thead>
                 <tr>

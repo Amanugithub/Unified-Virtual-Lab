@@ -1,0 +1,113 @@
+import { test, expect } from '@playwright/test'
+import { catalogue } from '../src/simulations/catalogue'
+
+// Independent display fixtures from the worked calculations in scientific-review.md.
+const cases: Record<
+  string,
+  { button?: string; seconds?: number; expected: Record<string, string> }
+> = {
+  'ACT-01': {
+    seconds: 2,
+    expected: { 'Position (m)': '0', 'Velocity (m/s)': '-19.6', 'Elapsed (s)': '2' },
+  },
+  'ACT-02': {
+    button: 'From left',
+    expected: { 'Secant slope': '1.9', 'Tangent slope': '2', 'Normal slope': '-0.5' },
+  },
+  'ACT-03': { button: 'Neutral 37 °C', expected: { pH: '6.801', Classification: 'Neutral' } },
+  'ACT-04': { expected: { Resultant: '(9, 8)', Magnitude: '12.0416 units' } },
+  'ACT-05': { button: 'Floor left', expected: { x: '-1.2', 'f(x)': '-2' } },
+  'ACT-06': { expected: { 'Raw mean': '14', Variance: '37.75', 'Midpoint mean': '13.75' } },
+  'ACT-07': { expected: { Maximum: '3' } },
+  'ACT-08': {
+    button: 'Run batch',
+    expected: { Theoretical: '3/6 ≈ 0.5', Observed: '0.53', Matches: '53' },
+  },
+  'ACT-09': {
+    seconds: 1.6,
+    expected: { 'Horizontal (m)': '24', 'Vertical change (m)': '19.2', 'Range (m)': '60' },
+  },
+  'ACT-10': {
+    expected: {
+      'Final (°C)': '22.4',
+      'Water heat (J)': '4018.56',
+      'Sample heat (J)': '-4018.56',
+      'Inferred c (J/kg·K)': '452.541',
+    },
+  },
+  'ACT-11': {
+    button: 'Immerse in water',
+    expected: { 'Weight (N)': '19.6', 'Buoyant force (N)': '9.8', 'Spring balance': '9.8 N' },
+  },
+  'ACT-12': {
+    button: 'Half volume',
+    expected: { 'Pressure (kPa)': '200', 'Volume (m³)': '0.012471' },
+  },
+  'ACT-13': {
+    expected: {
+      'Atomic ΔE (J)': '-3.02778e-19',
+      'Photon energy (J)': '3.02778e-19',
+      Wavelength: '656.917 nm',
+      Region: 'Visible',
+    },
+  },
+  'ACT-14': {
+    button: 'Add 1 mol/L A',
+    seconds: 3,
+    expected: { 'B (mol/L)': '2.66658', 'Total (mol/L)': '4', 'B limit (mol/L)': '2.66667' },
+  },
+}
+
+for (const { activity, id } of catalogue) {
+  test(
+    activity + ' agrees with reference readings and preserves geometry across modes',
+    async ({ page }) => {
+      const { button, seconds, expected } = cases[activity]
+      await page.goto('/#/lab/' + id + '/explore')
+      if (button) await page.getByRole('button', { name: button, exact: true }).click()
+      if (seconds) await page.getByLabel('Elapsed time in seconds').fill(String(seconds))
+      const metrics = page.locator('.display .metrics')
+      await expect(metrics).toBeVisible()
+      const read = () =>
+        metrics
+          .locator('div')
+          .evaluateAll((rows) =>
+            Object.fromEntries(
+              rows.map((row) => [
+                row.querySelector('dt')!.textContent,
+                row.querySelector('dd')!.textContent,
+              ]),
+            ),
+          )
+      const geometry = () =>
+        page.locator('.display').evaluate((scene) =>
+          Array.from(
+            scene.querySelectorAll('path,circle,rect,line,polyline,polygon,[style]'),
+            (node) =>
+              Array.from(node.attributes)
+                .filter((a) =>
+                  /^(d|x[12]?|y[12]?|cx|cy|r|width|height|points|transform|style)$/.test(a.name),
+                )
+                .map((a) => [a.name, a.value]),
+          ),
+        )
+      const values = await read()
+      expect(values).toMatchObject(expected)
+      const figure = await geometry()
+      expect(figure.length).toBeGreaterThan(0)
+      expect(JSON.stringify(figure)).not.toMatch(/NaN|Infinity/)
+      await page.getByRole('link', { name: 'Experiment', exact: true }).click()
+      await expect(page.locator('nav a.active')).toHaveText('Experiment')
+      expect(await read()).toEqual(values)
+      expect(await geometry()).toEqual(figure)
+    },
+  )
+}
+test('a rounded pH does not imply neutrality or earn neutral guide credit', async ({ page }) => {
+  await page.goto('/#/lab/SIM-CH12-02/experiment')
+  await page.locator('#h').fill('1.000001e-7')
+  await expect(page.locator('.neutral-note')).toContainText('rounds to the neutral value')
+  await expect(page.locator('.metrics')).toContainText('Acidic')
+  await page.getByRole('button', { name: 'Record observation', exact: true }).click()
+  await expect(page.locator('.earned')).toHaveCount(0)
+})

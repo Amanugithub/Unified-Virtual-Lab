@@ -7,7 +7,7 @@ const y = (t: number) => 222 - 2 * t
 export default {
   id: 'SIM-PH-13',
   activity: 'ACT-10',
-  version: '1',
+  version: '1.1',
   source: 'Physics 11 §§5.3, 5.6 · Example 5.7',
   notes:
     'Insulated mixing with negligible vessel capacity and no phase change. Water has c = 4186 J/(kg·K). The mystery sample is calibrated to the example’s measured 22.4 °C. The other samples use illustrative constant capacities. The thermometer reads equilibrium from 0 to 100 °C.',

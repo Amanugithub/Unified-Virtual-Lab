@@ -15,3 +15,13 @@ it('conserves energy in reverse and handles equal temperatures', () => {
   expect(() => infer(0, 0.4, 200, 20, 22.4)).toThrow()
   expect(() => mix({ ...p, water: 0 })).toThrow()
 })
+
+it.each([20 + 1e-13, 20 - 1e-13])(
+  'preserves signed exchange at %d °C even when the final reading rounds to 20',
+  (hot) => {
+    const r = mix({ ...p, hot, material: 1 })
+    const expected = (hot - 20) / (1 / (0.05 * 390) + 1 / (0.4 * 4186))
+    expect(r.heat / expected).toBeCloseTo(1, 12)
+    expect(r.capacity).toBeCloseTo(390, 10)
+  },
+)

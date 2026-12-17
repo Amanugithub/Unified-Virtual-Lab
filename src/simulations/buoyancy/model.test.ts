@@ -20,3 +20,15 @@ it('distinguishes a slack string, floating, neutral and sinking', () => {
   expect(balance({ ...p, mode: 2 }).status).toBe('Sinking')
   expect(() => balance({ ...p, volume: 0 })).toThrow()
 })
+
+it.each([
+  [0.09, 0.0001],
+  [0.117, 0.00013],
+])('keeps decimal mass %d kg neutral on both supports', (mass, volume) => {
+  const body = { ...p, mass, volume, density: 900 }
+  expect(balance(body)).toMatchObject({ status: 'Neutral · slack', tension: 0, inferred: null })
+  const free = { ...body, mode: 2 }
+  expect(balance(free)).toMatchObject({ status: 'Neutral', fraction: 1 })
+  expect(balance({ ...free, mass: mass - 1e-12 }).status).toBe('Floating')
+  expect(balance({ ...free, mass: mass + 1e-12 }).status).toBe('Sinking')
+})

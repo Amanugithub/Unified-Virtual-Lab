@@ -10,9 +10,12 @@ export function balance({ mass, volume, density, gravity, mode }: Inputs) {
   const weight = mass * gravity
   const air = mode === 0,
     free = mode === 2
-  const floats = mass < density * volume
+  const capacity = density * volume
+  // Decimal inputs and their product can round in opposite directions.
+  const neutral = Math.abs(mass - capacity) <= 2 * Number.EPSILON * Math.max(mass, capacity)
+  const floats = !neutral && mass < capacity
   const displaced = air ? 0 : free && floats ? mass / density : volume
-  const buoyancy = free && floats ? weight : displaced * density * gravity
+  const buoyancy = air ? 0 : neutral || (free && floats) ? weight : capacity * gravity
   const tension = free ? null : Math.max(0, weight - buoyancy)
   const apparent = tension === null ? null : tension / gravity
   const inferred =
@@ -24,7 +27,7 @@ export function balance({ mass, volume, density, gravity, mode }: Inputs) {
     : free
       ? floats
         ? 'Floating'
-        : mass === density * volume
+        : neutral
           ? 'Neutral'
           : 'Sinking'
       : floats

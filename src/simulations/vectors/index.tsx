@@ -17,7 +17,8 @@ const describe = (p: Point) => {
     (direction === null ? 'undefined direction' : fmt(direction) + '°')
   )
 }
-const base = { ax: 2, ay: 5, bx: 7, by: 3, order: 0, diagram: 0 }
+const components = { ax: 2, ay: 5, bx: 7, by: 3 }
+const base = { ...components, order: 0, diagram: 0 }
 const reverse = { ...base, order: 1 }
 const modes = ['Head to tail', 'Parallelogram', 'Components']
 function Arrow({
@@ -155,6 +156,9 @@ export default {
       'Select B then A and record again. Check the parallelogram.',
     ],
     conclude: 'Compare the paths, final components, length and direction. What stayed the same?',
-    targets: [target('A then B', base, 'Resultant'), target('B then A', reverse, 'Resultant')],
+    targets: [
+      target('A then B', { ...components, order: 0 }, 'Resultant'),
+      target('B then A', { ...components, order: 1 }, 'Resultant'),
+    ],
   },
 } satisfies Definition

@@ -4,7 +4,7 @@ import { slopes } from './model'
 const def: Definition = {
   id: 'SIM-M12-06',
   activity: 'ACT-02',
-  version: '1.1',
+  version: '1.2',
   source: 'Mathematics 12 · Unit 2 · Activities 2.3, 2.6 and 2.14',
   notes:
     'Both axes are unitless. The secant slope is [f(a + h) − f(a)] / h. For x² the tangent slope is 2a. For |x| the one-sided slopes disagree at zero. A horizontal tangent has a vertical normal.',
@@ -61,15 +61,9 @@ const def: Definition = {
       )
     const line = (m: number): Point[] => x.map((u) => [u, f(a) + m * (u - a)])
     const lines = [{ points: path, color: '#125c50' }]
+    // Use dx = −tangent × dy even when the reciprocal slope overflows.
     const normals: Point[] =
-      normal === 'vertical'
-        ? [
-            [a, y[0]],
-            [a, y[1]],
-          ]
-        : typeof normal === 'number'
-          ? y.map((v) => [a + (v - f(a)) / normal, v] as Point)
-          : []
+      tangent === null ? [] : y.map((v) => [a - (v - f(a)) * tangent, v] as Point)
     return {
       scene: (
         <div className="math-view">
@@ -120,7 +114,13 @@ const def: Definition = {
         'Secant slope': fmt(secant),
         'Tangent slope': tangent === null ? 'Undefined' : fmt(tangent),
         'Normal slope':
-          normal === null ? 'Undefined' : normal === 'vertical' ? 'Vertical' : fmt(normal),
+          normal === null
+            ? 'Undefined'
+            : normal === 'vertical'
+              ? 'Vertical'
+              : normal === 'reciprocal'
+                ? '−1 / (' + fmt(2 * a) + ')'
+                : fmt(normal),
       },
     }
   },

@@ -30,12 +30,16 @@ function Header({ end }: { end: () => void }) {
           </form>
           <h2 id="help-title">Using the lab</h2>
           <p>
-            Choose a live lab from the library. Explore freely or switch to Experiment for guided
-            steps. Both modes share settings and observations.
+            Choose a lab from the library. Explore freely or switch to Experiment for guided steps.
+            Both modes share settings and observations.
           </p>
           <p>
             Record at least two different trials in Experiment. Only the current attempt counts
             toward completion. Answer prompts aloud or on paper.
+          </p>
+          <p>
+            Use Compare trials to see two observations side by side. Select Differences only to
+            focus on changed readings.
           </p>
           <p>
             Reset restores model settings. Clear table removes this lab’s observations. Refresh or

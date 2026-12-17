@@ -1,5 +1,5 @@
 import { Observations } from './Observations'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { RotateCcw, Plus, Check } from 'lucide-react'
 import {
   defaults,
@@ -39,6 +39,15 @@ export function Lab({
   }, [recorded])
   const { inputs, time, events = [], batch, rows, attempt, step, complete } = state
   const { fields, guide, clock } = def
+  const instruction = useRef<HTMLParagraphElement>(null)
+  const progress = useRef<HTMLDivElement>(null)
+  const previousStep = useRef({ step, attempt, complete })
+  useLayoutEffect(() => {
+    const before = previousStep.current
+    if (step !== before.step || attempt !== before.attempt) instruction.current?.focus()
+    else if (complete && !before.complete) progress.current?.focus()
+    previousStep.current = { step, attempt, complete }
+  }, [step, attempt, complete])
   const invalid = fields.some((f) => validate(f, raw[f.key]))
   const seek = useCallback((time: number) => set((s) => ({ ...s, time })), [])
   useLayoutEffect(() => {
@@ -113,7 +122,7 @@ export function Lab({
             }}
           />
           <div>
-            <div className="eyebrow">
+            <div className="eyebrow" tabIndex={-1} ref={progress}>
               {complete
                 ? 'Completed'
                 : 'Experiment · Step ' + (step + 1) + ' of ' + guide.steps.length}
@@ -125,7 +134,7 @@ export function Lab({
             </p>
           </div>
           <div>
-            <p key={step} className="instruction">
+            <p key={step} className="instruction" tabIndex={-1} ref={instruction}>
               <b>{guide.steps[step]}</b>
             </p>
             {last && <p>{guide.conclude}</p>}
@@ -281,6 +290,11 @@ export function Lab({
                 (guided ? earned + ' of ' + targets.length + ' required readings' : 'in this lab')
               : 'No observations yet'}
           </span>
+          {guided && (
+            <button className="guide-return" onClick={() => instruction.current?.focus()}>
+              Back to step {step + 1} ↑
+            </button>
+          )}
         </section>
       </div>
       <Observations rows={rows} guided={guided} attempt={attempt} def={def} clear={clear} />

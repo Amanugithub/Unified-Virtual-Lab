@@ -1,0 +1,77 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// Traverse the actual focus order, without Playwright moving focus to a locator.
+async function activate(page: Page, name: string, reverse = false) {
+  const control = page.getByRole(name === 'Elapsed time in seconds' ? 'slider' : 'button', {
+    name,
+    exact: true,
+  })
+  const focused = control.and(page.locator(':focus'))
+  for (let i = 0; i < 55; i++) {
+    if (await focused.count()) {
+      const outline = await page.evaluate(
+        () => getComputedStyle(document.activeElement!).outlineStyle,
+      )
+      expect(outline, 'focus outline for ' + name).not.toBe('none')
+      await page.keyboard.press(name === 'Elapsed time in seconds' ? 'End' : 'Enter')
+      return
+    }
+    await page.keyboard.press(reverse ? 'Shift+Tab' : 'Tab')
+  }
+  throw Error('Could not reach ' + name + ' using the keyboard')
+}
+
+const workflows: Record<string, string[][]> = {
+  'SIM-PH-03': [
+    ['4.9 m drop', 'Elapsed time in seconds'],
+    ['19.6 m drop', 'Elapsed time in seconds'],
+  ],
+  'SIM-M12-06': [['From left'], ['From right']],
+  'SIM-CH12-02': [['Neutral 25 °C'], ['Neutral 37 °C']],
+  'SIM-M-17': [['A then B'], ['B then A']],
+  'SIM-M-01': [
+    ['Floor left'],
+    ['Floor right'],
+    ['Removable hole left'],
+    ['Removable hole right'],
+    ['Reciprocal left'],
+    ['Reciprocal right'],
+  ],
+  'SIM-M-10': [['Original data'], ['Move 20 to 19']],
+  'SIM-M-26': [['Limit 4'], ['Limit 7']],
+  'SIM-M-13': [
+    ['Die · seed 42', 'Run batch', 'Repeat batch'],
+    ['Die · seed 73', 'Run batch'],
+  ],
+  'SIM-PH12-04': [
+    ['High arc', 'Elapsed time in seconds'],
+    ['Low arc', 'Elapsed time in seconds'],
+  ],
+  'SIM-PH-13': [['Example 5.7'], ['Double water']],
+  'SIM-PH12-17': [['Weigh in air'], ['Immerse in water']],
+  'SIM-CH-15': [['Start volume'], ['Half volume'], ['100 kPa · 300 K'], ['100 kPa · 600 K']],
+  'SIM-CH-04': [['3 → 2'], ['Reverse']],
+  'SIM-CH-18': [[], ['Add 1 mol/L A'], ['Elapsed time in seconds']],
+}
+test.use({ viewport: { width: 1366, height: 768 } })
+for (const [id, trials] of Object.entries(workflows)) {
+  test(id + ' completes the guided observations with keyboard alone', async ({ page }) => {
+    await page.goto('/#/lab/' + id + '/experiment')
+    await page.locator('.instruction').waitFor()
+    for (const [i, actions] of trials.entries()) {
+      for (const [j, action] of actions.entries()) {
+        await activate(page, action, (i > 0 && j === 0) || action === 'Elapsed time in seconds')
+      }
+      await activate(page, 'Record observation')
+      await expect(page.locator('.earned')).toHaveCount(i + 1)
+    }
+    await activate(page, 'Back to step 1 ↑')
+    await expect(page.locator('.instruction')).toBeFocused()
+    while (await page.getByRole('button', { name: 'Next step' }).count()) {
+      await activate(page, 'Next step')
+      await expect(page.locator('.instruction')).toBeFocused()
+    }
+    await activate(page, 'I’ve answered the question')
+    await expect(page.getByText('Completed', { exact: true })).toBeFocused()
+  })
+}

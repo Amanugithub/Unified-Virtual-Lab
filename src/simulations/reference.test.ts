@@ -19,6 +19,10 @@ describe('ACT-01', () => {
     expect(hit.y).toBe(0)
     expect(hit.v).toBeCloseTo(-9.8 * expected, 10)
   })
+  it('never reports a negative height one floating-point step before contact', () => {
+    const path = trajectory(0.1, 18, 9.8)
+    expect(path.sample(path.duration * (1 - Number.EPSILON / 2)).y).toBeGreaterThanOrEqual(0)
+  })
   it('changes direction at the apex and respects signed initial velocity', () => {
     const path = trajectory(4.9, 9.8, 9.8)
     expect(path.sample(1)).toEqual({ t: 1, y: 9.8, v: 0 })
@@ -45,6 +49,11 @@ describe('ACT-02', () => {
     }
     expect(slopes(false, 0, 0.1).normal).toBe('vertical')
     expect(() => slopes(false, 1, 0)).toThrow()
+  })
+  it('distinguishes a steep finite normal from a vertical one', async () => {
+    const { default: lab } = await import('./derivatives')
+    const output = lab.view({ curve: 0, a: 1e-310, h: 0.1 }, 0)
+    expect(output.readings['Normal slope']).toBe('−1 / (2e-310)')
   })
   it('leaves both lines undefined at the corner', () => {
     for (const h of [-1, 1])
