@@ -4,7 +4,7 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 ## Resume work
 
-TASK-012 adds [five mathematics investigations](testing/mathematics.md). TASK-013 adds [Ball Trajectory](testing/ball-trajectory.md). TASK-014 through TASK-018 add [five physics and chemistry investigations](testing/investigations.md). All 14 core investigations are implemented. TASK-019 adds [trial comparison and keyboard navigation](testing/interface.md). Review its outstanding screen-reader and device checks. [TASK-020 scientific checks](testing/scientific-review.md) cover all 14 activities. Independent subject sign-off remains open. Next is TASK-021 for performance, reliability and privacy.
+TASK-012 adds [five mathematics investigations](testing/mathematics.md). TASK-013 adds [Ball Trajectory](testing/ball-trajectory.md). TASK-014 through TASK-018 add [five physics and chemistry investigations](testing/investigations.md). All 14 core investigations are implemented. TASK-019 adds [trial comparison and keyboard navigation](testing/interface.md). Review its outstanding screen-reader and device checks. [TASK-020 scientific checks](testing/scientific-review.md) cover all 14 activities. Independent subject sign-off remains open. Review the [TASK-021 performance and guest-session results](testing/performance.md). Next is TASK-022, the classroom evaluation. Separate any proxy runs from representative learner results.
 
 Read [current status](project-status.md), the [decision register](decisions/decision-register.md), [roadmap](roadmap.md) and [working SRS](requirements/srs.md). Check Git status and the files relevant to the task. Prefer newer established decisions over historical suggestions. Record unresolved differences for discussion.
 

@@ -84,4 +84,8 @@ All 14 investigations now support [trial comparison](design/README.md#task-019--
 
 ## TASK-020 · Scientific review
 
-[Reference calculations and boundary checks](testing/scientific-review.md) passed for all 14 activities. The review corrected numerical edge cases in free fall, derivatives, calorimetry and buoyancy, clarified pH rounding and fixed vector guide credit. Independent human subject review remains open. TASK-021 covers performance, reliability and privacy.
+[Reference calculations and boundary checks](testing/scientific-review.md) passed for all 14 activities. The review corrected numerical edge cases in free fall, derivatives, calorimetry and buoyancy, clarified pH rounding and fixed vector guide credit. Independent human subject review remains open.
+
+## TASK-021 · Performance, reliability and privacy
+
+[Production measurements and guest-session checks](testing/performance.md) cover cold loads, edits, ordered retention, retry, session end and storage. Physical school devices remain unverified. TASK-022 is the classroom evaluation with five representative learners.
