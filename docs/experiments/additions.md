@@ -45,7 +45,7 @@ Grade 12 Mathematics Unit 1, Activities 1.1, 1.3 and 1.8, printed pp. 2, 9, 21, 
 
 [Preview the circuit](../design/logic.png) · [Model tests](../../src/simulations/logic/model.test.ts)
 
-Grade 12 Physics §5.6, Figure 5.31 and Exercises 5.1–5.3, printed pp. 163–165 and 170, PDF pp. 169–171 and 176. The group retains its catalogue ID SIM-M-09. Only the verified physics mapping appears in filters. For binary inputs 00, 01, 10, 11, the circuit (A OR B) AND B produces 0, 1, 0, 1. Record each case, then switch the first gate to XOR. The last output changes to zero. All truth values are exact. Feedback, propagation delays and analog thresholds are excluded.
+Grade 12 Physics §5.6, printed pp. 163–170 and 176, PDF pp. 169–176 and 182. See [building, signal tracing and textbook practice](custom-expressions.md#boolean-networks--act-19) for Figures 5.31–5.35 and the reference columns. The group retains its catalogue ID SIM-M-09. Only the verified physics mapping appears in filters. For binary inputs 00, 01, 10, 11, the circuit (A OR B) AND B produces 0, 1, 0, 1. Record each case, then switch the first gate to XOR. The last output changes to zero. All truth values are exact. Feedback, propagation delays and analog thresholds are excluded.
 
 ## ACT-20 · Radioactive Decay
 

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 
 export type Inputs = Readonly<Record<string, number>>
 export type Field = {
@@ -14,7 +14,17 @@ export type Field = {
 }
 export type Intervention = { time: number; kind: string; value: number }
 export type Batch = { outcomes: readonly number[]; run: number }
+export type EditorProps = {
+  saved: string[]
+  save: (designs: string[]) => void
+  editInputs: (changes: Inputs) => void
+  value: string
+  change: (value: string) => void
+  inputs: Inputs
+  error?: string
+}
 export type Row = {
+  custom?: string
   events?: readonly Intervention[]
   batch?: Batch
   sim: string
@@ -51,7 +61,19 @@ export interface Definition {
     time: number,
     batch?: Batch,
     events?: readonly Intervention[],
-  ) => { scene: ReactNode; extraCells?: Record<string, string>; readings: Record<string, string> }
+  ) => {
+    scene: ReactNode
+    recordIssue?: string
+    extraCells?: Record<string, string>
+    readings: Record<string, string>
+  }
+  custom?: {
+    Editor: ComponentType<EditorProps>
+    replaces: string[]
+    keepOnPreset?: boolean
+    validate?: (value: string) => string | undefined
+    view: (inputs: Inputs, value: string) => ReturnType<Definition['view']>
+  }
   analysis?: (rows: Row[]) => ReactNode
   guide: {
     title: string
@@ -112,6 +134,8 @@ export function checkDefinition(def: Definition, id: string, activity: string) {
   }
 }
 export type Session = {
+  saved?: string[]
+  custom?: string
   events?: readonly Intervention[]
   batch?: Batch
   inputs: Inputs
@@ -131,6 +155,7 @@ export function evidence(def: Definition, rows: Row[], attempt: number) {
   const seen = new Set<string>()
   for (const row of rows) {
     if (
+      row.custom ||
       row.mode !== 'experiment' ||
       row.attempt !== attempt ||
       row.sim !== def.id ||

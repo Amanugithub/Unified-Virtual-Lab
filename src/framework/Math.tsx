@@ -156,7 +156,13 @@ const equations: Record<string, string[]> = {
   'ACT-16': ['\\int_a^b f(x)\\,dx', 'A=\\int_{\\min(a,b)}^{\\max(a,b)}|f(x)|\\,dx'],
   'ACT-17': ['p_g=\\rho g\\Delta h', 'p_{\\rm abs}=p_{\\rm atm}+p_g'],
   'ACT-18': ['a_n=a_1+(n-1)d', 'a_n=a_1r^{n-1}', 'S_n=\\sum_{i=1}^n a_i'],
-  'ACT-19': ['\\text{OR}: A\\lor B', '\\text{AND}: A\\land B', '\\text{XOR}: A\\oplus B'],
+  'ACT-19': [
+    '\\text{OR}: A+B',
+    '\\text{AND}: A\\cdot B',
+    '\\text{NOT}: \\overline{A}',
+    '\\text{NAND}: \\overline{A\\cdot B}',
+    '\\text{NOR}: \\overline{A+B}',
+  ],
   'ACT-20': ['N(t)=N_0\\,2^{-t/T}', 'A=\\frac{\\ln 2}{T}N'],
 }
 export function Equations({ activity, inputs }: { activity: string; inputs: Inputs }) {

@@ -1,3 +1,4 @@
+import { Dropdown } from './Dropdown'
 import { Notation } from './Math'
 import { useState } from 'react'
 import { type Field, type Inputs, validate } from './contracts'
@@ -28,18 +29,13 @@ export function FieldInput({
         <Notation text={f.label} />
       </label>
       {f.options ? (
-        <select
+        <Dropdown
           id={f.key}
-          aria-label={f.label}
+          label={f.label}
           value={value}
-          onChange={(e) => change(e.target.value)}
-        >
-          {f.options.map((label, i) => (
-            <option key={label} value={f.min + i * f.step}>
-              {label}
-            </option>
-          ))}
-        </select>
+          onChange={change}
+          options={f.options.map((label, i) => ({ label, value: String(f.min + i * f.step) }))}
+        />
       ) : (
         <>
           <input

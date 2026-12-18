@@ -8,6 +8,8 @@ The team has [checked curriculum evidence and calculations](docs/curriculum/cons
 
 Students can [compare recorded trials](docs/testing/interface.md) side by side. The [scientific review](docs/testing/scientific-review.md) and [performance, reliability and privacy checks](docs/testing/performance.md) document the tested builds, results and remaining human checks.
 
+[Free wiring](docs/experiments/custom-expressions.md#free-wiring) lets students extend the Grade 12 logic circuits, predict outputs and check equivalent designs. [Custom expressions](docs/experiments/custom-expressions.md) are available in Function Families and Boolean Networks. Grade, parameter and trial selectors share an animated dropdown.
+
 ## Run locally
 
 Use Node 24 and npm from the repository root.

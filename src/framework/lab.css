@@ -153,8 +153,7 @@ button:disabled {
 .field label {
   font-weight: 580;
 }
-.field input[type='number'],
-.field select {
+.field input[type='number'] {
   border: 1px solid #b9cbc6;
   background: #fff;
   padding: 7px 9px;
@@ -501,7 +500,7 @@ button:disabled {
   gap: 12px;
   margin-bottom: 12px;
 }
-.field:has(select) {
+.field:has(.dropdown) {
   grid-template-columns: minmax(0, 1fr);
 }
 .sequences {
@@ -596,23 +595,8 @@ button:disabled {
   margin-top: 13px;
   color: var(--muted);
 }
-.pair-pickers label {
-  position: relative;
-  display: block;
-}
-.pair-pickers select {
-  background: white;
+.pair-pickers .dropdown {
   width: 100%;
-  border-radius: 12px;
-  border: 1px solid #719088;
-  font-weight: 620;
-  padding: 0 32px 0 14px;
-}
-.pair-pickers label svg {
-  position: absolute;
-  top: 13px;
-  right: 10px;
-  pointer-events: none;
 }
 .pair-pickers small {
   color: var(--muted);
@@ -689,7 +673,7 @@ button:disabled {
   .pair-pickers {
     gap: 7px;
   }
-  .pair-pickers select {
+  .pair-pickers .dropdown {
     padding-left: 8px;
     font-size: 14px;
   }

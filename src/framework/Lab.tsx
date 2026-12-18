@@ -30,6 +30,17 @@ export function Lab({
   objective: string
 }) {
   const [state, set] = useState(() => sessions.get(def.id) ?? fresh(def))
+  const [draft, setDraft] = useState(state.custom ?? '')
+  const editor = def.custom
+  const issue = draft ? editor?.validate?.(draft) : undefined
+  const custom = state.custom
+  const fields =
+    custom && editor ? def.fields.filter((f) => !editor.replaces.includes(f.key)) : def.fields
+  function customize(value: string) {
+    setDraft(value)
+    setRecorded(0)
+    if (!value || !editor?.validate?.(value)) set((s) => ({ ...s, custom: value || undefined }))
+  }
   const [raw, setRaw] = useState(() => drafts(state.inputs))
   const [revision, resetClock] = useState(0)
   const [recorded, setRecorded] = useState(0)
@@ -39,7 +50,7 @@ export function Lab({
     return () => window.clearTimeout(timer)
   }, [recorded])
   const { inputs, time, events = [], batch, rows, attempt, step, complete } = state
-  const { fields, guide, clock } = def
+  const { guide, clock } = def
   const instruction = useRef<HTMLParagraphElement>(null)
   const progress = useRef<HTMLDivElement>(null)
   const previousStep = useRef({ step, attempt, complete })
@@ -49,17 +60,22 @@ export function Lab({
     else if (complete && !before.complete) progress.current?.focus()
     previousStep.current = { step, attempt, complete }
   }, [step, attempt, complete])
-  const invalid = fields.some((f) => validate(f, raw[f.key]))
+  const invalid = !!issue || fields.some((f) => validate(f, raw[f.key]))
   const seek = useCallback((time: number) => set((s) => ({ ...s, time })), [])
   useLayoutEffect(() => {
     sessions.set(def.id, state)
   }, [sessions, def.id, state])
-  function change(values: Record<string, string>) {
+  function change(values: Record<string, string>, preset = false) {
+    if (preset) customize('')
     setRecorded(0)
     setRaw(values)
     resetClock((n) => n + 1)
-    if (!fields.some((f) => validate(f, values[f.key]))) {
-      const next = Object.fromEntries(fields.map((f) => [f.key, Number(values[f.key])]))
+    const active = preset ? def.fields : fields
+    if (!active.some((f) => validate(f, values[f.key]))) {
+      const next = {
+        ...inputs,
+        ...Object.fromEntries(active.map((f) => [f.key, Number(values[f.key])])),
+      }
       set((s) => ({ ...s, inputs: next, time: 0, events: [], batch: undefined }))
     }
   }
@@ -75,7 +91,8 @@ export function Lab({
     resetClock((n) => n + 1)
     set((s) => ({ ...s, time, events: [...history, { time, kind, value }] }))
   }
-  const { scene, readings, extraCells } = def.view(inputs, time, batch, events)
+  const { scene, readings, extraCells, recordIssue } =
+    custom && editor ? editor.view(inputs, custom) : def.view(inputs, time, batch, events)
   const targets = useMemo(() => evidence(def, rows, attempt), [def, rows, attempt])
   const earned = targets.filter((t) => t.row).length
   const missing = earned < targets.length
@@ -86,6 +103,7 @@ export function Lab({
   const last = step === guide.steps.length - 1
   function capture() {
     const row: Row = {
+      custom,
       batch: batch && { ...batch, outcomes: [...batch.outcomes] },
       events: history.map((e) => ({ ...e })),
       sim: def.id,
@@ -203,6 +221,17 @@ export function Lab({
       )}
       <div className="workspace live">
         <section className="panel display" aria-label="Simulation">
+          {editor && (
+            <editor.Editor
+              saved={state.saved ?? []}
+              save={(saved) => set((s) => ({ ...s, saved }))}
+              editInputs={(changes) => change({ ...raw, ...drafts(changes) })}
+              value={draft}
+              inputs={inputs}
+              change={customize}
+              error={issue}
+            />
+          )}
           {scene}
           {clock && (
             <Clock
@@ -226,12 +255,12 @@ export function Lab({
               </div>
             ))}
           </dl>
-          <Equations activity={def.activity} inputs={inputs} />
+          {!custom && <Equations activity={def.activity} inputs={inputs} />}
         </section>
         <section className="panel settings">
           <div className="settings-head">
             <h2>{clock ? 'Initial conditions' : 'Parameters'}</h2>
-            <button onClick={() => change(drafts(defaults(def)))}>
+            <button onClick={() => change(drafts(defaults(def)), true)}>
               <RotateCcw size={15} />
               Reset
             </button>
@@ -247,12 +276,17 @@ export function Lab({
               />
             ))}
           </div>
+          {guided && custom && (
+            <p className="retention">
+              Custom trials are saved for comparison. Return to the preset model for guide credit.
+            </p>
+          )}
           <div className="presets">
             {def.presets.map((p) => (
               <button
                 key={p.label}
                 aria-label={p.label}
-                onClick={() => change(drafts(p.apply(inputs)))}
+                onClick={() => change(drafts(p.apply(inputs)), !editor?.keepOnPreset)}
               >
                 <Notation text={p.label} />
               </button>
@@ -288,7 +322,8 @@ export function Lab({
           )}
           <button
             className="primary record"
-            disabled={invalid || (!!def.batch && !batch)}
+            aria-describedby={recordIssue ? 'record-issue' : undefined}
+            disabled={!!recordIssue || invalid || (!!def.batch && !batch)}
             onClick={capture}
           >
             <span className="record-label" style={{ opacity: recorded ? 0 : 1 }}>
@@ -302,6 +337,11 @@ export function Lab({
               </span>
             )}
           </button>
+          {recordIssue && (
+            <p className="retention" id="record-issue">
+              {recordIssue}
+            </p>
+          )}
           <p className="retention">Saved only in this tab until refresh or session end.</p>
           <span role="status">
             {rows.length

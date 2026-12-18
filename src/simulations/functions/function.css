@@ -1,0 +1,49 @@
+.function-editor {
+  background: #f3f7f6;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.function-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #bdd6cf;
+  border-radius: 14px;
+  padding: 8px 12px;
+  background: white;
+  color: var(--ink);
+  font-size: 16px;
+}
+.function-line:focus-within {
+  outline: 2px solid #156bb1;
+  outline-offset: 2px;
+}
+.function-line:has([aria-invalid='true']) {
+  border-color: #a42124;
+}
+.function-line input {
+  flex: 1;
+  min-width: 0;
+}
+.function-line button {
+  padding: 5px;
+}
+.function-editor .presets {
+  margin: 10px 0;
+  gap: 6px;
+}
+.function-editor summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+  font-size: 13px;
+}
+.function-editor details {
+  margin-top: 4px;
+}
+.custom-rule {
+  overflow: auto;
+  padding: 6px;
+  text-align: center;
+}

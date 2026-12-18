@@ -2,6 +2,8 @@
 
 UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 core investigations and six [additional labs](experiments/additions.md) are live in both modes. See the [handoff](project-handoff.md).
 
+[Free wiring](experiments/custom-expressions.md#free-wiring) lets students extend the Grade 12 logic circuits, predict outputs and check equivalent designs. [Custom expressions](experiments/custom-expressions.md) are available in Function Families and Boolean Networks. Boolean Networks includes gate symbols, four textbook circuits, three construction challenges and [six practice activities](experiments/custom-expressions.md#textbook-practice). Grade, parameter and trial selectors share an animated dropdown.
+
 ## Completed
 
 TASK-001 registered six textbooks and established the planning documents. TASK-002 imported 171 preliminary simulation candidates from two AI-assisted catalogues. TASK-003 mapped them to 124 proposed groups and identified shared tools, domain models and review risks. TASK-004 scored all groups and compared portfolios of 10, 14 and 20 distinct investigations. The [balanced portfolio](curriculum/consolidated/release-portfolios.md) provided the selected groups. Further simulations are optional.

@@ -1,10 +1,10 @@
+import { Dropdown } from '../framework/Dropdown'
 import { FeaturedScene } from '../components/FeaturedScene'
 import { registry } from '../simulations/registry'
 import { Link } from 'react-router'
 import {
   ArrowRight,
   ChevronRight,
-  ChevronDown,
   Search,
   Orbit,
   FlaskConical,
@@ -79,18 +79,16 @@ export function Catalogue({
             )
           })}
         </div>
-        <label className="grade">
-          <select
-            aria-label="Grade"
-            value={filters.grade}
-            onChange={(e) => onChange({ ...filters, grade: e.target.value })}
-          >
-            <option value="">All grades</option>
-            <option value="11">Grade 11</option>
-            <option value="12">Grade 12</option>
-          </select>
-          <ChevronDown size={16} />
-        </label>
+        <Dropdown
+          className="grade"
+          label="Grade"
+          value={filters.grade || 'all'}
+          options={['all', '11', '12'].map((value) => ({
+            value,
+            label: value === 'all' ? 'All grades' : 'Grade ' + value,
+          }))}
+          onChange={(value) => onChange({ ...filters, grade: value === 'all' ? '' : value })}
+        />
       </div>
       <div className="results">
         <span role="status">

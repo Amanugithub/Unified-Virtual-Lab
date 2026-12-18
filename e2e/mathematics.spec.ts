@@ -34,7 +34,12 @@ for (const [id, presets] of [
       const rows = page.getByRole('table', { name: 'Trial readings' }).locator('tbody tr')
       for (const [i, preset] of presets.entries()) {
         await button(preset).press('Enter')
-        if (id === '17') await page.locator('#diagram').selectOption(i ? '2' : '1')
+        if (id === '17') {
+          await page.locator('#diagram').click()
+          await page
+            .getByRole('option', { name: i ? 'Components' : 'Parallelogram', exact: true })
+            .click()
+        }
         if (id === '13') {
           await expect(record).toBeDisabled()
           await button('Run batch').press('Enter')

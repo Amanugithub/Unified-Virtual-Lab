@@ -253,20 +253,7 @@ input::placeholder {
   color: white;
   border-color: var(--green);
 }
-.grade {
-  position: relative;
-}
-select {
-  appearance: none;
-  padding: 0 42px 0 18px;
-  border-radius: inherit;
-  height: 42px;
-}
-.grade svg {
-  position: absolute;
-  right: 16px;
-  pointer-events: none;
-}
+
 .results {
   font-size: 13px;
   color: var(--muted);
