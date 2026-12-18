@@ -1,9 +1,10 @@
 import type { Inputs } from '../../framework/contracts'
-export const gates = ['OR', 'AND', 'XOR']
-export const signs = ['\\lor', '\\land', '\\oplus']
+import { applyGate } from './tree'
+export const gates: ('OR' | 'AND' | 'XOR' | 'NAND' | 'NOR')[] = ['OR', 'AND', 'XOR', 'NAND', 'NOR']
 function gate(index: number, a: number, b: number) {
-  if (!gates[index]) throw RangeError('Unsupported gate')
-  return [a | b, a & b, a ^ b][index]
+  const op = gates[index]
+  if (!op) throw RangeError('Unsupported gate')
+  return applyGate(op, a, b)
 }
 export function evaluate({ a, b, first, last }: Inputs) {
   if (![a, b].every((v) => v === 0 || v === 1)) throw RangeError('Use binary inputs')

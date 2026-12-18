@@ -60,9 +60,10 @@ test('changing the gate updates the truth table without rewriting trials', async
   await page.getByRole('button', { name: 'Record observation', exact: true }).click()
   const trial = page.getByRole('table', { name: 'Trial readings' }).locator('tbody')
   const before = await trial.innerText()
-  await page.locator('#first').selectOption('2')
+  await page.locator('#first').click()
+  await page.getByRole('option', { name: 'XOR', exact: true }).click()
   await expect(page.locator('.metrics dd')).toHaveText(['0', '0'])
-  await expect(page.locator('tr[aria-current] td')).toHaveText(['1', '1', '0', '0'])
+  await expect(page.locator('tr[aria-current] td')).toHaveText(['1', '1', '0', '1', '0'])
   expect(await trial.innerText()).toBe(before)
 })
 test('a decay replay preserves the sampled curve, and editing invalidates it', async ({ page }) => {

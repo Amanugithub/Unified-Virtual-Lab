@@ -26,8 +26,10 @@ for (const [width, height] of [
             await activate('Record observation')
           }
           await capture()
-          if (href.includes('SIM-M-09/')) await page.locator('#a').selectOption('1')
-          else {
+          if (href.includes('SIM-M-09/')) {
+            await page.locator('#a').click()
+            await page.getByRole('option', { name: '1 · On', exact: true }).click()
+          } else {
             const slider = page.locator('.field input[type=range]').first()
             const value = Number(await slider.inputValue())
             await slider.press(
@@ -78,7 +80,8 @@ test('keyboard comparison handles repeated values, trial selection and clearing'
   await expect(page.getByRole('checkbox', { name: 'Differences only' })).toBeChecked()
   await button('4.9 m drop').press('Enter')
   await record.press('Enter')
-  await page.getByLabel('Second trial').selectOption({ label: 'Trial 3' })
+  await page.getByLabel('Second trial').click()
+  await page.getByRole('option', { name: 'Trial 3', exact: true }).click()
   const comparison = page.getByRole('table', { name: 'Side by side readings' })
   await expect(comparison).toContainText('4.9')
   await expect(comparison).not.toContainText('Gravity')

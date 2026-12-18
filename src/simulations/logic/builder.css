@@ -1,0 +1,464 @@
+.gate-symbol {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #284f89;
+  --tint: #e1efff;
+}
+.symbol-OR {
+  color: #126451;
+  --tint: #d9f6e8;
+}
+.symbol-NOT {
+  color: #983c1b;
+  --tint: #ffead6;
+}
+.symbol-NOR {
+  color: #7a385f;
+  --tint: #fbe0f0;
+}
+.symbol-NAND {
+  color: #59419b;
+  --tint: #ece4ff;
+}
+.symbol-XOR {
+  color: #785114;
+  --tint: #fff3c6;
+}
+.builder,
+.logic-practice {
+  font-size: 14px;
+  padding: 20px;
+}
+.builder-launch,
+.builder-top,
+.load-circuit,
+.switches,
+.builder-help,
+.gate-options,
+.lesson-picker,
+.gate-guide {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.builder-launch {
+  padding: 18px 20px 0;
+}
+.builder-launch button,
+.builder button,
+.logic-practice button,
+.practice-start {
+  padding: 8px 10px;
+  font-size: 13px;
+  gap: 5px;
+  border: 1px solid #cbded7;
+  background: white;
+  border-radius: 12px;
+  float: none;
+  justify-content: center;
+  color: #194e45;
+}
+.builder-launch .builder-start,
+.builder button[aria-pressed='true'],
+.logic-practice button[aria-pressed='true'],
+.logic-practice .primary {
+  background: var(--green);
+  color: white;
+}
+.builder button:enabled:hover,
+.builder-launch button:hover,
+.logic-practice button:enabled:hover {
+  border-color: #216d5b;
+  box-shadow: 0 0 0 2px #24746424;
+}
+.builder-top strong {
+  margin-right: auto;
+  font-size: 16px;
+}
+.load-circuit {
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.load-circuit span {
+  margin-left: auto;
+}
+.load-circuit button {
+  padding: 5px 9px;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+.palette button,
+.gate-options button,
+.gate-guide button {
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 660;
+  gap: 3px;
+  touch-action: none;
+  user-select: none;
+  padding: 6px;
+}
+.palette button {
+  cursor: grab;
+}
+.palette .gate-symbol,
+.gate-guide .gate-symbol,
+.gate-options .gate-symbol {
+  height: 30px;
+  width: 100%;
+  max-width: 54px;
+}
+.palette button[aria-pressed='true'],
+.gate-options button[aria-pressed='true'] {
+  background: #eee9ff;
+  color: #453480;
+  border-color: #5b4da0;
+  box-shadow: inset 0 0 0 1px #5b4da0;
+}
+.palette-input {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf3f1;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+}
+.tool-hint {
+  margin: 10px 0;
+  color: #425b5b;
+  font-size: 13px;
+  min-height: 40px;
+}
+.tool-hint button {
+  display: inline-flex;
+  margin-left: 6px;
+  padding: 3px 6px;
+}
+.switches {
+  margin: 8px 0 0;
+  background: #eef6f3;
+  border-radius: 16px 16px 0 0;
+  padding: 10px 12px;
+}
+.switches button {
+  padding: 5px 9px;
+  gap: 7px;
+}
+.switches i {
+  position: relative;
+  border-radius: 16px;
+  background: #9cafad;
+  width: 29px;
+  height: 16px;
+}
+.switches i:after {
+  content: '';
+  position: absolute;
+  background: white;
+  width: 12px;
+  height: 12px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+}
+.switches [aria-pressed='true'] i {
+  background: #4dad88;
+}
+.switches [aria-pressed='true'] i:after {
+  transform: translateX(13px);
+}
+.switches span {
+  margin-left: auto;
+  font-weight: 720;
+  color: #145447;
+}
+.circuit-scroll {
+  background:
+    radial-gradient(#c6dbd5 0.9px, transparent 1px) 0 0/15px 15px,
+    #f5faf8;
+  border-radius: 0 0 16px 16px;
+  overflow: auto;
+  padding: 8px 4px;
+}
+.circuit {
+  position: relative;
+  margin: auto;
+  width: 100%;
+}
+.wires {
+  width: 100%;
+  height: 100%;
+  stroke: #87999f;
+  display: block;
+}
+.wires path[data-bit='1'] {
+  stroke: #11705a;
+  stroke-width: 4;
+}
+.circuit .logic-part,
+.circuit button.logic-part[aria-pressed='true'] {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 10px;
+  gap: 0;
+  grid-template: 100% / 100%;
+  color: var(--ink);
+}
+.circuit button.logic-part[aria-pressed='true'],
+.logic-part[data-hover='true'],
+.builder .logic-part:hover {
+  outline: 2px dashed #634db0;
+  outline-offset: 2px;
+  background: #ede8ff66;
+}
+.terminal,
+.signal-name {
+  display: inline-block;
+  padding: 4px 6px;
+  background: white;
+  border: 1px solid #b0c4bf;
+  border-radius: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.terminal {
+  width: 100%;
+  padding: 6px 0;
+  text-align: center;
+}
+.signal-name {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  padding: 1px 6px;
+}
+.terminal[data-bit='1'],
+.signal-name[data-bit='1'] {
+  background: #126958;
+  color: white;
+  border-color: #126958;
+}
+.gate-ghost {
+  position: fixed;
+  transform: translate(-50%, -110%) rotate(-4deg);
+  pointer-events: none;
+  background: white;
+  color: #145447;
+  z-index: 140;
+  text-align: center;
+  width: 84px;
+  box-shadow: 0 6px 20px #132d2920;
+  border-radius: 12px;
+  padding: 5px;
+}
+.builder-help {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0;
+}
+.builder summary {
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 600;
+}
+.builder details p {
+  margin: 10px 0;
+}
+.gate-guide {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  margin: 8px 0;
+}
+.gate-guide button,
+.gate-options button {
+  touch-action: auto;
+}
+.math-view.trace {
+  padding: 12px 0 0;
+  font-size: 14px;
+}
+.logic-rule {
+  overflow: auto;
+  text-align: center;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #f5f3ff;
+  color: #493989;
+  font-size: 16px;
+}
+.trace ol {
+  padding-left: 22px;
+  margin: 8px 0 16px;
+}
+.trace li {
+  margin-bottom: 6px;
+}
+.trace li span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.trace-scroll {
+  overflow: auto;
+}
+.trace tbody tr {
+  cursor: pointer;
+}
+.trace tbody tr:hover {
+  background: #eaf5f2;
+}
+.trace td button {
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  padding: 2px;
+  color: inherit;
+  font: inherit;
+}
+.logic-practice {
+  width: min(620px, 96%);
+  max-height: 92dvh;
+}
+.logic-practice .circuit-scroll {
+  border-radius: 14px;
+}
+.logic-practice h3 {
+  font-size: 16px;
+  margin: 14px 0 8px;
+}
+.logic-practice p {
+  margin: 8px 0;
+  font-size: 13px;
+}
+.lesson-picker {
+  margin-top: 12px;
+  gap: 4px;
+}
+.lesson-picker button {
+  flex: auto;
+  padding: 6px;
+}
+.logic-practice table {
+  width: 100%;
+  margin-top: 8px;
+}
+.logic-practice :is(td, th) {
+  padding: 4px 6px;
+  text-align: center;
+}
+.logic-practice td button {
+  min-width: 40px;
+  margin: auto;
+  padding: 6px;
+}
+.logic-practice td button[aria-invalid='true'] {
+  border-color: #be5849;
+  color: #a1321e;
+  background: #fff0ea;
+}
+.logic-practice td button[data-correct='true'] {
+  background: #dff8ef;
+  color: var(--green);
+}
+.gate-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.lesson-feedback {
+  background: #eef6f3;
+  color: #224d46;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.logic-practice button.primary {
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switches i:after {
+    transition: transform 0.16s;
+  }
+  .wires path {
+    transition: stroke 0.18s;
+  }
+  .palette button:hover .gate-symbol {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 650px) {
+  .builder,
+  .logic-practice {
+    padding: 12px;
+  }
+  .palette {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .palette button {
+    padding: 4px;
+  }
+  .builder .builder-top strong {
+    flex-basis: 100%;
+  }
+  .load-circuit span {
+    margin-left: 0;
+  }
+  .load-circuit {
+    gap: 4px;
+  }
+  .signal-name {
+    font-size: 10px;
+    padding: 0 3px;
+  }
+  .terminal {
+    font-size: 12px;
+  }
+  .lesson-picker button {
+    font-size: 12px;
+  }
+}
+
+.challenges {
+  background: #f5f3ff;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+.challenges summary {
+  color: #51418a;
+}
+.challenge-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 6px;
+}
+.challenge-pairs button {
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+.challenge-pairs button[data-match='false'] {
+  color: #99421f;
+  background: #fff4eb;
+}
+
+[data-placing='true'] .logic-part:not([data-hover='true']) {
+  outline: 1.5px dashed #877ab8;
+  outline-offset: 1px;
+}

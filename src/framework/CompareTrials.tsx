@@ -1,6 +1,7 @@
+import { Dropdown } from './Dropdown'
 import { Notation } from './Math'
 import { useState } from 'react'
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Row } from './contracts'
 
 export const modeLabel = (r: Row) =>
@@ -18,22 +19,16 @@ export function CompareTrials({ rows }: { rows: Row[] }) {
       <div className="pair-pickers">
         {pair.map((selected, side) => (
           <div key={side}>
-            <label>
-              <select
-                aria-label={side ? 'Second trial' : 'First trial'}
-                value={selected}
-                onChange={(e) =>
-                  setPair(pair.map((n, i) => (side === i ? Number(e.target.value) : n)))
-                }
-              >
-                {rows.map((_, i) => (
-                  <option key={i} value={i} disabled={i === pair[1 - side]}>
-                    Trial {i + 1}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown size={16} aria-hidden="true" />
-            </label>
+            <Dropdown
+              label={side ? 'Second trial' : 'First trial'}
+              value={String(selected)}
+              options={rows.map((_, i) => ({
+                value: String(i),
+                label: 'Trial ' + (i + 1),
+                disabled: i === pair[1 - side],
+              }))}
+              onChange={(v) => setPair(pair.map((n, i) => (side === i ? Number(v) : n)))}
+            />
             <small>{modeLabel(rows[selected])}</small>
           </div>
         ))}

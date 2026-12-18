@@ -1,3 +1,4 @@
+import { customFunction } from './CustomFunction'
 import { Formula } from '../../framework/Math'
 import { type Definition, fmt } from '../../framework/contracts'
 import { Plane, plane } from '../../framework/Plane'
@@ -24,10 +25,11 @@ const trials = [1, 3, 2].flatMap((i) =>
 export default {
   id: 'SIM-M-01',
   activity: 'ACT-05',
+  custom: customFunction,
   version: '1',
   source: 'Mathematics 11 §§1.3, 2.3',
   notes:
-    'Whole-unit shifts. Probe x continuously using the number box. The graph window clips values outside ±7. A hollow point excludes that value. The removable example simplifies to u + 2 + k only where u ≠ 0.',
+    'Presets use whole-unit shifts. A custom rule uses x directly. Probe x continuously using the number box. The graph window clips values outside ±7. A hollow point excludes that value. The removable example simplifies to u + 2 + k only where u ≠ 0.',
   fields: [
     choice('family', 'Family', names),
     whole('h', 'Horizontal shift h', 2, -3, 3),

@@ -58,7 +58,8 @@ test('temperature changes the neutral point even at a fixed hydronium concentrat
   page,
 }) => {
   await page.goto('/#/lab/SIM-CH12-02/explore')
-  await page.getByRole('combobox', { name: 'Temperature (°C)' }).selectOption('37')
+  await page.getByRole('combobox', { name: 'Temperature (°C)' }).click()
+  await page.getByRole('option', { name: '37', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'pH 7.000' })).toBeVisible()
   await expect(page.getByText('Basic', { exact: true }).first()).toBeVisible()
   await expect(page.getByText('pH 6.801', { exact: true })).toBeVisible()
