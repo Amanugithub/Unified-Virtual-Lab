@@ -164,6 +164,16 @@ const equations: Record<string, string[]> = {
     '\\text{NOR}: \\overline{A+B}',
   ],
   'ACT-20': ['N(t)=N_0\\,2^{-t/T}', 'A=\\frac{\\ln 2}{T}N'],
+  'ACT-21': ["P'=RP+t"],
+  'ACT-22': ['\\det A=ad-bc', 'AA^{-1}=I\\quad(\\det A\\ne 0)'],
+  'ACT-23': ['y=m_1x+b_1', 'y=m_2x+b_2'],
+  'ACT-24': ['f_s\\le\\mu_s N', 'f_k=\\mu_k N', 'F_{\\rm net}=ma'],
+  'ACT-25': ['V=IR', 'R_s=R_1+R_2', 'R_p^{-1}=R_1^{-1}+R_2^{-1}'],
+  'ACT-26': ['\\frac{F_1}{A_1}=\\frac{F_2}{A_2}', 'A_1d_1=A_2d_2'],
+  'ACT-27': ['T^2=a^3', 'M=E-e\\sin E'],
+  'ACT-28': ['\\bar m=f m_1+(1-f)m_2'],
+  'ACT-29': ['K=\\frac{x^2}{C-x}', '\\%\\,\\mathrm{ionisation}=100x/C'],
+  'ACT-30': ['\\ce{HCl + NaOH -> NaCl + H2O}', 'C_aV_a=C_bV_{\\rm eq}'],
 }
 export function Equations({ activity, inputs }: { activity: string; inputs: Inputs }) {
   const all = equations[activity]

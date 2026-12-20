@@ -6,7 +6,7 @@ Verify each applicable lifecycle control, the mapping from observations to table
 
 ## Additional investigations
 
-See [the six additions](../experiments/additions.md) for ACT-15 through ACT-20. The [graph tests](../../e2e/graphs.spec.ts) check local KaTeX and MathML on all 20 entries, narrow layouts, labelled plots, touch, mouse and keyboard inspection. Historical TASK-019–021 results apply to the original 14.
+See [the sixteen additions](../experiments/additions.md) for ACT-15 through ACT-30. The [interaction checks](../experiments/refinement.md#verification) cover challenges, dragging, comparisons and the new scientific models. The [graph tests](../../e2e/graphs.spec.ts) check local KaTeX and MathML on all 30 entries, narrow layouts, labelled plots, touch, mouse and keyboard inspection. Historical TASK-019–021 results apply to the original 14.
 
 ## TASK-021 · Performance, reliability and privacy
 

@@ -6,6 +6,16 @@ const cases: Record<
   string,
   { button?: string; seconds?: number; expected: Record<string, string> }
 > = {
+  'ACT-21': { expected: { Area: '3' } },
+  'ACT-22': { expected: { Determinant: '1' } },
+  'ACT-23': { expected: { Solutions: 'One' } },
+  'ACT-24': { expected: { 'Acceleration (m/s²)': '0' } },
+  'ACT-25': { expected: { 'Total current (A)': '2' } },
+  'ACT-26': { expected: { 'Output force (N)': '100' } },
+  'ACT-27': { expected: { 'Period (years)': '1' } },
+  'ACT-28': { expected: { 'Mean mass (u)': '107.905' } },
+  'ACT-29': { expected: { Approximation: 'Within 5% rule' } },
+  'ACT-30': { expected: { Phase: 'Acid excess' } },
   'ACT-17': { expected: { 'Gauge (Pa)': '4586.18', 'Absolute (Pa)': '100586.175' } },
   'ACT-18': { expected: { 'Last term': '17', 'Partial sum': '57' } },
   'ACT-19': { button: 'Inputs 01', expected: { 'First output': '1', 'Final output': '1' } },

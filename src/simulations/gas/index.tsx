@@ -1,3 +1,5 @@
+import { VolumeView } from '../../framework/VolumeView'
+import { Handle } from '../../framework/Handle'
 import { type Definition, fmt } from '../../framework/contracts'
 import { Chart, type Point } from '../../framework/Chart'
 import { choice, fixed, target } from '../math'
@@ -10,7 +12,15 @@ const trials = [
   fixed('100 kPa · 300 K', { ...base, mode: 1 }),
   fixed('100 kPa · 600 K', { ...base, mode: 1, temperature: 600 }),
 ]
-function Piston({ volume, temperature }: { volume: number; temperature: number }) {
+function Piston({
+  volume,
+  temperature,
+  isobar,
+}: {
+  volume: number
+  temperature: number
+  isobar: boolean
+}) {
   const height = volume * 2150
   const y = 260 - height
   return (
@@ -76,6 +86,16 @@ function Piston({ volume, temperature }: { volume: number; temperature: number }
         </g>
       ))}
       <path d={'M322 ' + y + 'l-11 -6v12Z'} fill="#b5401b" />
+      <Handle
+        x={267}
+        y={y - 10}
+        label={isobar ? 'Temperature' : 'Volume'}
+        move={(_, v) => ({
+          [isobar ? 'temperature' : 'volume']: isobar
+            ? (temperature * (250 - v)) / height
+            : (250 - v) / 2150,
+        })}
+      />
     </svg>
   )
 }
@@ -108,6 +128,12 @@ export default {
     })
     const held = isobar ? fmt(pressure) + ' kPa' : fmt(p.temperature) + ' K'
     return {
+      challenge: {
+        goal: 'Reach 150 kPa within 1 kPa while holding temperature constant.',
+        hint: 'At fixed temperature, compressing raises pressure.',
+        why: 'For a given temperature the product of pressure and volume stays constant.',
+        met: !isobar && Math.abs(pressure - 150) <= 1,
+      },
       scene: (
         <div className="math-view">
           <strong>1 mol · {held} held constant</strong>
@@ -116,9 +142,12 @@ export default {
               ? 'Keep the reference volume at 300 K fixed. Vary temperature.'
               : 'Keep temperature fixed. Vary the volume setting.'}
           </p>
-          <Piston volume={actual} temperature={p.temperature} />
+          <small>Drag the piston to adjust {isobar ? 'temperature' : 'volume'}.</small>
+          <Piston isobar={isobar} volume={actual} temperature={p.temperature} />
           <small>Schematic particles · {fmt(actual * 1000)} L</small>
+          <VolumeView kind="gas" litres={actual * 1000} />
           <Chart
+            apply={['Set operating point', (x) => ({ [isobar ? 'temperature' : 'volume']: x })]}
             title={isobar ? 'Volume (m³)' : 'Pressure (kPa)'}
             xLabel={isobar ? 'Temperature (K)' : 'Volume (m³)'}
             x={isobar ? [150, 600] : [0.01, 0.05]}

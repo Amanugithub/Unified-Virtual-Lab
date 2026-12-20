@@ -31,11 +31,11 @@ test('area distinguishes signed regions, bounds and rectangle count', async ({ p
   await page.locator('#count').fill('2.5')
   await expect(button('Record observation')).toBeDisabled()
   await page.locator('#count').fill('16')
-  await expect(page.locator('.plane circle')).toHaveCount(16)
+  await expect(page.locator('.plane .sample-point')).toHaveCount(16)
   await expect(values.last()).toHaveText('0.0208333')
   await page.locator('#b').fill('2')
   await expect(values).toHaveText(['0', '0', '0', '0'])
-  await expect(page.locator('.plane circle')).toHaveCount(0)
+  await expect(page.locator('.plane .sample-point')).toHaveCount(0)
 })
 
 test('pressure reverses across the atmospheric reference', async ({ page }) => {

@@ -32,8 +32,9 @@ export function run({ event, count, seed }: Inputs) {
   }
   return results
 }
-export function summarize(event: number, outcomes: readonly number[]) {
-  const { sides, win } = events[event]
+export function summarize(event: number, outcomes: readonly number[], selection?: string) {
+  const { sides, win: defaultWin } = events[event]
+  const win = selection ? (n: number) => selection[n - 1] === '1' : defaultWin
   const counts = Array.from({ length: sides }, (_, i) => ({
     name: label(i + 1, sides),
     count: 0,

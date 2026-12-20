@@ -1,6 +1,18 @@
 # Custom functions and Boolean expressions
 
-Use either editor in Explore or Experiment. Record observation stores the current rule and readings with the trial. Changes to the editor leave earlier rows intact. Compare trials shows the rules side by side. Custom trials do not count toward the prescribed guide targets. Reset restores the default model and keeps the table. Sessions last until refresh or tab closure.
+Use the editors in Explore or Experiment. Record observation stores the current rule and readings with the trial. Changes to the editor leave earlier rows intact. Compare trials shows the rules side by side. Custom trials do not count toward the prescribed guide targets. Reset restores the default model and keeps the table. Sessions last until refresh or tab closure.
+
+## Secants & Tangents · ACT-02
+
+[Graph controls](../design/secants-plane.png) · [Compare a corner](../design/secants-corner.png) · [Custom rule on mobile](../design/secants-mobile.png)
+
+Start with the square or choose one of eleven other presets. **Enter your own function** uses the same grammar as [Function Families](#function-families--act-05). For example, try `sin(2x)+x/2`. Set the fixed point to −1 and the signed step to 1.4. The secant slope is about 1.6619 and the tangent slope at A is about −0.332294. Clear the custom rule to see the function menu again.
+
+- Drag A along the curve to move both points with the same signed step. Drag B to change the step. The number fields also allow direct edits. Both inputs range from −10 to 10. The smallest step magnitude is 0.0001.
+- **Approach A** shrinks the step on the chosen side. Pause, replay, reverse the step or choose a value in **Compare slopes from both sides**. The table uses step sizes from 1 through 0.0001. Record observations manually. Opening **Line equations through A** shows the matching line equations where available.
+- Use the legend to hide or show each layer. The normal starts hidden to keep the two slopes easy to distinguish. The graph uses equal scales. **Fit** includes the origin and the two defined points. **Focus on A and B** frames the current pair. Pan with the hand tool and a drag or arrow keys. Ctrl or Command with the scroll wheel zooms around the pointer. The expand button gives the graph the full workspace width.
+- The [model](../../src/simulations/derivatives/model.ts) preserves the textbook square and absolute-value cases. The [expression evaluator](../../src/simulations/functions/expression.ts) propagates derivatives with chain, product, quotient and power rules. The secant still uses the two function values. Near cancellation can affect floating-point differences. A missing finite derivative may indicate a corner, jump, endpoint or a composition whose intermediate derivative is undefined. The evaluator does not simplify such compositions. An undefined sample point or an absolute ordinate above ten billion blocks capture. The adaptive curve sampler can miss very narrow features or isolated holes.
+- [Model checks](../../src/simulations/derivatives/model.test.ts) cover the presets, custom derivatives, gaps and camera bounds. [Browser checks](../../e2e/secants.spec.ts) cover point dragging, playback, zoom, line equations, custom capture and the two-sided comparison.
 
 ## Function Families · ACT-05
 
@@ -11,7 +23,7 @@ Type a rule in the box above the graph. For example, try `2sin(x) + 0.5x`, then 
 - The variable is x. Use pi or π, e, parentheses and the arithmetic operators +, −, *, / and ^. Products such as 2x work. Exponents associate to the right. Enter parentheses to distinguish `-x^2` from `(-x)^2`.
 - Functions include sin, cos, tan, asin, acos, atan, sqrt, abs, exp, ln, log, floor and ceil. Angles use radians and log uses base 10. Write function arguments in parentheses.
 - Expressions accept up to 120 characters and 72 tokens. Syntax errors keep the last valid plot on screen and block recording. Undefined or nonfinite values appear as Undefined.
-- The [parser and sampler](../../src/simulations/functions/expression.ts) evaluate a fixed grammar with floating-point arithmetic and generate TeX from recognized tokens. The plot samples at 0.01 intervals across −7 to 7, refining steep or curved intervals up to six times. Gaps indicate invalid samples or unresolved changes. Very narrow features, rapid oscillations and isolated holes may be missed. Use the analytic presets to study exact exclusions.
+- The [parser and sampler](../../src/simulations/functions/expression.ts) evaluate a fixed grammar with floating-point arithmetic and generate TeX from recognized tokens. The plot divides the [visible window](../architecture/visualization.md#graph-navigation-and-playback) into 1,400 intervals, refining steep or curved intervals up to six times. Gaps indicate invalid samples or unresolved changes. Very narrow features, rapid oscillations and isolated holes may be missed. Use the analytic presets to study exact exclusions.
 
 ## Boolean Networks · ACT-19
 

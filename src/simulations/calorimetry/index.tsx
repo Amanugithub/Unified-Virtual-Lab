@@ -1,3 +1,4 @@
+import { Handle } from '../../framework/Handle'
 import { fmt, type Definition } from '../../framework/contracts'
 import { choice, fixed, target } from '../math'
 import { mix } from './model'
@@ -31,6 +32,12 @@ export default {
     const { heat, capacity, final } = mix(p)
     const level = 183 - p.water * 100
     return {
+      challenge: {
+        goal: 'Make heat flow from water into the sample.',
+        hint: 'Start the water warmer than the solid.',
+        why: 'Water loses energy and the sample gains the same amount.',
+        met: heat < 0,
+      },
       scene: (
         <div className="math-view">
           <strong>Insulated mixture</strong>
@@ -93,7 +100,14 @@ export default {
             <text x="205" y="265" textAnchor="middle">
               Dashed mark · initial water temperature
             </text>
+            <Handle
+              x={88}
+              y={level}
+              label="Water mass"
+              move={(_, v) => ({ water: (183 - v) / 100 })}
+            />
           </svg>
+          <small>Drag the water line to change the mass before mixing.</small>
           <p className="quotient">
             {heat === 0
               ? 'No net heat transfer'

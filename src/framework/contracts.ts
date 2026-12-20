@@ -8,6 +8,7 @@ export type Field = {
   min: number
   max: number
   step: number
+  sceneStep?: number
   log?: boolean
   options?: string[]
   reject?: (n: number) => string | undefined
@@ -63,6 +64,7 @@ export interface Definition {
     events?: readonly Intervention[],
   ) => {
     scene: ReactNode
+    challenge?: { goal: string; hint: string; why: string; met: boolean }
     recordIssue?: string
     extraCells?: Record<string, string>
     readings: Record<string, string>
@@ -72,7 +74,8 @@ export interface Definition {
     replaces: string[]
     keepOnPreset?: boolean
     validate?: (value: string) => string | undefined
-    view: (inputs: Inputs, value: string) => ReturnType<Definition['view']>
+    view: (inputs: Inputs, value: string, batch?: Batch) => ReturnType<Definition['view']>
+    showEquations?: boolean
   }
   analysis?: (rows: Row[]) => ReactNode
   guide: {
@@ -133,7 +136,9 @@ export function checkDefinition(def: Definition, id: string, activity: string) {
     if (!Number.isFinite(duration) || duration <= 0) throw Error(id + ' · invalid duration')
   }
 }
+export type Snapshot = { inputs: Inputs; custom?: string; readings: Record<string, string> }
 export type Session = {
+  reference?: Snapshot
   saved?: string[]
   custom?: string
   events?: readonly Intervention[]

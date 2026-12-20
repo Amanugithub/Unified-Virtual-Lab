@@ -1,8 +1,10 @@
 # Project status
 
-UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 core investigations and six [additional labs](experiments/additions.md) are live in both modes. See the [handoff](project-handoff.md).
+UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 core investigations and sixteen [additional labs](experiments/additions.md) are live in both modes. See the [handoff](project-handoff.md).
 
-[Free wiring](experiments/custom-expressions.md#free-wiring) lets students extend the Grade 12 logic circuits, predict outputs and check equivalent designs. [Custom expressions](experiments/custom-expressions.md) are available in Function Families and Boolean Networks. Boolean Networks includes gate symbols, four textbook circuits, three construction challenges and [six practice activities](experiments/custom-expressions.md#textbook-practice). Grade, parameter and trial selectors share an animated dropdown.
+[Free wiring](experiments/custom-expressions.md#free-wiring) lets students extend the Grade 12 logic circuits, predict outputs and check equivalent designs. [Custom expressions](experiments/custom-expressions.md) are available in Function Families, [Secants & Tangents](experiments/custom-expressions.md#secants--tangents--act-02) and Boolean Networks. Boolean Networks includes gate symbols, four textbook circuits, three construction challenges and [six practice activities](experiments/custom-expressions.md#textbook-practice). Grade, parameter and trial selectors share an animated dropdown.
+
+[Graph navigation and playback](architecture/visualization.md#graph-navigation-and-playback) now cover all 11 mathematics labs and eight science labs. Ball Trajectory includes an optional height graph linked to flight time.
 
 ## Completed
 
@@ -91,3 +93,6 @@ All 14 investigations now support [trial comparison](design/README.md#task-019--
 ## TASK-021 · Performance, reliability and privacy
 
 [Production measurements and guest-session checks](testing/performance.md) cover cold loads, edits, ordered retention, retry, session end and storage. Physical school devices remain unverified. Classroom evaluation is deferred. Current work focuses on adding investigations from the verified candidate backlog.
+## Interactive refinement and second expansion
+
+The [interaction audit](experiments/refinement.md) covers the first 20 labs. Ten additional investigations bring the total to 30 with a challenge and live comparison in each. The [ranking](curriculum/consolidated/refinement-ranking.md) records 94 reserve groups. The original 14 acceptance cases remain in force. No backend, evaluation or new runtime dependency was added.

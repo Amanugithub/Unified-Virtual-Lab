@@ -65,6 +65,12 @@ const def: Definition = {
     const curve = Array.from({ length: 101 }, (_, i) => sample((duration * i) / 100))
     const series = (key: 'y' | 'v') => curve.map((s) => [s.t, s[key]] as Point)
     return {
+      challenge: {
+        goal: 'Catch the ball above its release height while it falls.',
+        hint: 'Launch upward and pause just after the peak.',
+        why: 'Gravity has reversed the velocity while displacement is still positive.',
+        met: y > p.height && v < 0,
+      },
       scene: (
         <>
           <div className="drop-scene" role="img" aria-label={'Ball at ' + fmt(y) + ' metres'}>
@@ -91,6 +97,7 @@ const def: Definition = {
           </div>
           <div className="plots">
             <Chart
+              apply={['Jump to time', (seek) => ({ seek })]}
               title="Position (m)"
               xLabel="Time (s)"
               x={[0, duration]}
@@ -100,6 +107,7 @@ const def: Definition = {
               marker={[t, y]}
             />
             <Chart
+              apply={['Jump to time', (seek) => ({ seek })]}
               title="Velocity (m/s)"
               xLabel="Time (s)"
               x={[0, duration]}

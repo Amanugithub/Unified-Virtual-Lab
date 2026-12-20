@@ -1,3 +1,4 @@
+import { Handle } from '../../framework/Handle'
 import { Plot } from '../../framework/Plot'
 import { Formula, Notation } from '../../framework/Math'
 import { fmt, type Definition } from '../../framework/contracts'
@@ -36,6 +37,12 @@ export default {
             ? 400
             : 77 + (286 * (wavelength - 380)) / 370
     return {
+      challenge: {
+        goal: 'Absorb a visible photon.',
+        hint: 'Choose an upward jump from the second level.',
+        why: 'The atom gains exactly the photon energy.',
+        met: direction === 'Absorption' && region === 'Visible',
+      },
       scene: (
         <div className="math-view">
           <strong>
@@ -146,8 +153,22 @@ export default {
                   )}
                 </g>
               )}
+              <Handle
+                x={112}
+                y={y(from)}
+                label="Initial level"
+                color="#125c50"
+                move={(_, v) => ({ from: (265 - v) / 39 })}
+              />
+              <Handle
+                x={246}
+                y={tip}
+                label="Final level"
+                move={(_, v) => ({ to: (265 - v) / 39 })}
+              />
             </svg>
           </Plot>
+          <small>Drag green to start on a level and orange to choose the destination.</small>
           <p className="quotient">
             {region} · {line}
             {outside ? ' · outside the visible range' : ''}

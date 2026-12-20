@@ -2,7 +2,7 @@
   position: relative;
   background: #ccece8;
 }
-.ball-field svg {
+.ball-field .plot-surface > svg {
   width: 100%;
   display: block;
   font-variant-numeric: tabular-nums;
@@ -11,6 +11,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
   padding: 14px 20px 0;
   font-size: 14px;
   color: #16473f;
@@ -61,4 +63,22 @@
 /* The two component presets retain their precise angles. */
 .field:has(#angle) {
   grid-template-columns: auto minmax(0, 1fr);
+}
+
+.ball-caption button {
+  font-size: 13px;
+  border: 1px solid #90beb4;
+  border-radius: 14px;
+  padding: 6px 10px;
+  background: white;
+  color: #16473f;
+}
+.ball-caption button[aria-pressed='true'] {
+  background: #126751;
+  color: white;
+}
+.flight-graph {
+  margin-top: 12px;
+  padding: 3px 16px;
+  background: white;
 }
