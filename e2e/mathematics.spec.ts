@@ -44,11 +44,16 @@ for (const [id, presets] of [
           await expect(record).toBeDisabled()
           await button('Run batch').press('Enter')
           if (!i) {
-            const series = await page.locator('.math-view details').textContent()
+            const series = await page
+              .locator('.math-view details')
+              .filter({ hasText: 'Ordered outcomes' })
+              .textContent()
             await record.press('Enter')
             await expect(page.locator('.earned')).toHaveCount(0)
             await button('Repeat batch').press('Enter')
-            await expect(page.locator('.math-view details')).toHaveText(series!)
+            await expect(
+              page.locator('.math-view details').filter({ hasText: 'Ordered outcomes' }),
+            ).toHaveText(series!)
           }
         }
         await record.press('Enter')

@@ -1,3 +1,4 @@
+import { Chart } from '../../framework/Chart'
 import { Handle } from '../../framework/Handle'
 import { fmt } from '../../framework/contracts'
 import { choice } from '../math'
@@ -9,10 +10,10 @@ export default investigation({
   notes:
     'Horizontal surface at 9.8 m/s². Static friction matches the applied force up to and including its limit. Kinetic friction is a chosen fraction of that limit. Sliding gives the instantaneous acceleration while moving right. Negative acceleration means slowing down.',
   fields: [
-    field('push', 'Push (N)', 24.5, 0, 100, 0.1),
+    { ...field('push', 'Push (N)', 24.5, 0, 100, 0.1), sceneStep: 1e-9 },
     field('mass', 'Mass (kg)', 5, 1, 10, 0.1),
     field('mu', 'Static coefficient', 0.5, 0, 1, 0.01),
-    field('ratio', 'Kinetic to static ratio', 0.8, 0, 1, 0.01),
+    { ...field('ratio', 'Kinetic to static ratio', 0.8, 0, 1, 0.01), sceneStep: 1e-10 },
     choice('sliding', 'Initial state', ['At rest', 'Sliding right']),
   ],
   cases: [
@@ -28,6 +29,7 @@ export default investigation({
   conclude: 'Why can the same push produce different accelerations at rest and during sliding?',
   view(p) {
     const { limit, moving, opposing, acceleration } = friction(p)
+    const kinetic = limit * p.ratio
     return {
       challenge: {
         goal: 'Make the moving block slow down.',
@@ -85,13 +87,52 @@ export default investigation({
             items={[
               [p.sliding ? 'Start at rest' : 'Start sliding', { sliding: 1 - p.sliding }],
               ['Remove push', { push: 0 }],
+              ['At static limit', { push: limit, sliding: 0 }],
+              ['Balance sliding friction', { push: kinetic, sliding: 1 }],
+              ['Wood on wood', { mu: 0.42, ratio: 0.3 / 0.42 }],
+              ['Steel on steel', { mu: 0.74, ratio: 0.57 / 0.74 }],
+              ['Dry asphalt · rubber', { mu: 0.85, ratio: 0.67 / 0.85 }],
             ]}
+          />
+          <p>
+            Compare the force needed to start moving with the push needed to keep sliding. The dot
+            shows your current state.
+          </p>
+          <Chart
+            title="Friction (N)"
+            xLabel="Applied force (N)"
+            x={[0, 100]}
+            y={[0, Math.max(5, limit * 1.15)]}
+            lines={[
+              {
+                name: 'At rest up to the limit',
+                points: [
+                  [0, 0],
+                  [limit, limit],
+                ],
+                dots: true,
+              },
+              {
+                name: 'Sliding',
+                points: [
+                  [0, kinetic],
+                  [100, kinetic],
+                ],
+                color: violet,
+                dash: '6 4',
+              },
+            ]}
+            marker={[p.push, opposing]}
+            marks={[limit]}
+            apply={['Set push', (push) => ({ push })]}
           />
         </div>
       ),
       readings: {
         'Static limit (N)': fmt(limit),
         'Friction (N)': fmt(opposing),
+        'Normal force (N)': fmt(p.mass * 9.8),
+        'Kinetic coefficient': fmt(p.mu * p.ratio),
         'Acceleration (m/s²)': fmt(acceleration),
         Regime: moving ? 'Kinetic' : 'Static',
       },

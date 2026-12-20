@@ -18,7 +18,7 @@ export type Batch = { outcomes: readonly number[]; run: number }
 export type EditorProps = {
   saved: string[]
   save: (designs: string[]) => void
-  editInputs: (changes: Inputs) => void
+  editInputs: (changes: Inputs, returnToModel?: boolean) => void
   value: string
   change: (value: string) => void
   inputs: Inputs
@@ -51,6 +51,7 @@ export interface Definition {
   notes: string
   fields: Field[]
   presets: { label: string; apply: (p: Inputs) => Inputs }[]
+  extendTrials?: boolean
   batch?: (inputs: Inputs) => number[]
   clock?: {
     duration: (p: Inputs, events?: readonly Intervention[]) => number

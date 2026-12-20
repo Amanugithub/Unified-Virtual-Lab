@@ -6,7 +6,7 @@ import { fmt, type Definition } from '../../framework/contracts'
 import { frame } from '../../framework/viewport'
 import { Plane } from '../../framework/Plane'
 import { choice, fixed, target, whole } from '../math'
-import { addition, magnitude } from './model'
+import { addition, magnitude, compareVectors } from './model'
 
 const origin: Point = [0, 0]
 const pair = (p: Point) => '(' + p.join(', ') + ')'
@@ -22,7 +22,7 @@ const describe = (p: Point) => {
 const components = { ax: 2, ay: 5, bx: 7, by: 3 }
 const base = { ...components, order: 0, diagram: 0 }
 const reverse = { ...base, order: 1 }
-const modes = ['Head to tail', 'Parallelogram', 'Components']
+const modes = ['Head to tail', 'Parallelogram', 'Components', 'Projection']
 function Arrow({
   from,
   to,
@@ -67,8 +67,8 @@ function Arrow({
 export default {
   id: 'SIM-M-17',
   activity: 'ACT-04',
-  version: '1',
-  source: 'Mathematics 11 §5.2 · Physics 11 Unit 2',
+  version: '2',
+  source: 'Mathematics 11 §§5.2–5.3 · Physics 11 Unit 2',
   notes:
     'Whole grid units. Angles increase counterclockwise from positive x. A zero displacement has no direction.',
   fields: [
@@ -81,10 +81,14 @@ export default {
   presets: [
     fixed('A then B', base),
     fixed('B then A', reverse),
+    fixed('Right angle', { ...base, diagram: 3, ax: 4, ay: 2, bx: -2, by: 4 }),
+    fixed('Project B onto A', { ...base, diagram: 3, ax: 5, ay: 1, bx: 3, by: 5 }),
     fixed('Opposites', { ...base, bx: -2, by: -5 }),
   ],
   view(p) {
     const { first, second, sum, a, b, length, direction } = addition(p)
+    const { dot, angle, foot } = compareVectors(a, b)
+    const project = p.diagram === 3
     const colors = ['#125c50', '#6150b7']
     const [one, two] = p.order ? colors.reverse() : colors
     return {
@@ -100,13 +104,13 @@ export default {
             <Formula tex={(p.order ? 'B+A' : 'A+B') + '=' + pair(sum)} />
           </strong>
           <Plane
-            xRange={frame([a[0], b[0], sum[0]])}
-            yRange={frame([a[1], b[1], sum[1]])}
-            animation="Walk vectors"
+            xRange={frame([a[0], b[0], sum[0], project && foot ? foot[0] : 0])}
+            yRange={frame([a[1], b[1], sum[1], project && foot ? foot[1] : 0])}
+            animation={project ? 'Project vector' : 'Walk vectors'}
             keys={[
               ['A', '#125c50'],
               ['B', '#6150b7'],
-              ['Resultant', '#b84914', 'dashed'],
+              [project ? 'Projection' : 'Resultant', '#b84914', 'dashed'],
             ]}
             inspect={(x, y) =>
               '(' + x + ', ' + y + ') · Distance from origin ' + fmt(Math.hypot(x, y))
@@ -150,8 +154,30 @@ export default {
                       <Arrow from={pos(second)} to={pos(sum)} color={one} dashed />
                     </>
                   )}
-                  <Arrow from={pos(origin)} to={pos(sum)} color="#b84914" dashed />
-                  {length === 0 && <circle cx={grid.x(0)} cy={grid.y(0)} r="6" fill="#b84914" />}
+                  {project ? (
+                    foot && (
+                      <>
+                        <path
+                          d={'M' + grid.point(b) + 'L' + grid.point(foot)}
+                          stroke="#647c79"
+                          strokeDasharray="4 4"
+                          fill="none"
+                        />
+                        <Arrow from={pos(origin)} to={pos(foot)} color="#b84914" dashed />
+                        <circle
+                          cx={grid.x(b[0] + t * (foot[0] - b[0]))}
+                          cy={grid.y(b[1] + t * (foot[1] - b[1]))}
+                          r="5"
+                          fill="#b84914"
+                        />
+                      </>
+                    )
+                  ) : (
+                    <Arrow from={pos(origin)} to={pos(sum)} color="#b84914" dashed />
+                  )}
+                  {!project && length === 0 && (
+                    <circle cx={grid.x(0)} cy={grid.y(0)} r="6" fill="#b84914" />
+                  )}
                   {[first, p.diagram === 0 ? sum : second].map(([x, y], i) => {
                     const key = p.order === i ? 'a' : 'b'
                     const [ox, oy] = i && p.diagram === 0 ? first : origin
@@ -169,7 +195,7 @@ export default {
                       />
                     )
                   })}
-                  {t < 1 && (
+                  {!project && t < 1 && (
                     <g pointerEvents="none">
                       <path
                         d={
@@ -204,14 +230,38 @@ export default {
             <br />
             <b style={{ color: '#6150b7' }}>B</b> {describe(b)}
           </p>
-          <p>
-            Dashed orange arrow · resultant. Angles start at <Formula tex="+x" /> and turn
-            counterclockwise.
-          </p>
+          {project ? (
+            <>
+              <Formula tex={String.raw`A\cdot B=(${p.ax})(${p.bx})+(${p.ay})(${p.by})=${dot}`} />
+              <p>
+                {angle === null
+                  ? 'A zero vector has no direction.'
+                  : dot === 0
+                    ? 'The vectors are perpendicular. The projection is zero.'
+                    : dot < 0
+                      ? 'The projection points opposite to A.'
+                      : 'The projection points along A.'}
+              </p>
+              {foot ? (
+                <Formula
+                  tex={String.raw`\mathrm{proj}_A B=\frac{A\cdot B}{A\cdot A}A=${pair(foot.map((v) => +fmt(v)) as Point)}`}
+                />
+              ) : (
+                <p>Choose a nonzero A to define its axis.</p>
+              )}
+            </>
+          ) : (
+            <p>
+              Dashed orange arrow · resultant. Angles start at <Formula tex="+x" /> and turn
+              counterclockwise.
+            </p>
+          )}
         </div>
       ),
       readings: {
         Resultant: pair(sum),
+        'Dot product': String(dot),
+        'Angle between': angle === null ? 'Undefined (zero vector)' : fmt(angle) + '°',
         Magnitude: fmt(length) + ' units',
         Direction: direction === null ? 'Undefined (zero vector)' : fmt(direction) + '°',
       },

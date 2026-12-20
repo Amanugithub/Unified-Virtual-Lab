@@ -81,11 +81,17 @@ export function Lab({
       set((s) => ({ ...s, inputs: next, time: 0, events: [], batch: undefined }))
     }
   }
-  function runBatch() {
+  function runBatch(add = 0) {
     if (!def.batch || invalid) return
-    const outcomes = def.batch(inputs)
+    const next = add ? { ...inputs, count: (batch?.outcomes.length ?? 0) + add } : inputs
+    if (add) setRaw(drafts(next))
+    const outcomes = def.batch(next)
     setRecorded(0)
-    set((s) => ({ ...s, batch: { outcomes, run: (s.batch?.run ?? 0) + 1 } }))
+    set((s) => ({
+      ...s,
+      inputs: next,
+      batch: { outcomes, run: add ? 1 : (s.batch?.run ?? 0) + 1 },
+    }))
   }
   const history = events.filter((e) => e.time <= time)
   function intervene(kind: string, value: number) {
@@ -242,11 +248,32 @@ export function Lab({
               )}
             </details>
           )}
+          {def.extendTrials && (
+            <div className="presets trial-buttons">
+              {[1, 10, 100].map((n) => (
+                <button
+                  key={n}
+                  disabled={invalid || (batch?.outcomes.length ?? 0) + n > 1000}
+                  onClick={() => runBatch(n)}
+                >
+                  +{n} {n === 1 ? 'trial' : 'trials'}
+                </button>
+              ))}
+              <button
+                disabled={invalid}
+                onClick={() => change({ ...raw, seed: String((inputs.seed + 1) % 10000) })}
+              >
+                Next seed
+              </button>
+            </div>
+          )}
           {editor && (
             <editor.Editor
               saved={state.saved ?? []}
               save={(saved) => set((s) => ({ ...s, saved }))}
-              editInputs={(changes) => change({ ...raw, ...drafts(changes) })}
+              editInputs={(changes, returnToModel = false) =>
+                change({ ...raw, ...drafts(changes) }, returnToModel)
+              }
               value={draft}
               inputs={inputs}
               change={customize}
@@ -371,7 +398,7 @@ export function Lab({
           )}
           {def.batch && (
             <div className="batch-actions">
-              <button className="primary" disabled={invalid} onClick={runBatch}>
+              <button className="primary" disabled={invalid} onClick={() => runBatch()}>
                 {batch ? 'Repeat batch' : 'Run batch'}
               </button>
               <span role="status">{batch ? 'Run ' + batch.run + ' complete' : 'Ready'}</span>

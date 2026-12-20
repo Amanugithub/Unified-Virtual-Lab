@@ -1,0 +1,260 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import { ArrowUpRight } from 'lucide-react'
+import { Curriculum } from './Curriculum'
+import type { Simulation } from '../simulations/catalogue'
+
+// Each drawing has a fixed outline, a highlighted path and a moving subject.
+// The last path uses absolute coordinates in the same 180 by 90 space.
+type Sketch = [string, string, string, string?]
+const sketches: Record<string, Sketch> = {
+  'ACT-01': [
+    'M54 74H133 M60 15V74 M60 20h8m-8 12h4m-4 12h8m-8 12h4m-4 12h8',
+    'M98 12V66',
+    'M98 12Q98 20 98 66Q112 33 125 66Q134 53 142 66',
+    'ball',
+  ],
+  'ACT-02': ['M27 72H156 M70 12V81 M30 15Q83 143 143 10', 'M80 76L146 18', 'M92 67Q116 61 143 10'],
+  'ACT-03': [
+    'M59 17v46q0 18 18 18t18-18V17M54 16h46 M84 27h10m-6 8h6 M117 30v40',
+    'M60 48q9-5 18 0t16 0v17q0 15-17 15t-17-15Z',
+    'M120 11Q101 8 77 27V62',
+    'drop',
+  ],
+  'ACT-04': [
+    'M40 70L71 20L141 33 M64 26l7-6 1 9M135 26l6 7-9 4',
+    'M40 70L141 33l-5 8M141 33l-9-2',
+    'M40 70L71 20L141 33',
+  ],
+  'ACT-05': [
+    'M20 45H160 M90 10V80',
+    'M20 45C38 4 53 4 70 45S103 86 120 45S147 4 160 45',
+    'M20 45C38 4 53 4 70 45S103 86 120 45S147 4 160 45',
+  ],
+  'ACT-06': [
+    'M30 73h120 M40 73V51h20v22m0 0V32h20v41m0 0V19h20v54m0 0V36h20v37m0 0V56h20v17',
+    'M50 51L70 32 90 19 110 36 130 56',
+    'M50 51L70 32 90 19 110 36 130 56',
+  ],
+  'ACT-07': [
+    'M44 10V73H151 M44 24L146 66 M54 74L121 11',
+    'M44 24L90 43L54 73H44Z',
+    'M44 73L44 24L90 43L54 73Z',
+  ],
+  'ACT-08': [
+    'M39 23q0-7 7-7h39q7 0 7 7v39q0 7-7 7H46q-7 0-7-7Z M52 29h1m13 13h1m13 13h1 M82 70l38 8q6 1 7-5l9-39q1-5-5-6l-31-7 M104 36h1m13 23h1',
+    'M53 56h1M79 29h1',
+    'M23 42Q49 1 66 42T112 47',
+    'die',
+  ],
+  'ACT-09': [
+    'M20 74H161 M145 73V45l16 6-16 6',
+    'M28 72Q86 -42 145 72',
+    'M28 72Q86 -42 145 72',
+    'ball',
+  ],
+  'ACT-10': [
+    'M41 23h74v39q0 13-13 13H54q-13 0-13-13ZM115 34h8q26 12-8 25 M57 12q-6 5 0 9m14-9q-6 5 0 9',
+    'M43 47q16-6 35 0t35 0 M90 12v44',
+    'M65 60Q59 47 69 36T69 9',
+  ],
+  'ACT-11': [
+    'M30 17v58h120V17M31 46q15-5 30 0t30 0t30 0t28 0',
+    'M68 24h44v37H68Z M90 75V48l-6 6m6-6 6 6',
+    'M90 20V64Q90 10 90 43',
+    'box',
+  ],
+  'ACT-12': [
+    'M47 15v62h86V15 M90 7v18 M50 53l5 3m60 7h1m-36-8h1m14 14h1',
+    'M49 25h82v8H49Z',
+    'M56 70L107 39L124 68L66 42L92 68',
+  ],
+  'ACT-13': [
+    'M35 74h110 M35 46h110 M35 27h110 M35 14h110',
+    'M66 15v57l-6-7m6 7 6-7 M82 57q5-16 10 0t10 0t10 0t10 0t10 0',
+    'M66 14V72H66',
+  ],
+  'ACT-14': [
+    'M26 32h124l-9-8 M154 58H30l9 8 M47 17h7m67 56h7',
+    'M52 45h6m64 0h6',
+    'M26 32H145Q167 45 145 58H32Q9 45 26 32',
+  ],
+  'ACT-15': [
+    'M42 27v50h96V27 M58 53V12h64v41M74 8v8m-4-4h8m24 0h8',
+    'M43 37h94M56 25h6v39h-6ZM119 25h6v39h-6Z',
+    'M65 45Q85 73 115 52',
+  ],
+  'ACT-16': [
+    'M32 74H150 M37 12V76 M48 74V63h17v11m0-11v-9h17v20m0-20V42h17v32m0-32V26h17v48',
+    'M37 68Q103 53 128 8',
+    'M37 68Q103 53 128 8',
+  ],
+  'ACT-17': [
+    'M51 11V50a39 32 0 0 0 78 0V11 M66 11v39a24 17 0 0 0 48 0V11 M138 20h9m-9 26h9',
+    'M58 47V50a32 24 0 0 0 64 0V22',
+    'M58 47V50a32 24 0 0 0 64 0V22',
+  ],
+  'ACT-18': [
+    'M27 72H151 M36 72V58h22V46h22V36h22V26h22V16h22',
+    'M37 57L59 45L81 35L103 25L125 15',
+    'M36 58H58V46H80V36H102V26H124V16',
+  ],
+  'ACT-19': [
+    'M25 27H58 M25 60H58 M58 16H78A27 27 0 0 1 78 70H58Z M105 43H150',
+    'M148 34a9 9 0 1 0 .01 0',
+    'M25 27H63Q80 28 86 43H148',
+  ],
+  'ACT-20': [
+    'M25 13V74H151 M28 44H57V74 M58 59H94V74',
+    'M28 14Q45 68 146 69',
+    'M28 14Q45 68 146 69',
+  ],
+  'ACT-21': ['M90 8V82 M32 66V21L73 66Z', 'M148 66V21L107 66Z', 'M32 21Q90 7 148 21', 'triangle'],
+  'ACT-22': [
+    'M44 66V27H83V66Z M64 27V66 M44 47H83',
+    'M90 66L110 21H152L132 66Z M111 66L131 21 M100 44H142',
+    'M44 27L110 21L152 21L132 66L90 66Z',
+    'box',
+  ],
+  'ACT-23': ['M25 67H154 M49 11V80 M36 17L145 72', 'M35 76L141 11', 'M36 17L91 45L141 11'],
+  'ACT-24': [
+    'M19 66H161 M36 73l-6 6m24-6-6 6m24-6-6 6m24-6-6 6m24-6-6 6m24-6-6 6 M61 65V31H107V65',
+    'M107 46h42l-7-7m7 7-7 7 M61 50H33l7-7m-7 7 7 7',
+    'M55 24H119',
+    'box',
+  ],
+  'ACT-25': [
+    'M40 32V17H72l5 6 6-12 6 12 6-12 6 12 6-6H140V72H40V52M30 33H50 M34 49H46',
+    'M140 29a14 14 0 1 1-.1 0M132 36l16 14m-16 0 16-14',
+    'M40 31V17H140V72H40V52',
+  ],
+  'ACT-26': [
+    'M36 34V70H146V28 M60 34V56H92V28 M48 11V43 M119 12v29',
+    'M38 43H58 M94 41H144 M36 11h24 M96 12h46',
+    'M48 43V63H119V41',
+  ],
+  'ACT-27': [
+    'M20 45a70 28 0 1 0 140 0a70 28 0 1 0-140 0',
+    'M57 35a10 10 0 1 0 .01 0',
+    'M20 45a70 28 0 1 0 140 0a70 28 0 1 0-140 0',
+    'ball',
+  ],
+  'ACT-28': [
+    'M42 68H138 M90 15V68 M45 31H135 M45 31L30 55H60Z M135 31L120 55H150Z',
+    'M78 68L90 49L102 68Z',
+    'M43 45Q77 -12 135 44',
+    'ball',
+  ],
+  'ACT-29': [
+    'M34 33a12 12 0 1 0 .01 0 M58 33a12 12 0 1 0 .01 0 M100 18a12 12 0 1 0 .01 0 M141 48a12 12 0 1 0 .01 0',
+    'M94 30h12m-6-6v12 M135 60h12',
+    'M58 45Q81 11 100 30T141 60',
+  ],
+  'ACT-30': [
+    'M74 7V29L80 38L86 29V7 M69 22h23 M102 37v11l19 27q3 6-5 6H62q-7 0-4-6l19-27V39',
+    'M71 60Q90 55 108 60L119 77H60Z',
+    'M80 36V65',
+    'drop',
+  ],
+}
+export function LabTile({ lab }: { lab: Simulation }) {
+  const [moving, play] = useState(false)
+  const link = useRef<HTMLAnchorElement>(null)
+  useEffect(() => {
+    if (
+      !window.matchMedia?.('(hover: none) and (prefers-reduced-motion: no-preference)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    )
+      return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          play(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.6 },
+    )
+    observer.observe(link.current!)
+    return () => observer.disconnect()
+  }, [])
+  const [outline, highlight, track, shape] = sketches[lab.activity] ?? sketches['ACT-05']
+  const subject = lab.pairs[0][0]
+  const start = () => {
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) play(true)
+  }
+  return (
+    <Link
+      to={'/lab/' + lab.id + '/explore'}
+      className={'lab-tile ' + subject}
+      ref={link}
+      data-lab={lab.activity}
+      data-moving={moving}
+      onPointerEnter={start}
+      onPointerLeave={() => play(false)}
+      onFocus={start}
+      onBlur={() => play(false)}
+    >
+      <div className="sketch" aria-hidden="true">
+        <svg
+          viewBox="0 0 180 90"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d={outline} />
+          <path className="highlight" d={highlight} pathLength="1" />
+          <path d={track} strokeDasharray="1 5" opacity=".36" strokeWidth="1.7" />
+          <g
+            className="traveller"
+            stroke="white"
+            strokeWidth="1.5"
+            transform={
+              moving
+                ? undefined
+                : 'translate(' +
+                  track
+                    .match(/^M([\d.]+) ([\d.]+)/)!
+                    .slice(1)
+                    .join(' ') +
+                  ')'
+            }
+          >
+            {moving && (
+              <animateMotion
+                begin="indefinite"
+                ref={(el) => {
+                  ;(el as SVGAnimationElement | null)?.beginElement?.()
+                }}
+                dur={lab.activity === 'ACT-01' ? '1.1s' : '1.55s'}
+                path={track}
+                fill="freeze"
+              />
+            )}
+            {shape === 'drop' ? (
+              <path d="M0-8Q-11 6 0 7Q11 6 0-8Z" />
+            ) : shape === 'triangle' ? (
+              <path d="M-6 6V-6L6 6Z" />
+            ) : shape === 'box' || shape === 'die' ? (
+              <rect x="-7" y="-7" width="14" height="14" rx="3" />
+            ) : (
+              <circle r={shape === 'ball' ? 7 : 5.5} />
+            )}
+            {shape === 'die' && <path d="M-3 -3h.1M0 0h.1M3 3h.1" strokeWidth="2.5" />}
+          </g>
+        </svg>
+        <ArrowUpRight className="tile-open" size={19} />
+      </div>
+      <div className="tile-body">
+        <strong>{lab.title}</strong>
+        <span className="topic">{lab.topic}</span>
+      </div>
+      <div className="tile-foot">
+        <Curriculum pairs={lab.pairs} />
+        <span className="live-label">Live</span>
+      </div>
+    </Link>
+  )
+}

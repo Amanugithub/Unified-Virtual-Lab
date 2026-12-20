@@ -4,6 +4,7 @@ import { Handle } from '../../framework/Handle'
 import { Formula } from '../../framework/Math'
 import { fmt } from '../../framework/contracts'
 import { whole } from '../math'
+import { eliminate } from './matrices'
 import { intersect } from './geometry'
 import { green, violet, investigation, Actions } from './shared'
 export default investigation({
@@ -26,6 +27,13 @@ export default investigation({
   conclude: 'How do slopes and intercepts distinguish no solutions from infinitely many?',
   view(p) {
     const { solutions, point } = intersect(p)
+    const reduction = eliminate(
+      [
+        [-p.m, 1],
+        [-p.n, 1],
+      ],
+      [[p.b], [p.d]],
+    )
     return {
       challenge: {
         goal: 'Place the intersection at the origin.',
@@ -100,6 +108,46 @@ export default investigation({
               </>
             )}
           </Plane>
+          <details>
+            <summary>Eliminate y and check the crossing</summary>
+            <p>
+              Subtract the two line equations. A zero coefficient leaves either an identity or a
+              contradiction.
+            </p>
+            <Formula
+              tex={String.raw`(${p.m}-(${p.n}))x=${p.d}-(${p.b})\quad\Rightarrow\quad${p.m - p.n}x=${p.d - p.b}`}
+            />
+            {point ? (
+              <p>
+                Substitute <Formula tex={'x=\\frac{' + (p.d - p.b) + '}{' + (p.m - p.n) + '}'} />{' '}
+                into both lines. Both give{' '}
+                <Formula tex={'y=\\frac{' + (p.m * p.d - p.n * p.b) + '}{' + (p.m - p.n) + '}'} />.
+              </p>
+            ) : (
+              <p>
+                {p.b === p.d
+                  ? 'Every point on this line satisfies both equations.'
+                  : 'The intercepts differ, so the lines never meet.'}
+              </p>
+            )}
+          </details>
+          <details>
+            <summary>Compare augmented matrices</summary>
+            <p>Read each row as the coefficients of x and y followed by the constant.</p>
+            {reduction.steps.map(({ m, label }, i) => (
+              <div key={i}>
+                <p>{label}</p>
+                <Formula
+                  tex={
+                    '\\left[\\begin{array}{cc|c}' +
+                    m.map((row) => row.map(fmt).join('&')).join('\\\\') +
+                    '\\end{array}\\right]'
+                  }
+                />
+              </div>
+            ))}
+            <strong>{reduction.status}</strong>
+          </details>
           <Actions
             items={[
               ['Match slopes', { n: p.m }],

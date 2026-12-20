@@ -71,3 +71,9 @@ The equilibrium module uses a finite viewing window ending five simulated second
 ## Interactive refinement
 
 The optional challenge on a view contains a goal, a hint, an explanation and a success condition evaluated from model values. A guest session may hold one snapshot of inputs, custom design and formatted readings per lab. Reusing a setup starts at time zero without interventions or batch results. Captured rows and guide evidence are independent. A custom editor may use the current batch to rescore the same outcomes. The guide still excludes custom trials. See the [worked examples](../experiments/refinement.md).
+
+## Exploration controls
+
+The [runtime contract](../../src/framework/contracts.ts) lets a seeded batch opt into `extendTrials`. Probability uses whole-number inputs `count` (1–1,000) and `seed` (0–9,999). Extending regenerates the deterministic sequence at its new length, preserving the previous prefix. Repeat regenerates the current length. A new seed clears the run.
+
+An editor can call `editInputs(changes, true)` to apply compatible values and return to the standard model. Matrix Studio uses this to map a 2 × 2 matrix. Omitting the flag keeps the editor active.

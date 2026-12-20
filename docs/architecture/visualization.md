@@ -16,7 +16,7 @@ The production application uses React-managed SVG. [Chart](../../src/framework/C
 
 [Vector walk](../design/graph-vectors.png) · [Mobile translation](../design/graph-mobile.png) · [Ball height](../design/graph-height.png) · [Titration trace](../design/graph-titration.png)
 
-All eleven mathematics labs share [graph controls](../../src/framework/GraphTools.tsx). The same controls appear on Free Fall, Ball Trajectory, Pressure Columns, Radioactive Decay, Gas Laws, Dynamic Equilibrium, ionisation and titration graphs. Instrument scales, the circuit editor and 3D scenes retain their own interactions.
+All eleven mathematics labs share [graph controls](../../src/framework/GraphTools.tsx). The same controls appear on Free Fall, Ball Trajectory, Friction Track, Pressure Columns, Radioactive Decay, Gas Laws, Dynamic Equilibrium, ionisation and titration graphs. Instrument scales, the circuit editor and 3D scenes retain their own interactions.
 
 - Use **+** and **−** or hold Ctrl or Command while scrolling over a point. Choose the hand to pan by dragging or pressing arrow keys. Select it again to inspect. **Fit** returns to automatic framing. **Expand graph** gives the graph more room without changing any data.
 - [Viewport calculations](../../src/framework/viewport.ts) keep continuous zoom centred on the cursor within the available range. Charts with a finite domain stop at the full extent. Choosing pan at that limit first zooms in one step. Discrete horizontal windows use whole indices. Function Families samples the visible window again when it moves. Large custom probe values above 20 in magnitude use independent scales, with a fit limit of 10 billion. A gap in a sampled curve can also mean that a change was too steep to resolve.

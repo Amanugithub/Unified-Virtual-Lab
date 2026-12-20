@@ -1,0 +1,69 @@
+.matrix-editor {
+  margin: 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.matrix-editor .presets,
+.matrix-answer .presets {
+  gap: 5px;
+  margin: 0;
+}
+.matrix-editor .presets [aria-pressed='true'],
+.matrix-answer .presets [aria-pressed='true'] {
+  color: white;
+  background: #146554;
+}
+.matrix-size,
+.matrix-pair {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.matrix-pair > div {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px;
+  background: #edf7f3;
+  color: #155b50;
+  border-radius: 16px;
+}
+.matrix-pair > div + div {
+  background: #f1effb;
+  color: #584599;
+}
+.matrix-size label,
+.matrix-size > div {
+  max-width: 116px;
+  display: grid;
+  gap: 4px;
+}
+.matrix-cells {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+}
+.matrix-editor input {
+  width: 100%;
+  max-width: 125px;
+  min-width: 0;
+  font: inherit;
+  text-align: center;
+  padding: 9px 2px;
+  border: 1px solid #c3d9d4;
+  border-radius: 9px;
+}
+.matrix-editor .dropdown {
+  min-width: 70px;
+}
+.matrix-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.matrix-answer .formula {
+  display: block;
+  overflow: auto;
+  padding: 6px 0;
+}

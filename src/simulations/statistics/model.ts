@@ -16,5 +16,11 @@ export function distribution(data: number[], width: number) {
   )
   for (const value of data) bins[Math.floor(value / width) - first].count++
   const grouped = bins.reduce((s, b) => s + (b.low + width / 2) * b.count, 0) / n
-  return { mean, variance, sd: Math.sqrt(variance), bins, grouped }
+  const sorted = [...data].sort((a, b) => a - b)
+  const median = (sorted[Math.floor((n - 1) / 2)] + sorted[Math.floor(n / 2)]) / 2
+  const frequency = new Map<number, number>()
+  for (const v of sorted) frequency.set(v, (frequency.get(v) ?? 0) + 1)
+  const peak = Math.max(...frequency.values())
+  const modes = peak === 1 ? [] : [...frequency.keys()].filter((x) => frequency.get(x) === peak)
+  return { median, modes, mean, variance, sd: Math.sqrt(variance), bins, grouped }
 }
