@@ -1,3 +1,4 @@
+import { determinant } from './matrices'
 import type { Inputs } from '../../framework/contracts'
 import type { Point } from '../../framework/Chart'
 export function transform({ kind, x, y, angle, dx, dy }: Inputs) {
@@ -21,7 +22,10 @@ export function transform({ kind, x, y, angle, dx, dy }: Inputs) {
   return { points, image, reversed: kind === 1 || kind === 2 }
 }
 export function matrix({ a, b, c, d, x, y }: Inputs) {
-  const det = a * d - b * c
+  const det = determinant([
+    [a, b],
+    [c, d],
+  ])
   return {
     det,
     output: [a * x + b * y, c * x + d * y] as Point,

@@ -16,3 +16,7 @@ it('handles zero spread, empty data and invalid widths', () => {
   expect(() => distribution([], 10)).toThrow()
   for (const width of [0, -1]) expect(() => distribution([1], width)).toThrow()
 })
+it('reports the middle pair and preserves all tied modes', () => {
+  expect(distribution([5, 2, 1, 5, 1, 4], 2)).toMatchObject({ median: 3, modes: [1, 5] })
+  expect(distribution([3, 1, 2], 1)).toMatchObject({ median: 2, modes: [] })
+})

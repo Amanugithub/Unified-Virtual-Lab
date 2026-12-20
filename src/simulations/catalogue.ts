@@ -38,7 +38,7 @@ export const catalogue: Simulation[] = [
     id: 'SIM-M-17',
     activity: 'ACT-04',
     title: 'Planar Vectors',
-    topic: 'Vector addition',
+    topic: 'Vector addition, dot product and projection',
     pairs: ['M11', 'P11'],
     objective: 'Reverse the order of two displacements and compare their resultants.',
   },
@@ -54,7 +54,7 @@ export const catalogue: Simulation[] = [
     id: 'SIM-M-10',
     activity: 'ACT-06',
     title: 'Distribution & Spread',
-    topic: 'Statistics',
+    topic: 'Statistics, histograms and frequency polygons',
     pairs: ['M11', 'M12'],
     objective: 'Compare raw and grouped data before and after changing one observation.',
   },
@@ -70,7 +70,7 @@ export const catalogue: Simulation[] = [
     id: 'SIM-M-13',
     activity: 'ACT-08',
     title: 'Probability Experiments',
-    topic: 'Random trials',
+    topic: 'Random experiments, sample spaces and events',
     pairs: ['M11'],
     objective: 'Compare the frequency of an event with its theoretical probability.',
   },
@@ -182,7 +182,7 @@ export const catalogue: Simulation[] = [
     id: 'SIM-M-14',
     activity: 'ACT-22',
     title: 'Matrix Studio',
-    topic: 'Determinants and linear maps',
+    topic: 'Matrix products, determinants and row operations',
     pairs: ['M11'],
     objective: 'Build a matrix from two columns and see when its inverse disappears.',
   },
@@ -190,7 +190,7 @@ export const catalogue: Simulation[] = [
     id: 'SIM-M-15',
     activity: 'ACT-23',
     title: 'Linear Systems',
-    topic: 'Simultaneous equations',
+    topic: 'Simultaneous equations and elimination',
     pairs: ['M11'],
     objective: 'Move two lines and classify their common points.',
   },
@@ -230,9 +230,9 @@ export const catalogue: Simulation[] = [
     id: 'SIM-CH-02',
     activity: 'ACT-28',
     title: 'Isotope Mixer',
-    topic: 'Atomic mass and abundance',
+    topic: 'Atomic mass and abundance · silver, boron, lithium',
     pairs: ['C11'],
-    objective: 'Blend two silver isotopes and infer abundance from a measured average.',
+    objective: 'Blend silver, boron or lithium isotopes and infer abundance from an average mass.',
   },
   {
     id: 'SIM-CH12-03',
@@ -252,6 +252,8 @@ export const catalogue: Simulation[] = [
   },
 ]
 export interface Filters {
+  layout?: 'gallery' | 'compact'
+  group?: 'all' | 'method' | 'subject' | 'grade' | 'az'
   subject: Subject | ''
   grade: string
   query: string

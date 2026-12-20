@@ -1,7 +1,8 @@
 export const light = 106.90509,
   heavy = 108.90476
-export const average = (share: number) => (light * share) / 100 + heavy * (1 - share / 100)
-export const abundance = (mean: number) => (100 * (heavy - mean)) / (heavy - light)
+export const average = (share: number, lo = light, hi = heavy) =>
+  (lo * share) / 100 + hi * (1 - share / 100)
+export const abundance = (mean: number, lo = light, hi = heavy) => (100 * (hi - mean)) / (hi - lo)
 export function ionisation(c: number, k: number, base: number) {
   const x = (2 * k * c) / (k + Math.sqrt(k * k + 4 * k * c))
   const percent = (100 * x) / c

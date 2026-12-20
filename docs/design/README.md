@@ -4,7 +4,7 @@ The [first concepts](catalogue/index.html), [interactive studies](round-2/index.
 
 ## E · Catalogue and workspace
 
-Use a single panoramic free-fall scene to introduce a featured investigation. Follow with a searchable subject and grade list. Hide the feature during filtering to prevent nonmatching results. Give shared investigations one row with paired subject and grade labels. Keep search and filters when returning. Small subject symbols help scanning without repeating large thumbnails.
+Use a single panoramic free-fall scene to introduce a featured investigation. Follow with a searchable [gallery](exploration-gallery.png) and [compact list](exploration-compact.png). Support grouping by activity, subject and grade, plus alphabetical ordering. Hide the feature during filtering to prevent nonmatching results. Give shared investigations one row with paired subject and grade labels. Keep search and filters when returning. Each investigation has a subject symbol and its own animated diagram. Keep the diagram static when reduced motion is preferred.
 
 Open an investigation by stable ID. Keep Explore and Experiment together in the workspace header. Reserve the largest area for one scene. Place settings or guided steps alongside it, with readings and observations below. On narrow screens stack the panels. Keep the current objective visible in Experiment. Avoid asking learners to sign in. Preserve a path back to the catalogue and a recovery action for invalid links.
 

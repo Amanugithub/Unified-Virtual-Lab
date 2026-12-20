@@ -1,5 +1,7 @@
 # Interactive refinement and ten additional investigations
 
+See the [follow-up review](textbook-exploration.md) for the latest exploration controls and textbook checks. The initial verification counts below describe the earlier build.
+
 The [catalogue](../../src/simulations/catalogue.ts) now contains 30 labs. The [14 required investigations](../requirements/srs.md) retain their original acceptance cases. [ACT-15 through ACT-30](additions.md) extend the guest workflow. This is an engineering audit of controls, models and local textbook coverage. Classroom evaluation and independent subject approval remain open.
 
 [Orbit](../design/orbit.png) · [Titration](../design/titration.png) · [Displacement](../design/displacement.png) · [Custom probability event](../design/custom-event.png) · [Circuit comparison](../design/circuit.png)
@@ -48,7 +50,7 @@ The Grade 11 mathematics contents on local PDF pp. 5–8 give section starts and
 | Activity | Local textbook evidence | Scope and independent check |
 | --- | --- | --- |
 | 21 · Plane Transformations | Mathematics 11 §§6.2–6.4, pp. 315, 322, 337 | Translate, reflect in a coordinate axis or rotate around the origin. A positive quarter turn takes (1, 2) to (−2, 1). The triangle keeps area 3. Only a reflection reverses orientation. |
-| 22 · Matrix Studio | Mathematics 11 §§3.2, 3.7, 4.1, pp. 137, 192, 209 | Two by two matrices with integer columns. Rows (1, 2) and (3, 4) give determinant −2. The vector (1, −1) maps to (−1, −1). Dependent columns have no inverse. |
+| 22 · Matrix Studio | Mathematics 11 §§3.2, 3.7, 4.1, pp. 137, 192, 209 | The 2 × 2 map accepts decimals. The workbench also handles rectangular matrices and three unknowns. Rows (1, 2) and (3, 4) give determinant −2. The vector (1, −1) maps to (−1, −1). Dependent columns have no inverse. |
 | 23 · Linear Systems | Mathematics 11 §§3.5–3.6, pp. 174, 188 | Two nonvertical lines with whole slopes and intercepts. Slopes 1 and −1 with intercepts 1 and 3 meet at (1, 2). Parallel and coincident cases use exact integer tests. |
 | 24 · Friction Track | Physics 11 §§4.1–4.2, pp. 112–114 / 118–120 | Horizontal instantaneous model. At 5 kg and static coefficient 0.5, the limit is 24.5 N. A 25 N push with kinetic coefficient 0.4 yields 1.08 m/s². No incline or integration after a stop. |
 | 25 · DC Circuit Bench | Physics 11 §6.4, Activity 6.10, pp. 250–252 / 256–258 | Ideal two-resistor series or parallel network. At 12 V with 2 and 4 ohms, total currents are 2 and 9 A respectively. Open switch current is zero. |

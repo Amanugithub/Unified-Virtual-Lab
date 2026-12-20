@@ -1,10 +1,12 @@
 import { Dropdown } from '../framework/Dropdown'
 import { FeaturedScene } from '../components/FeaturedScene'
-import { registry } from '../simulations/registry'
+import { LabTile } from '../components/LabPreview'
+import './gallery.css'
 import { Link } from 'react-router'
 import {
   ArrowRight,
-  ChevronRight,
+  List,
+  Layers,
   Search,
   Orbit,
   FlaskConical,
@@ -19,11 +21,24 @@ import {
   type Filters,
   type Subject,
 } from '../simulations/catalogue'
-import { Curriculum } from '../components/Curriculum'
 
 const icons = { P: Orbit, M: ChartSpline, C: FlaskConical }
 const keys = ['', 'P', 'C', 'M'] as const
 
+const methods: Record<string, number[]> = {
+  'Plot & compare': [2, 5, 6, 7, 16, 18, 23, 29],
+  'Build & transform': [4, 19, 21, 22, 25],
+  'Run an experiment': [3, 8, 10, 13, 14, 15, 20, 28, 30],
+  'Explore motion & forces': [1, 9, 11, 12, 17, 24, 26, 27],
+}
+function category(pairs: string[], byGrade: boolean) {
+  const labels = [
+    ...new Set(
+      pairs.map((pair) => (byGrade ? 'Grade ' + pair.slice(1) : subjects[pair[0] as Subject])),
+    ),
+  ]
+  return labels.length === 1 ? labels[0] : byGrade ? 'Both grades' : 'Across subjects'
+}
 export function Catalogue({
   filters,
   onChange,
@@ -35,6 +50,19 @@ export function Catalogue({
     .map((lab) => ({ ...lab, pairs: matches(lab, filters) }))
     .filter((lab) => lab.pairs.length)
   const active = Boolean(filters.query.trim() || filters.subject || filters.grade)
+  const { layout = 'gallery', group = 'all' } = filters
+  const groups = new Map<string, typeof rows>()
+  if (group === 'az') rows.sort((a, b) => a.title.localeCompare(b.title))
+  for (const lab of rows) {
+    const key =
+      group === 'method'
+        ? (Object.keys(methods).find((k) => methods[k].includes(+lab.activity.slice(4))) ?? 'Other')
+        : group === 'subject' || group === 'grade'
+          ? category(lab.pairs, group === 'grade')
+          : ''
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key)!.push(lab)
+  }
   return (
     <>
       {!active && (
@@ -94,31 +122,64 @@ export function Catalogue({
         <span role="status">
           {rows.length} {rows.length === 1 ? 'simulation' : 'simulations'}
         </span>
-        {active && <button onClick={() => onChange(initialFilters)}>Clear filters</button>}
+        {active && (
+          <button onClick={() => onChange({ ...initialFilters, layout, group })}>
+            Clear filters
+          </button>
+        )}
+      </div>
+      <div className="browse-bar">
+        <div className="group-controls" role="group" aria-label="Organize simulations">
+          <Layers size={17} />
+          {(['all', 'method', 'subject', 'grade', 'az'] as const).map((key, i) => (
+            <button
+              key={key}
+              aria-pressed={group === key}
+              onClick={() => onChange({ ...filters, group: key })}
+            >
+              {['All labs', 'By activity', 'By subject', 'By grade', 'A–Z'][i]}
+            </button>
+          ))}
+        </div>
+        <div className="layout-controls" role="group" aria-label="Layout">
+          <button
+            title="Gallery"
+            aria-label="Gallery"
+            aria-pressed={layout === 'gallery'}
+            onClick={() => onChange({ ...filters, layout: 'gallery' })}
+          >
+            <LayoutGrid size={18} />
+          </button>
+          <button
+            title="Compact list"
+            aria-label="Compact list"
+            aria-pressed={layout === 'compact'}
+            onClick={() => onChange({ ...filters, layout: 'compact' })}
+          >
+            <List size={19} />
+          </button>
+        </div>
       </div>
       {rows.length ? (
-        <ul className="panel catalogue">
-          {rows.map((lab, index) => {
-            const subject = lab.pairs[0][0] as Subject
-            const Icon = icons[subject]
-            return (
-              <li key={lab.id} style={{ animationDelay: Math.min(index, 6) * 35 + 'ms' }}>
-                <Link to={'/lab/' + lab.id + '/explore'}>
-                  <span className={'symbol ' + subject}>
-                    <Icon size={23} />
-                  </span>
-                  <div>
-                    <strong>{lab.title}</strong>
-                    {registry[lab.id] && <span className="live-label">Live</span>}
-                    <span className="topic">{lab.topic}</span>
-                  </div>
-                  <Curriculum pairs={lab.pairs} />
-                  <ChevronRight className="chevron" size={19} />
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
+        <div className={'shelves ' + layout}>
+          {[...groups].map(([name, labs]) => (
+            <section key={name + group}>
+              {name && (
+                <h2>
+                  {name}
+                  <span>{labs.length}</span>
+                </h2>
+              )}
+              <ul className="catalogue">
+                {labs.map((lab, index) => (
+                  <li key={lab.id} style={{ animationDelay: Math.min(index, 6) * 35 + 'ms' }}>
+                    <LabTile lab={lab} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
       ) : (
         <div className="panel empty">
           <h2>No matching simulations</h2>

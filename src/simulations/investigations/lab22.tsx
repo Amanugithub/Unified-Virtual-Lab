@@ -3,25 +3,30 @@ import { Plane } from '../../framework/Plane'
 import { Handle } from '../../framework/Handle'
 import { Formula } from '../../framework/Math'
 import { fmt } from '../../framework/contracts'
-import { whole } from '../math'
+import { workbench } from './MatrixEditor'
 import { matrix } from './geometry'
-import { green, violet, orange, investigation, Actions } from './shared'
+import { green, violet, orange, field, investigation, Actions } from './shared'
 const mat = (m: number[]) =>
   String.raw`\begin{pmatrix}${fmt(m[0])}&${fmt(m[1])}\\${fmt(m[2])}&${fmt(m[3])}\end{pmatrix}`
-export default investigation({
+const map = investigation({
   activity: 'ACT-22',
-  source: 'Mathematics 11 §§3.2, 3.7 and 4.1',
+  source: 'Mathematics 11 §§3.2–3.7 and 4.1–4.6',
   notes:
     'Each column is the image of a unit axis vector. The shaded area is the absolute determinant. The orange point is the product with the selected column vector. Inverse entries are rounded for display.',
-  fields: ['a', 'b', 'c', 'd', 'x', 'y'].map((k, i) =>
-    whole(
+  fields: ['a', 'b', 'c', 'd', 'x', 'y'].map((k, i) => ({
+    ...field(
       k,
       ['Top left', 'Top right', 'Bottom left', 'Bottom right', 'Vector x', 'Vector y'][i],
       [1, 0, 0, 1, 1, 1][i],
-      i < 4 ? -3 : -1,
-      i < 4 ? 3 : 1,
+      -10,
+      10,
+      0.25,
     ),
-  ),
+    reject: (n: number) =>
+      Math.abs(n * 100 - Math.round(n * 100)) > 1e-8
+        ? 'Use at most two decimal places.'
+        : undefined,
+  })),
   cases: [
     ['Identity map', {}, 'Record the determinant and the product.'],
     ['Flatten square', { b: 2, d: 0 }, 'Record the result and try to recover the original vector.'],
@@ -43,7 +48,8 @@ export default investigation({
         <div className="math-view">
           <Formula
             tex={
-              mat([a, b, c, d]) + String.raw`\binom{${x}}{${y}}=\binom{${output[0]}}{${output[1]}}`
+              mat([a, b, c, d]) +
+              String.raw`\binom{${x}}{${y}}=\binom{${fmt(output[0])}}{${fmt(output[1])}}`
             }
           />
           <Plane
@@ -54,6 +60,7 @@ export default investigation({
             keys={[
               ['Column one', green],
               ['Column two', violet],
+              ['Input', orange, 'dashed'],
               ['Product', orange, 'point'],
             ]}
           >
@@ -101,6 +108,19 @@ export default investigation({
                       />
                     </g>
                   ))}
+                  <path
+                    d={'M' + grid.point([0, 0]) + 'L' + grid.point([x, y])}
+                    stroke="#c54f21"
+                    strokeDasharray="4 4"
+                  />
+                  <circle
+                    cx={grid.x(x)}
+                    cy={grid.y(y)}
+                    r="7"
+                    stroke="#c54f21"
+                    strokeWidth="2"
+                    fill="white"
+                  />
                   <circle
                     cx={grid.x(u * x + r * y)}
                     cy={grid.y(v * x + s * y)}
@@ -122,6 +142,10 @@ export default investigation({
           </p>
           <Actions
             items={[
+              ['Quarter turn', { a: 0, b: -1, c: 1, d: 0 }],
+              ['Mirror', { a: -1, b: 0, c: 0, d: 1 }],
+              ['Double size', { a: 2, b: 0, c: 0, d: 2 }],
+              ['Transpose', { b: c, c: b }],
               ['Shear', { a: 1, b: 2, c: 0, d: 1 }],
               ['Swap columns', { a: b, b: a, c: d, d: c }],
             ]}
@@ -129,11 +153,13 @@ export default investigation({
         </div>
       ),
       readings: {
-        Determinant: String(det),
-        Area: String(Math.abs(det)),
-        Product: '(' + output.join(', ') + ')',
+        Determinant: fmt(det),
+        Area: fmt(Math.abs(det)),
+        Product: '(' + output.map(fmt).join(', ') + ')',
         Inverse: inverse ? 'Exists' : 'Singular',
       },
     }
   },
 })
+
+export default { ...map, version: '2', custom: workbench }

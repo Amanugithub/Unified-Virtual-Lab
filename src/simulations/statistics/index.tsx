@@ -23,7 +23,7 @@ export default {
   ],
   view(p) {
     const data = fields.map((f) => p[f.key])
-    const { bins, mean, variance, sd, grouped } = distribution(data, p.width)
+    const { bins, mean, variance, sd, grouped, median, modes } = distribution(data, p.width)
 
     return {
       challenge: {
@@ -70,7 +70,10 @@ export default {
           </svg>
           <Plane
             label="frequency histogram"
-            keys={[['Class interval · frequency', '#217864']]}
+            keys={[
+              ['Class interval · frequency', '#217864'],
+              ['Frequency polygon', '#6349ac'],
+            ]}
             steps={bins.length}
             xRange={[0, bins.length * p.width]}
             yRange={[0, Math.max(...bins.map((bin) => bin.count)) + 1]}
@@ -104,7 +107,7 @@ export default {
                         width={x(low + p.width) - x(low)}
                         y={y(amount)}
                         height={y(0) - y(amount)}
-                        fill="#217864"
+                        fill="#a2dacf"
                         stroke="white"
                       />
                       {count > 0 && t === 1 && x(p.width) - x(0) > 22 && (
@@ -115,9 +118,32 @@ export default {
                     </g>
                   )
                 })}
+                <g opacity={Math.max(0, 5 * t - 4)}>
+                  <polyline
+                    points={bins
+                      .map((bin) => x(bin.low + p.width / 2) + ',' + y(bin.count))
+                      .join(' ')}
+                    stroke="#6349ac"
+                    strokeWidth={2.5}
+                    fill="none"
+                  />
+                  {bins.map((bin) => (
+                    <circle
+                      key={bin.low}
+                      cx={x(bin.low + p.width / 2)}
+                      cy={y(bin.count)}
+                      r={4}
+                      fill="#6349ac"
+                    />
+                  ))}
+                </g>
               </>
             )}
           </Plane>
+          <p>
+            The polygon joins class midpoints. Move one observation far from the others and compare
+            the mean and median.
+          </p>
           <div className="frequency" role="region" aria-label="Class frequencies" tabIndex={0}>
             <table aria-label="Frequency table">
               <thead>
@@ -145,6 +171,8 @@ export default {
       ),
       readings: {
         'Raw mean': fmt(mean),
+        Median: fmt(median),
+        Mode: modes.join(', ') || 'None',
         'Midpoint mean': fmt(grouped),
         Variance: fmt(variance),
         'Standard deviation': fmt(sd),

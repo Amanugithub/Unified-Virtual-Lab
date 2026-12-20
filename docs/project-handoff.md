@@ -4,6 +4,8 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 ## Resume work
 
+See the [seven-lab review](experiments/textbook-exploration.md) for textbook examples, model limits and catalogue views. The changes preserve all 30 routes. Evaluation remains deferred. Run `npm run check` before the production browser suite to refresh the preview build.
+
 The [graph controls and playback guide](architecture/visualization.md#graph-navigation-and-playback) covers the mathematics labs and selected science plots. Keep the graph probe and playback separate from recorded results. The secant approach deliberately edits the signed step.
 
 [Free wiring](experiments/custom-expressions.md#free-wiring) lets students extend the Grade 12 logic circuits, predict outputs and check equivalent designs. [Custom expressions](experiments/custom-expressions.md) are available in Function Families, [Secants & Tangents](experiments/custom-expressions.md#secants--tangents--act-02) and Boolean Networks. See the [ACT-19 reference columns](experiments/custom-expressions.md#textbook-practice) for the new construction and practice activities. The local PDF duplicates the NAND table in Figure 5.33.
