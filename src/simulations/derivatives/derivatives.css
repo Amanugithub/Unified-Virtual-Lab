@@ -1,0 +1,284 @@
+.slope-view {
+  padding: 0 18px 18px;
+  min-width: 0;
+  color: #213f3c;
+}
+.slope-custom {
+  margin: 12px 18px 0;
+  border: 1px solid #d8e4e0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.slope-custom > summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 10px 13px;
+  color: #175a4d;
+  font-weight: 600;
+}
+.slope-custom > summary:after {
+  content: '+';
+  margin-left: auto;
+}
+.slope-custom[open] > summary:after {
+  content: '−';
+}
+.slope-tools,
+.slope-tools > div,
+.slope-actions,
+.slope-view button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.slope-tools {
+  justify-content: space-between;
+  margin: 14px 0 10px;
+}
+.slope-tools .rule {
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+  font-size: 19px;
+  color: #0b6656;
+}
+.slope-view button {
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 9px;
+  background: #fff;
+  border: 1px solid #d4e1dd;
+  border-radius: 11px;
+  color: #224d47;
+  min-height: 34px;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+.slope-tools button svg {
+  width: 16px;
+  height: 16px;
+}
+.slope-view button:hover,
+.slope-tools button[aria-pressed='true'] {
+  background: #dcf3ea;
+  border-color: #7bbba6;
+}
+.slope-view .plot-key button[aria-pressed='false'] {
+  background: #f3f5f5;
+  color: #667471;
+  border-style: dashed;
+}
+.slope-view button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.slope-view .plot-surface {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fafdfc;
+  box-shadow: 0 0 0 1px #d9e8e4;
+}
+.slope-graph .tick {
+  fill: #59746f;
+  font-size: 12px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: #fafdfc;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.slope-graph .pan {
+  cursor: grab;
+  touch-action: none;
+}
+.slope-graph .pan:active {
+  cursor: grabbing;
+}
+.slope-graph .plot-key {
+  gap: 5px;
+  margin: 12px 0;
+}
+.slope-graph .plot-key button {
+  border-radius: 18px;
+  font-size: 12px;
+  padding: 6px 10px;
+  min-height: 32px;
+}
+.slope-graph .probe {
+  min-height: 39px;
+}
+.slope-graph .plot {
+  margin-bottom: 8px;
+}
+.slope-tip,
+.slope-view p {
+  font-size: 13px;
+  color: #4e6764;
+  line-height: 1.55;
+}
+.slope-actions {
+  margin: 12px 0;
+}
+.slope-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 15px;
+  background: #f3f7f6;
+  gap: 8px;
+  padding: 12px;
+  font-size: 13px;
+}
+.slope-values b {
+  display: block;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.slope-equation {
+  text-align: center;
+  overflow-x: auto;
+  padding: 15px 0;
+}
+.workspace.live:has(.slope-graph.wide) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+  .slope-view {
+    padding: 0 10px 14px;
+  }
+  .slope-custom {
+    margin: 10px 10px 0;
+  }
+  .slope-tools > div {
+    gap: 4px;
+  }
+  .slope-tools button {
+    padding: 6px;
+  }
+  .slope-graph .plot-key button,
+  .slope-actions button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .slope-values {
+    font-size: 11px;
+  }
+  .slope-values b {
+    font-size: 15px;
+  }
+}
+.slope-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+.slope-strip > span:nth-child(3) b {
+  color: #ab4117;
+}
+.slope-strip span:last-child b {
+  color: #5635ae;
+}
+.slope-strip .approach {
+  background: #146858;
+  color: white;
+  border-color: transparent;
+  border-radius: 20px;
+  padding-inline: 14px;
+}
+.slope-strip .approach:hover {
+  background: #0a4a40;
+}
+.slope-view .limit-table {
+  font-size: 14px;
+  color: #214940;
+  background: #f5f9f8;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+.limit-table summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.limit-table table {
+  width: 100%;
+  margin-top: 10px;
+  table-layout: fixed;
+}
+.limit-table th {
+  font-weight: 600;
+  font-size: 13px;
+}
+.limit-table button {
+  margin: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.limit-table button[aria-pressed='true'] {
+  background: #d9f5e8;
+  border-color: #297a65;
+}
+.slope-view .grip:hover circle:nth-of-type(2) {
+  opacity: 1;
+}
+.slope-view .grip:hover circle:nth-of-type(2)[r='11'] {
+  opacity: 0.5;
+}
+
+.slope-view .plot-key button[aria-pressed='false'] i {
+  opacity: 0.4;
+}
+@media (max-width: 540px) {
+  .slope-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .slope-strip span {
+    overflow-wrap: anywhere;
+  }
+  .limit-table button {
+    font-size: 12px;
+    padding: 4px;
+  }
+}
+
+.slope-lines {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #35554d;
+}
+.slope-lines summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.slope-lines div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+.slope-lines .formula {
+  overflow-x: auto;
+  padding: 5px 0;
+}
+.slope-lines div:first-of-type {
+  color: #ae451a;
+}
+.slope-lines div:nth-of-type(2) {
+  color: #5d42b6;
+}

@@ -79,6 +79,12 @@ export default {
     const stable = Math.abs(s.B - s.limit) <= 0.001
     const constants = 2 * s.factor + ' and ' + s.factor + ' s⁻¹'
     return {
+      challenge: {
+        goal: 'Make the reverse reaction faster than the forward reaction.',
+        hint: 'Start with a large concentration of B and inspect the rates.',
+        why: 'B is being consumed faster than it forms.',
+        met: s.reverse > s.forward + 1e-8,
+      },
       scene: (
         <>
           <div className="math-view">
@@ -95,6 +101,7 @@ export default {
           </div>
           <div className="plots">
             <Chart
+              apply={['Jump to time', (seek) => ({ seek })]}
               title="Concentrations (mol/L)"
               xLabel="Time (s)"
               x={[0, end]}
@@ -108,6 +115,7 @@ export default {
               cursor
             />
             <Chart
+              apply={['Jump to time', (seek) => ({ seek })]}
               title="Rates (mol/L/s)"
               xLabel="Time (s)"
               x={[0, end]}

@@ -1,11 +1,11 @@
 import { X } from 'lucide-react'
 import { Formula } from '../../framework/Math'
-import { Plane, plane } from '../../framework/Plane'
+import { frame } from '../../framework/viewport'
+import { Plane } from '../../framework/Plane'
 import { fmt, type Definition, type EditorProps } from '../../framework/contracts'
 import { parseFunction, sampleFunction } from './expression'
 import './function.css'
 
-const grid = plane(-7, 7)
 function Editor({ value, change, error }: EditorProps) {
   return (
     <div className="function-editor">
@@ -63,7 +63,7 @@ export const customFunction: NonNullable<Definition['custom']> = {
     const { tex, at } = parseFunction(value)
     const y = at(x)
     const read = (n: number) => (Number.isFinite(n) ? fmt(n) : 'Undefined')
-    const segments = sampleFunction(at)
+
     return {
       scene: (
         <div className="math-view custom-plot">
@@ -71,38 +71,54 @@ export const customFunction: NonNullable<Definition['custom']> = {
             <Formula tex={'f(x)=' + tex} />
           </div>
           <Plane
+            apply={['Set probe', (x) => ({ x })]}
             label={'Custom function ' + value}
-            grid={grid}
+            xRange={[-7, 7]}
+            independent={Math.abs(y) > 20}
+            yRange={frame([-6, 6, ...(Number.isFinite(y) && Math.abs(y) <= 1e10 ? [y] : [])])}
+            vertical={false}
+            trace={(n) => [[n, at(n)]]}
             keys={[
               ['Function', '#125c50'],
               ['Probe', '#b84914', 'dash'],
             ]}
             inspect={(u) => 'x = ' + u + ' · f(x) = ' + read(at(u))}
           >
-            {segments.map((s, i) => (
-              <polyline
-                key={i}
-                points={s.map(grid.point).join(' ')}
-                stroke="#125c50"
-                strokeWidth="2.6"
-                fill="none"
-              />
-            ))}
-            <path stroke="#b84914" strokeDasharray="3 4" d={'M' + grid.x(x) + ' 18v320'} />
-            {Math.abs(y) <= 7 && (
-              <circle
-                cx={grid.x(x)}
-                cy={grid.y(y)}
-                r="6"
-                fill="#cb5116"
-                stroke="white"
-                strokeWidth="1.5"
-              />
-            )}
+            {(grid) => {
+              const segments = sampleFunction(at, grid.left, grid.right, grid.bottom, grid.top)
+              return (
+                <>
+                  {segments.map((s, i) => (
+                    <polyline
+                      key={i}
+                      points={s.map(grid.point).join(' ')}
+                      stroke="#125c50"
+                      strokeWidth="2.6"
+                      fill="none"
+                    />
+                  ))}
+                  <path
+                    stroke="#b84914"
+                    strokeDasharray="3 4"
+                    d={'M' + grid.x(x) + ' 0V' + grid.height}
+                  />
+                  {Number.isFinite(y) && y >= grid.bottom && y <= grid.top && (
+                    <circle
+                      cx={grid.x(x)}
+                      cy={grid.y(y)}
+                      r="6"
+                      fill="#cb5116"
+                      stroke="white"
+                      strokeWidth="1.5"
+                    />
+                  )}
+                </>
+              )
+            }}
           </Plane>
           <p>
-            {!segments.length ? 'No curve detected in this window. ' : ''}Sampled from −7 to 7. Very
-            narrow features and isolated holes may be missed.
+            {Math.abs(y) > 20 && Number.isFinite(y) ? 'Axes scaled independently. ' : ''}Sampled
+            across the visible window. Very narrow features and isolated holes may be missed.
           </p>
         </div>
       ),

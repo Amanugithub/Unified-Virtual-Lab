@@ -27,10 +27,17 @@ export default {
     const { expected, activity } = decay(p, p.seconds)
     const samples = batch?.outcomes ?? []
     return {
+      challenge: {
+        goal: 'Run a sample after exactly two half-lives.',
+        hint: 'Set the elapsed time to twice the half-life and run a batch.',
+        why: 'One quarter of the initial population survives on average.',
+        met: !!batch && p.seconds === 2 * p.half,
+      },
       scene: (
         <div className="math-view">
           <strong>{fmt(p.seconds / p.half)} half-lives elapsed</strong>
           <Chart
+            apply={['Set elapsed time', (x) => ({ seconds: x })]}
             title="Surviving nuclei"
             xLabel="Time (s)"
             x={[0, p.seconds]}

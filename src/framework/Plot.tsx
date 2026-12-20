@@ -1,4 +1,6 @@
-import { useState, type ReactNode, type PointerEvent } from 'react'
+import { Edit } from './manipulation'
+import type { Inputs } from './contracts'
+import { useContext, useState, type ReactNode, type PointerEvent } from 'react'
 import { Notation } from './Math'
 import './plot.css'
 
@@ -7,26 +9,47 @@ type Props = {
   children: ReactNode
   label: string
   keys: KeyItem[]
+  legend?: ReactNode
+  camera?: string
+  panning?: boolean
+  sweep?: number | null
+  running?: boolean
   // Fractional plot bounds within the outer SVG.
   bounds: [number, number, number, number]
   read: (u: number, v: number) => string
   steps?: number
   vertical?: boolean
   snap?: boolean
+  apply?: [string, (u: number, v: number) => Inputs]
 }
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 export function Plot({
   children,
   label,
   keys,
+  legend,
+  camera,
+  panning,
+  sweep = null,
+  running,
   bounds,
   read,
   steps = 100,
   vertical = false,
   snap = false,
+  apply,
 }: Props) {
-  const [position, set] = useState<[number, number] | null>(null)
-  const [fixed, pin] = useState(false)
+  const edit = useContext(Edit)
+  const [saved, set] = useState<[number, number] | null>(null)
+  const [pinned, pin] = useState(false)
+  const [previous, remember] = useState(camera)
+  if (previous !== camera) {
+    remember(camera)
+    set(null)
+    pin(false)
+  }
+  const position = panning ? null : sweep === null ? saved : [sweep, 0.5]
+  const fixed = sweep === null && pinned
   const [left, top, right, bottom] = bounds
   function point(event: PointerEvent<HTMLDivElement>): [number, number] {
     const box = event.currentTarget.getBoundingClientRect()
@@ -43,7 +66,11 @@ export function Plot({
       <div
         className="plot-surface"
         role="group"
-        aria-label={'Inspect ' + label + '. Arrow keys move, Enter pins, Escape clears.'}
+        aria-label={
+          panning
+            ? 'Pan ' + label + '. Use arrow keys to move or Escape to stop.'
+            : 'Inspect ' + label + '. Arrow keys move, Enter pins, Escape clears.'
+        }
         tabIndex={0}
         onPointerMove={(e) => {
           if (!fixed && e.pointerType !== 'touch') set(point(e))
@@ -111,7 +138,7 @@ export function Plot({
                 height: (bottom - top) * 100 + '%',
               }}
             />
-            {vertical && (
+            {vertical && sweep === null && (
               <i
                 className="plot-rule across"
                 style={{
@@ -125,23 +152,38 @@ export function Plot({
         )}
       </div>
       <div className="plot-key">
-        {keys.map(([name, color, style]) => (
-          <span key={name}>
-            <i
-              className={style === 'point' ? 'point' : ''}
-              style={{
-                borderColor: color,
-                borderTopStyle: style === 'point' || !style ? 'solid' : 'dashed',
-              }}
-            />
-            <Notation text={name} />
-          </span>
-        ))}
+        {legend ??
+          keys.map(([name, color, style]) => (
+            <span key={name}>
+              <i
+                className={style === 'point' ? 'point' : ''}
+                style={{
+                  borderColor: color,
+                  borderTopStyle: style === 'point' || !style ? 'solid' : 'dashed',
+                }}
+              />
+              <Notation text={name} />
+            </span>
+          ))}
       </div>
-      <div className={'probe' + (position ? ' active' : '')} aria-live="polite">
-        {value ? (
+      <div className={'probe' + (position ? ' active' : '')} aria-live={running ? 'off' : 'polite'}>
+        {panning ? (
+          'Drag or use arrow keys to pan. Select the hand again to inspect.'
+        ) : value ? (
           <>
             <Notation text={value} />
+            {fixed && apply && (
+              <button
+                type="button"
+                onClick={() => {
+                  edit(apply[1](u, v))
+                  pin(false)
+                  set(null)
+                }}
+              >
+                {apply[0]}
+              </button>
+            )}
             {fixed && (
               <button
                 type="button"
@@ -154,6 +196,8 @@ export function Plot({
               </button>
             )}
           </>
+        ) : apply ? (
+          'Tap or press Enter to pin, then choose “' + apply[0] + '”.'
         ) : (
           'Hover, tap or use arrow keys to inspect'
         )}

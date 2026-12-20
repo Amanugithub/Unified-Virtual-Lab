@@ -23,6 +23,9 @@ Seven contributors could cover three subjects, framework, visualization, integra
 
 ## Additional catalogue work
 
+[ACT-21 through ACT-30](experiments/refinement.md) complete the second expansion to 30 investigations. The [selection record](curriculum/consolidated/refinement-ranking.md) leaves 94 groups in reserve. Every lab includes an independent challenge and a live comparison. Classroom evaluation and backend decisions remain deferred.
+
+
 [ACT-15 through ACT-20](experiments/additions.md) implement the six verified expansion candidates within the existing guest workflow. [Interactive graphs and equations](architecture/visualization.md#interactive-graphs-and-equations) apply across the expanded catalogue. The original 14 remain the required baseline.
 
 ## From working labs to release

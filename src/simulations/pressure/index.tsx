@@ -1,3 +1,4 @@
+import { Handle } from '../../framework/Handle'
 import { Chart } from '../../framework/Chart'
 import { fmt, type Definition } from '../../framework/contracts'
 import { fixed, target } from '../math'
@@ -42,6 +43,12 @@ export default {
       right = 116 - p.level * 60
     const tube = 'M105 40V180Q105 221 148 221H272Q315 221 315 180V40'
     return {
+      challenge: {
+        goal: 'Balance the two arms at atmospheric pressure.',
+        hint: 'Move the liquid surfaces to the same height.',
+        why: 'Equal heights mean zero gauge pressure.',
+        met: gauge === 0,
+      },
       scene: (
         <div className="math-view">
           <strong>
@@ -80,8 +87,17 @@ export default {
             <text x="210" y="121" textAnchor="middle">
               {fmt(p.level)} m
             </text>
+            <Handle x={105} y={left} label="Gas arm" move={(_, v) => ({ level: (v - 116) / 60 })} />
+            <Handle
+              x={315}
+              y={right}
+              label="Open arm"
+              move={(_, v) => ({ level: (116 - v) / 60 })}
+            />
           </svg>
+          <small>Drag either liquid surface to reverse the pressure difference.</small>
           <Chart
+            apply={['Set level', (x) => ({ level: x })]}
             title="Gauge pressure (Pa)"
             xLabel="Level difference (m)"
             x={[-1, 1]}

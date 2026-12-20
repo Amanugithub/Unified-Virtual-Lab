@@ -1,4 +1,5 @@
 import { Plot } from '../../framework/Plot'
+import { Handle } from '../../framework/Handle'
 import { texNumber, Formula, Notation } from '../../framework/Math'
 import { fmt, type Definition } from '../../framework/contracts'
 import { choice, fixed } from '../math'
@@ -36,6 +37,12 @@ export default {
     const reaction =
       m.z === 1 ? String.raw`\ce{Ag+ + e- -> Ag}` : String.raw`\ce{Cu^2+ + 2e- -> Cu}`
     return {
+      challenge: {
+        goal: 'Transfer 193 coulombs in less than 100 seconds.',
+        hint: 'Look for a current and duration whose product is 193.',
+        why: 'The same charge can be transferred faster at higher current.',
+        met: Math.abs(charge - 193) < 1e-8 && p.seconds < 100,
+      },
       scene: (
         <div className="math-view">
           <div className="settings-head">
@@ -110,7 +117,15 @@ export default {
             {active && (
               <path d="M173 163h59l-7 -6m7 6 -7 6" stroke="#24665e" fill="none" strokeWidth="2.5" />
             )}
+            <path d="M154 55H266" stroke="#739a93" strokeWidth="5" />
+            <Handle
+              label="Current"
+              x={154 + (112 * p.current) / 5}
+              y={55}
+              move={(x) => ({ current: (5 * (x - 154)) / 112 })}
+            />
           </svg>
+          <small>Slide the power supply dial to vary the current.</small>
           <strong>{active ? 'Mass at equal charge' : 'No charge passed · no deposit'}</strong>
           <Plot
             label="equal-charge deposit masses"

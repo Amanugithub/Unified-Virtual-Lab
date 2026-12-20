@@ -22,6 +22,16 @@ async function activate(page: Page, name: string, reverse = false) {
 }
 
 const workflows: Record<string, string[][]> = {
+  'SIM-M-19': [['Slide right'], ['Mirror in vertical axis']],
+  'SIM-M-14': [['Identity map'], ['Flatten square']],
+  'SIM-M-15': [['Crossing lines'], ['Parallel lines']],
+  'SIM-PH-06': [['At threshold'], ['Push harder']],
+  'SIM-PH-18': [['Series loop'], ['Parallel branches']],
+  'SIM-PH12-14': [['Equal pistons'], ['Wide output']],
+  'SIM-PH12-08': [['One AU'], ['Four AU']],
+  'SIM-CH-02': [['Equal mixture'], ['Natural silver']],
+  'SIM-CH12-03': [['Concentrated acid'], ['Diluted acid']],
+  'SIM-CH12-07': [['Before equivalence'], ['Equal moles']],
   'SIM-CH12-11': [['Silver · 96.5 C'], ['Copper · 96.5 C']],
   'SIM-M12-15': [['Above axis'], ['Below axis']],
   'SIM-PH12-12': [['Open arm higher'], ['Gas arm higher']],

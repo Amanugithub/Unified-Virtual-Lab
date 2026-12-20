@@ -1,5 +1,6 @@
 import { Plot } from '../../framework/Plot'
-import { useId } from 'react'
+import { Plane } from '../../framework/Plane'
+import { useId, useState } from 'react'
 import { fmt } from '../../framework/contracts'
 import type { flight } from './model'
 
@@ -43,6 +44,7 @@ function Stadium() {
 }
 
 export function Field({ path, s }: { path: Flight; s: Sample }) {
+  const [graph, show] = useState(false)
   const id = useId()
   const scale = Math.min(520 / Math.max(1, path.range), 214 / Math.max(1, path.peak))
   const tick = ruler(82 / scale)
@@ -71,97 +73,162 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
     <div className="ball-field">
       <div className="ball-caption">
         <strong>{status}</strong>
+        {path.duration > 0 && (
+          <button type="button" aria-pressed={graph} onClick={() => show(!graph)}>
+            Height graph
+          </button>
+        )}
         <span>Peak {fmt(path.peak)} m</span>
       </div>
-      <Plot
-        label="flight path"
-        keys={[
-          ['Path', '#185d55', 'dash'],
-          ['Travelled', '#114f46'],
-          ['Ball', '#cf5a21'],
-        ]}
-        bounds={[x0 / 640, 40 / 342, Math.max(x0 + 1, endX) / 640, 280 / 342]}
-        read={(u) => {
-          const q = path.sample(path.duration * u)
-          return fmt(q.t) + ' s · Distance ' + fmt(q.x) + ' m · Height ' + fmt(q.y) + ' m'
-        }}
-      >
-        <svg
-          viewBox="0 0 640 342"
-          role="img"
-          aria-label={`Ball at ${fmt(s.x)} m horizontally, ${fmt(s.y)} m above ground. Range ${fmt(path.range)} m. Ruler marks every ${fmt(tick)} m.`}
+      {graph && path.duration > 0 ? (
+        <div className="flight-graph">
+          <Plane
+            label="Ball height against flight time"
+            xLabel="Time (s)"
+            yLabel="Height (m)"
+            xRange={[0, path.duration]}
+            yRange={[0, path.peak * 1.12]}
+            vertical={false}
+            edgeMarkers
+            keys={[
+              ['Flight', '#185d55'],
+              ['Peak', '#654fb2', 'point'],
+              ['Ball', '#cf5a21', 'point'],
+            ]}
+            apply={['Jump to time', (seek) => ({ seek })]}
+            trace={(t) => [[t, path.sample(t).y]]}
+            inspect={(t) => {
+              const q = path.sample(t)
+              return fmt(q.t) + ' s · Distance ' + fmt(q.x) + ' m · Height ' + fmt(q.y) + ' m'
+            }}
+          >
+            {({ x, y, left, right, top, bottom }) => {
+              const a = path.sample(left),
+                b = path.sample(right)
+              // The tangent at the left edge gives the exact quadratic control point.
+              const control = a.y + (a.vy * (right - left)) / 2
+              return (
+                <>
+                  <path
+                    d={`M${x(left)} ${y(a.y)} Q${x((left + right) / 2)} ${y(control)} ${x(right)} ${y(b.y)}`}
+                    stroke="#185d55"
+                    strokeWidth="3"
+                    fill="none"
+                  />
+                  {path.peakTime >= left && path.peakTime <= right && path.peak <= top && (
+                    <circle cx={x(path.peakTime)} cy={y(path.peak)} r="5" fill="#654fb2" />
+                  )}
+                  {s.t >= left && s.t <= right && s.y >= bottom && s.y <= top && (
+                    <circle
+                      cx={x(s.t)}
+                      cy={y(s.y)}
+                      r="6"
+                      stroke="white"
+                      strokeWidth="2"
+                      fill="#cf5a21"
+                    />
+                  )}
+                </>
+              )
+            }}
+          </Plane>
+        </div>
+      ) : (
+        <Plot
+          label="flight path"
+          keys={[
+            ['Path', '#185d55', 'dash'],
+            ['Travelled', '#114f46'],
+            ['Ball', '#cf5a21'],
+          ]}
+          bounds={[x0 / 640, 40 / 342, Math.max(x0 + 1, endX) / 640, 280 / 342]}
+          read={(u) => {
+            const q = path.sample(path.duration * u)
+            return fmt(q.t) + ' s · Distance ' + fmt(q.x) + ' m · Height ' + fmt(q.y) + ' m'
+          }}
         >
-          <defs>
-            <linearGradient id={id + 'sky'} x2="0" y2="1">
-              <stop stopColor="#ccece8" />
-              <stop offset="1" stopColor="#fff6dc" />
-            </linearGradient>
-            <radialGradient id={id + 'ball'} cx=".3" cy=".2" r=".82">
-              <stop stopColor="#ffc274" />
-              <stop offset=".65" stopColor="#f06e32" />
-              <stop offset="1" stopColor="#b73614" />
-            </radialGradient>
-          </defs>
-          <rect width="640" height="280" fill={'url(#' + id + 'sky)'} />
-          <Stadium />
-          <rect y="280" width="640" height="62" fill="#eff8f3" />
-          <g stroke="#275b53" strokeWidth="2">
-            <path d="M60 40V280H604" fill="none" />
-            {Array.from({ length: Math.floor((540 / spacing) * 5) + 1 }, (_, i) => (
-              <path key={i} d={`M${x0 + (i * spacing) / 5} 280v${i % 5 ? 6 : 12}`} />
-            ))}
-          </g>
-          <g fontSize="19" fill="#163d39" textAnchor="middle">
-            {Array.from({ length: Math.floor(540 / spacing) + 1 }, (_, i) => (
-              <text key={i} x={x0 + i * spacing} y="315">
-                {fmt(i * tick)}
-              </text>
-            ))}
-            <text x="330" y="336" fontSize="16">
-              Horizontal distance (m)
-            </text>
-            {Array.from({ length: Math.floor(238 / spacing) }, (_, i) => (
-              <g key={i} transform={'translate(0 ' + (y0 - (i + 1) * spacing) + ')'}>
-                <path d="M52 0H600" stroke="#24554b" opacity=".35" strokeDasharray="4 6" />
-                <text x="30" y="6" stroke="#eff8f3" strokeWidth="5" paintOrder="stroke">
-                  {fmt((i + 1) * tick)}
+          <svg
+            viewBox="0 0 640 342"
+            role="img"
+            aria-label={`Ball at ${fmt(s.x)} m horizontally, ${fmt(s.y)} m above ground. Range ${fmt(path.range)} m. Ruler marks every ${fmt(tick)} m.`}
+          >
+            <defs>
+              <linearGradient id={id + 'sky'} x2="0" y2="1">
+                <stop stopColor="#ccece8" />
+                <stop offset="1" stopColor="#fff6dc" />
+              </linearGradient>
+              <radialGradient id={id + 'ball'} cx=".3" cy=".2" r=".82">
+                <stop stopColor="#ffc274" />
+                <stop offset=".65" stopColor="#f06e32" />
+                <stop offset="1" stopColor="#b73614" />
+              </radialGradient>
+            </defs>
+            <rect width="640" height="280" fill={'url(#' + id + 'sky)'} />
+            <Stadium />
+            <rect y="280" width="640" height="62" fill="#eff8f3" />
+            <g stroke="#275b53" strokeWidth="2">
+              <path d="M60 40V280H604" fill="none" />
+              {Array.from({ length: Math.floor((540 / spacing) * 5) + 1 }, (_, i) => (
+                <path key={i} d={`M${x0 + (i * spacing) / 5} 280v${i % 5 ? 6 : 12}`} />
+              ))}
+            </g>
+            <g fontSize="19" fill="#163d39" textAnchor="middle">
+              {Array.from({ length: Math.floor(540 / spacing) + 1 }, (_, i) => (
+                <text key={i} x={x0 + i * spacing} y="315">
+                  {fmt(i * tick)}
                 </text>
-              </g>
-            ))}
-            <text x="30" y="34">
-              m
-            </text>
-          </g>
-          {start < y0 && <path d={`M60 ${start}V280`} stroke="#24554b" strokeWidth="10" />}
-          <path
-            d={arc(path.sample(path.duration))}
-            fill="none"
-            stroke="#185d55"
-            strokeWidth="3"
-            strokeDasharray="7 7"
-          />
-          <path d={arc(s)} fill="none" stroke="#114f46" strokeWidth="4" />
-          <circle
-            cx={x0 + path.vx * path.peakTime * scale}
-            cy={top}
-            r="5"
-            fill="white"
-            stroke="#185d55"
-            strokeWidth="3"
-          />
-          <path d={`M${x} ${y}V280`} stroke="#924423" strokeWidth="2" strokeDasharray="4 4" />
-          <path d={`M${endX} 280v-26l18 6-18 7`} fill="#f68746" stroke="#69361f" strokeWidth="2" />
-          <ellipse cx={x} cy="280" rx="13" ry="3" fill="#123b34" opacity=".32" />
-          <circle
-            cx={x}
-            cy={y}
-            r="11"
-            fill={'url(#' + id + 'ball)'}
-            stroke="white"
-            strokeWidth="2"
-          />
-        </svg>
-      </Plot>
+              ))}
+              <text x="330" y="336" fontSize="16">
+                Horizontal distance (m)
+              </text>
+              {Array.from({ length: Math.floor(238 / spacing) }, (_, i) => (
+                <g key={i} transform={'translate(0 ' + (y0 - (i + 1) * spacing) + ')'}>
+                  <path d="M52 0H600" stroke="#24554b" opacity=".35" strokeDasharray="4 6" />
+                  <text x="30" y="6" stroke="#eff8f3" strokeWidth="5" paintOrder="stroke">
+                    {fmt((i + 1) * tick)}
+                  </text>
+                </g>
+              ))}
+              <text x="30" y="34">
+                m
+              </text>
+            </g>
+            {start < y0 && <path d={`M60 ${start}V280`} stroke="#24554b" strokeWidth="10" />}
+            <path
+              d={arc(path.sample(path.duration))}
+              fill="none"
+              stroke="#185d55"
+              strokeWidth="3"
+              strokeDasharray="7 7"
+            />
+            <path d={arc(s)} fill="none" stroke="#114f46" strokeWidth="4" />
+            <circle
+              cx={x0 + path.vx * path.peakTime * scale}
+              cy={top}
+              r="5"
+              fill="white"
+              stroke="#185d55"
+              strokeWidth="3"
+            />
+            <path d={`M${x} ${y}V280`} stroke="#924423" strokeWidth="2" strokeDasharray="4 4" />
+            <path
+              d={`M${endX} 280v-26l18 6-18 7`}
+              fill="#f68746"
+              stroke="#69361f"
+              strokeWidth="2"
+            />
+            <ellipse cx={x} cy="280" rx="13" ry="3" fill="#123b34" opacity=".32" />
+            <circle
+              cx={x}
+              cy={y}
+              r="11"
+              fill={'url(#' + id + 'ball)'}
+              stroke="white"
+              strokeWidth="2"
+            />
+          </svg>
+        </Plot>
+      )}
     </div>
   )
 }

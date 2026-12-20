@@ -1,3 +1,5 @@
+import { Edit } from './manipulation'
+import { Reference } from './Reference'
 import { Notation, Equations } from './Math'
 import { Observations } from './Observations'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -91,8 +93,8 @@ export function Lab({
     resetClock((n) => n + 1)
     set((s) => ({ ...s, time, events: [...history, { time, kind, value }] }))
   }
-  const { scene, readings, extraCells, recordIssue } =
-    custom && editor ? editor.view(inputs, custom) : def.view(inputs, time, batch, events)
+  const { scene, readings, extraCells, recordIssue, challenge } =
+    custom && editor ? editor.view(inputs, custom, batch) : def.view(inputs, time, batch, events)
   const targets = useMemo(() => evidence(def, rows, attempt), [def, rows, attempt])
   const earned = targets.filter((t) => t.row).length
   const missing = earned < targets.length
@@ -221,6 +223,25 @@ export function Lab({
       )}
       <div className="workspace live">
         <section className="panel display" aria-label="Simulation">
+          {challenge && (
+            <details className="lab-challenge">
+              <summary>Try a challenge</summary>
+              <strong>{challenge.goal}</strong>
+              <div role="status">
+                {invalid || recordIssue
+                  ? 'Correct the setup to check your result.'
+                  : challenge.met
+                    ? 'Solved · ' + challenge.why
+                    : 'Keep experimenting'}
+              </div>
+              {!challenge.met && (
+                <details>
+                  <summary>Show a hint</summary>
+                  <p>{challenge.hint}</p>
+                </details>
+              )}
+            </details>
+          )}
           {editor && (
             <editor.Editor
               saved={state.saved ?? []}
@@ -232,7 +253,30 @@ export function Lab({
               error={issue}
             />
           )}
-          {scene}
+          <Edit.Provider
+            value={(values) => {
+              if (invalid) return
+              if (clock && Number.isFinite(values.seek)) {
+                resetClock((n) => n + 1)
+                seek(Math.max(0, Math.min(values.seek, clock.duration(inputs, events))))
+                return
+              }
+              const next = { ...raw }
+              for (const f of fields) {
+                const value = values[f.key]
+                if (!Number.isFinite(value)) continue
+                const increment = f.sceneStep ?? f.step
+                const rounded = f.log
+                  ? value
+                  : Number((Math.round(value / increment) * increment).toPrecision(12))
+                const result = String(Math.min(f.max, Math.max(f.min, rounded)))
+                if (!validate(f, result)) next[f.key] = result
+              }
+              if (fields.some((f) => next[f.key] !== raw[f.key])) change(next)
+            }}
+          >
+            {scene}
+          </Edit.Provider>
           {clock && (
             <Clock
               key={revision}
@@ -255,7 +299,20 @@ export function Lab({
               </div>
             ))}
           </dl>
-          {!custom && <Equations activity={def.activity} inputs={inputs} />}
+          <Reference
+            base={state.reference}
+            pin={(reference) => set((s) => ({ ...s, reference }))}
+            fields={def.fields}
+            disabled={invalid || !!recordIssue}
+            live={{ inputs, custom, readings }}
+            restore={(s) => {
+              change(drafts(s.inputs), true)
+              customize(s.custom ?? '')
+            }}
+          />
+          {(!custom || editor?.showEquations) && (
+            <Equations activity={def.activity} inputs={inputs} />
+          )}
         </section>
         <section className="panel settings">
           <div className="settings-head">

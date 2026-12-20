@@ -1,6 +1,68 @@
 import type { Point } from '../../framework/Chart'
 
-type Term = { tex: string; at: (x: number) => number }
+type Term = {
+  tex: string
+  at: (x: number) => number
+  derivative: (x: number) => number
+  constant: boolean
+}
+// Propagate the chain rule separately so sampling the graph remains inexpensive.
+// A non-finite derivative signals a domain boundary or an unsupported local rule.
+function outer(name: string, u: number) {
+  switch (name) {
+    case 'sin':
+      return Math.cos(u)
+    case 'cos':
+      return -Math.sin(u)
+    case 'tan':
+      return 1 / Math.cos(u) ** 2
+    case 'sqrt':
+      return 0.5 / Math.sqrt(u)
+    case 'abs':
+      return u === 0 ? NaN : Math.sign(u)
+    case 'exp':
+      return Math.exp(u)
+    case 'ln':
+      return 1 / u
+    case 'log':
+      return 1 / (u * Math.LN10)
+    case 'floor':
+    case 'ceil':
+      return Number.isInteger(u) ? NaN : 0
+    case 'asin':
+      return 1 / Math.sqrt(1 - u * u)
+    case 'acos':
+      return -1 / Math.sqrt(1 - u * u)
+    case 'atan':
+      return 1 / (1 + u * u)
+    default:
+      return NaN
+  }
+}
+function derivative(op: string, a: Term, b: Term, x: number) {
+  const u = a.at(x),
+    v = b.at(x),
+    du = a.derivative(x),
+    dv = b.derivative(x)
+  if (![u, v, du, dv].every(Number.isFinite)) return NaN
+  switch (op) {
+    case '+':
+      return du + dv
+    case '-':
+      return du - dv
+    case '*':
+      return du * v + dv * u
+    case '/':
+      return (du - (u / v) * dv) / v
+    case '^':
+      if (b.constant) return v === 0 ? 0 : v * u ** (v - 1) * du
+      return u > 0 ? u ** v * (dv * Math.log(u) + (v * du) / u) : NaN
+    default:
+      return NaN
+  }
+}
+const constant = { constant: true, derivative: () => 0 }
+
 const functions = new Map<string, (x: number) => number>([
   ['sin', Math.sin],
   ['cos', Math.cos],
@@ -52,17 +114,26 @@ export function parseFunction(source: string): Term {
     if (!t) throw Error('Enter a value or x.')
     if (t === '-' || t === '+') {
       const arg = expression(3)
-      return { tex: t + arg.tex, at: (x) => (t === '-' ? -arg.at(x) : arg.at(x)) }
+      return {
+        constant: arg.constant,
+        derivative: (x) => (t === '-' ? -arg.derivative(x) : arg.derivative(x)),
+        tex: t + arg.tex,
+        at: (x) => (t === '-' ? -arg.at(x) : arg.at(x)),
+      }
     }
     if (t === '(') {
       const arg = expression(1)
       close()
       return { ...arg, tex: '\\left(' + arg.tex + '\\right)' }
     }
-    if (t === 'x') return { tex: 'x', at: (x) => x }
+    if (t === 'x') return { constant: false, derivative: () => 1, tex: 'x', at: (x) => x }
     if (t === 'pi' || t === 'e')
-      return { tex: t === 'pi' ? '\\pi ' : 'e', at: () => (t === 'pi' ? Math.PI : Math.E) }
-    if (Number.isFinite(Number(t))) return { tex: t, at: () => Number(t) }
+      return {
+        ...constant,
+        tex: t === 'pi' ? '\\pi ' : 'e',
+        at: () => (t === 'pi' ? Math.PI : Math.E),
+      }
+    if (Number.isFinite(Number(t))) return { ...constant, tex: t, at: () => Number(t) }
     const fn = functions.get(t)
     if (!fn) throw Error('Unknown symbol “' + t + '”. Use x as the variable.')
     if (tokens[i++] !== '(') throw Error('Use parentheses, like ' + t + '(x).')
@@ -74,7 +145,15 @@ export function parseFunction(source: string): Term {
         : t === 'abs'
           ? '\\left|' + arg.tex + '\\right|'
           : '\\operatorname{' + t + '}\\left(' + arg.tex + '\\right)'
-    return { tex, at: (x) => finite(fn(arg.at(x))) }
+    return {
+      tex,
+      constant: arg.constant,
+      derivative: (x) => (arg.constant ? 0 : finite(outer(t, arg.at(x)) * arg.derivative(x))),
+      at: (x) => {
+        const u = arg.at(x)
+        return Number.isFinite(u) ? finite(fn(u)) : NaN
+      },
+    }
   }
   function expression(min: number): Term {
     let term = atom()
@@ -96,6 +175,8 @@ export function parseFunction(source: string): Term {
             : a.tex + (op === '*' ? '\\cdot ' : op) + b.tex
       term = {
         tex,
+        constant: a.constant && b.constant,
+        derivative: (x) => finite(derivative(op, a, b, x)),
         at: (x) => {
           const left = a.at(x),
             right = b.at(x)
@@ -114,19 +195,28 @@ export function parseFunction(source: string): Term {
 
 // Break the path at invalid samples and unresolved jumps. Refine steep curves
 // within the visible window before deciding whether two samples can connect.
-export function sampleFunction(at: Term['at']) {
+export function sampleFunction(at: Term['at'], left = -7, right = 7, bottom = -7, top = 7) {
+  const scale = (top - bottom) / 14
   const segments: Point[][] = []
   let line: Point[] = []
   function join(a: Point, b: Point, depth: number) {
     const [x, y] = a,
       [u, v] = b
-    if ((Math.abs(y) > 8 && Math.abs(v) > 8) || (!Number.isFinite(y) && !Number.isFinite(v))) {
+    if (
+      (y > top + scale && v > top + scale) ||
+      (y < bottom - scale && v < bottom - scale) ||
+      (!Number.isFinite(y) && !Number.isFinite(v))
+    ) {
       line = []
       return
     }
     const mid = (x + u) / 2,
       w = at(mid)
-    if (!Number.isFinite(y + v + w) || Math.abs(w - (y + v) / 2) > 0.008 || Math.abs(y - v) > 1) {
+    if (
+      !Number.isFinite(y + v + w) ||
+      Math.abs(w - (y + v) / 2) > 0.008 * scale ||
+      Math.abs(y - v) > scale
+    ) {
       if (depth < 6) {
         join(a, [mid, w], depth + 1)
         join([mid, w], b, depth + 1)
@@ -139,9 +229,10 @@ export function sampleFunction(at: Term['at']) {
     }
     line.push(b)
   }
-  let prev: Point = [-7, at(-7)]
-  for (let i = -699; i <= 700; i++) {
-    const next: Point = [i / 100, at(i / 100)]
+  let prev: Point = [left, at(left)]
+  for (let i = 1; i <= 1400; i++) {
+    const x = left + (right - left) * (i / 1400)
+    const next: Point = [x, at(x)]
     join(prev, next, 0)
     prev = next
   }

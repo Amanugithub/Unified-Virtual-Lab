@@ -1,3 +1,4 @@
+import { Handle } from '../../framework/Handle'
 import { fmt, type Definition, type Row } from '../../framework/contracts'
 import { Chart, type Point } from '../../framework/Chart'
 import { flight, high, low, horizontal } from './model'
@@ -86,8 +87,56 @@ export default {
     const path = flight(p)
     const s = path.sample(t)
     return {
+      challenge: {
+        goal: 'Land between 20 and 21 metres from launch.',
+        hint: 'Change speed or angle and run to ground contact.',
+        why: 'This flight meets the distance target. Can a second angle do it too?',
+        met: t === path.duration && path.range >= 20 && path.range <= 21,
+      },
       scene: (
         <>
+          <details>
+            <summary>Aim by dragging the velocity tip</summary>
+            <svg
+              className="plane"
+              viewBox="0 0 350 170"
+              role="img"
+              aria-label="Launch direction and speed"
+            >
+              {[35, 70, 105, 140].map((r) => (
+                <path
+                  key={r}
+                  d={`M25 ${150 - r}a${r} ${r} 0 0 1 ${r} ${r}`}
+                  fill="none"
+                  stroke="#93b9b3"
+                />
+              ))}
+              <path
+                d={`M25 150l${path.vx * 3.5} ${-path.sample(0).vy * 3.5}`}
+                stroke="#176757"
+                strokeWidth="4"
+              />
+              <Handle
+                x={25 + path.vx * 3.5}
+                y={150 - path.sample(0).vy * 3.5}
+                label="Velocity"
+                move={(x, y) => {
+                  const a = Math.max(0, x - 25),
+                    b = Math.max(0, 150 - y)
+                  return {
+                    angle: (Math.atan2(b, a) * 180) / Math.PI,
+                    speed: Math.hypot(a, b) / 3.5,
+                  }
+                }}
+              />
+              <text x="185" y="72">
+                {fmt(p.speed)} m/s
+              </text>
+              <text x="185" y="99">
+                {fmt(p.angle)} degrees
+              </text>
+            </svg>
+          </details>
           <Field path={path} s={s} />
           <Components path={path} s={s} />
           {!path.duration && (

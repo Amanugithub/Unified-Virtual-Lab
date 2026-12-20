@@ -1,3 +1,4 @@
+import { VolumeView } from '../../framework/VolumeView'
 import { fmt, type Definition } from '../../framework/contracts'
 import { choice, fixed, target } from '../math'
 import { balance } from './model'
@@ -55,6 +56,12 @@ export default {
     const pointer = 30 + (190 * (r.tension ?? 0)) / max
     const reading = r.tension === null ? 'Detached' : fmt(r.tension) + ' N'
     return {
+      challenge: {
+        goal: 'Float freely with about a quarter of the block submerged.',
+        hint: 'Try free release with a block density one quarter of the liquid density.',
+        why: 'The displaced liquid weighs as much as the block.',
+        met: p.mode === 2 && Math.abs(r.fraction - 0.25) < 0.005,
+      },
       scene: (
         <div className="math-view">
           <strong>{r.status}</strong>
@@ -121,6 +128,7 @@ export default {
               Spring balance
             </text>
           </svg>
+          <VolumeView kind="tank" fraction={r.fraction} air={p.mode === 0} />
           <p className="quotient">
             Air mass {fmt(p.mass * 1000)} g · Balance equivalent{' '}
             {r.apparent === null ? 'detached' : fmt(r.apparent * 1000) + ' g'}

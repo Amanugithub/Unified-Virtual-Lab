@@ -28,6 +28,12 @@ export default {
   view(p) {
     const { mid, out } = evaluate(p)
     return {
+      challenge: {
+        goal: 'Make the first output high and the final output low.',
+        hint: 'Try a final AND gate with B switched off.',
+        why: 'The final gate can block a high intermediate signal.',
+        met: mid === 1 && out === 0,
+      },
       scene: (
         <div className="math-view">
           <Formula

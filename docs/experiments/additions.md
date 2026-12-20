@@ -1,6 +1,6 @@
 # Additional catalogue investigations
 
-These optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All six additions use the existing guest workflow.
+The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All sixteen additions use the existing guest workflow.
 
 | Activity | Simulation | Pair | Candidates |
 | --- | --- | --- | --- |
@@ -10,6 +10,18 @@ These optional entries follow the [backlog order](mvp-backlog.md#integration-ord
 | ACT-18 | SIM-M12-01 | M12 | M12-01 to M12-05 |
 | ACT-19 | SIM-M-09 | P12 | PH12-34, PH12-35 |
 | ACT-20 | SIM-PH-22 | P11 | PH-22 |
+| ACT-21 | SIM-M-19 | M11 | M-19 |
+| ACT-22 | SIM-M-14 | M11 | M-14 |
+| ACT-23 | SIM-M-15 | M11 | M-15 |
+| ACT-24 | SIM-PH-06 | P11 | PH-06, PH-07 |
+| ACT-25 | SIM-PH-18 | P11 | PH-18 |
+| ACT-26 | SIM-PH12-14 | P12 | PH12-14 |
+| ACT-27 | SIM-PH12-08 | P12 | PH12-08, PH12-09 |
+| ACT-28 | SIM-CH-02 | C11 | CH-02 |
+| ACT-29 | SIM-CH12-03 | C12 | CH12-03 |
+| ACT-30 | SIM-CH12-07 | C12 | CH12-07 |
+
+See [investigations 21–30](refinement.md) for sources, limits and checks.
 
 ## ACT-15 · Electrolysis
 
@@ -53,8 +65,8 @@ Grade 12 Physics §5.6, printed pp. 163–170 and 176, PDF pp. 169–176 and 182
 
 Grade 11 Physics §7.2, Activity 7.6 and Figure 7.10, printed pp. 307–309, PDF pp. 313–315. For 800 initial nuclei and a half-life of 10 seconds, the expectation at 30 seconds is 800/8 = 100. Positive activity is 100 ln(2)/10 ≈ 6.93147 Bq. Tests compare activity to nine decimal places and require identical integer histories for repeated seeds. The synthetic trial gives each survivor a fresh independent survival test once per second. The 32-bit threshold discretizes each survival probability by less than one part in 2³². Compare seeds 42 and 73 without requiring distinct final counts or exact agreement with the expectation.
 
-## Browser verification
+## Browser verification of ACT-15 through ACT-20
 
 [Keyboard workflows](../../e2e/keyboard.spec.ts), [mode and geometry checks](../../e2e/science.spec.ts), [narrow-screen comparison](../../e2e/compare.spec.ts) and [boundary checks](../../e2e/additions.spec.ts) exercise the new entries. Model versions are 1. Independent human subject review is pending.
 
-The expansion passed 61 unit tests and 176 Playwright checks across Chromium and Firefox. After a mobile layout fix, all ten [graph and notation checks](../../e2e/graphs.spec.ts) passed in a focused rerun, including the new pH indicator regression in both browsers. These runs used desktop browsers with simulated touch and narrow viewports. Physical devices and classroom evaluation remain outstanding.
+The first expansion passed 61 unit tests and 176 Playwright checks across Chromium and Firefox. After a mobile layout fix, all ten [graph and notation checks](../../e2e/graphs.spec.ts) passed in a focused rerun, including the new pH indicator regression in both browsers. These runs used desktop browsers with simulated touch and narrow viewports. Physical devices and classroom evaluation remain outstanding.

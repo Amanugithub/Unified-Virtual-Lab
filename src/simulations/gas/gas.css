@@ -4,13 +4,13 @@
   margin-bottom: 18px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .piston circle {
+  .piston g:not(.grip) circle {
     animation-name: drift;
     animation-timing-function: linear;
     animation-iteration-count: 4;
     animation-direction: alternate;
   }
-  .piston g:nth-child(odd) circle {
+  .piston g:nth-child(odd):not(.grip) circle {
     animation-direction: alternate-reverse;
   }
 }

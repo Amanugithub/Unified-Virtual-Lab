@@ -82,3 +82,116 @@
   outline: 3px solid #7354ac;
   outline-offset: 3px;
 }
+.workspace.live:has(.graph-frame.wide),
+.plots:has(.graph-frame.wide) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.graph-frame {
+  min-width: 0;
+  margin: 12px 0;
+}
+.graph-frame .plot-surface:has(> svg.plane) {
+  max-width: none;
+  background: #f8fcfa;
+  box-shadow: inset 0 0 0 1px #dcebe5;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.graph-frame .plot-surface > svg.plane {
+  width: 100%;
+  height: auto;
+  font-size: 13px;
+}
+.graph-frame .plane text {
+  font-size: 12px;
+  fill: #435e59;
+  font-variant-numeric: tabular-nums;
+}
+.graph-frame.panning .plot-surface,
+.graph-frame.panning .plot-surface * {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.graph-frame.panning .plot-surface:active * {
+  cursor: grabbing;
+}
+.graph-tools,
+.graph-bar,
+.graph-play,
+.graph-bar button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.graph-bar {
+  justify-content: space-between;
+  gap: 8px;
+}
+.graph-bar button {
+  min-height: 34px;
+  min-width: 34px;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: white;
+  border: 1px solid #d4e1dd;
+  font-size: 13px;
+  color: #224d47;
+  font-weight: 600;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+.graph-bar button:hover,
+.graph-bar button[aria-pressed='true'] {
+  background: #dcf3ea;
+  border-color: #7bbba6;
+}
+.graph-bar button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.graph-bar .graph-play button:first-child {
+  color: white;
+  background: #106957;
+  border-color: #106957;
+  padding-inline: 12px;
+  border-radius: 20px;
+}
+.graph-bar .graph-play button:first-child:hover {
+  background: #0b5647;
+}
+.graph-bar button svg {
+  width: 16px;
+  height: 16px;
+}
+.graph-frame .plot-rule {
+  border-color: #147965;
+}
+.graph-frame .probe {
+  min-height: 38px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .graph-frame .plot-surface > svg {
+    animation: graph-arrive 0.26s ease-out;
+  }
+  @keyframes graph-arrive {
+    from {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+  }
+}
+.analysis:has(.graph-frame.wide) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.graph-frame .graph-scrub {
+  display: block;
+  accent-color: #106957;
+  width: 100%;
+  margin: 8px 0 0;
+  height: 18px;
+  cursor: ew-resize;
+}

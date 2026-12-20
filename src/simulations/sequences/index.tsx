@@ -33,6 +33,12 @@ export default {
     const y: Point = [Math.min(0, ...values), Math.max(0, ...values)]
     if (y[0] === y[1]) y[1] = 1
     return {
+      challenge: {
+        goal: 'Find an alternating geometric series with a positive finite limit.',
+        hint: 'Try a positive first term and a negative ratio with magnitude below one.',
+        why: 'The partial sums oscillate with decreasing jumps.',
+        met: p.kind === 1 && p.step < 0 && limit !== null && limit > 0,
+      },
       scene: (
         <div className="math-view">
           <strong>
@@ -40,6 +46,7 @@ export default {
             <Formula tex={p.kind ? 'r=' + texNumber(fmt(p.step)) : 'd=' + texNumber(fmt(p.step))} />
           </strong>
           <Chart
+            apply={['Stop at term', (x) => ({ n: x })]}
             title="Term and accumulated total"
             xLabel="Index"
             tall

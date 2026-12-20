@@ -1,7 +1,9 @@
+import { Handle } from '../../framework/Handle'
 import { customFunction } from './CustomFunction'
 import { Formula } from '../../framework/Math'
 import { type Definition, fmt } from '../../framework/contracts'
-import { Plane, plane } from '../../framework/Plane'
+import { frame } from '../../framework/viewport'
+import { Plane } from '../../framework/Plane'
 import { choice, fixed, target, whole } from '../math'
 import { probe, graph } from './model'
 const names = ['Absolute value', 'Floor', 'Reciprocal', 'Removable hole']
@@ -12,7 +14,6 @@ const examples = [
   { family: 2, h: 2, k: 0, x: 2 },
   { family: 3, h: 1, k: 0, x: 1 },
 ]
-const grid = plane(-7, 7)
 const trials = [1, 3, 2].flatMap((i) =>
   [-1, 1].map((sign) => {
     const p = examples[i]
@@ -29,7 +30,7 @@ export default {
   version: '1',
   source: 'Mathematics 11 §§1.3, 2.3',
   notes:
-    'Presets use whole-unit shifts. A custom rule uses x directly. Probe x continuously using the number box. The graph window clips values outside ±7. A hollow point excludes that value. The removable example simplifies to u + 2 + k only where u ≠ 0.',
+    'Presets use whole-unit shifts. A custom rule uses x directly. Probe x continuously using the number box. Fit restores the automatic view. A hollow point excludes that value. The removable example simplifies to u + 2 + k only where u ≠ 0.',
   fields: [
     choice('family', 'Family', names),
     whole('h', 'Horizontal shift h', 2, -3, 3),
@@ -53,12 +54,18 @@ export default {
   ],
   view(p) {
     const { x, h, k, family } = p
-    const { segments, open, closed } = graph(p)
+
     const y = probe(p)
     const domain = family < 2 ? 'All real x' : 'x ≠ ' + h
     const rule = ['|u| + k', '⌊u⌋ + k', '1/u + k', '((u + 1)² − 1)/u + k'][family]
     const reading = y === null ? 'Undefined (' + (family === 2 ? 'pole' : 'hole') + ')' : fmt(y)
     return {
+      challenge: {
+        goal: 'Place a removable hole at a negative input and probe it.',
+        hint: 'Align the sample line with the horizontal shift.',
+        why: 'The simplified line still excludes the original input.',
+        met: family === 3 && h < 0 && y === null,
+      },
       scene: (
         <div className="math-view">
           <strong>
@@ -78,7 +85,10 @@ export default {
             <Formula tex={'u=x-(' + h + '),\\quad k=' + k} />
           </p>
           <Plane
-            grid={grid}
+            xRange={[-7, 7]}
+            yRange={frame([-6, 6, ...(y !== null && Math.abs(y) < 100 ? [y] : [])])}
+            vertical={false}
+            trace={(n) => [[n, probe({ ...p, x: n }) ?? NaN]]}
             keys={[
               ['Function', '#125c50'],
               ['Probe', '#b84914', 'dash'],
@@ -92,47 +102,75 @@ export default {
             }}
             label={names[family] + ', x = ' + x + ', f(x) = ' + reading}
           >
-            {family === 2 && (
-              <path
-                stroke="#6a55af"
-                strokeDasharray="6 4"
-                d={`M${grid.x(h)} 18v320 M45 ${grid.y(k)}h320`}
-              />
-            )}
-            {segments.map((s, i) => (
-              <polyline
-                key={i}
-                points={s.map(grid.point).join(' ')}
-                stroke="#125c50"
-                strokeWidth="2.6"
-                fill="none"
-              />
-            ))}
-            {[open, closed].map((list, i) =>
-              list.map(([a, b]) => (
-                <circle
-                  key={a}
-                  cx={grid.x(a)}
-                  cy={grid.y(b)}
-                  r="4"
-                  stroke="#125c50"
-                  strokeWidth="2"
-                  fill={i ? '#125c50' : 'white'}
-                />
-              )),
-            )}
-            <path stroke="#b84914" strokeDasharray="3 4" d={'M' + grid.x(x) + ' 18v320'} />
-            {y !== null && Math.abs(y) <= 7 && (
-              <circle
-                cx={grid.x(x)}
-                cy={grid.y(y)}
-                r="6"
-                fill="#cb5116"
-                stroke="white"
-                strokeWidth="1.5"
-              />
-            )}
+            {(grid) => {
+              const { segments, open, closed } = graph(p, grid.left, grid.right)
+              return (
+                <>
+                  {family === 2 && (
+                    <path
+                      stroke="#6a55af"
+                      strokeDasharray="6 4"
+                      d={`M${grid.x(h)} 0V${grid.height} M0 ${grid.y(k)}H${grid.width}`}
+                    />
+                  )}
+                  {segments.map((s, i) => (
+                    <polyline
+                      key={i}
+                      points={s.map(grid.point).join(' ')}
+                      stroke="#125c50"
+                      strokeWidth="2.6"
+                      fill="none"
+                    />
+                  ))}
+                  {[open, closed].map((list, i) =>
+                    list.map(([a, b]) => (
+                      <circle
+                        key={a}
+                        cx={grid.x(a)}
+                        cy={grid.y(b)}
+                        r="4"
+                        stroke="#125c50"
+                        strokeWidth="2"
+                        fill={i ? '#125c50' : 'white'}
+                      />
+                    )),
+                  )}
+                  <path
+                    stroke="#b84914"
+                    strokeDasharray="3 4"
+                    d={'M' + grid.x(x) + ' 0V' + grid.height}
+                  />
+                  {y !== null && y >= grid.bottom && y <= grid.top && (
+                    <circle
+                      cx={grid.x(x)}
+                      cy={grid.y(y)}
+                      r="6"
+                      fill="#cb5116"
+                      stroke="white"
+                      strokeWidth="1.5"
+                    />
+                  )}
+                  <Handle
+                    x={grid.x(h)}
+                    y={grid.y(k)}
+                    label="Shift"
+                    color="#6150b7"
+                    move={(u, v) => ({
+                      h: (u - grid.x(0)) / grid.scale,
+                      k: (grid.y(0) - v) / grid.scale,
+                    })}
+                  />
+                  <Handle
+                    x={grid.x(x)}
+                    y={grid.y(grid.bottom) - 16}
+                    label="Probe"
+                    move={(u) => ({ x: (u - grid.x(0)) / grid.scale })}
+                  />
+                </>
+              )
+            }}
           </Plane>
+          <small>Drag purple to shift the function or orange to sample it.</small>
           <p>
             {
               [
@@ -148,7 +186,9 @@ export default {
                 </>,
               ][family]
             }{' '}
-            {y !== null && Math.abs(y) > 7 ? 'Probe lies outside the vertical window.' : ''}
+            {y !== null && Math.abs(y) >= 100
+              ? 'Large probe values may fall outside the fitted view.'
+              : ''}
           </p>
         </div>
       ),

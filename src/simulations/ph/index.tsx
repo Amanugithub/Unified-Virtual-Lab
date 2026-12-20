@@ -38,6 +38,12 @@ const def: Definition = {
   view({ temperature, h }) {
     const { ph, kw, neutralPH, oh, poh, kind, bands } = solution(h, temperature)
     return {
+      challenge: {
+        goal: 'Make a solution acidic at pH 6.5, within 0.01.',
+        hint: 'Use the pH scale and check the neutral point at this temperature.',
+        why: 'The solution has more hydronium than hydroxide.',
+        met: kind === 'Acidic' && Math.abs(ph - 6.5) <= 0.010000001,
+      },
       scene: (
         <div className="chem-view">
           <div className="settings-head">
@@ -45,6 +51,7 @@ const def: Definition = {
             <strong>{kind}</strong>
           </div>
           <Plot
+            apply={['Set pH', (u) => ({ h: 10 ** (-14 * u) })]}
             label="pH scale"
             keys={[
               ['Solution', '#162f33'],

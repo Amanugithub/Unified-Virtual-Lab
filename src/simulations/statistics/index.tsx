@@ -1,5 +1,6 @@
+import { Handle } from '../../framework/Handle'
 import { Formula } from '../../framework/Math'
-import { Plot } from '../../framework/Plot'
+import { Plane } from '../../framework/Plane'
 import { fmt, type Definition } from '../../framework/contracts'
 import { whole, fixed, target } from '../math'
 import { distribution } from './model'
@@ -23,19 +24,63 @@ export default {
   view(p) {
     const data = fields.map((f) => p[f.key])
     const { bins, mean, variance, sd, grouped } = distribution(data, p.width)
-    const w = 320 / bins.length
+
     return {
+      challenge: {
+        goal: 'Make the mean 15 while keeping some spread.',
+        hint: 'Eight observations need a total of 120. Keep at least two values different.',
+        why: 'Many datasets can share this mean without sharing the same spread.',
+        met: mean === 15 && variance > 0,
+      },
       scene: (
         <div className="math-view">
           <strong>Frequency · 8 observations</strong>
-          <p>{data.join(' · ')}</p>
-          <Plot
+          <small>Drag each observation up or down. Watch the class counts change.</small>
+          <svg
+            className="plane"
+            viewBox="0 0 400 145"
+            role="img"
+            aria-label="Eight observations from zero to fifty"
+          >
+            {data.map((v, i) => (
+              <g key={i}>
+                <path
+                  d={'M' + (32 + i * 48) + ' 26v92'}
+                  stroke="#d7eae2"
+                  strokeWidth="14"
+                  strokeLinecap="round"
+                />
+                <path
+                  d={'M' + (32 + i * 48) + ' 118v' + -v * 1.84}
+                  stroke="#318572"
+                  strokeWidth="14"
+                  strokeLinecap="round"
+                />
+                <Handle
+                  label={'Value ' + (i + 1)}
+                  x={32 + i * 48}
+                  y={118 - v * 1.84}
+                  move={(_, y) => ({ ['v' + i]: (118 - y) / 1.84 })}
+                />
+                <text x={32 + i * 48} y="143" textAnchor="middle">
+                  {v}
+                </text>
+              </g>
+            ))}
+          </svg>
+          <Plane
             label="frequency histogram"
             keys={[['Class interval · frequency', '#217864']]}
             steps={bins.length}
-            bounds={[32 / 390, 18 / 268, 352 / 390, 210 / 268]}
-            read={(u) => {
-              const bin = bins[Math.min(bins.length - 1, Math.floor(u * bins.length))]
+            xRange={[0, bins.length * p.width]}
+            yRange={[0, Math.max(...bins.map((bin) => bin.count)) + 1]}
+            xLabel="Class boundaries"
+            yLabel="Frequency"
+            integerY
+            vertical={false}
+            animation="Build bars"
+            inspect={(u) => {
+              const bin = bins[Math.min(bins.length - 1, Math.floor(u / p.width))]
               return (
                 '[' +
                 bin.low +
@@ -48,45 +93,31 @@ export default {
               )
             }}
           >
-            <svg
-              className="plane"
-              viewBox="0 0 390 268"
-              role="img"
-              aria-label="Histogram of class counts, detailed in the frequency table"
-            >
-              <text x="192" y="257" textAnchor="middle">
-                Class boundaries
-              </text>
-              {[0, 2, 4, 6, 8].map((n) => (
-                <g key={n}>
-                  <text x="22" y={214 - 24 * n} textAnchor="end">
-                    {n}
-                  </text>
-                  <path d={'M32 ' + (210 - 24 * n) + 'h320'} stroke="#c9ded8" />
-                </g>
-              ))}
-              {bins.map(({ count, low }, i) => (
-                <g key={low}>
-                  <rect
-                    x={32 + w * i}
-                    width={w}
-                    height={24 * count}
-                    y={210 - 24 * count}
-                    fill="#217864"
-                    stroke="white"
-                  />
-                  {i % Math.ceil(bins.length / 6) === 0 && (
-                    <text x={32 + w * i} y="231" textAnchor="middle">
-                      {low}
-                    </text>
-                  )}
-                </g>
-              ))}
-              <text x="352" y="231" textAnchor="middle">
-                {bins.length * p.width}
-              </text>
-            </svg>
-          </Plot>
+            {({ x, y }, t) => (
+              <>
+                {bins.map(({ count, low }, i) => {
+                  const amount = count * Math.max(0, Math.min(1, t * 2 - i / bins.length))
+                  return (
+                    <g key={low}>
+                      <rect
+                        x={x(low)}
+                        width={x(low + p.width) - x(low)}
+                        y={y(amount)}
+                        height={y(0) - y(amount)}
+                        fill="#217864"
+                        stroke="white"
+                      />
+                      {count > 0 && t === 1 && x(p.width) - x(0) > 22 && (
+                        <text textAnchor="middle" x={x(low + p.width / 2)} y={y(count) - 6}>
+                          {count}
+                        </text>
+                      )}
+                    </g>
+                  )
+                })}
+              </>
+            )}
+          </Plane>
           <div className="frequency" role="region" aria-label="Class frequencies" tabIndex={0}>
             <table aria-label="Frequency table">
               <thead>

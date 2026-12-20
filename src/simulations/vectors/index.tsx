@@ -1,8 +1,10 @@
+import { Handle } from '../../framework/Handle'
 import { Formula } from '../../framework/Math'
 import { useId } from 'react'
 import type { Point } from '../../framework/Chart'
 import { fmt, type Definition } from '../../framework/contracts'
-import { Plane, plane } from '../../framework/Plane'
+import { frame } from '../../framework/viewport'
+import { Plane } from '../../framework/Plane'
 import { choice, fixed, target, whole } from '../math'
 import { addition, magnitude } from './model'
 
@@ -83,21 +85,24 @@ export default {
   ],
   view(p) {
     const { first, second, sum, a, b, length, direction } = addition(p)
-    const grid = plane(
-      -Math.max(2, -Math.min(...a, ...b, ...sum) + 1),
-      Math.max(2, ...a, ...b, ...sum) + 1,
-    )
-    const pos = ([x, y]: Point): Point => [grid.x(x), grid.y(y)]
     const colors = ['#125c50', '#6150b7']
     const [one, two] = p.order ? colors.reverse() : colors
     return {
+      challenge: {
+        goal: 'Make a resultant of length five using two nonzero vectors.',
+        hint: 'Try a total horizontal component of three and a vertical component of four.',
+        why: 'The sum of the squared components is 25.',
+        met: length === 5 && a.some(Boolean) && b.some(Boolean),
+      },
       scene: (
         <div className="math-view">
           <strong>
             <Formula tex={(p.order ? 'B+A' : 'A+B') + '=' + pair(sum)} />
           </strong>
           <Plane
-            grid={grid}
+            xRange={frame([a[0], b[0], sum[0]])}
+            yRange={frame([a[1], b[1], sum[1]])}
+            animation="Walk vectors"
             keys={[
               ['A', '#125c50'],
               ['B', '#6150b7'],
@@ -116,31 +121,84 @@ export default {
               pair(sum)
             }
           >
-            {p.diagram === 2 &&
-              [a, b].map(([x, y], i) => (
-                <path
-                  key={i}
-                  d={`M${grid.point(origin)}H${grid.x(x)}V${grid.y(y)}H${grid.x(0)}`}
-                  fill="none"
-                  stroke={i ? '#6150b7' : '#125c50'}
-                  strokeDasharray="4 4"
-                />
-              ))}
-            <Arrow from={pos(origin)} to={pos(first)} color={one} />
-            <Arrow
-              from={pos(p.diagram === 0 ? first : origin)}
-              to={pos(p.diagram === 0 ? sum : second)}
-              color={two}
-            />
-            {p.diagram === 1 && (
-              <>
-                <Arrow from={pos(first)} to={pos(sum)} color={two} dashed />
-                <Arrow from={pos(second)} to={pos(sum)} color={one} dashed />
-              </>
-            )}
-            <Arrow from={pos(origin)} to={pos(sum)} color="#b84914" dashed />
-            {length === 0 && <circle cx={grid.x(0)} cy={grid.y(0)} r="6" fill="#b84914" />}
+            {(grid, t) => {
+              const pos = ([x, y]: Point): Point => [grid.x(x), grid.y(y)]
+              const tip = first.map(
+                (n, i) => n * Math.min(1, 2 * t) + second[i] * Math.max(0, 2 * t - 1),
+              ) as Point
+              return (
+                <>
+                  {p.diagram === 2 &&
+                    [a, b].map(([x, y], i) => (
+                      <path
+                        key={i}
+                        d={`M${grid.point(origin)}H${grid.x(x)}V${grid.y(y)}H${grid.x(0)}`}
+                        fill="none"
+                        stroke={i ? '#6150b7' : '#125c50'}
+                        strokeDasharray="4 4"
+                      />
+                    ))}
+                  <Arrow from={pos(origin)} to={pos(first)} color={one} />
+                  <Arrow
+                    from={pos(p.diagram === 0 ? first : origin)}
+                    to={pos(p.diagram === 0 ? sum : second)}
+                    color={two}
+                  />
+                  {p.diagram === 1 && (
+                    <>
+                      <Arrow from={pos(first)} to={pos(sum)} color={two} dashed />
+                      <Arrow from={pos(second)} to={pos(sum)} color={one} dashed />
+                    </>
+                  )}
+                  <Arrow from={pos(origin)} to={pos(sum)} color="#b84914" dashed />
+                  {length === 0 && <circle cx={grid.x(0)} cy={grid.y(0)} r="6" fill="#b84914" />}
+                  {[first, p.diagram === 0 ? sum : second].map(([x, y], i) => {
+                    const key = p.order === i ? 'a' : 'b'
+                    const [ox, oy] = i && p.diagram === 0 ? first : origin
+                    return (
+                      <Handle
+                        key={i}
+                        label={key.toUpperCase()}
+                        x={grid.x(x)}
+                        y={grid.y(y)}
+                        color={i ? two : one}
+                        move={(u, v) => ({
+                          [key + 'x']: (u - grid.x(ox)) / grid.scale,
+                          [key + 'y']: (grid.y(oy) - v) / grid.scale,
+                        })}
+                      />
+                    )
+                  })}
+                  {t < 1 && (
+                    <g pointerEvents="none">
+                      <path
+                        d={
+                          'M' +
+                          grid.point(origin) +
+                          'L' +
+                          grid.point(t < 0.5 ? tip : first) +
+                          'L' +
+                          grid.point(tip)
+                        }
+                        stroke="#bf541e"
+                        strokeWidth="4"
+                        fill="none"
+                      />
+                      <circle
+                        cx={grid.x(tip[0])}
+                        cy={grid.y(tip[1])}
+                        r="7"
+                        fill="#bf541e"
+                        stroke="white"
+                        strokeWidth="2"
+                      />
+                    </g>
+                  )}
+                </>
+              )
+            }}
           </Plane>
+          <small>Drag either arrow tip to change its components.</small>
           <p>
             <b style={{ color: '#125c50' }}>A</b> {describe(a)}
             <br />

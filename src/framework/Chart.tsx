@@ -1,4 +1,5 @@
-import { Plot, type KeyItem } from './Plot'
+import { Plane } from './Plane'
+import { type KeyItem } from './Plot'
 import { Notation } from './Math'
 import { fmt } from './contracts'
 export type Point = [number, number]
@@ -9,8 +10,7 @@ interface Series {
   dash?: string
   dots?: boolean
 }
-const tallHeight = 290
-export const plotRatio = 388 / (tallHeight - 56)
+
 export function Chart({
   title,
   xLabel,
@@ -21,6 +21,7 @@ export function Chart({
   tall = false,
   cursor = false,
   marks = [],
+  apply,
   discrete = false,
 }: {
   title: string
@@ -32,13 +33,9 @@ export function Chart({
   tall?: boolean
   cursor?: boolean
   marks?: number[]
+  apply?: [string, (x: number, y: number) => import('./contracts').Inputs]
   discrete?: boolean
 }) {
-  const h = tall ? tallHeight : 175
-  const px = (v: number) => 54 + (388 * (v - x[0])) / (x[1] - x[0])
-  const py = (v: number) => h - 36 - ((h - 56) * (v - y[0])) / (y[1] - y[0])
-  const coord = ([a, b]: Point) => px(a) + ',' + py(b)
-  const ticks = (range: Point) => [range[0], (range[0] + range[1]) / 2, range[1]]
   const keys: KeyItem[] = lines.map(({ name, color, dash, points, dots }) => [
     name ?? title,
     color ?? '#125c50',
@@ -46,11 +43,8 @@ export function Chart({
   ])
   if (marker) keys.push(['Current point', '#e26326', 'point'])
   if (marks.length) keys.push(['Change', '#9b502e', 'dashed'])
-  function inspect(u: number) {
-    const raw = x[0] + u * (x[1] - x[0])
-    const t = discrete ? Math.round(raw) : raw
-    const readings = [xLabel + ' ' + fmt(t)]
-    for (const { points, name } of lines) {
+  function sample(t: number) {
+    return lines.map(({ points, name }) => {
       // Read the plotted polyline. At a jump use the last point at that x.
       const exact = points.filter(([a]) => a === t).at(-1)
       let value = exact?.[1]
@@ -64,6 +58,13 @@ export function Chart({
           }
         }
       }
+
+      return { name, value, exact }
+    })
+  }
+  function inspect(t: number) {
+    const readings = [xLabel + ' ' + fmt(t)]
+    for (const { name, value, exact } of sample(t)) {
       if (value !== undefined) readings.push((name ?? title) + (exact ? ' ' : ' ≈ ') + fmt(value))
     }
     return readings.join(' · ')
@@ -73,113 +74,87 @@ export function Chart({
       <strong>
         <Notation text={title} />
       </strong>
-      <Plot
-        label={title}
+
+      <Plane
+        label={title + ' against ' + xLabel}
         keys={keys}
-        read={inspect}
-        snap={discrete}
-        steps={discrete ? x[1] - x[0] : 100}
-        bounds={[54 / 470, 20 / h, 442 / 470, (h - 36) / h]}
+        xLabel={xLabel}
+        compact={!tall}
+        vertical={false}
+        edgeMarkers
+        discrete={discrete}
+        xRange={x}
+        yRange={y}
+        inspect={inspect}
+        apply={apply}
+        trace={(t) => sample(t).map(({ value }) => [t, value ?? NaN])}
       >
-        <svg viewBox={'0 0 470 ' + h} role="img" aria-label={title + ' against ' + xLabel}>
-          {ticks(y).map((v) => (
-            <g key={v}>
-              <path d={'M54 ' + py(v) + 'h388'} stroke="#dbe8e4" />
-              <text
-                x="47"
-                y={py(v) + 4}
-                textAnchor="end"
-                style={{ fontSize: fmt(+v.toPrecision(3)).length > 6 ? 10 : 14 }}
-              >
-                {fmt(+v.toPrecision(3))}
-              </text>
-            </g>
-          ))}
-          {[...new Set(ticks(x).map((t) => (discrete ? Math.round(t) : t)))].map((v) => (
-            <g key={v}>
-              <path d={'M' + px(v) + ' 20v' + (h - 56)} stroke="#dbe8e4" />
-              <text x={px(v)} y={h - 22} textAnchor="middle">
-                {fmt(+v.toPrecision(3))}
-              </text>
-            </g>
-          ))}
-          <foreignObject x="54" y={h - 19} width="388" height="19">
-            <div style={{ textAlign: 'center', fontSize: 15 }}>
-              <Notation text={xLabel} />
-            </div>
-          </foreignObject>
-          <svg
-            x="54"
-            y="20"
-            width="388"
-            height={h - 56}
-            viewBox={'54 20 388 ' + (h - 56)}
-            overflow="hidden"
-          >
-            {y[0] < 0 && y[1] > 0 && <path stroke="#9aafab" d={'M54 ' + py(0) + 'h388'} />}
-            {x[0] < 0 && x[1] > 0 && <path stroke="#9aafab" d={'M' + px(0) + ' 20v' + (h - 56)} />}
-            {marks.map((v, i) => (
-              <line
-                key={i}
-                x1={px(v)}
-                x2={px(v)}
-                y1={20}
-                y2={h - 36}
-                stroke="#9b502e"
-                strokeWidth="2"
-                strokeDasharray="3 3"
-              />
-            ))}
-            {lines.map(({ points, color = '#125c50', dash }, i) => (
+        {({ x: px, y: py, point, top, bottom, left, right }) => (
+          <>
+            {marks
+              .filter((v) => v >= left && v <= right)
+              .map((v, i) => (
+                <line
+                  key={i}
+                  x1={px(v)}
+                  x2={px(v)}
+                  y1={py(top)}
+                  y2={py(bottom)}
+                  stroke="#9b502e"
+                  strokeWidth="2"
+                  strokeDasharray="3 3"
+                />
+              ))}
+            {lines.map(({ points, color = '#125c50', dash, dots }, i) => (
               <g key={i}>
                 <polyline
-                  points={points.map(coord).join(' ')}
+                  points={points.map(point).join(' ')}
                   stroke={color}
-                  strokeWidth="2.8"
+                  strokeWidth="2.6"
+                  strokeLinejoin="round"
                   strokeDasharray={dash}
                   fill="none"
                 />
+                {dots &&
+                  points.map(
+                    ([a, b], j) =>
+                      a >= left &&
+                      a <= right &&
+                      b >= bottom &&
+                      b <= top && (
+                        <circle key={j} cx={px(a)} cy={py(b)} r="4" fill={color} stroke="white" />
+                      ),
+                  )}
               </g>
             ))}
-          </svg>
-          {/* Keep the full marker visible when its centre lies on the plot boundary. */}
-          {lines.map(
-            ({ dots, points, color = '#125c50' }, i) =>
-              dots && (
-                <g key={i}>
-                  {points.map(
-                    ([a, b], j) =>
-                      a >= x[0] &&
-                      a <= x[1] &&
-                      b >= y[0] &&
-                      b <= y[1] && <circle key={j} cx={px(a)} cy={py(b)} r="5" fill={color} />,
-                  )}
-                </g>
-              ),
-          )}
-          {cursor && marker && (
-            <line
-              x1={px(marker[0])}
-              x2={px(marker[0])}
-              y1={20}
-              y2={h - 36}
-              stroke="#96502a"
-              strokeDasharray="4 3"
-              strokeWidth={1.7}
-            />
-          )}
-          {marker && (
-            <circle
-              cx={px(marker[0])}
-              cy={py(marker[1])}
-              r="6"
-              fill="#e26326"
-              stroke="white"
-              strokeWidth="2"
-            />
-          )}
-        </svg>
-      </Plot>
+            {cursor && marker && marker[0] >= left && marker[0] <= right && (
+              <line
+                x1={px(marker[0])}
+                x2={px(marker[0])}
+                y1={py(top)}
+                y2={py(bottom)}
+                stroke="#96502a"
+                strokeDasharray="4 3"
+                strokeWidth={1.7}
+              />
+            )}
+            {marker &&
+              marker[0] >= left &&
+              marker[0] <= right &&
+              marker[1] >= bottom &&
+              marker[1] <= top && (
+                <circle
+                  cx={px(marker[0])}
+                  cy={py(marker[1])}
+                  r="6"
+                  fill="#e26326"
+                  stroke="white"
+                  strokeWidth="2"
+                />
+              )}
+          </>
+        )}
+      </Plane>
     </div>
   )
 }
