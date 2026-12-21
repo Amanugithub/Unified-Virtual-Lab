@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Formula } from '../../framework/Math'
 import { Chart, type Point } from '../../framework/Chart'
 import { fmt, type Inputs, type Definition, type Row } from '../../framework/contracts'
@@ -117,6 +118,16 @@ const def: Definition = {
               marker={[t, v]}
             />
           </div>
+          <TrialSet
+            title="Compare gravity at three locations"
+            question="Release from the current height with zero initial velocity. Where does the fall last longest? Use rounded gravity values in m/s²."
+            trials={[
+              ['Moon · 1.6', { gravity: 1.6, velocity: 0 }],
+              ['Mars · 3.7', { gravity: 3.7, velocity: 0 }],
+              ['Earth · 9.8', { gravity: 9.8, velocity: 0 }],
+            ]}
+            read={(values) => fmt(flight({ ...p, ...values }).duration) + ' s to impact'}
+          />
         </>
       ),
       readings: {

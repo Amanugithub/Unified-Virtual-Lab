@@ -77,3 +77,5 @@ The optional challenge on a view contains a goal, a hint, an explanation and a s
 The [runtime contract](../../src/framework/contracts.ts) lets a seeded batch opt into `extendTrials`. Probability uses whole-number inputs `count` (1–1,000) and `seed` (0–9,999). Extending regenerates the deterministic sequence at its new length, preserving the previous prefix. Repeat regenerates the current length. A new seed clears the run.
 
 An editor can call `editInputs(changes, true)` to apply compatible values and return to the standard model. Matrix Studio uses this to map a 2 × 2 matrix. Omitting the flag keeps the editor active.
+
+The [Phase 1 comparisons](../experiments/phase-one.md) use the existing scene edit provider. Enumerated choices preserve their actual option values, including the temperature choices of 25 and 37. Static custom editors suspend any preset clock and hide its actions. A custom observation has zero elapsed time and no preset interventions. Returning to the preset restores its independent timeline.

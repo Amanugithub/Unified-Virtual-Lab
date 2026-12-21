@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Handle } from '../../framework/Handle'
 import { customFunction } from './CustomFunction'
 import { Formula } from '../../framework/Math'
@@ -190,6 +191,15 @@ export default {
               ? 'Large probe values may fall outside the fitted view.'
               : ''}
           </p>
+          <TrialSet
+            title="Probe either side of the shift"
+            question="Compare the function at the horizontal shift and one tenth to either side. Look for a jump, a hole or a pole."
+            trials={[-0.1, 0, 0.1].map((d) => ['Probe ' + fmt(p.h + d), { x: p.h + d }])}
+            read={(values) => {
+              const r = probe({ ...p, ...values })
+              return r === null ? 'Undefined' : fmt(r)
+            }}
+          />
         </div>
       ),
       readings: { x: String(x), 'f(x)': reading, Domain: domain },

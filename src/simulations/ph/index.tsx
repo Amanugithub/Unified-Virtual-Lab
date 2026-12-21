@@ -1,3 +1,5 @@
+import { fmt } from '../../framework/contracts'
+import { TrialSet } from '../TrialSet'
 import { Formula } from '../../framework/Math'
 import { Plot } from '../../framework/Plot'
 import { type Definition } from '../../framework/contracts'
@@ -126,6 +128,19 @@ const def: Definition = {
               The textbook indicator intervals apply at 25 °C. Return to 25 °C to compare colours.
             </p>
           )}
+          <TrialSet
+            title="Find neutrality at both temperatures"
+            question="Compare equal hydronium and hydroxide concentrations with a fixed pH of 7. Which sample is neutral?"
+            trials={[
+              ['Neutral at 25 °C', neutral(25)],
+              ['Neutral at 37 °C', neutral(37)],
+              ['pH 7 at 37 °C', { temperature: 37, h: 1e-7 }],
+            ]}
+            read={(values) => {
+              const r = solution(values.h, values.temperature)
+              return 'pH ' + fmt(r.ph) + ' · ' + r.kind
+            }}
+          />
         </div>
       ),
       readings: {

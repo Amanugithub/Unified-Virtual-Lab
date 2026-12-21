@@ -1,3 +1,4 @@
+import { blind } from './Assay'
 import { fmt } from '../../framework/contracts'
 import { Chart } from '../../framework/Chart'
 import { Handle } from '../../framework/Handle'
@@ -5,7 +6,7 @@ import { choice } from '../math'
 import { indicators } from '../ph/model'
 import { titrate } from './chemistry'
 import { field, investigation, Actions } from './shared'
-export default investigation({
+const normal = investigation({
   activity: 'ACT-30',
   source: 'Chemistry 12 §§1.5.2–1.5.3 · Experiment 1.1',
   notes:
@@ -133,3 +134,4 @@ export default investigation({
     }
   },
 })
+export default { ...normal, custom: blind }

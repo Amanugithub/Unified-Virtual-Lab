@@ -1,6 +1,6 @@
 # Interactive refinement and ten additional investigations
 
-See the [follow-up review](textbook-exploration.md) for the latest exploration controls and textbook checks. The initial verification counts below describe the earlier build.
+See the [Phase 1 activities](phase-one.md) for the extended instruments and textbook comparison exercises. See the [follow-up review](textbook-exploration.md) for the latest exploration controls and textbook checks. The initial verification counts below describe the earlier build.
 
 The [catalogue](../../src/simulations/catalogue.ts) now contains 30 labs. The [14 required investigations](../requirements/srs.md) retain their original acceptance cases. [ACT-15 through ACT-30](additions.md) extend the guest workflow. This is an engineering audit of controls, models and local textbook coverage. Classroom evaluation and independent subject approval remain open.
 

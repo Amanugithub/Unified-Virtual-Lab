@@ -1,7 +1,71 @@
 import { Handle } from '../../framework/Handle'
 import { fmt, type Definition } from '../../framework/contracts'
 import { choice, fixed, target } from '../math'
-import { mix } from './model'
+import { useState } from 'react'
+import { Actions } from '../investigations/shared'
+import '../investigations/explore.css'
+import { mix, exchange, solids } from './model'
+function Mixing({ p }: { p: import('../../framework/contracts').Inputs }) {
+  const [percent, setPercent] = useState(0)
+  const s = exchange(p, percent / 100)
+  return (
+    <div className="explore-kit">
+      <strong>Follow the heat exchange</strong>
+      <p>
+        Slide from separation to equilibrium. This shows the share of heat exchanged, independent of
+        elapsed time. The thermometer above shows the final state.
+      </p>
+      <label>
+        Heat exchanged · {percent}%
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={percent}
+          onChange={(e) => setPercent(+e.target.value)}
+        />
+      </label>
+      {[
+        ['Water', s.water],
+        ['Solid', s.solid],
+      ].map(([label, t], i) => (
+        <div key={label}>
+          {label} · {fmt(+t)} °C
+          <div
+            style={{ background: '#dfebe8', height: 10, borderRadius: 20, margin: '6px 0 12px' }}
+          >
+            <div
+              style={{
+                width: +t / 2 + '%',
+                height: 10,
+                borderRadius: 20,
+                background: i ? '#d56b36' : '#2575af',
+              }}
+            />
+          </div>
+        </div>
+      ))}
+      <small>
+        Scale 0–200 °C · Water gains {fmt(s.heat)} J. Solid gains {fmt(-s.heat)} J.
+      </small>
+      <details>
+        <summary>Compare solids at the same starting conditions</summary>
+        <p>
+          Which sample will change the water temperature most? Select a final temperature to test
+          it.
+        </p>
+        <Actions
+          items={solids
+            .slice(2)
+            .map((name, i) => [
+              name + ' · ' + fmt(mix({ ...p, material: i + 2 }).final) + ' °C',
+              { material: i + 2 },
+            ])}
+        />
+      </details>
+    </div>
+  )
+}
 const base = { sample: 0.05, water: 0.4, hot: 200, cold: 20, material: 0 }
 const double = { ...base, water: 0.8 }
 const y = (t: number) => 222 - 2 * t
@@ -11,13 +75,9 @@ export default {
   version: '1.1',
   source: 'Physics 11 §§5.3, 5.6 · Example 5.7',
   notes:
-    'Insulated mixing with negligible vessel capacity and no phase change. Water has c = 4186 J/(kg·K). The mystery sample is calibrated to the example’s measured 22.4 °C. The other samples use illustrative constant capacities. The thermometer reads equilibrium from 0 to 100 °C.',
+    'Insulated mixing with negligible vessel capacity and no phase change. Water has c = 4186 J/(kg·K). The mystery sample is calibrated to the example’s measured 22.4 °C. Named solids use constant values from Table 5.1. Metal A uses 390 J/(kg·K). The thermometer reads equilibrium from 0 to 100 °C.',
   fields: [
-    choice('material', 'Sample material', [
-      'Mystery sample',
-      'Metal A · 390 J/(kg·K)',
-      'Metal B · 900 J/(kg·K)',
-    ]),
+    choice('material', 'Sample material', solids),
     { key: 'sample', label: 'Sample mass (kg)', min: 0.01, max: 0.1, initial: 0.05, step: 0.01 },
     { key: 'water', label: 'Water mass (kg)', min: 0.2, max: 1, initial: 0.4, step: 0.01 },
     { key: 'hot', label: 'Sample start (°C)', min: 0, max: 200, initial: 200, step: 1 },
@@ -119,6 +179,7 @@ export default {
             Divide the heat gained by water by the sample mass and its temperature drop to infer
             specific heat.
           </p>
+          <Mixing key={JSON.stringify(p)} p={p} />{' '}
         </div>
       ),
       readings: {

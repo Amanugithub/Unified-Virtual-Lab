@@ -52,7 +52,8 @@ export function Lab({
     return () => window.clearTimeout(timer)
   }, [recorded])
   const { inputs, time, events = [], batch, rows, attempt, step, complete } = state
-  const { guide, clock } = def
+  const { guide } = def
+  const clock = custom ? undefined : def.clock
   const instruction = useRef<HTMLParagraphElement>(null)
   const progress = useRef<HTMLDivElement>(null)
   const previousStep = useRef({ step, attempt, complete })
@@ -113,12 +114,12 @@ export function Lab({
     const row: Row = {
       custom,
       batch: batch && { ...batch, outcomes: [...batch.outcomes] },
-      events: history.map((e) => ({ ...e })),
+      events: (custom ? [] : history).map((e) => ({ ...e })),
       sim: def.id,
       activity: def.activity,
       version: def.version,
       inputs: { ...inputs },
-      time,
+      time: custom ? 0 : time,
       attempt,
       mode: guided ? 'experiment' : 'explore',
       stage: guided ? guide.steps[step] : 'Explore',
@@ -293,9 +294,10 @@ export function Lab({
                 const value = values[f.key]
                 if (!Number.isFinite(value)) continue
                 const increment = f.sceneStep ?? f.step
-                const rounded = f.log
-                  ? value
-                  : Number((Math.round(value / increment) * increment).toPrecision(12))
+                const rounded =
+                  f.log || f.options
+                    ? value
+                    : Number((Math.round(value / increment) * increment).toPrecision(12))
                 const result = String(Math.min(f.max, Math.max(f.min, rounded)))
                 if (!validate(f, result)) next[f.key] = result
               }

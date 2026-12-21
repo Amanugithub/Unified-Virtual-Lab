@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Handle } from '../../framework/Handle'
 import { texNumber, Formula } from '../../framework/Math'
 import { Plane } from '../../framework/Plane'
@@ -204,6 +205,15 @@ export default {
           <p>
             Each rectangle has width {fmt(width)}. The absolute error is {fmt(error)}.
           </p>
+          <TrialSet
+            title="Compare sampling rules"
+            question="Keep the number of rectangles fixed. Which rule minimizes the absolute error on this interval?"
+            trials={rules.map((name, rule) => [name + ' estimate', { rule }])}
+            read={(values) => {
+              const r = integrate({ ...p, ...values })
+              return fmt(r.sum) + ' · error ' + fmt(Math.abs(r.error))
+            }}
+          />
         </div>
       ),
       readings: {

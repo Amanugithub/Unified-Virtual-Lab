@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Chart } from '../../framework/Chart'
 import { fmt, type Definition } from '../../framework/contracts'
 import { fixed, target, whole } from '../math'
@@ -59,6 +60,14 @@ export default {
               ? 'Repeat the batch to replay this population. Change the seed to sample another.'
               : 'Run a batch to overlay one population on the expected curve.'}
           </p>
+          <TrialSet
+            title="Follow successive half-lives"
+            question="Compare the expected population with a seeded batch at each time. Expected counts may be fractional."
+            trials={[1, 2, 3, 4]
+              .filter((n) => n * p.half <= 120)
+              .map((n) => [n * p.half + ' seconds', { seconds: n * p.half }])}
+            read={(values) => fmt(decay(p, values.seconds).expected) + ' expected'}
+          />
         </div>
       ),
       readings: {

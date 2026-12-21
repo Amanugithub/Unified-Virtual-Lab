@@ -1,3 +1,4 @@
+import { gasShift } from './GasShift'
 import { Formula } from '../../framework/Math'
 import { Chart, type Point } from '../../framework/Chart'
 import { fmt, type Definition, type Row } from '../../framework/contracts'
@@ -38,6 +39,7 @@ function Particles({ a, b }: { a: number; b: number }) {
   )
 }
 export default {
+  custom: gasShift,
   id: 'SIM-CH-18',
   activity: 'ACT-14',
   version: '1',

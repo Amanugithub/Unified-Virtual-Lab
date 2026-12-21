@@ -64,7 +64,7 @@ export const catalogue: Simulation[] = [
     title: 'Linear Programming',
     topic: 'Optimization',
     pairs: ['M12'],
-    objective: 'Move a constraint and identify which vertex maximizes the objective.',
+    objective: 'Compare corner values and test whether a minimum or maximum is attained.',
   },
   {
     id: 'SIM-M-13',
@@ -104,7 +104,7 @@ export const catalogue: Simulation[] = [
     title: 'Gas Laws',
     topic: 'Pressure and volume',
     pairs: ['C11', 'P12'],
-    objective: 'Investigate volume at constant temperature and at constant pressure.',
+    objective: 'Explore how pressure, volume and temperature change when one stays fixed.',
   },
   {
     id: 'SIM-CH-04',
@@ -112,7 +112,7 @@ export const catalogue: Simulation[] = [
     title: 'Hydrogen Spectra',
     topic: 'Energy levels',
     pairs: ['C11', 'P12'],
-    objective: 'Compare wavelengths when a hydrogen transition is reversed.',
+    objective: 'Explore hydrogen line series and reverse transitions to compare wavelengths.',
   },
   {
     id: 'SIM-CH-18',
@@ -120,7 +120,8 @@ export const catalogue: Simulation[] = [
     title: 'Dynamic Equilibrium',
     topic: 'Reversible reactions',
     pairs: ['C11'],
-    objective: 'Compare the effect of adding reactant with changing both reaction rates.',
+    objective:
+      'Compare rate changes with shifts caused by concentration, pressure and temperature.',
   },
   {
     id: 'SIM-CH12-11',
@@ -208,7 +209,7 @@ export const catalogue: Simulation[] = [
     title: 'DC Circuit Bench',
     topic: 'Current, resistance and Ohm’s law',
     pairs: ['P11'],
-    objective: 'Reconnect two resistors and compare voltmeter and ammeter readings.',
+    objective: 'Build a network and compare voltmeter and ammeter readings.',
   },
   {
     id: 'SIM-PH12-14',
@@ -224,7 +225,7 @@ export const catalogue: Simulation[] = [
     title: 'Planetary Orbits',
     topic: 'Kepler’s laws',
     pairs: ['P12'],
-    objective: 'Sweep equal time intervals and compare orbital periods at different radii.',
+    objective: 'Sweep equal time intervals and compare periods at different semi-major axes.',
   },
   {
     id: 'SIM-CH-02',
@@ -248,7 +249,7 @@ export const catalogue: Simulation[] = [
     title: 'Titration Bench',
     topic: 'Strong acid and base neutralisation',
     pairs: ['C12'],
-    objective: 'Dispense base and distinguish indicator colour change from equivalence.',
+    objective: 'Estimate an unknown acid concentration and compare the endpoint with equivalence.',
   },
 ]
 export interface Filters {

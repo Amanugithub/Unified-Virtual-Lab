@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Handle } from '../../framework/Handle'
 import { Chart } from '../../framework/Chart'
 import { fmt, type Definition } from '../../framework/contracts'
@@ -13,7 +14,15 @@ export default {
   notes:
     'The left arm is connected to gas. The right is open to atmospheric pressure. Level difference is the open surface height minus the gas-side height. The liquid is static, with uniform density and equal arm cross sections.',
   fields: [
-    { key: 'level', label: 'Level difference (m)', initial: 0.55, min: -1, max: 1, step: 0.01 },
+    {
+      key: 'level',
+      sceneStep: 1e-10,
+      label: 'Level difference (m)',
+      initial: 0.55,
+      min: -1,
+      max: 1,
+      step: 0.01,
+    },
     {
       key: 'density',
       label: 'Liquid density (kg/m³)',
@@ -111,6 +120,15 @@ export default {
               },
             ]}
             marker={[p.level, gauge]}
+          />
+          <TrialSet
+            title="One pressure difference, three liquids"
+            question="Hold the gauge pressure at 600 Pa. Which liquid requires the tallest column? Predictions use your gravity setting."
+            trials={[800, 1000, 1200].map((density) => [
+              density + ' kg/m³',
+              { density, level: 600 / (p.gravity * density) },
+            ])}
+            read={(values) => fmt(values.level) + ' m'}
           />
         </div>
       ),

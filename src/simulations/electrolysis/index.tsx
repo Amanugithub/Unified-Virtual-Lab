@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Plot } from '../../framework/Plot'
 import { Handle } from '../../framework/Handle'
 import { texNumber, Formula, Notation } from '../../framework/Math'
@@ -166,6 +167,15 @@ export default {
             . Each <Notation text={m.ion} /> ion needs{' '}
             {m.z === 1 ? 'one electron' : 'two electrons'}.
           </p>
+          <TrialSet
+            title="Keep charge fixed"
+            question="Compare 193 C delivered at different currents. Does faster deposition change the final mass for this metal?"
+            trials={[0.5, 1, 2].map((current) => [
+              current + ' A × ' + 193 / current + ' s',
+              { current, seconds: 193 / current },
+            ])}
+            read={(values) => fmt(deposit({ ...p, ...values }).mass) + ' g'}
+          />
         </div>
       ),
       readings: {

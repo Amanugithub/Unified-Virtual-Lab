@@ -4,6 +4,8 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 ## Resume work
 
+Start with the [Phase 1 review](experiments/phase-one.md) for the other 23 investigations. The browser tests in [curriculum.spec.ts](../e2e/curriculum.spec.ts) cover all 23. Preserve the distinction between the guided rate experiment and the separate gas model. No scope decision about accounts or backend storage has been made.
+
 See the [seven-lab review](experiments/textbook-exploration.md) for textbook examples, model limits and catalogue views. The changes preserve all 30 routes. Evaluation remains deferred. Run `npm run check` before the production browser suite to refresh the preview build.
 
 The [graph controls and playback guide](architecture/visualization.md#graph-navigation-and-playback) covers the mathematics labs and selected science plots. Keep the graph probe and playback separate from recorded results. The secant approach deliberately edits the signed step.

@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { fmt } from '../../framework/contracts'
 import { Formula } from '../../framework/Math'
 import { Chart } from '../../framework/Chart'
@@ -80,6 +81,21 @@ export default investigation({
               ? 'Only a small fraction ionises.'
               : 'More than five percent ionises. Keep the concentration change in the denominator.'}
           </p>
+          <TrialSet
+            title="Compare textbook acids and bases"
+            question="Keep concentration fixed. Which substances ionise most? Use Tables 1.2 and 1.3."
+            trials={[
+              ['Acetic acid', { base: 0, k: 0.000018 }],
+              ['Formic acid', { base: 0, k: 0.00017 }],
+              ['Nitrous acid', { base: 0, k: 0.00045 }],
+              ['Ammonia', { base: 1, k: 0.000018 }],
+              ['Methylamine', { base: 1, k: 0.00044 }],
+            ]}
+            read={(values) => {
+              const s = ionisation(c, values.k, values.base)
+              return fmt(s.percent) + '% · pH ' + fmt(s.ph)
+            }}
+          />
         </div>
       ),
       readings: {

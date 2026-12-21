@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Formula, texNumber } from '../../framework/Math'
 import { type Definition, fmt, type Inputs, type EditorProps } from '../../framework/contracts'
 import { customFunction } from '../functions/CustomFunction'
@@ -100,6 +101,12 @@ function view(p: Inputs, source?: string): ReturnType<Definition['view']> {
             <small>Coefficients shown to six significant figures.</small>
           </details>
         )}
+        <TrialSet
+          title="Compare one-sided slopes"
+          question="Keep the fixed point. Do smaller positive and negative steps approach the same slope?"
+          trials={[-0.1, -0.001, 0.001, 0.1].map((h) => ['Step ' + h, { h }])}
+          read={(values) => text(measure({ ...p, ...values }, source).secant)}
+        />
       </div>
     ),
     readings: {
