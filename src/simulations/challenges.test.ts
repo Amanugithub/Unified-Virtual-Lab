@@ -35,6 +35,21 @@ const examples: Inputs[] = [
   { share: 25.24 },
   { c: 0.001, base: 1 },
   { added: 10.05 },
+  { q2: 2 },
+  { turns: 200 },
+  { bounce: 0 },
+  { mass: 4 },
+  { outlet: 4 },
+  { site: 2 },
+  { n: 3, l: 2 },
+  { z: 17 },
+  { metal: 1, nonmetal: 2, positive: 3, negative: 2 },
+  { bridge: 1 },
+  { tilt: 60 },
+  { freq: 3 },
+  { size: 10, resource: 40 },
+  { mode: 2 },
+  { n: 6, r: 3, order: 1 },
 ]
 for (const [i, { id, activity }] of catalogue.entries()) {
   it(activity + ' has a reachable independent challenge', async () => {

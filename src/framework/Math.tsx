@@ -135,6 +135,24 @@ export const Notation = memo(function Notation({ text }: { text: string }) {
 })
 
 const equations: Record<string, string[]> = {
+  'ACT-31': ['\\vec E=kq\\hat r/r^2', 'V=kq/r'],
+  'ACT-32': ['\\mathcal E=-N\\,d\\Phi/dt', 'I=\\mathcal E/R'],
+  'ACT-33': ['p=mv', 'J=\\Delta p'],
+  'ACT-34': ['F=-kx', 'T=2\\pi\\sqrt{m/k}'],
+  'ACT-35': ['A_1v_1=A_2v_2', 'P+\\rho v^2/2=\\text{constant}'],
+  'ACT-36': ['\\mathrm{C_nH_{2n+2}O}', "\\mathrm{R{-}OH}\\quad\\mathrm{R{-}O{-}R'}"],
+  'ACT-37': ['0\\leq \\ell<n', 'm_\\ell=-\\ell,\\ldots,\\ell'],
+  'ACT-38': ['Z=N_p', 'N_e=Z\\quad\\text{(neutral)}'],
+  'ACT-39': ['n_+z_++n_-z_-=0', 'Q=ze'],
+  'ACT-40': [
+    'E^\\circ=E^\\circ_{\\rm cathode}-E^\\circ_{\\rm anode}',
+    'E=E^\\circ-\\frac{0.05916}{n}\\log Q',
+  ],
+  'ACT-41': ['x^2+y^2=z^2', 'z=h+x\\tan\\theta'],
+  'ACT-42': ['y=A f(B(x-C))+D', 'T_{\\sin,\\cos}=360^\\circ/\\lvert B\\rvert'],
+  'ACT-43': ["f'(x)=0,\\quad f''(x)<0\\Rightarrow\\text{local max}"],
+  'ACT-44': ['(g\\circ f)(x)=g(f(x))', 'f^{-1}(f(x))=x'],
+  'ACT-45': ['P(n,r)=\\frac{n!}{(n-r)!}', '\\binom nr=\\frac{P(n,r)}{r!}'],
   'ACT-01': ['y=y_0+v_0t-\\tfrac12gt^2', 'v=v_0-gt'],
   'ACT-02': ["f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}"],
   'ACT-03': ['\\mathrm{pH}=-\\log_{10}[\\ce{H3O+}]', 'K_w=[\\ce{H3O+}][\\ce{OH-}]'],

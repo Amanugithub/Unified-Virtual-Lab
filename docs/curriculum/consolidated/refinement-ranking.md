@@ -1,6 +1,6 @@
 # Investigation ranking after ACT-20
 
-Working selection for this expansion. The [group inventory](simulation-groups.md) contains 124 groups. Removing the first 20 live investigations leaves 104. The first ten below are implemented locally and 94 remain in reserve.
+Working selection for this expansion. The [group inventory](simulation-groups.md) contains 124 groups. Removing the first 20 live investigations leaves 104. The first ten and [15 further investigations](../../experiments/expansion.md) are implemented locally. This leaves 79 groups in reserve. Activity identifiers mark implemented investigations, including partial topic coverage and extensions.
 
 The selection prioritises a concrete experiment, a local textbook anchor, an independent calculation and a distinct opportunity for direct manipulation. The ten in the first tier cover moving geometry, measurable equipment, linked variables and a change of regime. See the [audit and source checks](../../experiments/refinement.md) for the reasoning. The reserve includes activities whose local grade mapping still needs review. Reserve membership makes no claim that the underlying topic is absent.
 
@@ -18,26 +18,26 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 8 | SIM-M-15 | Linear Systems Visualizer and Solver | 36 | ACT-23 |
 | 9 | SIM-M-19 | Plane Transformation Studio | 36 | ACT-21 |
 | 10 | SIM-M-14 | Matrix Lab | 34 | ACT-22 |
-| 11 | SIM-PH-16 | Electric field and potential | 46 | Reserve |
-| 12 | SIM-PH12-23 | Flux and induction | 46 | Reserve |
+| 11 | SIM-PH-16 | Electric field and potential | 46 | ACT-31 |
+| 12 | SIM-PH12-23 | Flux and induction | 46 | ACT-32 |
 | 13 | SIM-PH-09 | Energy and work | 44 | Reserve |
-| 14 | SIM-CH12-14 | Electrochemical potential | 42 | Reserve |
-| 15 | SIM-CH-05 | Quantum Numbers and Orbital Shapes | 40 | Reserve |
-| 16 | SIM-CH-08 | Ionic Bonding and Properties Lab | 40 | Reserve |
+| 14 | SIM-CH12-14 | Electrochemical potential | 42 | ACT-40 |
+| 15 | SIM-CH-05 | Quantum Numbers and Orbital Shapes | 40 | ACT-37 |
+| 16 | SIM-CH-08 | Ionic Bonding and Properties Lab | 40 | ACT-39 |
 | 17 | SIM-CH-11 | Metallic Bonding (electron-sea model) | 40 | Reserve |
 | 18 | SIM-CH-19 | Equilibrium constants and industrial applications | 40 | Reserve |
-| 19 | SIM-CH-20 | Organic Molecule Builder and IUPAC Naming Trainer | 40 | Reserve |
-| 20 | SIM-M-02 | Function inverses and operations | 40 | Reserve |
-| 21 | SIM-M-08 | Cone Slicing 3D Demonstration | 40 | Reserve |
+| 19 | SIM-CH-20 | Organic Molecule Builder and IUPAC Naming Trainer | 40 | ACT-36 |
+| 20 | SIM-M-02 | Function inverses and operations | 40 | ACT-44 |
+| 21 | SIM-M-08 | Cone Slicing 3D Demonstration | 40 | ACT-41 |
 | 22 | SIM-M-18 | Vectors with Lines and Circles | 40 | Reserve |
-| 23 | SIM-M-20 | Trigonometric graphs | 40 | Reserve |
-| 24 | SIM-M-25 | Simple Harmonic Motion and Refraction (trigonometric applications) | 40 | Reserve |
-| 25 | SIM-M12-10 | Derivatives in optimization | 40 | Reserve |
+| 23 | SIM-M-20 | Trigonometric graphs | 40 | ACT-42 |
+| 24 | SIM-M-25 | Simple Harmonic Motion and Refraction (trigonometric applications) | 40 | ACT-34 |
+| 25 | SIM-M12-10 | Derivatives in optimization | 40 | ACT-43 |
 | 26 | SIM-M12-26 | Savings and borrowing | 40 | Reserve |
 | 27 | SIM-PH-02 | Vector Products (dot and cross) | 40 | Reserve |
 | 28 | SIM-PH-05 | Uniform Circular Motion | 40 | Reserve |
 | 29 | SIM-PH-08 | Equilibrium of Concurrent Forces | 40 | Reserve |
-| 30 | SIM-PH-11 | Impulse, Momentum and Collisions Lab | 40 | Reserve |
+| 30 | SIM-PH-11 | Impulse, Momentum and Collisions Lab | 40 | ACT-33 |
 | 31 | SIM-PH-15 | Phase Change and Latent Heat | 40 | Reserve |
 | 32 | SIM-PH-19 | Capacitor Lab | 40 | Reserve |
 | 33 | SIM-PH-21 | Nucleus Builder and Binding Energy | 40 | Reserve |
@@ -45,7 +45,7 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 35 | SIM-PH12-03 | Stability and tipping: centre of mass over the base | 40 | Reserve |
 | 36 | SIM-PH12-07 | Torque, moment of inertia and rotational dynamics | 40 | Reserve |
 | 37 | SIM-PH12-13 | Density, relative density and layering | 40 | Reserve |
-| 38 | SIM-PH12-19 | Pipe flow: flow rate, continuity and streamlines | 40 | Reserve |
+| 38 | SIM-PH12-19 | Pipe flow: flow rate, continuity and streamlines | 40 | ACT-35 |
 | 39 | SIM-PH12-20 | Pressure vessels and safety valves | 40 | Reserve |
 | 40 | SIM-PH12-21 | Magnetic field lines of magnets and the Earth | 40 | Reserve |
 | 41 | SIM-PH12-22 | Magnetic field of a straight wire and an electromagnet | 40 | Reserve |
@@ -89,7 +89,7 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 79 | SIM-PH-20 | Household Circuit Components (resistor colour code, lamp efficiency) | 36 | Reserve |
 | 80 | SIM-CH-03 | Electromagnetic Radiation and the Photoelectric Effect | 34 | Reserve |
 | 81 | SIM-CH-06 | Electron Configuration Builder | 34 | Reserve |
-| 82 | SIM-CH-07 | Periodic Table and Periodic Trends Explorer | 34 | Reserve |
+| 82 | SIM-CH-07 | Periodic Table and Periodic Trends Explorer | 34 | ACT-38 |
 | 83 | SIM-CH-10 | Intermolecular Forces and Covalent Compound Properties | 34 | Reserve |
 | 84 | SIM-CH-16 | Liquids: Vapor Pressure, Boiling and Energy Changes | 34 | Reserve |
 | 85 | SIM-CH12-08 | Redox balancing step engine | 34 | Reserve |
@@ -103,7 +103,7 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 93 | SIM-CH12-32 | Water quality: dissolved oxygen, BOD, eutrophication | 34 | Reserve |
 | 94 | SIM-CH12-33 | Atmospheric chemistry: acid rain, NOx and CFC ozone loss | 34 | Reserve |
 | 95 | SIM-M-05 | Rational Algebra Stepper | 34 | Reserve |
-| 96 | SIM-M-12 | Counting and Binomial Lab | 34 | Reserve |
+| 96 | SIM-M-12 | Counting and Binomial Lab | 34 | ACT-45 |
 | 97 | SIM-M12-09 | Differentiation Rules Workshop | 34 | Reserve |
 | 98 | SIM-M12-12 | Applied Rates of Change: Motion and Quantities | 34 | Reserve |
 | 99 | SIM-M12-17 | Applications of Integration | 34 | Reserve |

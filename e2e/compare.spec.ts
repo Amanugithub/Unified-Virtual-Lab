@@ -6,13 +6,13 @@ for (const [width, height] of [
 ]) {
   test.describe('Observation comparison at ' + width + ' CSS pixels', () => {
     test.use({ viewport: { width, height }, hasTouch: width === 360, reducedMotion: 'reduce' })
-    test('edits and compares readings across all 30 investigations', async ({ page }) => {
+    test('edits and compares readings across all 45 investigations', async ({ page }) => {
       test.setTimeout(90000)
       await page.goto('/')
       const routes = await page
         .locator('.catalogue a')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
-      expect(routes).toHaveLength(30)
+      expect(routes).toHaveLength(45)
       for (const href of routes) {
         await test.step(href, async () => {
           await page.goto('/' + href)

@@ -26,10 +26,10 @@ const icons = { P: Orbit, M: ChartSpline, C: FlaskConical }
 const keys = ['', 'P', 'C', 'M'] as const
 
 const methods: Record<string, number[]> = {
-  'Plot & compare': [2, 5, 6, 7, 16, 18, 23, 29],
-  'Build & transform': [4, 19, 21, 22, 25],
-  'Run an experiment': [3, 8, 10, 13, 14, 15, 20, 28, 30],
-  'Explore motion & forces': [1, 9, 11, 12, 17, 24, 26, 27],
+  'Plot & compare': [41, 42, 43, 44, 2, 5, 6, 7, 16, 18, 23, 29],
+  'Build & transform': [36, 37, 39, 45, 4, 19, 21, 22, 25],
+  'Run an experiment': [38, 40, 3, 8, 10, 13, 14, 15, 20, 28, 30],
+  'Explore motion & forces': [31, 32, 33, 34, 35, 1, 9, 11, 12, 17, 24, 26, 27],
 }
 function category(pairs: string[], byGrade: boolean) {
   const labels = [

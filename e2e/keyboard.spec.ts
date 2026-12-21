@@ -22,6 +22,21 @@ async function activate(page: Page, name: string, reverse = false) {
 }
 
 const workflows: Record<string, string[][]> = {
+  'SIM-PH-16': [['Opposite charges'], ['Equal positives']],
+  'SIM-PH12-23': [['Slow pass'], ['Fast pass']],
+  'SIM-PH-11': [['Elastic impact'], ['Stick together']],
+  'SIM-M-25': [['Light cart'], ['Heavy cart']],
+  'SIM-PH12-19': [['Uniform pipe'], ['Narrow throat']],
+  'SIM-CH-20': [['Primary alcohol'], ['Secondary alcohol']],
+  'SIM-CH-05': [['First shell'], ['Second shell']],
+  'SIM-CH-07': [['Across a period'], ['Down a group']],
+  'SIM-CH-08': [['Salt crystal'], ['Molten salt']],
+  'SIM-CH12-14': [['Daniell cell'], ['Reverse leads']],
+  'SIM-M-08': [['Level slice'], ['Parallel to generator']],
+  'SIM-M-20': [['One cycle'], ['Double frequency']],
+  'SIM-M12-10': [['Square enclosure'], ['Open box']],
+  'SIM-M-02': [['First f then g'], ['First g then f']],
+  'SIM-M-12': [['Ordered selections'], ['Unordered selections']],
   'SIM-M-19': [['Slide right'], ['Mirror in vertical axis']],
   'SIM-M-14': [['Identity map'], ['Flatten square']],
   'SIM-M-15': [['Crossing lines'], ['Parallel lines']],
