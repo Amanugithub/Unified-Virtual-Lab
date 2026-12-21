@@ -5,7 +5,16 @@ export function infer(sample: number, water: number, hot: number, cold: number, 
   return hot === final ? null : (water * waterHeat * (final - cold)) / (sample * (hot - final))
 }
 // Calibrate the mystery sample from Example 5.7 without rounding its heat capacity.
-const capacities = [infer(0.05, 0.4, 200, 20, 22.4)!, 390, 900]
+export const solids = ['Mystery sample', 'Metal A', 'Aluminium', 'Iron', 'Copper', 'Glass', 'Lead']
+const capacities = [infer(0.05, 0.4, 200, 20, 22.4)!, 390, 900, 448, 385, 837, 128]
+export function exchange(p: Inputs, fraction: number) {
+  const { final, heat } = mix(p)
+  return {
+    water: p.cold + (final - p.cold) * fraction,
+    solid: p.hot + (final - p.hot) * fraction,
+    heat: heat * fraction,
+  }
+}
 export function mix({ sample, water, hot, cold, material }: Inputs) {
   if (sample <= 0 || water <= 0) throw RangeError('Mass must be positive')
   const a = sample * capacities[material],

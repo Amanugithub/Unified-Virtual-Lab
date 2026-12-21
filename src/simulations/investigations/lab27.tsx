@@ -1,8 +1,10 @@
+import { Chart } from '../../framework/Chart'
+import { Formula } from '../../framework/Math'
 import { fmt } from '../../framework/contracts'
 import { Handle } from '../../framework/Handle'
 import { useState, useEffect, useContext, useEffectEvent } from 'react'
 import { Edit } from '../../framework/manipulation'
-import { orbit, orbitalPhase } from './mechanics'
+import { orbit, orbitalPhase, periodYears } from './mechanics'
 import { field, investigation, Actions } from './shared'
 function Playback({ phase }: { phase: number }) {
   const edit = useContext(Edit)
@@ -40,12 +42,13 @@ function Playback({ phase }: { phase: number }) {
 }
 export default investigation({
   activity: 'ACT-27',
-  source: 'Physics 12 §2.4 · Figures 2.20–2.21 and Eq. 2.22',
+  source: 'Physics 12 §2.4 · Figures 2.20–2.21 and Table 2.2',
   notes:
-    'Two-body ellipse around one solar mass, with negligible planet mass. Time is measured by mean anomaly in degrees from perihelion. Each sector spans one twelfth of a period. Planet and star sizes are schematic.',
+    'Two-body ellipse around one solar mass, with negligible planet mass. Time is measured by mean anomaly in degrees from perihelion. Sectors span the chosen angle in mean anomaly. Earth and Mars use rounded semi-major axes and illustrative eccentricities. The display rescales each orbit to fit. Planet and star sizes are schematic.',
   fields: [
-    field('a', 'Semi-major axis (AU)', 1, 0.5, 6, 0.1),
-    field('e', 'Eccentricity', 0.5, 0, 0.85, 0.01),
+    field('a', 'Semi-major axis (AU)', 1, 0.5, 6, 0.001),
+    field('span', 'Sector duration (degrees of phase)', 30, 5, 90, 5),
+    field('e', 'Eccentricity', 0.5, 0, 0.85, 0.001),
     field('phase', 'Elapsed phase (degrees)', 0, 0, 360, 1),
   ],
   cases: [
@@ -77,7 +80,7 @@ export default investigation({
       },
       scene: (
         <div className="math-view">
-          <strong>Two equal times · each spans {fmt(o.period / 12)} years</strong>
+          <strong>Two equal times · each spans {fmt((o.period * p.span) / 360)} years</strong>
           <svg
             className="plane"
             viewBox="0 0 440 425"
@@ -100,7 +103,9 @@ export default investigation({
                 points={
                   sun +
                   ',210 ' +
-                  Array.from({ length: 61 }, (_, j) => pos(p.phase + d + j / 2)).join(' ')
+                  Array.from({ length: 61 }, (_, j) => pos(p.phase + d + (j * p.span) / 60)).join(
+                    ' ',
+                  )
                 }
                 fill={i ? '#c8afff' : '#65e7bb'}
                 fillOpacity=".65"
@@ -127,21 +132,56 @@ export default investigation({
             Drag the planet or time strip. Mint starts now, purple starts half a period later. The
             star marks a focus.
           </small>
+          <p>
+            First law · The distance varies from {fmt(p.a * (1 - p.e))} to {fmt(p.a * (1 + p.e))}{' '}
+            AU. Try moving the planet between these points.
+          </p>
           <Playback key={p.a + '-' + p.e} phase={p.phase} />
           <Actions
             items={[
+              ['Earth orbit', { a: 1, e: 0.017, phase: 0 }],
+              ['Mars orbit', { a: 1.523, e: 0.093, phase: 0 }],
               ['Nearest', { phase: 0 }],
               ['Farthest', { phase: 180 }],
-              ['Advance one sector', { phase: (p.phase + 30) % 360 }],
+              ['Advance one sector', { phase: (p.phase + p.span) % 360 }],
             ]}
           />
+          <p>
+            Second law · The two shaded regions have equal area. Compare the current speed with{' '}
+            {fmt(o.at(p.phase + 180).speed)} AU/year half a period later.
+          </p>
+          <section>
+            <strong>Third law · compare Earth and Mars</strong>
+            <p>
+              In years and AU around the Sun, <Formula tex="T^2/a^3=1" />. Set the axis on the
+              curve, then vary eccentricity. Does the period change?
+            </p>
+            <Chart
+              title="Period (years)"
+              xLabel="Semi-major axis (AU)"
+              x={[0.5, 6]}
+              y={[0, 15]}
+              lines={[
+                {
+                  name: 'Solar orbit',
+                  points: Array.from({ length: 111 }, (_, i) => {
+                    const a = 0.5 + i * 0.05
+                    return [a, periodYears(a)]
+                  }),
+                },
+              ]}
+              marker={[p.a, o.period]}
+              apply={['Set semi-major axis', (a) => ({ a })]}
+            />
+          </section>
         </div>
       ),
       readings: {
         'Period (years)': fmt(o.period),
         'Distance (AU)': fmt(o.r),
         'Speed (AU/year)': fmt(o.speed),
-        'Each sector (AU²)': fmt(o.area),
+        'Each sector (AU²)': fmt((o.area * p.span) / 30),
+        'Period² / axis³ (yr²/AU³)': fmt(o.period ** 2 / p.a ** 3),
         'Time (years)': fmt((o.period * p.phase) / 360),
       },
     }

@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Handle } from '../../framework/Handle'
 import { fmt, type Definition, type Row } from '../../framework/contracts'
 import { Chart, type Point } from '../../framework/Chart'
@@ -144,6 +145,15 @@ export default {
               The ball starts on the ground. Raise the height or angle to start a flight.
             </p>
           )}
+          <TrialSet
+            title="Test complementary launch angles"
+            question="Compare the ranges at your current speed and height. Repeat from an elevated launch. Does the same pair still land together?"
+            trials={[30, 45, 60].map((angle) => [angle + '° launch', { angle }])}
+            read={(values) => {
+              const shot = flight({ ...p, ...values })
+              return fmt(shot.range) + ' m · ' + fmt(shot.duration) + ' s'
+            }}
+          />
         </>
       ),
       readings: {

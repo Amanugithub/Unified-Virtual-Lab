@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { builder } from './Builder'
 import { Formula } from '../../framework/Math'
 import { SymbolGate } from './Circuit'
@@ -111,6 +112,15 @@ export default {
               })}
             </tbody>
           </table>
+          <TrialSet
+            title="Test a single gate substitution"
+            question="Keep both inputs and the final gate fixed. Can two different first gates give the same final output?"
+            trials={gates.map((name, first) => [name + ' first', { first }])}
+            read={(values) => {
+              const r = evaluate({ ...p, ...values })
+              return 'Intermediate ' + r.mid + ' · Final ' + r.out
+            }}
+          />
         </div>
       ),
       readings: { 'First output': String(mid), 'Final output': String(out) },

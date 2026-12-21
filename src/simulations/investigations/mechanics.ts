@@ -23,8 +23,9 @@ export function press({ force, a, b, stroke }: Inputs) {
   }
 }
 // Kepler equation for a negligible mass in AU and years around one solar mass.
+export const periodYears = (a: number) => a ** 1.5
 export function orbit({ a, e, phase }: Inputs) {
-  const period = a ** 1.5
+  const period = periodYears(a)
   const b = a * Math.sqrt(1 - e * e)
   function at(degrees: number) {
     const mean = (degrees * Math.PI) / 180

@@ -178,11 +178,13 @@ const equations: Record<string, string[]> = {
 export function Equations({ activity, inputs }: { activity: string; inputs: Inputs }) {
   const all = equations[activity]
   const formulas =
-    activity === 'ACT-18'
-      ? [all[inputs.kind], all[2]]
-      : activity === 'ACT-13' && inputs.from === inputs.to
-        ? [all[0]]
-        : all
+    activity === 'ACT-07' && inputs.minimize
+      ? ['\\min(ux+vy)', all[1]]
+      : activity === 'ACT-18'
+        ? [all[inputs.kind], all[2]]
+        : activity === 'ACT-13' && inputs.from === inputs.to
+          ? [all[0]]
+          : all
   return (
     formulas && (
       <div className="equations" aria-label="Model equations">

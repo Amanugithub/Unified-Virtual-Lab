@@ -2,11 +2,13 @@
 
 UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 core investigations and sixteen [additional labs](experiments/additions.md) are live in both modes. See the [handoff](project-handoff.md).
 
+[Phase 1](experiments/phase-one.md) reviewed the remaining 23 catalogue entries against selected textbook activities. Eight labs have deeper investigations and fifteen have new comparison exercises. The hydraulic press now accommodates the full car lift problem. This completes targeted coverage of all 30 labs. Human evaluation remains deferred.
+
 The [textbook review](experiments/textbook-exploration.md) extends seven investigations. Students can combine events, replay trials, manipulate matrices and compare solution methods. The catalogue offers animated previews, activity groups, subject and grade groups, alphabetical ordering and a compact list.
 
 [Free wiring](experiments/custom-expressions.md#free-wiring) lets students extend the Grade 12 logic circuits, predict outputs and check equivalent designs. [Custom expressions](experiments/custom-expressions.md) are available in Function Families, [Secants & Tangents](experiments/custom-expressions.md#secants--tangents--act-02) and Boolean Networks. Boolean Networks includes gate symbols, four textbook circuits, three construction challenges and [six practice activities](experiments/custom-expressions.md#textbook-practice). Grade, parameter and trial selectors share an animated dropdown.
 
-[Graph navigation and playback](architecture/visualization.md#graph-navigation-and-playback) now cover all 11 mathematics labs and nine science labs including Friction Track. Ball Trajectory includes an optional height graph linked to flight time.
+[Graph navigation and playback](architecture/visualization.md#graph-navigation-and-playback) now cover all 11 mathematics labs and ten science labs including Friction Track and Planetary Orbits. Ball Trajectory includes an optional height graph linked to flight time.
 
 ## Completed
 

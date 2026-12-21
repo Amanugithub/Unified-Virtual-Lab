@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { VolumeView } from '../../framework/VolumeView'
 import { fmt, type Definition } from '../../framework/contracts'
 import { choice, fixed, target } from '../math'
@@ -136,6 +137,19 @@ export default {
           <p>
             Submerged portion {fmt(100 * r.fraction)}%. Displaced liquid weighs {fmt(r.buoyancy)} N.
           </p>
+          <TrialSet
+            title="Test the same object in three liquids"
+            question="Release the block without support. Try a mass of 1 kg and a volume of 0.001 m³. When does a denser fluid reduce the submerged fraction?"
+            trials={[
+              ['Light oil · 800', { mode: 2, density: 800 }],
+              ['Water · 1000', { mode: 2, density: 1000 }],
+              ['Brine · 1200', { mode: 2, density: 1200 }],
+            ]}
+            read={(values) => {
+              const s = balance({ ...p, ...values })
+              return s.status + ' · ' + fmt(s.fraction * 100) + '% submerged'
+            }}
+          />
         </div>
       ),
       readings: {

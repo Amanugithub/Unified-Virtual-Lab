@@ -5,11 +5,28 @@ const value = ([a, b]: Bound, [x, y]: Point) => a * x + b * y
 // Only small integer coefficients are admitted. Distinct rational vertices are
 // separated by far more than this rounding allowance.
 const eps = 1e-9
-export function solve({ a, b, c, d, e, f, u, v }: Inputs) {
+export function solve({
+  a,
+  b,
+  c,
+  d,
+  e,
+  f,
+  u,
+  v,
+  g = 0,
+  h = 0,
+  k = 0,
+  third = 0,
+  firstSign = 0,
+  secondSign = 0,
+  minimize = 0,
+}: Inputs) {
   const constraints: Bound[] = [
-    [a, b, c],
-    [d, e, f],
+    firstSign % 2 ? [-a, -b, -c] : [a, b, c],
+    secondSign % 2 ? [-d, -e, -f] : [d, e, f],
   ]
+  if (third) constraints.push(third % 2 ? [g, h, k] : [-g, -h, -k])
   const bounds: Bound[] = [...constraints, [-1, 0, 0], [0, -1, 0]]
   const score = ([x, y]: Point) => u * x + v * y
   const vertices: Point[] = []
@@ -33,22 +50,64 @@ export function solve({ a, b, c, d, e, f, u, v }: Inputs) {
       [-n, m],
     ])
     .filter((p) => (p[0] || p[1]) && bounds.every((row) => value(row, p) <= 0))
-  const unbounded = !!vertices.length && rays.some((r) => score(r) > 0)
-  const best = vertices.length && !unbounded ? Math.max(...vertices.map(score)) : null
-  const optimal = best === null ? [] : vertices.filter((p) => Math.abs(score(p) - best) < eps)
+  const strict = [firstSign >= 2, secondSign >= 2, third >= 3]
+  const included = (point: Point) =>
+    constraints.every((row, i) => !strict[i] || value(row, point) < row[2] - eps)
+  // Work on the closed relaxation. The average of all vertices plus a positive
+  // combination of its rays lies off every strict boundary unless the entire
+  // face lies on one of them. Apply the same test to the optimizing face.
+  function interior(points: Point[], directions: Point[]): Point | null {
+    if (!points.length) return null
+    const sample: Point = [0, 0]
+    for (const [x, y] of points) {
+      sample[0] += x / points.length
+      sample[1] += y / points.length
+    }
+    for (const [x, y] of directions) {
+      sample[0] += x
+      sample[1] += y
+    }
+    return included(sample) ? sample : null
+  }
+  const feasible = !!interior(vertices, rays)
+  const unbounded = feasible && rays.some((r) => (minimize ? -1 : 1) * score(r) > 0)
+  const limit =
+    feasible && !unbounded ? (minimize ? Math.min : Math.max)(...vertices.map(score)) : null
+  const face = limit === null ? [] : vertices.filter((p) => Math.abs(score(p) - limit) < eps)
   const flat = rays.filter((r) => score(r) === 0)
-  const status = !vertices.length
+  const witness = interior(face, flat)
+  const best = witness ? limit : null
+  const optimal = face.filter(included)
+  const status = !feasible
     ? 'Infeasible'
     : unbounded
       ? 'Unbounded objective'
-      : !u && !v
-        ? 'Constant objective'
-        : optimal.length > 1
-          ? 'Optimal edge'
-          : flat.length
-            ? 'Optimal ray'
-            : 'Unique maximum'
-  return { constraints, vertices, optimal, status, best, flat }
+      : !witness
+        ? minimize
+          ? 'Unattained infimum'
+          : 'Unattained supremum'
+        : !u && !v
+          ? 'Constant objective'
+          : face.length > 1
+            ? 'Optimal edge'
+            : flat.length
+              ? 'Optimal ray'
+              : minimize
+                ? 'Unique minimum'
+                : 'Unique maximum'
+  return {
+    constraints,
+    vertices,
+    optimal,
+    status,
+    best,
+    flat,
+    face,
+    limit,
+    included,
+    witness,
+    strict,
+  }
 }
 
 // Clip only the displayed polygons. The viewport never restricts the solver.

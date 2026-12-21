@@ -1,3 +1,5 @@
+import { Atlas } from './Atlas'
+import { series } from './model'
 import { Handle } from '../../framework/Handle'
 import { Plot } from '../../framework/Plot'
 import { Formula, Notation } from '../../framework/Math'
@@ -153,6 +155,28 @@ export default {
                   )}
                 </g>
               )}
+              {from !== to && (
+                <circle
+                  key={from + '-' + to}
+                  cx="190"
+                  cy={y(to)}
+                  r="6"
+                  fill="#d96922"
+                  stroke="white"
+                  strokeWidth="2"
+                >
+                  {typeof window !== 'undefined' &&
+                    !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && (
+                      <animate
+                        attributeName="cy"
+                        from={y(from)}
+                        to={y(to)}
+                        dur=".68s"
+                        fill="freeze"
+                      />
+                    )}
+                </circle>
+              )}
               <Handle
                 x={112}
                 y={y(from)}
@@ -180,6 +204,7 @@ export default {
                 ? 'The atom loses energy and emits a photon.'
                 : 'The atom gains energy by absorbing a photon.'}
           </p>
+          <Atlas from={from} to={to} />{' '}
         </div>
       ),
       readings: {
@@ -187,6 +212,8 @@ export default {
         'Photon energy (J)': photon === null ? 'No photon' : fmt(photon),
         Wavelength: line,
         Region: region,
+        Series: from === to ? 'None' : (series[Math.min(from, to) - 1] ?? 'Pfund'),
+        'Frequency (Hz)': wavelength ? fmt(3e17 / wavelength) : 'No photon',
       },
       extraCells: { Direction: direction },
     }

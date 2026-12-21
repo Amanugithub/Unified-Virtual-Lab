@@ -1,3 +1,4 @@
+import { TrialSet } from '../TrialSet'
 import { Chart, type Point } from '../../framework/Chart'
 import { texNumber, Formula } from '../../framework/Math'
 import { fmt, type Definition } from '../../framework/contracts'
@@ -84,6 +85,15 @@ export default {
               )}
             </p>
           )}
+          <TrialSet
+            title="Explore convergence boundaries"
+            question="Keep the first term and number of terms. What happens to the partial sums when the ratio reaches either boundary?"
+            trials={[-1, -0.9, 0.9, 1].map((step) => ['Ratio ' + step, { kind: 1, step }])}
+            read={(values) => {
+              const r = sequence({ ...p, ...values })
+              return fmt(r.sum) + (r.limit === null ? ' · divergent' : ' · limit ' + fmt(r.limit))
+            }}
+          />
         </div>
       ),
       readings: {

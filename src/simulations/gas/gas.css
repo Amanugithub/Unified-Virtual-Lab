@@ -1,24 +1,5 @@
-.piston + small {
+.piston + .presets + small {
   display: block;
   color: var(--muted);
   margin-bottom: 18px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .piston g:not(.grip) circle {
-    animation-name: drift;
-    animation-timing-function: linear;
-    animation-iteration-count: 4;
-    animation-direction: alternate;
-  }
-  .piston g:nth-child(odd):not(.grip) circle {
-    animation-direction: alternate-reverse;
-  }
-}
-@keyframes drift {
-  from {
-    transform: translate(-5px, -2px);
-  }
-  to {
-    transform: translate(5px, 2px);
-  }
 }

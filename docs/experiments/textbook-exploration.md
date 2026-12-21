@@ -1,6 +1,6 @@
 # Textbook exploration review
 
-I screened the [30 activities](../../src/simulations/catalogue.ts) against the [scientific review](../testing/scientific-review.md) and the [additional investigations](refinement.md). I prioritized activities where a student could see one answer but could not construct a second example, compare methods or reverse the calculation. I then checked the relevant lessons in the local Grade 11 books. Page numbers refer to printed pages. This is a targeted review of seven activities. The other 23 still need an exercise-by-exercise audit.
+I screened the [30 activities](../../src/simulations/catalogue.ts) against the [scientific review](../testing/scientific-review.md) and the [additional investigations](refinement.md). I prioritized activities where a student could see one answer but could not construct a second example, compare methods or reverse the calculation. I then checked the relevant lessons in the local Grade 11 books. Page numbers refer to printed pages. This is a targeted review of seven activities. The [Phase 1 review](phase-one.md) follows up on the remaining 23 entries.
 
 The additions extend the [original requirements](../requirements/srs.md). A missing textbook exercise does not by itself imply that an earlier acceptance test failed. Existing guided observations remain available. Try the following in Explore.
 

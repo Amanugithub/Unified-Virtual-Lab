@@ -1,0 +1,101 @@
+.explore-kit {
+  background: #f1f7f6;
+  padding: clamp(10px, 2vw, 20px);
+  border-radius: 20px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  color: #163d3b;
+}
+.explore-kit label,
+.kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.explore-kit input {
+  background: white;
+  border: 1px solid #9fbfb9;
+  border-radius: 12px;
+  padding: 9px;
+  color: inherit;
+  font: inherit;
+  max-width: 100%;
+  width: 110px;
+}
+.explore-kit input[type='range'] {
+  width: 100%;
+  accent-color: #137360;
+}
+.explore-kit button[aria-pressed='true'] {
+  background: #11675c;
+  color: white;
+}
+.circuit-board {
+  position: relative;
+  aspect-ratio: 420/300;
+  border-radius: 18px;
+  background:
+    radial-gradient(#c9ddd7 1px, transparent 1px) 0 0/14px 14px,
+    white;
+}
+.circuit-board svg {
+  position: absolute;
+  width: 100%;
+  inset: 0;
+}
+.circuit-board button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #105049;
+  background: #e4f6f0;
+  border-radius: 50%;
+  width: clamp(34px, 8vw, 46px);
+  aspect-ratio: 1;
+  padding: 0;
+  font-weight: 700;
+  color: #134e46;
+}
+.circuit-board button:hover {
+  background: #fed28e;
+  color: #223;
+}
+.kit-row button {
+  border: 1px solid #c6d8d3;
+  border-radius: 14px;
+  background: white;
+  padding: 8px 12px;
+  color: inherit;
+}
+.trial-set summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.trial-set .kit-row {
+  border-top: 1px solid #d7e5e1;
+  padding-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.trial-set .kit-row button:hover {
+  background: #d5f0e6;
+}
+
+.circuit-board button[data-probe='red'] {
+  box-shadow: 0 0 0 3px #d04d37;
+}
+.circuit-board button[data-probe='black'] {
+  box-shadow: 0 0 0 3px #1d2831;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .branch-flow {
+    animation: branch-current 0.95s linear infinite;
+  }
+}
+@keyframes branch-current {
+  to {
+    stroke-dashoffset: -18;
+  }
+}

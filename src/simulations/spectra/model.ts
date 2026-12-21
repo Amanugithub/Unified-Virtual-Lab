@@ -19,3 +19,10 @@ export function transition(from: number, to: number) {
   const direction = change === 0 ? 'No transition' : change < 0 ? 'Emission' : 'Absorption'
   return { change, photon: photon || null, wavelength, region, direction }
 }
+export const series = ['Lyman', 'Balmer', 'Paschen', 'Brackett']
+export function lines(lower: number) {
+  return Array.from({ length: 6 - lower }, (_, i) => {
+    const upper = lower + i + 1
+    return { upper, wavelength: transition(upper, lower).wavelength! }
+  })
+}

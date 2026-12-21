@@ -1,3 +1,5 @@
+import { fmt } from '../../framework/contracts'
+import { TrialSet } from '../TrialSet'
 import { frame } from '../../framework/viewport'
 import { Plane } from '../../framework/Plane'
 import { Handle } from '../../framework/Handle'
@@ -108,6 +110,25 @@ export default investigation({
               ['Flip', { kind: 1 }],
               ['Quarter turn', { kind: 3, angle: 90 }],
             ]}
+          />
+          <TrialSet
+            title="Compare orientation and position"
+            question="Keep the anchor fixed. Which operations reverse the order of the vertices? Compare the image of the anchor."
+            trials={[
+              ['Mirror in x', { kind: 2 }],
+              ['Mirror in y', { kind: 1 }],
+              ['Quarter turn', { kind: 3, angle: 90 }],
+              ['Half turn', { kind: 3, angle: 180 }],
+            ]}
+            read={(values) => {
+              const s = transform({ ...p, ...values })
+              return (
+                '(' +
+                s.image[0].map(fmt).join(', ') +
+                ') · ' +
+                (s.reversed ? 'Reversed' : 'Preserved')
+              )
+            }}
           />
         </div>
       ),

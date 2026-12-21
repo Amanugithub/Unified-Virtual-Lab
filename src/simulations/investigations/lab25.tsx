@@ -1,13 +1,14 @@
+import { builder } from './CircuitBoard'
 import { fmt } from '../../framework/contracts'
 import { Handle } from '../../framework/Handle'
 import { choice, whole } from '../math'
 import { circuit } from './mechanics'
 import { green, violet, field, investigation, Actions } from './shared'
-export default investigation({
+const preset = investigation({
   activity: 'ACT-25',
   source: 'Physics 11 §6.4 · Activity 6.10',
   notes:
-    'Ideal source, wires, switch and meters. Resistance is for the two-resistor network only. Opening the supply switch leaves zero current and zero voltage across both resistors. All component ratings and heating effects are omitted.',
+    'Ideal source, wires, switch and meters. Free wiring uses ideal wires and meters. The two-resistor presets use the supply switch. Opening the supply switch leaves zero current and zero voltage across both resistors. All component ratings and heating effects are omitted.',
   fields: [
     field('voltage', 'Source (V)', 12, 0, 24, 0.1),
     whole('r1', 'First resistance (ohms)', 2, 1, 30),
@@ -106,3 +107,4 @@ export default investigation({
     }
   },
 })
+export default { ...preset, custom: builder }
