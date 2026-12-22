@@ -1,6 +1,6 @@
 # Additional catalogue investigations
 
-The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All sixteen additions use the existing guest workflow.
+The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All 46 additions use the existing guest workflow.
 
 | Activity | Simulation | Pair | Candidates |
 | --- | --- | --- | --- |
@@ -20,8 +20,38 @@ The first six optional entries follow the [backlog order](mvp-backlog.md#integra
 | ACT-28 | SIM-CH-02 | C11 | CH-02 |
 | ACT-29 | SIM-CH12-03 | C12 | CH12-03 |
 | ACT-30 | SIM-CH12-07 | C12 | CH12-07 |
+| ACT-31 | SIM-PH-16 | P11 | PH-16, PH-17 |
+| ACT-32 | SIM-PH12-23 | P12 | PH12-23, PH12-24 |
+| ACT-33 | SIM-PH-11 | P11 | PH-11 |
+| ACT-34 | SIM-M-25 | P11 | M-25 |
+| ACT-35 | SIM-PH12-19 | P12 | PH12-19 |
+| ACT-36 | SIM-CH-20 | C11 | CH-20 |
+| ACT-37 | SIM-CH-05 | C11 | CH-05 |
+| ACT-38 | SIM-CH-07 | C11 | CH-07 |
+| ACT-39 | SIM-CH-08 | C11 | CH-08 |
+| ACT-40 | SIM-CH12-14 | C12 | CH12-14, CH12-15, CH12-16 |
+| ACT-41 | SIM-M-08 | M11 | M-08 |
+| ACT-42 | SIM-M-20 | M11 | M-20, M-21, M-22, M-23 |
+| ACT-43 | SIM-M12-10 | M12 | M12-10, M12-13, M12-14 |
+| ACT-44 | SIM-M-02 | M11 | M-02, M-03 |
+| ACT-45 | SIM-M-12 | M11 | M-12 |
+| ACT-46 | SIM-PH12-07 | P12 | PH12-07 |
+| ACT-47 | SIM-PH12-26 | P12 | PH12-26 |
+| ACT-48 | SIM-PH-19 | P11 | PH-19 |
+| ACT-49 | SIM-PH-21 | P11 | PH-21 |
+| ACT-50 | SIM-PH12-28 | P12 | PH12-28 |
+| ACT-51 | SIM-CH-09 | C11 | CH-09 |
+| ACT-52 | SIM-CH12-32 | C12 | CH12-32 |
+| ACT-53 | SIM-CH-14 | C11 | CH-14 |
+| ACT-54 | SIM-CH12-18 | C12 | CH12-18 |
+| ACT-55 | SIM-CH12-28 | C12 | CH12-28 |
+| ACT-56 | SIM-M-16 | M11 | M-16 |
+| ACT-57 | SIM-M12-21 | M12 | M12-21 |
+| ACT-58 | SIM-M12-26 | M12 | M12-26, M12-27, M12-28, M12-29 |
+| ACT-59 | SIM-M-24 | M11 | M-24 |
+| ACT-60 | SIM-M12-17 | M12 | M12-17 |
 
-See [investigations 21–30](refinement.md) for sources, limits and checks.
+See [investigations 21–30](refinement.md), [investigations 31–45](expansion.md) and [investigations 46–60](studio.md) for sources, limits and checks.
 
 ## ACT-15 · Electrolysis
 

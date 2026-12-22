@@ -1,11 +1,41 @@
 import { test, expect } from '@playwright/test'
 import { catalogue } from '../src/simulations/catalogue'
 
-// Independent display fixtures from the worked calculations in scientific-review.md.
+// Display fixtures follow the scientific review and the ACT-31–45 worked checks in expansion.md.
 const cases: Record<
   string,
   { button?: string; seconds?: number; expected: Record<string, string> }
 > = {
+  'ACT-31': { expected: { 'Potential (V)': '0' } },
+  'ACT-32': { expected: { Turns: '100' } },
+  'ACT-33': { expected: { 'Momentum (kg·m/s)': '4' } },
+  'ACT-34': { expected: { 'Period (s)': '3.14159' } },
+  'ACT-35': { expected: { 'Outlet speed (m/s)': '1' } },
+  'ACT-36': { expected: { Formula: 'C3H8O' } },
+  'ACT-37': { expected: { 'Shell capacity': '2' } },
+  'ACT-38': { expected: { Element: 'Sodium' } },
+  'ACT-39': { expected: { Formula: 'NaCl' } },
+  'ACT-40': { expected: { 'Cell voltage (V)': '1.1' } },
+  'ACT-41': { expected: { Section: 'Circle' } },
+  'ACT-42': { expected: { Value: '0' } },
+  'ACT-43': { expected: { 'Area (cm²)': '300' } },
+  'ACT-44': { expected: { Output: '9' } },
+  'ACT-45': { expected: { Selections: '20' } },
+  'ACT-46': { expected: { 'Torque (N·m)': '2' } },
+  'ACT-47': { expected: { 'Frequency (Hz)': '10' } },
+  'ACT-48': { expected: { 'Charge (nC)': '0' } },
+  'ACT-49': { expected: { 'Mass number': '4' } },
+  'ACT-50': { expected: { 'Current (mA)': '0' } },
+  'ACT-51': { expected: { Shape: 'Tetrahedral' } },
+  'ACT-52': { expected: { 'Day of minimum': '13' } },
+  'ACT-53': { expected: { 'Particles per cell': '1' } },
+  'ACT-54': { expected: { 'Iron attack index': '10' } },
+  'ACT-55': { expected: { 'Monomers left': '9' } },
+  'ACT-56': { expected: { 'Real output': '2' } },
+  'ACT-57': { expected: { 'Sample mean': '57.45' } },
+  'ACT-58': { expected: { 'Balance (birr)': '12120.00' } },
+  'ACT-59': { expected: { Area: '6' } },
+  'ACT-60': { expected: { 'Exact measure': '3' } },
   'ACT-21': { expected: { Area: '3' } },
   'ACT-22': { expected: { Determinant: '1' } },
   'ACT-23': { expected: { Solutions: 'One' } },

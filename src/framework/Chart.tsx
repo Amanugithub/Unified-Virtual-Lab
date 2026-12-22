@@ -9,6 +9,8 @@ interface Series {
   color?: string
   dash?: string
   dots?: boolean
+  scatter?: boolean
+  bars?: boolean
 }
 
 export function Chart({
@@ -36,19 +38,19 @@ export function Chart({
   apply?: [string, (x: number, y: number) => import('./contracts').Inputs]
   discrete?: boolean
 }) {
-  const keys: KeyItem[] = lines.map(({ name, color, dash, points, dots }) => [
+  const keys: KeyItem[] = lines.map(({ name, color, dash, points, dots, scatter }) => [
     name ?? title,
     color ?? '#125c50',
-    dots && points.length === 1 ? 'point' : dash,
+    scatter || (dots && points.length === 1) ? 'point' : dash,
   ])
   if (marker) keys.push(['Current point', '#e26326', 'point'])
   if (marks.length) keys.push(['Change', '#9b502e', 'dashed'])
   function sample(t: number) {
-    return lines.map(({ points, name }) => {
+    return lines.map(({ points, name, scatter }) => {
       // Read the plotted polyline. At a jump use the last point at that x.
       const exact = points.filter(([a]) => a === t).at(-1)
       let value = exact?.[1]
-      if (value === undefined && (!discrete || points.length === 2)) {
+      if (value === undefined && !scatter && (!discrete || points.length === 2)) {
         for (let j = 1; j < points.length; j++) {
           const [a, b] = points[j - 1],
             [c, d] = points[j]
@@ -105,17 +107,34 @@ export function Chart({
                   strokeDasharray="3 3"
                 />
               ))}
-            {lines.map(({ points, color = '#125c50', dash, dots }, i) => (
+            {lines.map(({ points, color = '#125c50', dash, dots, scatter, bars }, i) => (
               <g key={i}>
-                <polyline
-                  points={points.map(point).join(' ')}
-                  stroke={color}
-                  strokeWidth="2.6"
-                  strokeLinejoin="round"
-                  strokeDasharray={dash}
-                  fill="none"
-                />
-                {dots &&
+                {bars &&
+                  points.map(([a, b], j) => {
+                    const width = 0.84 * (px(1) - px(0))
+                    return (
+                      <rect
+                        key={j}
+                        x={px(a) - width / 2}
+                        y={py(Math.max(b, 0))}
+                        width={width}
+                        height={Math.abs(py(0) - py(b))}
+                        fill={color}
+                        rx={Math.min(2, width / 4)}
+                      />
+                    )
+                  })}
+                {!scatter && !bars && (
+                  <polyline
+                    points={points.map(point).join(' ')}
+                    stroke={color}
+                    strokeWidth="2.6"
+                    strokeLinejoin="round"
+                    strokeDasharray={dash}
+                    fill="none"
+                  />
+                )}
+                {(dots || scatter) &&
                   points.map(
                     ([a, b], j) =>
                       a >= left &&

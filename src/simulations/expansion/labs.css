@@ -1,0 +1,127 @@
+.lab-art {
+  background: linear-gradient(145deg, #f4f9f8, #e3f0ef);
+  border-radius: 18px;
+  display: block;
+  width: 100%;
+  margin: 10px auto;
+  overflow: hidden;
+}
+.lab-art text {
+  fill: #193f41;
+  font-size: 15px;
+  font-weight: 550;
+}
+.lab-art .light {
+  fill: white;
+}
+.math-view .presets input[type='range'] {
+  max-width: 100%;
+  flex: 1 1 120px;
+  accent-color: #087760;
+}
+.math-view .presets button[aria-pressed='true'] {
+  background: #155e57;
+  color: white;
+}
+.orbit-globe {
+  touch-action: none;
+  cursor: grab;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, #284959, #102737);
+  margin: 12px auto;
+}
+.orbit-globe:active {
+  cursor: grabbing;
+}
+.orbit-globe svg {
+  display: block;
+  width: 100%;
+}
+.orbit-globe text {
+  fill: white;
+  font-size: 13px;
+  font-weight: 650;
+}
+.readout-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 14px;
+  background: #ebf4f2;
+  border-radius: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0;
+}
+.lab-task {
+  margin: 12px 0;
+  text-align: left;
+  line-height: 1.5;
+  background: #f3f3fd;
+  border-radius: 16px;
+  padding: 12px;
+}
+.lab-task summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.lab-task input {
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #bbcbc7;
+}
+.lab-art .grip text {
+  fill: white;
+}
+.periodic-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(32px, 1fr));
+  gap: 3px;
+  overflow: auto;
+  max-width: 100%;
+  margin: 14px 0;
+  padding: 5px 3px 12px;
+}
+.element {
+  border-radius: 7px;
+}
+.element button {
+  min-height: 35px;
+  width: 100%;
+  font-weight: 600;
+  color: #163743;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  padding: 0;
+  font-size: 13px;
+}
+.element button:hover,
+.element button[aria-pressed='true'] {
+  background: #0c6956;
+  color: white;
+}
+.binomial-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ion-drift {
+    transition: transform 1.4s ease-in-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-line {
+    animation: flow-move 1s linear infinite;
+  }
+  @keyframes flow-move {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+}
