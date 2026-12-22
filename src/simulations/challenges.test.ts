@@ -50,6 +50,21 @@ const examples: Inputs[] = [
   { size: 10, resource: 40 },
   { mode: 2 },
   { n: 6, r: 3, order: 1 },
+  { angle: -90 },
+  { mode: 1, angle: 270 },
+  { network: 2 },
+  { z: 26, n: 30 },
+  { type: 1, bias: 0.55 },
+  { kind: 3, bonds: 2, order: 1 },
+  { nutrients: 0, waste: 10, air: 0.6 },
+  { kind: 3 },
+  { coat: 2, scratch: 1, days: 20, salt: 1, zinc: 60 },
+  { kind: 3, steps: 6 },
+  { op: 2, a: 0 },
+  { method: 1, groups: 3 },
+  { mode: 1, extra: 500 },
+  { mode: 2, branch: 1 },
+  { mode: 1, kind: 3, sweep: 360 },
 ]
 for (const [i, { id, activity }] of catalogue.entries()) {
   it(activity + ' has a reachable independent challenge', async () => {

@@ -6,13 +6,13 @@ for (const [width, height] of [
 ]) {
   test.describe('Observation comparison at ' + width + ' CSS pixels', () => {
     test.use({ viewport: { width, height }, hasTouch: width === 360, reducedMotion: 'reduce' })
-    test('edits and compares readings across all 45 investigations', async ({ page }) => {
+    test('edits and compares readings across all 60 investigations', async ({ page }) => {
       test.setTimeout(90000)
       await page.goto('/')
       const routes = await page
         .locator('.catalogue a')
         .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
-      expect(routes).toHaveLength(45)
+      expect(routes).toHaveLength(60)
       for (const href of routes) {
         await test.step(href, async () => {
           await page.goto('/' + href)
@@ -26,7 +26,9 @@ for (const [width, height] of [
             await activate('Record observation')
           }
           await capture()
-          if (href.includes('SIM-M-09/')) {
+          if (href.includes('SIM-CH-09/')) {
+            await activate('Water model')
+          } else if (href.includes('SIM-M-09/')) {
             await page.locator('#a').click()
             await page.getByRole('option', { name: '1 · On', exact: true }).click()
           } else {

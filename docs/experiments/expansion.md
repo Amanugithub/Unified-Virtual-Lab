@@ -1,6 +1,6 @@
 # Investigations 31–45
 
-These [15 additions](additions.md) bring the catalogue to 45 active routes. The [inventory](../curriculum/consolidated/refinement-ranking.md) keeps its preliminary scores and 79 reserve groups. A route covers the investigation described below. Some original groups contain further activities.
+These [15 additions](additions.md) bring the catalogue to 45 active routes at this stage. The [inventory](../curriculum/consolidated/refinement-ranking.md) tracks subsequent additions. A route covers the investigation described below. Some original groups contain further activities.
 
 In Explore, select a preset, pin a reading and change one variable. In Experiment, predict the result, record the two specified conditions and explain the difference. Optional challenges check the current state. Records and comparisons use the existing guest session. Rotation, playback and practice collections are local to their views.
 

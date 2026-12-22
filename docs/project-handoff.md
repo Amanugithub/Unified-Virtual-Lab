@@ -4,7 +4,7 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 ## Resume work
 
-The catalogue has 45 labs. Read the [ACT-31–45 model review](experiments/expansion.md) for the latest additions, three extensions, data sources and limits. The [ranked inventory](curriculum/consolidated/refinement-ranking.md) has 79 groups left. Run the model checks and browser workflows when changing a lab.
+The catalogue has 60 labs. Read the [ACT-46–60 review](experiments/studio.md) and the [ACT-31–45 review](experiments/expansion.md) for the latest additions, data sources and limits. The [ranked inventory](curriculum/consolidated/refinement-ranking.md) has 64 groups left. Run the model checks and browser workflows when changing a lab.
 
 The [Phase 1 review](experiments/phase-one.md) covers 23 earlier investigations. The browser tests in [curriculum.spec.ts](../e2e/curriculum.spec.ts) cover all 23. Preserve the distinction between the guided rate experiment and the separate gas model. No scope decision about accounts or backend storage has been made.
 

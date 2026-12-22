@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 test('opens the featured workspace, switches modes and returns', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('listitem')).toHaveCount(45)
+  await expect(page.getByRole('listitem')).toHaveCount(60)
   await page.getByText('Open lab').press('Enter')
   await expect(page.getByText('Initial conditions')).toBeVisible()
   await page.getByRole('link', { name: 'Experiment' }).click()
@@ -25,7 +25,7 @@ test('filters shared topics without overflowing a narrow screen', async ({ page 
   await page.getByRole('button', { name: 'Chemistry' }).click()
   await page.getByLabel('Grade', { exact: true }).click()
   await page.getByRole('option', { name: 'Grade 12', exact: true }).click()
-  await expect(page.getByRole('listitem')).toHaveCount(5)
+  await expect(page.getByRole('listitem')).toHaveCount(8)
   await page.getByRole('searchbox').fill('gas')
   await expect(page.getByText('No matching simulations')).toBeVisible()
   await page.getByText('Clear filters').click()
@@ -34,14 +34,15 @@ test('filters shared topics without overflowing a narrow screen', async ({ page 
   await fits()
 })
 
-test('opens all 45 live investigations in Explore and Experiment', async ({ page }) => {
+test('opens all 60 live investigations in Explore and Experiment', async ({ page }) => {
+  test.setTimeout(90000)
   await page.goto('/')
-  await expect(page.locator('.live-label')).toHaveCount(45)
+  await expect(page.locator('.live-label')).toHaveCount(60)
   const entries = await page
     .getByRole('listitem')
     .getByRole('link')
     .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')!))
-  expect(new Set(entries).size).toBe(45)
+  expect(new Set(entries).size).toBe(60)
   for (const href of entries) {
     await page.goto('/' + href)
     await expect(page.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', href)

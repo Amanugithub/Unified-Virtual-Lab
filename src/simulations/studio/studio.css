@@ -1,0 +1,60 @@
+.study-bars {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+  margin-block: 1rem;
+  font-size: 0.9rem;
+}
+.study-bars strong {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.study-bars div div {
+  height: 9px;
+  border-radius: 10px;
+  background: #e2ece9;
+  margin-top: 4px;
+}
+.study-ledger {
+  max-height: 280px;
+  overflow: auto;
+  margin: 12px 0;
+}
+.study-ledger table {
+  font-size: 0.85rem;
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.study-ledger :is(td, th) {
+  padding: 6px;
+  border-bottom: 1px solid #dbeaeb;
+}
+.study-ledger th {
+  position: sticky;
+  top: 0;
+  background: #eef6f5;
+}
+.study-ledger tr.current {
+  background: #fbe4c5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-bars div div div {
+    transition: width 0.16s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chain-head {
+    animation: join-unit 0.28s ease-out both;
+  }
+  @keyframes join-unit {
+    from {
+      opacity: 0.25;
+      transform: translate(34px, -12px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+}

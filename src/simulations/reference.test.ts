@@ -86,8 +86,9 @@ describe('ACT-03', () => {
     }
   })
 })
-it('links each live module to its catalogue entry with valid defaults and presets', async () => {
-  for (const [id, load] of Object.entries(registry)) {
+it.each(Object.entries(registry))(
+  '%s matches its catalogue entry with valid defaults and presets',
+  async (id, load) => {
     const lab = catalogue.find((entry) => entry.id === id)!
     const { default: def } = await load!()
     checkDefinition(def, id, lab.activity)
@@ -104,5 +105,5 @@ it('links each live module to its catalogue entry with valid defaults and preset
       ),
     ).toThrow(id)
     expect(() => checkDefinition({ ...def, activity: 'ACT-99' }, id, lab.activity)).toThrow(id)
-  }
-})
+  },
+)
