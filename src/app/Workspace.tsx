@@ -1,3 +1,5 @@
+import { paths } from './paths'
+import { Favorite, type useFavorites } from './Library'
 import { useEffect, useState } from 'react'
 import { registry } from '../simulations/registry'
 import type { Lab as LabComponent } from '../framework/Lab'
@@ -23,14 +25,45 @@ export function UnknownRoute() {
     </>
   )
 }
-export function Workspace({ sessions }: { sessions: Sessions }) {
+export function Workspace({
+  sessions,
+  pathIndex,
+  library,
+}: {
+  sessions: Sessions
+  pathIndex?: number
+  library: ReturnType<typeof useFavorites>
+}) {
   const { id, mode } = useParams()
   const lab = catalogue.find((entry) => entry.id === id)
   if (!lab || !(mode === 'explore' || mode === 'experiment')) return <UnknownRoute />
   const load = registry[lab.id]
+  const path = pathIndex === undefined ? undefined : paths[pathIndex]
+  const index = path?.labs.indexOf(lab) ?? -1
+  const next = path?.labs[index + 1]
   return (
     <>
-      <Back />
+      <div className="lab-return">
+        <Back />
+        <Favorite lab={lab} saved={library.favorites.includes(lab.id)} toggle={library.toggle} />
+      </div>
+      {path && index >= 0 && (
+        <div className="path-position">
+          <Link to="/">
+            {path.title} · {index + 1} of {path.labs.length}
+          </Link>
+          {next ? (
+            <Link to={'/lab/' + next.id + '/experiment'}>
+              Next · {next.title} <ArrowRight size={16} />
+            </Link>
+          ) : (
+            <Link to="/">
+              Review path <ArrowRight size={16} />
+            </Link>
+          )}
+        </div>
+      )}
+      {library.temporary && <p role="status">Favorites are temporary on this device.</p>}
       <div className="workspace-head">
         <div>
           <Curriculum pairs={lab.pairs} />

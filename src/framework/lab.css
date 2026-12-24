@@ -860,3 +860,66 @@ button:disabled {
 .lab-challenge p {
   margin: 3px 0;
 }
+.trial-note,
+.report-tools label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0 10px;
+}
+.trial-note span {
+  font-size: 12px;
+  color: #496860;
+  font-weight: 400;
+}
+.trial-note input,
+.report-tools textarea {
+  display: block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  width: 100%;
+  border: 1px solid #bbcec8;
+  border-radius: 12px;
+  font:
+    400 14px/1.55 Inter,
+    sans-serif;
+  color: #163d38;
+  background: white;
+}
+.report-tools {
+  margin: 18px 0 6px;
+  padding: 1px 17px 16px;
+  border-radius: 16px;
+  background: #eff6f3;
+}
+.report-tools textarea {
+  font:
+    400 15px/1.5 Inter,
+    sans-serif;
+  resize: vertical;
+  min-height: 66px;
+}
+.report-tools > div {
+  display: flex;
+  gap: 10px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.report-tools small {
+  color: #466660;
+}
+.trial-annotation {
+  display: block;
+  max-width: 230px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+}
+.delta {
+  display: block;
+  font-size: 12px;
+  color: #18594c;
+  margin-top: 4px;
+}

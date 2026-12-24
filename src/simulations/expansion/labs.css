@@ -125,3 +125,29 @@
     }
   }
 }
+.spin-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.spin-grid > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.spin-grid button {
+  min-height: 38px;
+  min-width: 32px;
+  font-size: 19px;
+  border: 1px solid #bdd1d4;
+  background: white;
+  color: #617479;
+  border-radius: 9px;
+}
+.spin-grid button[aria-pressed='true'] {
+  background: #126858;
+  color: white;
+}
+.spin-grid button:disabled {
+  opacity: 0.5;
+}

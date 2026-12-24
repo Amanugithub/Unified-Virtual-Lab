@@ -1,0 +1,297 @@
+.collections,
+.collections button,
+.path-tag,
+.steps,
+.path-guide a,
+.path-guide b,
+.save-lab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.collections {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 17px 0 24px;
+}
+.collections button {
+  font-size: 14px;
+  font-weight: 580;
+  padding: 10px 14px;
+  border-radius: 24px;
+  color: #40615a;
+}
+.collections button:hover {
+  background: #e7f2ed;
+}
+.collections button[aria-pressed='true'] {
+  background: #144e45;
+  color: white;
+}
+.collections span {
+  font-size: 12px;
+  opacity: 0.86;
+}
+.discovery,
+.path-grid {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.discovery {
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+}
+.discovery .feature {
+  padding: 25px 30px;
+}
+.discovery .feature-scene {
+  height: 88%;
+  right: -6%;
+}
+.discovery .feature p {
+  max-width: 50%;
+}
+.path-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.path-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 25px;
+  gap: 11px;
+  border-radius: 26px;
+  line-height: 1.45;
+  font-size: 14px;
+  color: #36365d;
+  background: radial-gradient(circle at 100% 0, #ffffff90, transparent 55%), #e6e4fb;
+}
+.tone-1 {
+  background-color: #ffebd6;
+  color: #703816;
+}
+.tone-2 {
+  background-color: #d9efeb;
+  color: #16574c;
+}
+.path-card strong {
+  font-size: 24px;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  max-width: 240px;
+}
+.path-tag {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+}
+.path-tag svg:last-child {
+  margin-left: auto;
+}
+.steps {
+  margin-top: auto;
+  padding-top: 14px;
+  gap: 4px;
+}
+.steps i {
+  height: 6px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.18;
+  border-radius: 10px;
+}
+.steps i.done {
+  opacity: 1;
+}
+.steps small {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.path-guide {
+  max-width: 820px;
+  margin: auto;
+  padding-bottom: 40px;
+}
+.path-guide h2 {
+  font-size: 30px;
+  margin: 20px 0 6px;
+  letter-spacing: -0.04em;
+}
+.path-guide p,
+.collection-note {
+  color: #46665e;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+.path-guide a {
+  background: white;
+  color: #32544e;
+  gap: 17px;
+  border: 1px solid #d9e5df;
+  border-radius: 20px;
+  margin-top: 12px;
+  padding: 18px;
+  font-size: 14px;
+}
+.path-guide a:hover {
+  border-color: #387663;
+}
+.path-guide a span {
+  flex: 1;
+}
+.path-guide a strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.path-guide b,
+.shelves button.save-lab {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  justify-content: center;
+  background: #e4f3ee;
+  color: #18594c;
+}
+.shelves .catalogue li {
+  position: relative;
+}
+.shelves button.save-lab {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  background: white;
+  box-shadow: 0 1px 6px #1324211c;
+}
+.shelves .save-lab[aria-pressed='true'] {
+  background: #fff0bf;
+  color: #945100;
+}
+.shelves.compact .catalogue a.lab-tile {
+  padding-right: 61px;
+}
+.compact button.save-lab {
+  top: calc(50% - 18px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .path-card,
+  .save-lab svg {
+    transition: transform 0.2s ease-out;
+  }
+  .path-card:hover {
+    transform: translateY(-3px);
+  }
+  .save-lab:hover svg {
+    transform: scale(1.18) rotate(-12deg);
+  }
+}
+@media (max-width: 920px) {
+  .path-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .discovery {
+    grid-template-columns: 1fr;
+  }
+  .discovery .path-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 18px 23px;
+  }
+  .discovery .path-card strong {
+    font-size: 19px;
+  }
+  .discovery .path-tag,
+  .discovery .steps {
+    margin: 0;
+    padding: 0;
+  }
+  .discovery .feature-scene {
+    right: 0;
+  }
+}
+@media (max-width: 650px) {
+  .collections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 12px 0 16px;
+  }
+  .collections button {
+    font-size: 13px;
+    padding: 9px 6px;
+    gap: 5px;
+    justify-content: center;
+  }
+  .collections button span {
+    display: none;
+  }
+  .path-grid {
+    grid-template-columns: 1fr;
+  }
+  .discovery .feature {
+    padding: 20px;
+  }
+  .discovery .feature-scene {
+    right: -80px;
+    height: 75%;
+  }
+  .discovery .feature p {
+    max-width: 65%;
+  }
+  .discovery .path-card {
+    display: flex;
+    gap: 6px;
+  }
+  .discovery .path-card > span:not(.path-tag) {
+    display: none;
+  }
+  .path-guide a {
+    gap: 8px;
+    padding: 13px;
+  }
+  .path-guide a small {
+    display: none;
+  }
+  .path-guide a strong {
+    font-size: 16px;
+  }
+}
+.lab-return {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.lab-return .save-lab {
+  padding: 7px;
+  color: #206855;
+  border-radius: 50%;
+  background: #e6efea;
+  align-self: flex-start;
+}
+.lab-return .save-lab[aria-pressed='true'] {
+  background: #fff0bf;
+  color: #945100;
+}
+.path-position {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  background: #eae7fd;
+  border-radius: 12px;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.path-position a {
+  font-size: 14px;
+  color: #403873;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

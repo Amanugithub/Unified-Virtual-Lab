@@ -14,32 +14,41 @@ function ruler(span: number) {
   return [1, 2, 5, 10].map((n) => n * unit).find((n) => n >= span)!
 }
 
-function Stadium() {
+function Landscape() {
   return (
-    <>
+    <g aria-hidden="true">
+      <circle cx="523" cy="76" r="48" fill="#fff" opacity=".33" />
+      <circle cx="523" cy="76" r="33" fill="#fff9da" />
       <path
         fill="#fff"
-        opacity=".7"
-        d="M80 58q4-13 24-11 22-28 46 0 20-4 26 11ZM450 94q5-14 23-10 29-34 54 0 18-3 25 10Z"
+        opacity=".74"
+        d="M112 75q4-8 17-7 16-24 35-2 18-4 23 9ZM398 107q6-9 16-6 14-19 30 0 14-1 15 6Z"
       />
-      <path fill="#b1d5c8" d="M0 232Q108 146 214 211T410 202Q524 138 640 217V285H0Z" />
-      <path fill="#82b6a8" d="M0 244Q91 201 221 241T497 229Q561 203 640 218V285H0Z" />
-      {[18, 622].map((x) => (
-        <g key={x} transform={'translate(' + x + ' 140)'} fill="#52847e">
-          <rect x="-2" width="4" height="140" />
-          <rect x="-15" y="-4" width="30" height="20" rx="3" />
-          {[-9, 0, 9].map((n) => (
-            <g key={n} fill="#fff3cb">
-              <circle cx={n} cy="2" r="3" />
-              <circle cx={n} cy="10" r="3" />
-            </g>
-          ))}
+      <path
+        fill="#d6e9e6"
+        d="M0 212Q94 151 173 195T334 211L448 169Q474 159 514 183L640 161V280H0Z"
+      />
+      <path fill="#bddfd6" d="M0 213Q108 185 227 225T481 215Q546 181 640 197V280H0Z" />
+      <path fill="#99cbbb" d="M0 221Q70 207 216 246T500 233Q594 206 640 228V280H0Z" />
+      {[
+        [13, 243, 1.4],
+        [38, 242, 1],
+        [90, 252, 0.8],
+        [105, 253, 0.5],
+        [487, 253, 0.53],
+        [505, 250, 0.75],
+        [606, 241, 1.5],
+        [629, 238, 1.05],
+      ].map(([x, y, r]) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${r})`}>
+          <path d="M0 5V-16" stroke="#578f82" strokeWidth="2" />
+          <path fill="#72af9c" d="M0-35L-9-15H-6L-13-4H13L6-15H9Z" />
         </g>
       ))}
-      <path d="M0 248H640V285H0Z" fill="#63a38c" />
-      <path d="M0 254H640M0 265H640" stroke="#b6dbc7" strokeWidth="4" />
-      <path d="M0 275H640V295H0Z" fill="#438571" />
-    </>
+      <path d="M0 235Q122 256 294 254T640 229V280H0Z" fill="#80bca3" />
+      <path d="M0 254Q158 235 374 256T640 248V280H0Z" fill="#5fa68a" />
+      <path d="M0 273H640" stroke="#d7efb5" strokeWidth="3" />
+    </g>
   )
 }
 
@@ -47,7 +56,7 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
   const [graph, show] = useState(false)
   const id = useId()
   const scale = Math.min(520 / Math.max(1, path.range), 214 / Math.max(1, path.peak))
-  const tick = ruler(82 / scale)
+  const tick = ruler(70 / scale)
   const spacing = tick * scale
   const x0 = 60,
     y0 = 280
@@ -154,8 +163,8 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
           >
             <defs>
               <linearGradient id={id + 'sky'} x2="0" y2="1">
-                <stop stopColor="#ccece8" />
-                <stop offset="1" stopColor="#fff6dc" />
+                <stop stopColor="#dff2ff" />
+                <stop offset="1" stopColor="#fff9e8" />
               </linearGradient>
               <radialGradient id={id + 'ball'} cx=".3" cy=".2" r=".82">
                 <stop stopColor="#ffc274" />
@@ -164,33 +173,44 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
               </radialGradient>
             </defs>
             <rect width="640" height="280" fill={'url(#' + id + 'sky)'} />
-            <Stadium />
-            <rect y="280" width="640" height="62" fill="#eff8f3" />
-            <g stroke="#275b53" strokeWidth="2">
-              <path d="M60 40V280H604" fill="none" />
-              {Array.from({ length: Math.floor((540 / spacing) * 5) + 1 }, (_, i) => (
-                <path key={i} d={`M${x0 + (i * spacing) / 5} 280v${i % 5 ? 6 : 12}`} />
-              ))}
-            </g>
-            <g fontSize="19" fill="#163d39" textAnchor="middle">
+            <Landscape />
+            <path d={arc(path.sample(path.duration)) + 'V280H60Z'} fill={'url(#' + id + 'wash)'} />
+            <linearGradient id={id + 'wash'} x2="0" y2="1">
+              <stop stopColor="#0e9682" stopOpacity=".18" />
+              <stop offset="1" stopColor="#0e9682" stopOpacity=".01" />
+            </linearGradient>
+            <rect y="280" width="640" height="62" fill="#f8fbfa" />
+            <g className="flight-rulers" fill="#345b61" textAnchor="middle">
+              <path d="M60 34V280H604" fill="none" stroke="#42796e" strokeWidth="1.25" />
               {Array.from({ length: Math.floor(540 / spacing) + 1 }, (_, i) => (
-                <text key={i} x={x0 + i * spacing} y="315">
-                  {fmt(i * tick)}
-                </text>
+                <g key={i} transform={'translate(' + (x0 + i * spacing) + ' 280)'}>
+                  {i > 0 && (
+                    <path d="M0 0V-244" stroke="#356768" opacity=".18" strokeDasharray="3 5" />
+                  )}
+                  <path d="M0 0v6" stroke="#42796e" />
+                  <text y="22">{fmt(i * tick)}</text>
+                </g>
               ))}
-              <text x="330" y="336" fontSize="16">
+              <text x="330" y="327" fontWeight="600">
                 Horizontal distance (m)
               </text>
-              {Array.from({ length: Math.floor(238 / spacing) }, (_, i) => (
+              {Array.from({ length: Math.floor(235 / spacing) }, (_, i) => (
                 <g key={i} transform={'translate(0 ' + (y0 - (i + 1) * spacing) + ')'}>
-                  <path d="M52 0H600" stroke="#24554b" opacity=".35" strokeDasharray="4 6" />
-                  <text x="30" y="6" stroke="#eff8f3" strokeWidth="5" paintOrder="stroke">
+                  <path d="M55 0H604" stroke="#356768" opacity=".32" strokeDasharray="3 5" />
+                  <text
+                    x="49"
+                    y="4"
+                    textAnchor="end"
+                    paintOrder="stroke"
+                    stroke="#eef8fa"
+                    strokeWidth="3"
+                  >
                     {fmt((i + 1) * tick)}
                   </text>
                 </g>
               ))}
-              <text x="30" y="34">
-                m
+              <text x="16" y="23" textAnchor="start" fontWeight="600">
+                Height (m)
               </text>
             </g>
             {start < y0 && <path d={`M60 ${start}V280`} stroke="#24554b" strokeWidth="10" />}
@@ -199,9 +219,10 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
               fill="none"
               stroke="#185d55"
               strokeWidth="3"
-              strokeDasharray="7 7"
+              strokeDasharray="5 7"
+              strokeLinecap="round"
             />
-            <path d={arc(s)} fill="none" stroke="#114f46" strokeWidth="4" />
+            <path d={arc(s)} fill="none" stroke="#114f46" strokeWidth="3.5" />
             <circle
               cx={x0 + path.vx * path.peakTime * scale}
               cy={top}
@@ -217,11 +238,36 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
               stroke="#69361f"
               strokeWidth="2"
             />
-            <ellipse cx={x} cy="280" rx="13" ry="3" fill="#123b34" opacity=".32" />
+            <ellipse
+              cx={x}
+              cy="280"
+              rx={11 + Math.min(10, (s.y * scale) / 20)}
+              ry="3"
+              fill="#123b34"
+              opacity={0.37 - (0.21 * s.y) / Math.max(1, path.peak)}
+            />
+            {Array.from({ length: 4 }, (_, i) =>
+              path.duration > 0 && s.t > path.duration * (i + 1) * 0.018
+                ? path.sample(s.t - path.duration * (i + 1) * 0.018)
+                : null,
+            ).map(
+              (q, i) =>
+                q && (
+                  <circle
+                    key={i}
+                    cx={x0 + q.x * scale}
+                    cy={y0 - q.y * scale}
+                    r={6 - i}
+                    fill="#f37c39"
+                    opacity={0.53 - i * 0.12}
+                  />
+                ),
+            )}
+
             <circle
               cx={x}
               cy={y}
-              r="11"
+              r="9"
               fill={'url(#' + id + 'ball)'}
               stroke="white"
               strokeWidth="2"

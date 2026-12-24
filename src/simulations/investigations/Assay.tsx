@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { fmt, type Definition, type EditorProps } from '../../framework/contracts'
 import { Formula } from '../../framework/Math'
 import { indicators } from '../ph/model'
@@ -107,6 +108,10 @@ function Editor({ value, change }: EditorProps) {
           Sample {'ABC'[p.sample]}
         </text>
       </svg>
+      <ControlHelp
+        label="Dispense NaOH"
+        text="Move forward to add base from the burette. Use Repeat sample to start again after overshooting."
+      />{' '}
       <label>
         Dispense NaOH (mL)
         <input
@@ -133,6 +138,10 @@ function Editor({ value, change }: EditorProps) {
       <p>
         Subtract the initial reading from the final reading. <Formula tex="C_a=C_b(V_f-V_i)/V_a" />
       </p>
+      <ControlHelp
+        label="HCl estimate"
+        text="Enter your calculated acid concentration from the delivered base volume and the starting acid volume."
+      />{' '}
       <label>
         Your HCl estimate (mol/L)
         <input

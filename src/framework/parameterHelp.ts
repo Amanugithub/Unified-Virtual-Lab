@@ -1,0 +1,461 @@
+export const parameterHelp: Record<string, Record<string, string>> = {
+  'ACT-01': {
+    height:
+      'Set how far above the ground the object starts. A higher release gives it more time to fall.',
+    velocity:
+      'Set the starting vertical speed. Positive values launch upwards and negative values point down.',
+    gravity: 'Set the downward acceleration. Stronger gravity changes velocity faster.',
+  },
+  'ACT-02': {
+    curve: 'Choose the curve whose slope you want to study.',
+    a: 'Place the fixed endpoint of the secant on the curve.',
+    h: 'Move the second point by this horizontal distance. Try small steps from both sides to estimate the tangent slope.',
+  },
+  'ACT-03': {
+    temperature:
+      'Change the temperature of the solution. This changes the ion product of water and the neutral pH.',
+    h: 'Set the hydronium concentration. A tenfold increase lowers pH by one.',
+  },
+  'ACT-04': {
+    diagram: 'Choose a construction for comparing the vectors or projecting one onto the other.',
+    order: 'Choose which vector comes first. Swapping them preserves their sum.',
+    ax: 'Set the horizontal part of A. Negative points left.',
+    ay: 'Set the vertical part of A. Negative points down.',
+    bx: 'Set the horizontal part of B. Negative points left.',
+    by: 'Set the vertical part of B. Negative points down.',
+  },
+  'ACT-05': {
+    family: 'Choose the basic curve before applying translations.',
+    h: 'Move the curve right for positive values or left for negative values.',
+    k: 'Raise or lower the whole graph without changing its shape.',
+    x: 'Choose the input where the graph is evaluated. Compare the output before and after a shift.',
+  },
+  'ACT-06': {
+    width:
+      'Group the observations into intervals of this width. Wider intervals hide more variation.',
+    v0: 'Change this observation to see how it affects the distribution and summary statistics.',
+    v1: 'Change this observation to see how it affects the distribution and summary statistics.',
+    v2: 'Change this observation to see how it affects the distribution and summary statistics.',
+    v3: 'Change this observation to see how it affects the distribution and summary statistics.',
+    v4: 'Change this observation to see how it affects the distribution and summary statistics.',
+    v5: 'Change this observation to see how it affects the distribution and summary statistics.',
+    v6: 'Change this observation to see how it affects the distribution and summary statistics.',
+    v7: 'Change this observation to see how it affects the distribution and summary statistics.',
+  },
+  'ACT-07': {
+    minimize: 'Choose whether to seek the largest or smallest feasible objective value.',
+    firstSign: 'Choose which side of this boundary satisfies the constraint.',
+    secondSign: 'Choose which side of this boundary satisfies the constraint.',
+    a: 'Set the weight of x in this constraint. Watch the boundary turn.',
+    d: 'Set the weight of x in this constraint. Watch the boundary turn.',
+    b: 'Set the weight of y in this constraint. Watch the boundary turn.',
+    e: 'Set the weight of y in this constraint. Watch the boundary turn.',
+    c: 'Set the bound for this constraint. Changing it moves the boundary.',
+    f: 'Set the bound for this constraint. Changing it moves the boundary.',
+    third: 'Choose which side of this boundary satisfies the constraint.',
+    g: 'Set the weight of x in this constraint. Watch the boundary turn.',
+    h: 'Set the weight of y in this constraint. Watch the boundary turn.',
+    k: 'Set the bound for this constraint. Changing it moves the boundary.',
+    u: 'Set how much one unit of x contributes to the objective.',
+    v: 'Set how much one unit of y contributes to the objective.',
+  },
+  'ACT-08': {
+    event: 'Choose a random process and the outcome that counts as a success.',
+    count:
+      'Choose how many repetitions to run. Compare the observed proportion with the theoretical probability.',
+    seed: 'Set the starting point of the random sequence. Repeat with the same settings and seed to reproduce a run.',
+  },
+  'ACT-09': {
+    height: 'Set the launch point above the ground. A raised start gives the ball farther to fall.',
+    speed: 'Set the speed at launch. The angle splits it into horizontal and vertical components.',
+    angle: 'Aim above the horizontal. A steeper launch trades horizontal speed for upward speed.',
+    gravity:
+      'Set the downward acceleration during flight. A stronger pull shortens the flight at a fixed launch speed.',
+  },
+  'ACT-10': {
+    material: 'Choose the sample’s specific heat capacity by changing the material.',
+    sample: 'Change how much material exchanges heat with the water.',
+    water:
+      'Increase the amount of water to bring the final temperature closer to its starting temperature.',
+    hot: 'Set the sample temperature before mixing. Heat flows from hotter to cooler material.',
+    cold: 'Set the water temperature before the sample is added.',
+  },
+  'ACT-11': {
+    mode: 'Choose whether the object is held in air, held underwater or allowed to settle freely.',
+    mass: 'Set the object’s mass. More mass at the same volume makes it denser.',
+    volume: 'Change the space occupied by the object and the most liquid it can displace.',
+    density:
+      'Set the mass per unit volume of the liquid. Denser liquids exert more upthrust for the same displacement.',
+    gravity: 'Scale both weight and upthrust. Their ratio stays the same.',
+  },
+  'ACT-12': {
+    mode: 'Choose the quantity to keep fixed while investigating how the other two change.',
+    volume:
+      'Set the space available to the gas when volume is adjustable. At fixed pressure the model calculates it.',
+    temperature: 'Set absolute temperature. Heating at fixed volume increases pressure.',
+  },
+  'ACT-13': {
+    from: 'Choose the energy level the electron occupies before the transition.',
+    to: 'Choose where the electron ends. A lower level releases a photon and a higher level requires absorption.',
+  },
+  'ACT-14': {
+    a: 'Set the starting amount of A per litre before the reversible reaction begins.',
+    b: 'Set the starting amount of B per litre. More product initially favours the reverse reaction.',
+  },
+  'ACT-15': {
+    metal:
+      'Choose the ion being reduced. Its charge determines the electrons required per deposited atom.',
+    current:
+      'Set the charge passing each second. Double it at fixed time to double the charge delivered.',
+    seconds: 'Choose how long current flows. Total charge equals current multiplied by time.',
+  },
+  'ACT-16': {
+    curve: 'Choose the curve to integrate over the interval.',
+    a: 'Place the starting boundary of the integral.',
+    b: 'Place the ending boundary. Reversing the limits reverses the signed integral.',
+    count:
+      'Divide the interval into this many strips. More strips usually improve the approximation.',
+    rule: 'Choose where each strip samples the curve to set its rectangle height.',
+  },
+  'ACT-17': {
+    level:
+      'Set the signed difference between liquid levels. Reversing the sign switches which pressure is higher.',
+    density:
+      'Change the mass per unit volume of the liquid. A denser liquid gives a larger pressure difference at the same height.',
+    gravity: 'Set the acceleration acting on the liquid column.',
+    atmosphere:
+      'Set the reference air pressure used to convert gauge pressure to absolute pressure.',
+  },
+  'ACT-18': {
+    kind: 'Choose whether successive terms add a fixed difference or multiply by a fixed ratio.',
+    first: 'Set the starting value from which the sequence grows.',
+    step: 'Set the amount added at each arithmetic step or the factor multiplied at each geometric step.',
+    n: 'Choose how many terms contribute to the partial sum.',
+  },
+  'ACT-19': {
+    a: 'Switch the first binary signal between off and on.',
+    b: 'Switch the second binary signal and watch the corresponding truth-table row.',
+    first: 'Select the logic rule at the first gate and follow its output wire.',
+    last: 'Select the second gate’s rule to see how it combines its input signals.',
+  },
+  'ACT-20': {
+    initial: 'Set the size of the radioactive sample before decay begins.',
+    half: 'Set the time over which each surviving nucleus has a one-half chance of decaying.',
+    seconds: 'Advance the sample to this time after the start.',
+    seed: 'Choose a reproducible sequence of decay events. Change it to compare random samples.',
+  },
+  'ACT-21': {
+    kind: 'Select a slide, reflection or turn of the original figure.',
+    x: 'Move the original anchor left or right before the transformation.',
+    y: 'Move the original anchor up or down before the transformation.',
+    dx: 'Set the horizontal displacement for a translation.',
+    dy: 'Set the vertical displacement for a translation.',
+    angle: 'Choose the angle through which the figure turns.',
+  },
+  'ACT-22': {
+    a: 'Set how the input x contributes to the output x.',
+    b: 'Set how the input y contributes to the output x.',
+    c: 'Set how the input x contributes to the output y.',
+    d: 'Set how the input y contributes to the output y.',
+    x: 'Choose the horizontal component of the vector before multiplication.',
+    y: 'Choose the vertical component of the vector before multiplication.',
+  },
+  'ACT-23': {
+    m: 'Set the first line’s rise for one unit of horizontal change.',
+    b: 'Choose where the first line crosses the vertical axis.',
+    n: 'Set the second line’s steepness. Equal slopes make the lines parallel or coincident.',
+    d: 'Choose where the second line crosses the vertical axis.',
+  },
+  'ACT-24': {
+    push: 'Set the horizontal force trying to move the block.',
+    mass: 'Change the block’s weight and its resistance to acceleration.',
+    mu: 'Set the maximum static friction as a fraction of the normal force.',
+    ratio: 'Scale the static coefficient to obtain the friction coefficient while sliding.',
+    sliding: 'Choose whether the block starts at rest or already sliding.',
+  },
+  'ACT-25': {
+    voltage: 'Set the potential difference driving current through the circuit.',
+    r1: 'Change opposition to current in the first resistor.',
+    r2: 'Change opposition to current in the second resistor.',
+    parallel: 'Choose a shared current path or separate parallel branches.',
+    open: 'Open or close the supply path to interrupt or allow current.',
+  },
+  'ACT-26': {
+    force: 'Set the push applied to the input piston.',
+    a: 'Change the area over which the input force acts. A smaller area gives more pressure.',
+    b: 'Set the area receiving the transmitted pressure. A larger piston gives more force but moves less.',
+    stroke: 'Set how far the input piston moves to displace liquid.',
+  },
+  'ACT-27': {
+    a: 'Set half the length of the orbit’s longest diameter. Larger orbits take longer to complete.',
+    span: 'Set the phase interval used to compare swept areas over equal times.',
+    e: 'Stretch a circular orbit into an ellipse. A higher value increases the difference between nearest and farthest distances.',
+    phase:
+      'Advance the body through its orbital period. Equal phase increments represent equal times.',
+  },
+  'ACT-28': {
+    share:
+      'Set the percentage of atoms belonging to the lighter isotope. The rest belong to the heavier one.',
+    element: 'Select which isotope masses to use for the weighted average.',
+  },
+  'ACT-29': {
+    base: 'Choose whether the dissolved substance releases hydronium or produces hydroxide.',
+    c: 'Set the initial amount of solute per litre before ionisation.',
+    k: 'Set the equilibrium constant for the chosen acid or base. Larger values favour more ionisation.',
+  },
+  'ACT-30': {
+    added: 'Deliver this volume of base and read the pH on the titration curve.',
+    acid: 'Set how many moles of acid are present per litre.',
+    volume:
+      'Choose the starting volume of acid. More acid at fixed concentration requires more base.',
+    base: 'Set the strength of the titrant in moles per litre. Higher concentration reduces the volume needed.',
+    indicator:
+      'Choose the colour transition interval and compare it with the steep part of the curve.',
+  },
+  'ACT-31': {
+    q1: 'Set the strength and sign of source A. Zero removes its contribution.',
+    q2: 'Set the strength and sign of source B. Opposite signs can cancel potential while reinforcing the field.',
+    x1: 'Move source A horizontally.',
+    y1: 'Move source A vertically.',
+    x2: 'Move source B horizontally.',
+    y2: 'Move source B vertically.',
+    x: 'Choose the horizontal position where the field and potential are measured.',
+    y: 'Choose the vertical position of the measurement point.',
+    probe: 'Set the probe charge. A negative probe feels force opposite the field direction.',
+    contour: 'Trace a curve of equal voltage through the probe or find the zero-voltage boundary.',
+  },
+  'ACT-32': {
+    position:
+      'Move the magnet relative to the coil. Compare the centre with positions on either side.',
+    turns:
+      'Set the number of loops linking the changing flux. Each turn contributes to the induced voltage.',
+    speed: 'Set the magnet’s speed and direction. Reversing motion reverses the induced voltage.',
+    flux: 'Set the greatest magnetic flux linking one turn.',
+    resistance: 'Change the resistance that limits current in the closed circuit.',
+    flip: 'Flip the field direction through the coil.',
+    open: 'Open the path to measure induced voltage without current or close it to allow current.',
+  },
+  'ACT-33': {
+    left: 'Change the green cart’s inertia and momentum at a given velocity.',
+    right: 'Change the purple cart’s inertia and momentum at a given velocity.',
+    u: 'Choose the green cart’s starting velocity. Negative values point left.',
+    v: 'Choose the purple cart’s starting velocity. Negative values point left.',
+    bounce:
+      'Set how much relative speed is recovered after impact. One gives an elastic collision.',
+    time: 'Inspect the carts at this instant before or after impact.',
+  },
+  'ACT-34': {
+    mass: 'Set the oscillating mass. A larger mass takes longer to complete a cycle.',
+    spring: 'Set how strongly the spring pulls back for each metre of stretch.',
+    amplitude:
+      'Set the greatest displacement from equilibrium. Doubling it quadruples stored energy.',
+    phase: 'Choose the position within a cycle to inspect displacement, velocity and acceleration.',
+  },
+  'ACT-35': {
+    inlet: 'Set the pipe width at entry. Together with inlet speed it determines flow rate.',
+    outlet: 'Narrow the exit to increase outlet speed at fixed volume flow.',
+    speed: 'Choose how fast liquid enters the pipe.',
+    pressure: 'Set the absolute pressure available at the inlet.',
+    motion: 'Show moving markers to compare fluid speeds along the pipe.',
+    rise: 'Raise or lower the outlet relative to the inlet. Lifting fluid costs pressure.',
+    density:
+      'Set the liquid mass per cubic metre. Denser liquids need more pressure for the same rise.',
+  },
+  'ACT-36': {
+    carbon: 'Set how many carbon atoms the molecule contains.',
+    site: 'Choose the carbon bearing the hydroxyl group or the split between the two chains of an ether.',
+    ether: 'Choose a terminal oxygen bonded to hydrogen or a bridge between carbon groups.',
+    hide: 'Show hydrogen atoms explicitly or hide them for a clearer carbon skeleton.',
+  },
+  'ACT-37': {
+    n: 'Choose the electron shell. Higher shells allow more subshells.',
+    l: 'Choose the subshell shape. This number must be smaller than the shell number.',
+    m: 'Choose a magnetic state from the negative to the positive angular number.',
+    colour:
+      'Colour samples by probability density or distinguish opposite signs of the wavefunction.',
+    spin: 'Choose the electron’s spin projection. The spatial cloud stays unchanged.',
+    occupancy: 'Add or remove electrons in the orbital boxes to practise spin pairing.',
+    shape: 'Select one real orbital within the subshell to inspect its orientation and nodes.',
+  },
+  'ACT-38': {
+    z: 'Set the atomic number of the reference element.',
+    other:
+      'Set the atomic number of the comparison element and inspect the change in periodic properties.',
+  },
+  'ACT-39': {
+    metal: 'Choose the metal that loses electrons to form positive ions.',
+    nonmetal: 'Choose the nonmetal that gains electrons to form negative ions.',
+    positive: 'Set the number of positive ions contributing to the total charge.',
+    negative: 'Set the number of negative ions. Adjust the ratio until the total charge vanishes.',
+    field: 'Connect or reverse the electrodes to test the direction of ion motion.',
+    molten: 'Compare ions fixed in a lattice with mobile ions in the melt.',
+  },
+  'ACT-40': {
+    left: 'Choose the metal and ion pair in the left half-cell.',
+    right: 'Choose the metal and ion pair in the right half-cell.',
+    ca: 'Set the concentration of dissolved metal ions around the left electrode.',
+    cb: 'Set the concentration around the right electrode to change the cell voltage.',
+    bridge: 'Connect or remove the ionic path needed to maintain charge balance.',
+  },
+  'ACT-41': {
+    tilt: 'Tilt the cutting plane relative to the horizontal to change the type of conic.',
+    offset: 'Move the plane’s intersection with the cone axis while preserving its tilt.',
+  },
+  'ACT-42': {
+    angle: 'Choose where to sample the function on the angle axis.',
+    fn: 'Select the relationship between the angle and the plotted value.',
+    amp: 'Scale the output vertically. Negative values reflect the curve before translation.',
+    freq: 'Scale the input angle. Doubling this multiplier halves the period.',
+    shift: 'Slide the curve along the angle axis.',
+    lift: 'Raise or lower the graph’s midline.',
+  },
+  'ACT-43': {
+    size: 'Try a design or quantity and check the derivative to see which direction improves it.',
+    resource: 'Set the available perimeter for the rectangle or the sheet size for the box.',
+    problem: 'Choose the quantity to maximise and the constraints on possible inputs.',
+  },
+  'ACT-44': {
+    x: 'Choose the starting number passed into the rules.',
+    mode: 'Choose which rule runs first, combine outputs or undo a linear function.',
+    pair: 'Select the two functions to combine. Check the domain at each step.',
+    slope: 'Set the rate of change of the line to invert. A horizontal line has no unique inverse.',
+    offset: 'Set the original line’s output at zero before reversing the rule.',
+  },
+  'ACT-45': {
+    n: 'Set the size of the pool to choose from.',
+    r: 'Choose how many distinct objects to take from the pool.',
+    order: 'Decide whether changing the order produces a different outcome.',
+  },
+  'ACT-46': {
+    shape: 'Select how the body’s mass is distributed around its axis.',
+    mass: 'Set the mass of the rotating body before adding a point load.',
+    radius: 'Change the size of the body and hence its moment of inertia.',
+    arm: 'Move the handle farther from the axis to increase the lever arm and the load’s inertia.',
+    load: 'Add a concentrated mass at the handle. Its inertia grows with the square of distance.',
+    force: 'Set the strength of the push on the handle.',
+    angle:
+      'Set the angle between the push and the lever arm. A perpendicular push gives maximum torque.',
+    start: 'Set the starting spin before the torque acts.',
+    time: 'Choose how long the torque has acted.',
+  },
+  'ACT-47': {
+    mode: 'Select electrical generation from rotation or motor torque from current.',
+    turns: 'Set how many loops link the magnetic field.',
+    field: 'Change the magnetic flux density through the winding.',
+    area: 'Set the area enclosed by each loop.',
+    rpm: 'Set the generator’s rotation rate. Faster rotation raises peak voltage.',
+    current: 'Set the current through the motor winding to change torque.',
+    split: 'Choose how the motor contacts route current during a half turn.',
+    reverse: 'Reverse the magnetic field to reverse the electrical or mechanical response.',
+    angle: 'Set the orientation of the coil normal relative to the original field axis.',
+  },
+  'ACT-48': {
+    study:
+      'Choose an RC circuit or compare dielectric insertion at constant voltage and constant charge.',
+    fill: 'Slide the dielectric across this percentage of the plate area.',
+    area: 'Change the facing area of the plates. More overlap stores more charge at a given voltage.',
+    gap: 'Set the gap between the plates. Wider gaps reduce capacitance.',
+    k: 'Set how much the insulating material multiplies capacitance in the filled region.',
+    volts: 'Set the supply voltage used to charge the plates.',
+    resistance: 'Change the resistance controlling how quickly charge flows.',
+    network: 'Choose a single capacitor or connect two in series or parallel.',
+    second: 'Set the capacitance of the additional component in the network.',
+    discharge: 'Choose charging from empty or discharging from the supply voltage.',
+    time: 'Inspect voltage, current and charge at this time after switching.',
+  },
+  'ACT-49': {
+    z: 'Set the atomic number to choose an element.',
+    n: 'Change the isotope while preserving the element. Binding calculations require a tabulated mass.',
+  },
+  'ACT-50': {
+    type: 'Choose impurities that supply extra electrons or create holes.',
+    doping: 'Set the impurity density relative to the carrier density of the pure material.',
+    bias: 'Set the voltage across the junction. Positive values apply forward bias.',
+    saturation: 'Set the scale of reverse leakage in the diode equation.',
+    ideality: 'Change how rapidly forward current grows with voltage.',
+  },
+  'ACT-51': {
+    kind: 'Select the molecule whose central electron domains you want to build.',
+    bonds: 'Set the number of atoms bonded directly to the centre.',
+    pairs: 'Place nonbonding electron pairs on the central atom. Each occupies one domain.',
+    order: 'Choose single or double bonds. Each bonded direction still counts as one domain.',
+    axial: 'Move the lone pair between the equator and axis to compare close contacts.',
+    show: 'Include lone pairs or isolate the arrangement of atoms.',
+  },
+  'ACT-52': {
+    study: 'Compare oxygen in an open pond with demand in a sealed bottle.',
+    percent: 'Set how much of the bottle is original sample. The rest is dilution water.',
+    incubation:
+      'Inspect oxygen after this many sealed days. Day five gives the demand estimate if oxygen remains.',
+    oxygen: 'Set the dissolved oxygen available before decay or dilution.',
+    nutrients: 'Change the nutrient input that drives algal growth in the pond.',
+    waste: 'Set the oxygen that decomposition could consume from the original sample.',
+    air: 'Choose how much of the gap to air equilibrium closes each day.',
+    day: 'Inspect the pond this many days after the pollution pulse.',
+  },
+  'ACT-53': {
+    kind: 'Choose how particles are arranged and shared between neighbouring cells.',
+    side: 'Set the cube edge. Doubling it multiplies volume by eight.',
+    explode: 'Pull layers apart for inspection without changing the physical cell size.',
+    slice: 'Isolate one level of the cell or display all levels together.',
+  },
+  'ACT-54': {
+    coat: 'Select a covering for the iron or leave the metal bare.',
+    scratch: 'Expose iron beneath a scratch or leave the coating intact.',
+    water: 'Choose whether water is available to support corrosion.',
+    air: 'Allow or exclude oxygen in the model.',
+    salt: 'Compare fresh and salty water as conductors.',
+    zinc: 'Set how much sacrificial protection zinc can provide before it runs out.',
+    days: 'Inspect accumulated attack after this many days.',
+  },
+  'ACT-55': {
+    kind: 'Choose the repeating building block of the chain.',
+    feed: 'Set how many molecules are available to join the polymer.',
+    steps: 'Choose how many addition reactions have taken place.',
+  },
+  'ACT-56': {
+    a: 'Set the horizontal coordinate of the first complex number.',
+    b: 'Set the vertical coordinate of the first complex number.',
+    c: 'Set the horizontal coordinate of the second complex number.',
+    d: 'Set the vertical coordinate of the second complex number.',
+    op: 'Choose how to combine or transform the complex numbers.',
+    power: 'Set the power applied to the complex number. Watch its angle and modulus change.',
+  },
+  'ACT-57': {
+    method: 'Choose how observations are selected from the population.',
+    groups: 'Choose the sample size in groups of ten. Ten groups include the full population.',
+    seed: 'Set a reproducible starting point for the random draws.',
+    trials: 'Choose how many samples contribute to the estimated bias and spread.',
+  },
+  'ACT-58': {
+    mode: 'Choose between building savings and repaying a loan.',
+    principal: 'Set the initial deposit or the amount borrowed.',
+    rate: 'Set the yearly interest percentage used to calculate monthly interest.',
+    years: 'Choose how many years the plan runs or the loan is scheduled to last.',
+    deposit: 'Set the regular deposit added to savings each month.',
+    extra: 'Pay this much above the scheduled loan payment to reduce future interest.',
+    month: 'Select a month to read the balance and interest paid or earned so far.',
+  },
+  'ACT-59': {
+    mode: 'Select the combination of side lengths and angles supplied to the solver.',
+    a: 'Set the length opposite angle A when it is known.',
+    b: 'Set the length opposite angle B when it is known.',
+    c: 'Set the length opposite angle C when it is known.',
+    angle: 'Choose the angle between sides b and c.',
+    second: 'Choose the angle between sides a and c.',
+    branch: 'When two triangles satisfy the same measurements, choose which base to inspect.',
+  },
+  'ACT-60': {
+    kind: 'Choose the two boundaries that enclose the region.',
+    mode: 'Calculate area or revolve the region around the horizontal axis to find volume.',
+    length: 'Set the horizontal span of the integration interval.',
+    height: 'Scale the height of the profiles.',
+    offset: 'Lift both boundaries equally. Area stays fixed but the radii of rotation change.',
+    slices: 'Divide the interval into this many strips or washers.',
+    rule: 'Choose where to measure each slice’s height or radii.',
+    first: 'Set the power shaping the first boundary curve.',
+    second: 'Set the power shaping the second boundary curve.',
+    strip: 'Choose which slice to examine in detail.',
+    sweep: 'Sweep the region through this angle to inspect the solid as it forms.',
+  },
+}

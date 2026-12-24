@@ -1,0 +1,243 @@
+import { useContext, useState, useMemo } from 'react'
+import { Edit } from '../../framework/manipulation'
+import type { Definition, Inputs } from '../../framework/contracts'
+import { Formula } from '../../framework/Math'
+import './predict.css'
+
+type Trial = [string, Inputs]
+type Exercise = [string, string, Trial, Trial, string, string]
+export const predictions: Partial<Record<Definition['activity'], Exercise>> = {
+  'ACT-32': [
+    'When the magnet reverses direction at the same location, how does the signed EMF change?',
+    'EMF (V)',
+    ['Approach', { position: -4, speed: 4 }],
+    ['Retreat', { position: -4, speed: -4 }],
+    '\\mathcal E=-N v\\,d\\Phi/dx',
+    'At the same point the flux gradient is unchanged. Reversing velocity changes the sign of the voltage.',
+  ],
+  'ACT-33': [
+    'How does the lost energy change if both incoming velocities increase by 2 m/s?',
+    'Energy lost (J)',
+    ['Lab frame', { u: 3, v: -1, bounce: 0.5 }],
+    ['Shift by 2', { u: 5, v: 1, bounce: 0.5 }],
+    '\\Delta K_{lost}=\\tfrac12\\mu(1-e^2)(u-v)^2',
+    'The closing speed remains 4 m/s. Only the relative motion contributes to the loss. The reduced mass is the product of the masses divided by their sum.',
+  ],
+  'ACT-34': [
+    'What happens to total energy when the amplitude doubles?',
+    'Energy (J)',
+    ['Half metre', { amplitude: 0.5 }],
+    ['One metre', { amplitude: 1 }],
+    'E=\\tfrac12 kA^2',
+    'Doubling the amplitude quadruples the energy. Check the period too. It stays constant for an ideal spring.',
+  ],
+  'ACT-36': [
+    'Move the oxygen from carbon 1 to carbon 2 in propanol. What happens to the total number of bonds?',
+    'Bonds',
+    ['Terminal OH', { carbon: 3, site: 1 }],
+    ['Central OH', { carbon: 3, site: 2 }],
+    '\\ce{C3H8O}',
+    'The oxygen has two bonds in both structures. The carbon bearing OH now has two carbon neighbours instead of one.',
+  ],
+  'ACT-38': [
+    'Does first ionisation energy rise from magnesium to aluminium? Compare each with sodium.',
+    'Energy difference (eV)',
+    ['Na to Mg', { z: 11, other: 12 }],
+    ['Na to Al', { z: 11, other: 13 }],
+    '\\mathrm{Mg}:3s^2\\quad\\mathrm{Al}:3s^23p^1',
+    'The new 3p electron is easier to remove than a 3s electron in the filled magnesium subshell.',
+  ],
+  'ACT-39': [
+    'Double both ion counts. What happens to net charge?',
+    'Net charge (e)',
+    ['One formula unit', { metal: 1, nonmetal: 2, positive: 3, negative: 2 }],
+    ['Two units', { metal: 1, nonmetal: 2, positive: 6, negative: 4 }],
+    '3(+2)+2(-3)=0',
+    'The electron count doubles and the reduced empirical formula stays the same.',
+  ],
+  'ACT-40': [
+    'How does the cell voltage change when both copper ion concentrations increase tenfold?',
+    'Cell voltage (V)',
+    ['Dilute pair', { left: 1, right: 1, ca: 0.001, cb: 0.1 }],
+    ['Tenfold pair', { left: 1, right: 1, ca: 0.01, cb: 1 }],
+    'E=\\tfrac{0.05916}{2}\\log_{10}(c_R/c_L)',
+    'The concentration ratio stays at 100, so the potential difference is unchanged.',
+  ],
+  'ACT-41': [
+    'Move the cutting plane upwards at constant tilt. What happens to eccentricity?',
+    'Eccentricity',
+    ['Low cut', { tilt: 30, offset: 0.5 }],
+    ['High cut', { tilt: 30, offset: 1.5 }],
+    'e=\\sqrt2\\sin\\theta',
+    'Tilt controls eccentricity. Raising the intercept rescales the ellipse. Use the axis values because the graph fits the new curve.',
+  ],
+  'ACT-42': [
+    'For the same frequency multiplier, how does the period change from sine to tangent?',
+    'Period (°)',
+    ['Sine', { fn: 0, freq: 2 }],
+    ['Tangent', { fn: 2, freq: 2 }],
+    'T_{\\sin}=360^\\circ/B,\\quad T_{\\tan}=180^\\circ/B',
+    'A half turn reverses both sine and cosine, leaving their ratio unchanged where it exists.',
+  ],
+  'ACT-43': [
+    'Cut equal squares from a 60 cm sheet. How does the derivative change across the maximum?',
+    'Derivative',
+    ['8 cm cut', { problem: 1, resource: 60, size: 8 }],
+    ['12 cm cut', { problem: 1, resource: 60, size: 12 }],
+    "V'=(60-2x)(60-6x)",
+    'The derivative goes from positive to negative at 10 cm. The other root leaves a base with zero area.',
+  ],
+  'ACT-44': [
+    'Square a number and take its square root. How does the result change when the input goes from −3 to +3?',
+    'Output',
+    ['Input −3', { pair: 2, x: -3, mode: 0 }],
+    ['Input +3', { pair: 2, x: 3, mode: 0 }],
+    '\\sqrt{x^2}=\\lvert x\\rvert',
+    'Squaring discards the original sign. A square root only inverts squaring on a nonnegative domain.',
+  ],
+  'ACT-45': [
+    'Choose complementary groups from eight objects. How does the number of unordered choices change?',
+    'Selections',
+    ['Choose two', { n: 8, r: 2, order: 1 }],
+    ['Choose six', { n: 8, r: 6, order: 1 }],
+    '\\binom82=\\binom86',
+    'Every chosen pair identifies exactly one group of six left behind.',
+  ],
+  'ACT-46': [
+    'With a 5 kg mass on the handle, what happens to acceleration when you double the lever arm?',
+    'Acceleration (rad/s²)',
+    ['Half metre', { load: 5, arm: 0.5 }],
+    ['Full metre', { load: 5, arm: 1 }],
+    '\\alpha=Fr/(I_0+mr^2)',
+    'Torque doubles, but inertia grows from 2.25 to 6 kg·m². Greater leverage does not guarantee greater acceleration.',
+  ],
+  'ACT-47': [
+    'How does peak generator EMF change if the rotation rate doubles?',
+    'EMF (V)',
+    ['300 rpm', { rpm: 300 }],
+    ['600 rpm', { rpm: 600 }],
+    '\\mathcal E_{max}=NBA\\omega',
+    'The flux changes twice as fast. The frequency also doubles.',
+  ],
+  'ACT-49': [
+    'How does binding per nucleon change from carbon-12 to iron-56?',
+    'Binding per nucleon (MeV)',
+    ['Carbon-12', { z: 6, n: 6 }],
+    ['Iron-56', { z: 26, n: 30 }],
+    'E_b/A=\\Delta m c^2/A',
+    'Dividing by the number of nucleons lets us compare average binding across nuclei of different sizes.',
+  ],
+  'ACT-50': [
+    'What happens to hole density as the number of ionised donors increases?',
+    'Holes / intrinsic',
+    ['Few donors', { doping: 1 }],
+    ['Many donors', { doping: 30 }],
+    'p=n_i^2/n',
+    'For this fixed-temperature equilibrium model, minority carriers decrease as majority carriers increase.',
+  ],
+  'ACT-53': [
+    'Double the side length without changing the cell type. What happens to particle density?',
+    'Particles per nm³',
+    ['Small cube', { kind: 2, side: 0.3 }],
+    ['Large cube', { kind: 2, side: 0.6 }],
+    '\\rho_N=4/a^3',
+    'Four particles belong to either face-centred cell. The larger volume is eight times the smaller one.',
+  ],
+  'ACT-54': [
+    'How does the iron attack index change when scratched paint is replaced with scratched copper?',
+    'Iron attack index',
+    ['Paint', { coat: 1, scratch: 1 }],
+    ['Copper', { coat: 3, scratch: 1 }],
+    '\\ce{Fe -> Fe^2+ + 2e^-}',
+    'Copper coupled to exposed iron can accelerate local corrosion. The multiplier here is illustrative.',
+  ],
+  'ACT-55': [
+    'Keep the same repeat count but replace ethene with propene. What happens to chain mass?',
+    'Chain contribution (g/mol)',
+    ['Ten ethene units', { steps: 10 }],
+    ['Ten propene units', { steps: 10, kind: 1 }],
+    'M\\approx nM_{repeat}',
+    'Replacing a hydrogen by a methyl group adds the mass of CH₂ per unit. End groups are excluded.',
+  ],
+  'ACT-56': [
+    'Reflect a complex number across the real axis. What happens to its modulus?',
+    'Modulus',
+    ['Original', { a: 3, b: 4, c: 0, d: 0 }],
+    ['Conjugate', { a: 3, b: 4, op: 4 }],
+    '\\lvert a-bi\\rvert=\\sqrt{a^2+b^2}',
+    'Reflection changes the imaginary sign and preserves distance from zero.',
+  ],
+  'ACT-58': [
+    'For the same loan, how does paying 500 birr extra each month affect total interest?',
+    'Final interest (birr)',
+    ['Base payment', { mode: 1, years: 3 }],
+    ['Extra payment', { mode: 1, years: 3, extra: 500 }],
+    'I_t=iB_{t-1}',
+    'Earlier repayment lowers the outstanding balance used for each following month’s interest. Compare both schedules.',
+  ],
+  'ACT-59': [
+    'Hold two sides fixed and replace the included angle by its supplement. How does the area change?',
+    'Area',
+    ['30 degrees', { mode: 1, angle: 30 }],
+    ['150 degrees', { mode: 1, angle: 150 }],
+    'K=\\tfrac12bc\\sin A',
+    'Supplementary angles have equal sines. The third side changes even though the area is the same.',
+  ],
+}
+export function Predict({
+  exercise,
+  initial,
+  view,
+}: {
+  exercise: Exercise
+  initial: Inputs
+  view: Definition['view']
+}) {
+  const [guess, choose] = useState<number | null>(null)
+  const edit = useContext(Edit)
+  const [question, key, a, b, tex, why] = exercise
+  const revealed = guess !== null
+  const results = useMemo(
+    () =>
+      revealed ? [a, b].map(([, values]) => view({ ...initial, ...values }, 0).readings[key]) : [],
+    [revealed, a, b, view, initial, key],
+  )
+  const correct = Math.sign(Number(results[1]) - Number(results[0]))
+  return (
+    <details className="probe-lesson">
+      <summary>Predict and compare</summary>
+      <p>{question}</p>
+      <small>
+        {a[0]} → {b[0]} · {key}
+      </small>
+      <div className="presets">
+        {['Decreases', 'Stays equal', 'Increases'].map((v, i) => (
+          <button key={v} aria-pressed={guess === i - 1} onClick={() => choose(i - 1)}>
+            {v}
+          </button>
+        ))}
+      </div>
+      {guess !== null && (
+        <>
+          <p role="status">
+            {guess === correct ? 'Correct.' : 'Compare the two readings.'} {key} ·{' '}
+            {results.join(' → ')}
+          </p>
+          <Formula tex={tex} />
+          <p>{why}</p>
+          <small>
+            Load a setup to try your own variation. Other parameters return to defaults.
+          </small>
+          <div className="presets">
+            {[a, b].map(([label, values]) => (
+              <button key={label} onClick={() => edit({ ...initial, ...values })}>
+                Load {label}
+              </button>
+            ))}
+            <button onClick={() => choose(null)}>Try again</button>
+          </div>
+        </>
+      )}
+    </details>
+  )
+}

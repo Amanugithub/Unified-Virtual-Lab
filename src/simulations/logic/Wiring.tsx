@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { Dropdown } from '../../framework/Dropdown'
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { SymbolGate } from './Circuit'
@@ -258,6 +259,10 @@ export function Wiring({ net, values, commit, toggle }: Props) {
         {pending && <button onClick={reset}>Cancel</button>}
         {selected && (
           <>
+            <ControlHelp
+              label="Gate type"
+              text="Replace the selected gate with another logic rule. Check that all its inputs are connected."
+            />{' '}
             <Dropdown
               label="Gate type"
               value={selected.gate}

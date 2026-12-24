@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { type Inputs, type EditorProps, type Definition } from '../../framework/contracts'
 import { parseFunction, sampleFunction } from '../functions/expression'
 import { frame } from '../../framework/viewport'
@@ -30,16 +31,22 @@ function Editor({ value, change, error }: EditorProps) {
   return (
     <div className="lab-task">
       {['f(x)', 'g(x)'].map((label, i) => (
-        <label key={i}>
-          {label}{' '}
-          <input
-            maxLength={100}
-            value={texts[i]}
-            onChange={(e) =>
-              change(JSON.stringify(texts.map((s, j) => (j === i ? e.target.value : s))))
-            }
+        <div key={i}>
+          <ControlHelp
+            label={label}
+            text="Enter a rule in x. The chosen operation determines whether its output is passed to the other rule or combined with it."
           />
-        </label>
+          <label>
+            {label}{' '}
+            <input
+              maxLength={100}
+              value={texts[i]}
+              onChange={(e) =>
+                change(JSON.stringify(texts.map((s, j) => (j === i ? e.target.value : s))))
+              }
+            />
+          </label>
+        </div>
       ))}
       <p>
         {error ||

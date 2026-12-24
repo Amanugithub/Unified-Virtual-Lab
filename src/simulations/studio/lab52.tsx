@@ -1,16 +1,36 @@
-import { investigation, field, whole, Scene, Actions, Play, Trend, fmt, task, Explain } from './kit'
-import { lake } from './chemistry'
+import type { Definition } from '../../framework/contracts'
+import {
+  investigation,
+  choice,
+  field,
+  whole,
+  Scene,
+  Actions,
+  Play,
+  Trend,
+  fmt,
+  task,
+  Explain,
+} from './kit'
+import { Bottle } from './Bench'
+import { lake, bottle } from './chemistry'
 export default investigation({
   activity: 'ACT-52',
   source: 'Chemistry 12 §5.2.2 · dissolved oxygen, biological oxygen demand and eutrophication',
   notes:
     'Illustrative daily oxygen budget in a mixed pond. Nutrients and algae use index units. Oxygen and remaining oxygen demand are in mg/L. The model assumes a 9 mg/L equilibrium with air and one initial pollution pulse. It is not a water safety test.',
   fields: [
+    choice('study', 'Investigation', ['Open pond', 'Sealed bottle']),
+    { ...whole('percent', 'Bottle sample (%)', 100, 5, 100), visibleWhen: (p) => !!p.study },
+    { ...whole('incubation', 'Incubation day', 0, 0, 5), visibleWhen: (p) => !!p.study },
     field('oxygen', 'Initial oxygen (mg/L)', 9, 0, 12, 0.5),
-    field('nutrients', 'Nutrient pulse', 2, 0, 20, 1),
+    { ...field('nutrients', 'Nutrient pulse', 2, 0, 20, 1), visibleWhen: (p) => !p.study },
     field('waste', 'Initial oxygen demand (mg/L)', 2, 0, 20, 1),
-    field('air', 'Daily reaeration fraction', 0.15, 0, 0.6, 0.05),
-    whole('day', 'Day', 5, 0, 30),
+    {
+      ...field('air', 'Daily reaeration fraction', 0.15, 0, 0.6, 0.05),
+      visibleWhen: (p) => !p.study,
+    },
+    { ...whole('day', 'Day', 5, 0, 30), visibleWhen: (p) => !p.study },
   ],
   cases: [
     ['Light runoff', {}, 'Read the oxygen level on day five.'],
@@ -19,7 +39,25 @@ export default investigation({
   metric: 'Oxygen (mg/L)',
   predict: 'Will the lowest oxygen level coincide with the largest algal bloom?',
   conclude: 'Link nutrient enrichment to decomposition. Compare source reduction with aeration.',
-  view(p) {
+  view(p): ReturnType<Definition['view']> {
+    if (p.study) {
+      const b = bottle(p)
+      return {
+        scene: <Bottle p={p} />,
+        challenge: task(
+          'Measure a 16 mg/L demand pulse without exhausting the bottle.',
+          'Dilute the sample, then finish five days.',
+          'Dilution leaves enough oxygen to measure the full loss.',
+          p.waste === 16 && p.percent < 100 && b.bod !== null,
+        ),
+        readings: {
+          'Initial oxygen (mg/L)': fmt(b.start),
+          'Oxygen (mg/L)': fmt(b.remaining),
+          'Loss (mg/L)': fmt(b.used),
+          'BOD₅ (mg/L)': b.bod !== null ? fmt(b.bod) : !b.remaining ? 'Exhausted' : 'Pending',
+        },
+      }
+    }
     const rows = lake(p),
       r = rows[p.day],
       low = rows.reduce((a, b) => (a.oxygen <= b.oxygen ? a : b))
@@ -76,6 +114,7 @@ export default investigation({
           <Actions
             items={[
               ['Fertiliser pulse', { nutrients: 20 }],
+              ['Seal a sample', { study: 1, incubation: 0 }],
               ['Organic waste', { waste: 16 }],
               ['Aerate', { air: 0.5 }],
               ['Find minimum', { day: low.day }],

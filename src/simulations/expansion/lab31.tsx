@@ -1,6 +1,8 @@
 import {
   investigation,
   field,
+  choice,
+  Formula,
   whole,
   Actions,
   Scene,
@@ -10,7 +12,7 @@ import {
   fmt,
   task,
 } from './tools'
-import { electric, streamlines } from './physics'
+import { electric, streamlines, contours } from './physics'
 const X = (x: number) => 220 + 53 * x,
   Y = (y: number) => 132 - 53 * y
 export default investigation({
@@ -32,6 +34,8 @@ export default investigation({
       ),
       field('y' + s, ['A', 'B', 'Probe'][i] + ' y (m)', 0, -2, 2, i === 2 ? 0.025 : 0.05),
     ]),
+    field('probe', 'Test charge (nC)', 1, -5, 5, 0.25),
+    choice('contour', 'Potential contour', ['Off', 'Through probe', 'Zero volts']),
   ],
   cases: [
     ['Opposite charges', {}, 'Record the field direction and potential at the midpoint.'],
@@ -64,6 +68,17 @@ export default investigation({
                 stroke="#c5dbd8"
               />
             ))}
+            {!!p.contour && (r || p.contour === 2) && (
+              <path
+                d={contours(p, p.contour === 2 ? 0 : r!.v)
+                  .map(([[x, y], [u, v]]) => 'M' + X(x) + ' ' + Y(y) + 'L' + X(u) + ' ' + Y(v))
+                  .join(' ')}
+                stroke="#8950b5"
+                strokeWidth="3"
+                fill="none"
+                strokeLinecap="round"
+              />
+            )}
             {streamlines(p).map((line, i) => {
               const j = Math.floor(line.length * 0.4),
                 [a, b] = line[j],
@@ -98,7 +113,7 @@ export default investigation({
                 move={map(s)}
               />
             ))}
-            {r && r.magnitude > 1e-7 && (
+            {r && p.probe !== 0 && r.magnitude > 1e-7 && (
               <path
                 transform={
                   'translate(' +
@@ -106,7 +121,7 @@ export default investigation({
                   ' ' +
                   Y(p.y) +
                   ') rotate(' +
-                  (Math.atan2(-r.ey, r.ex) * 180) / Math.PI +
+                  (Math.atan2(-r.ey * p.probe, r.ex * p.probe) * 180) / Math.PI +
                   ')'
                 }
                 d="M0 0H34m-8 -6l8 6 -8 6"
@@ -118,16 +133,38 @@ export default investigation({
             <Handle x={X(p.x)} y={Y(p.y)} color="#d58a14" label="Probe" move={map('')} />
           </Scene>
           <p>
-            One grid square is 1 m. Arrows follow a positive test charge. Set either charge to zero
-            to remove it.
+            One grid square is 1 m. Teal arrows show the field. The orange arrow shows force
+            direction. Set either charge to zero to remove it.
           </p>
           <Actions
             items={[
               ['Probe halfway', { x: (p.x1 + p.x2) / 2, y: (p.y1 + p.y2) / 2 }],
               ['Reverse charges', { q1: -p.q1, q2: -p.q2 }],
               ['Single source', { q2: 0 }],
+              ['Reverse test charge', { probe: -p.probe }],
+              ['Trace equipotential', { contour: 1 }],
+              ['Find zero volts', { contour: 2 }],
+              ['Hide contour', { contour: 0 }],
             ]}
           />
+          {r && (
+            <Formula
+              tex={
+                'F_x=qE_x=' +
+                fmt(p.probe * r.ex) +
+                '\\,\\mathrm{nN},\\quad F_y=' +
+                fmt(p.probe * r.ey) +
+                '\\,\\mathrm{nN}'
+              }
+            />
+          )}
+          {!!p.contour && (
+            <p>
+              The purple curve follows equal voltage. Compare its direction with the field arrows.
+              If the level is absent, constant everywhere or too close to a point charge to resolve,
+              no unique curve appears.
+            </p>
+          )}
           {!r && <p>Move the probe away from the point charge.</p>}
         </div>
       ),
@@ -136,6 +173,8 @@ export default investigation({
         'Potential (V)': r ? fmt(r.v) : 'At source',
         'Field (N/C)': r ? fmt(r.magnitude) : 'At source',
         'Horizontal (N/C)': r ? fmt(r.ex) : '—',
+        'Force (nN)': r ? fmt(Math.abs(p.probe) * r.magnitude) : '—',
+        'Potential energy (nJ)': r ? fmt(p.probe * r.v) : '—',
         'Vertical (N/C)': r ? fmt(r.ey) : '—',
       },
     }

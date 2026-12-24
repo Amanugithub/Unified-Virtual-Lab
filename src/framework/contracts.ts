@@ -9,6 +9,8 @@ export type Field = {
   max: number
   step: number
   sceneStep?: number
+  displayNumber?: (value: number) => string
+  visibleWhen?: (inputs: Inputs) => boolean
   log?: boolean
   options?: string[]
   reject?: (n: number) => string | undefined
@@ -25,6 +27,7 @@ export type EditorProps = {
   error?: string
 }
 export type Row = {
+  note?: string
   custom?: string
   events?: readonly Intervention[]
   batch?: Batch
@@ -139,6 +142,8 @@ export function checkDefinition(def: Definition, id: string, activity: string) {
 }
 export type Snapshot = { inputs: Inputs; custom?: string; readings: Record<string, string> }
 export type Session = {
+  conclusion?: string
+  trialNote?: string
   reference?: Snapshot
   saved?: string[]
   custom?: string

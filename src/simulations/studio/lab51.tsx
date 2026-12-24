@@ -17,7 +17,7 @@ export default investigation({
   activity: 'ACT-51',
   source: 'Chemistry 11 §2.3 · Lewis structures and VSEPR',
   notes:
-    'Seven neutral molecules with identical outer atoms. Build the central electron domains. Terminal lone pairs are supplied automatically. The 3D model uses representative bond angles and schematic lone pair directions. PCl₅ is molecular in the gas phase.',
+    'Ten neutral molecules with identical outer atoms. Build the central electron domains. Terminal lone pairs are supplied automatically. The 3D model uses representative bond angles and schematic lone pair directions. PCl₅ is molecular in the gas phase. Sulfur dioxide uses a simplified expanded-valence Lewis representation. SF₄ angles use ideal directions to compare lone pair sites.',
   fields: [
     choice(
       'kind',
@@ -27,6 +27,10 @@ export default investigation({
     whole('bonds', 'Attached atoms', 4, 1, 6),
     whole('pairs', 'Central lone pairs', 0, 0, 3),
     choice('order', 'Bond type', ['Single', 'Double']),
+    {
+      ...choice('axial', 'SF₄ lone pair', ['Equatorial', 'Axial trial']),
+      visibleWhen: (p) => p.kind === 7,
+    },
     choice('show', '3D display', ['All domains', 'Atoms only']),
   ],
   cases: [
@@ -41,7 +45,7 @@ export default investigation({
   predict: 'Do four central electron domains always give four bonded atoms?',
   conclude: 'Explain the change from methane to ammonia to water. Why is carbon dioxide linear?',
   view(p) {
-    const m = geometry(p.kind),
+    const m = geometry(p.kind, !!p.axial),
       valid = p.bonds === m.bonds && p.pairs === m.lone && p.order + 1 === m.order
     const used = 2 * (p.bonds * (p.order + 1 + m.outerPairs) + p.pairs)
     return {
@@ -110,6 +114,9 @@ export default investigation({
               ['Add lone pair', { pairs: p.pairs + 1 }],
               ['Remove pair', { pairs: p.pairs - 1 }],
               [p.order ? 'Single bonds' : 'Double bonds', { order: 1 - p.order }],
+              ['Sulfur dioxide', { kind: 9, bonds: 2, pairs: 1, order: 1 }],
+              ['Compare SF₄ sites', { kind: 7, bonds: 4, pairs: 1, order: 0, axial: 0, show: 0 }],
+              ['Square planar', { kind: 8, bonds: 4, pairs: 2, order: 0, show: 0 }],
               ['Check model answer', { bonds: m.bonds, pairs: m.lone, order: m.order - 1 }],
             ]}
           />
@@ -117,8 +124,42 @@ export default investigation({
             <>
               <strong>
                 {m.shape} · {m.angle}°{' '}
-                {p.kind >= 5 ? 'between adjacent axial and equatorial bonds' : ''}
+                {p.kind >= 5 && p.kind <= 7 ? 'between axial and equatorial bonds' : ''}
               </strong>
+              <p>
+                {m.arrangement} arrangement · {m.bonds} bonded atoms and {m.lone} central lone
+                pairs.
+              </p>
+              {p.kind === 7 && (
+                <>
+                  <Actions
+                    items={[
+                      [
+                        p.axial ? 'Move to equator' : 'Move to axis',
+                        { axial: 1 - p.axial, show: 0 },
+                      ],
+                    ]}
+                  />
+                  <p>
+                    The gold pair has {m.contacts[0]} neighbours at 90°.{' '}
+                    {p.axial
+                      ? 'The remaining bond is opposite it at 180°.'
+                      : 'The other two bonds are 120° away.'}{' '}
+                    {p.axial
+                      ? 'This hypothetical position brings the lone pair close to three bonds.'
+                      : 'Fewer close contacts favour the equatorial site and the observed seesaw shape.'}
+                  </p>
+                </>
+              )}
+              {p.kind === 8 && (
+                <p>Two opposite lone pairs leave four fluorine atoms in one plane.</p>
+              )}
+              {p.kind === 9 && (
+                <p>
+                  Each S–O direction counts once. The two actual bonds are equivalent. The double
+                  bonds here are one Lewis convention.
+                </p>
+              )}
               <Rotate label="Molecular geometry">
                 {(project) => {
                   const pts = m.points
@@ -172,6 +213,8 @@ export default investigation({
       ),
       recordIssue: valid ? undefined : 'Complete the Lewis diagram.',
       readings: {
+        'Domain arrangement': valid ? m.arrangement : '—',
+        '90° neighbours per lone pair': valid && p.kind === 7 ? String(m.contacts[0]) : '—',
         Shape: valid ? m.shape : 'Check structure',
         'Bond angle (°)': valid ? fmt(m.angle) : '—',
         Domains: String(p.bonds + p.pairs),

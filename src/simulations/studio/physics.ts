@@ -68,3 +68,21 @@ export function carriers(p: Inputs, v = p.bias) {
   const current = p.saturation * 1e-6 * Math.expm1(v / (0.02585 * p.ideality))
   return { electrons, holes, current }
 }
+
+// A single air capacitor is charged to V before insertion. Strips of dielectric
+// spanning the full gap share a voltage with the remaining air-filled area.
+export function dielectric(p: Inputs, fraction = p.fill / 100, isolated = p.study === 2) {
+  const air = capacitor({ ...p, k: 1, network: 0 }).first
+  const c = air * (1 + fraction * (p.k - 1))
+  const q = (isolated ? air : c) * p.volts
+  const v = q / c
+  return {
+    air,
+    c,
+    q,
+    v,
+    field: v / p.gap,
+    energy: (q * v) / 2,
+    delta: (q * v - air * p.volts ** 2) / 2,
+  }
+}

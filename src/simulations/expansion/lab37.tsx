@@ -1,6 +1,7 @@
+import { Occupancy } from './Occupancy'
 import { investigation, Actions, whole, choice, task, Pick, Formula } from './tools'
 import { Rotate } from './Rotate'
-import { allowed, cloud, shapes } from './orbitals'
+import { allowed, cloud, shapes, filling } from './orbitals'
 export default investigation({
   activity: 'ACT-37',
   source: 'Chemistry 11 §§1.6.2–3 and 1.7 · quantum numbers and orbital diagrams',
@@ -12,6 +13,7 @@ export default investigation({
     whole('m', 'Magnetic number', 0, -2, 2),
     choice('colour', 'Cloud colour', ['Density', 'Wavefunction sign']),
     choice('spin', 'Spin', ['+½', '−½']),
+    { ...whole('occupancy', 'Subshell spin pattern', 0, 0, 1023), visibleWhen: () => false },
     whole('shape', 'Real orientation index', 1, 1, 5),
   ],
   cases: [
@@ -89,6 +91,7 @@ export default investigation({
                   </>
                 )}
               </Rotate>
+              <Occupancy key={[n, l].join('-')} n={n} l={l} mask={p.occupancy} />
               {!!p.colour && (
                 <p>
                   Teal and amber show opposite signs of the wavefunction. Both colours represent the
@@ -128,12 +131,21 @@ export default investigation({
           )}
         </div>
       ),
+      extraCells: {
+        'Subshell spin pattern': valid
+          ? filling(l, p.occupancy)
+              .values.map((v) => ['□', '↑', '↓', '↑↓'][v])
+              .join(' ')
+          : '—',
+      },
       recordIssue: valid ? undefined : 'Select an allowed state to record.',
       readings: {
         'Shell capacity': String(2 * n * n),
         'Subshell orbitals': valid ? String(2 * l + 1) : 'Forbidden',
         'Radial nodes': valid ? String(n - l - 1) : '—',
         'Angular nodes': valid ? String(l) : '—',
+        'Electrons placed': valid ? String(filling(l, p.occupancy).electrons) : '—',
+        Unpaired: valid ? String(filling(l, p.occupancy).unpaired) : '—',
         Spin: p.spin ? '−½' : '+½',
       },
     }

@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { type Definition, type EditorProps, fmt } from '../../framework/contracts'
 import { Formula } from '../../framework/Math'
 import { Chart } from '../../framework/Chart'
@@ -38,17 +39,30 @@ function Editor({ value, change }: EditorProps) {
           ['dose', 'Extra monomer', 'mol', 0, 3, 0.1],
         ] as const
       ).map(([key, label, unit, min, max, step]) => (
-        <label key={key}>
-          {label} · {p[key]} {unit}
-          <input
-            type="range"
-            min={min}
-            max={max}
-            step={step}
-            value={p[key]}
-            onChange={(e) => update({ [key]: +e.target.value })}
+        <div key={key}>
+          <ControlHelp
+            label={label}
+            text={
+              {
+                volume:
+                  'Compress or expand the gas to change pressure and shift the balance between species.',
+                temperature: 'Change the equilibrium constant by heating or cooling the mixture.',
+                dose: 'Add this amount of reactant before the system returns to equilibrium.',
+              }[key]
+            }
           />
-        </label>
+          <label>
+            {label} · {p[key]} {unit}
+            <input
+              type="range"
+              min={min}
+              max={max}
+              step={step}
+              value={p[key]}
+              onChange={(e) => update({ [key]: +e.target.value })}
+            />
+          </label>
+        </div>
       ))}
       <small>
         Each trial starts from the original balance. This ideal gas example uses illustrative

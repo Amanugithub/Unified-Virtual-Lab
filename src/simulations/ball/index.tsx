@@ -76,7 +76,15 @@ export default {
       step: 0.1,
     },
     { key: 'speed', label: 'Initial speed (m/s)', initial: high.speed, min: 1, max: 40, step: 0.1 },
-    { key: 'angle', label: 'Angle (°)', initial: high.angle, min: 0, max: 90, step: 0.1 },
+    {
+      key: 'angle',
+      displayNumber: (v) => (v === high.angle || v === low.angle ? fmt(v) : String(v)),
+      label: 'Angle (°)',
+      initial: high.angle,
+      min: 0,
+      max: 90,
+      step: 0.1,
+    },
     { key: 'gravity', label: 'Gravity (m/s²)', initial: high.gravity, min: 1, max: 25, step: 0.1 },
   ],
   presets: [

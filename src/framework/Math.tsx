@@ -139,7 +139,7 @@ const equations: Record<string, string[]> = {
   'ACT-32': ['\\mathcal E=-N\\,d\\Phi/dt', 'I=\\mathcal E/R'],
   'ACT-33': ['p=mv', 'J=\\Delta p'],
   'ACT-34': ['F=-kx', 'T=2\\pi\\sqrt{m/k}'],
-  'ACT-35': ['A_1v_1=A_2v_2', 'P+\\rho v^2/2=\\text{constant}'],
+  'ACT-35': ['A_1v_1=A_2v_2', 'P+\\rho v^2/2+\\rho gh=\\text{constant}'],
   'ACT-36': ['\\mathrm{C_nH_{2n+2}O}', "\\mathrm{R{-}OH}\\quad\\mathrm{R{-}O{-}R'}"],
   'ACT-37': ['0\\leq \\ell<n', 'm_\\ell=-\\ell,\\ldots,\\ell'],
   'ACT-38': ['Z=N_p', 'N_e=Z\\quad\\text{(neutral)}'],

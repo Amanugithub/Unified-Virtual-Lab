@@ -95,6 +95,47 @@ export function oscillate(p: Inputs, phase = p.phase) {
 export function flow(p: Inputs, d = p.outlet) {
   const area = Math.PI * (p.inlet / 200) ** 2
   const speed = p.speed * (p.inlet / d) ** 2
-  const pressure = p.pressure + (p.density * (p.speed ** 2 - speed ** 2)) / 2000
+  const pressure =
+    p.pressure -
+    (p.density * 9.81 * (p.rise ?? 0)) / 1000 +
+    (p.density * (p.speed ** 2 - speed ** 2)) / 2000
   return { speed, pressure, rate: area * p.speed * 1000 }
+}
+
+// Marching triangles on the same metre grid as the probe. A singular
+// source leaves a small hole instead of joining incompatible samples.
+export function contours(p: Inputs, level: number) {
+  const paths: number[][][] = []
+  const row = (j: number) =>
+    Array.from({ length: 101 }, (_, i) => {
+      const x = (i - 50) * 0.08,
+        y = (j - 30) * 0.08
+      return { x, y, v: electric(p, x, y)?.v }
+    })
+  let above = row(0)
+  for (let j = 1; j <= 60; j++) {
+    const below = row(j)
+    for (let i = 1; i <= 100; i++) {
+      const a = above[i - 1],
+        b = above[i],
+        c = below[i],
+        d = below[i - 1]
+      for (const tri of [
+        [a, b, c],
+        [a, c, d],
+      ]) {
+        const hit: number[][] = []
+        for (let k = 0; k < 3; k++) {
+          const u = tri[k],
+            v = tri[(k + 1) % 3]
+          if (u.v === undefined || v.v === undefined || u.v < level === v.v < level) continue
+          const t = (level - u.v) / (v.v - u.v)
+          hit.push([u.x + t * (v.x - u.x), u.y + t * (v.y - u.y)])
+        }
+        if (hit.length === 2) paths.push(hit)
+      }
+    }
+    above = below
+  }
+  return paths
 }

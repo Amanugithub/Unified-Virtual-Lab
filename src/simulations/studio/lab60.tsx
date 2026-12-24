@@ -1,3 +1,4 @@
+import { Accuracy } from './Compare'
 import {
   investigation,
   choice,
@@ -202,6 +203,7 @@ export default investigation({
               </p>
             </>
           )}
+          <Accuracy p={p} />
           <Explain
             title="Check the integral"
             tex={

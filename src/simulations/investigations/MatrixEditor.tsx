@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { useState } from 'react'
 import type { Definition, EditorProps } from '../../framework/contracts'
 import { fmt } from '../../framework/contracts'
@@ -120,6 +121,16 @@ function Editor({ value, change, inputs: p, editInputs, error }: EditorProps) {
   ) => (
     <div>
       <small>{label}</small>
+      <ControlHelp
+        label={label}
+        text={
+          label === 'Target row'
+            ? 'Select the row to change.'
+            : label === 'Source row'
+              ? 'Select the row used to modify the target row.'
+              : 'Resize the matrix along this dimension. Linked dimensions follow the operation.'
+        }
+      />
       <Dropdown
         label={label}
         value={String(n)}
@@ -133,6 +144,10 @@ function Editor({ value, change, inputs: p, editInputs, error }: EditorProps) {
       <strong>
         {name.toUpperCase()} · {data.length} × {data[0].length}
       </strong>
+      <ControlHelp
+        label="Matrix entries"
+        text="Edit the number at any row and column to recalculate the result."
+      />{' '}
       <div
         className="matrix-cells"
         style={{ gridTemplateColumns: 'repeat(' + data[0].length + ',minmax(0,1fr))' }}
@@ -256,15 +271,18 @@ function Editor({ value, change, inputs: p, editInputs, error }: EditorProps) {
         {usesB(op) && table('b', b)}
       </div>
       {op === 'Scale' && (
-        <label>
-          Scalar{' '}
-          <input
-            type="number"
-            step="any"
-            value={book.factor}
-            onChange={(e) => save({ ...book, factor: e.target.value })}
-          />
-        </label>
+        <>
+          <ControlHelp label="Scalar" text="Multiply every matrix entry by this number." />{' '}
+          <label>
+            Scalar{' '}
+            <input
+              type="number"
+              step="any"
+              value={book.factor}
+              onChange={(e) => save({ ...book, factor: e.target.value })}
+            />
+          </label>
+        </>
       )}
       {op === 'Row operations' && (
         <>
@@ -285,6 +303,10 @@ function Editor({ value, change, inputs: p, editInputs, error }: EditorProps) {
               (v) => setSource(v - 1),
               r === 2 ? [1, 2] : [1, 2, 3],
             )}
+            <ControlHelp
+              label="Multiplier"
+              text="Scale a row by this factor or use this multiple of the source row during addition."
+            />{' '}
             <label>
               Multiplier{' '}
               <input
