@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { Handle } from '../../framework/Handle'
 import { fmt, type Definition } from '../../framework/contracts'
 import { choice, fixed, target } from '../math'
@@ -15,6 +16,10 @@ function Mixing({ p }: { p: import('../../framework/contracts').Inputs }) {
         Slide from separation to equilibrium. This shows the share of heat exchanged, independent of
         elapsed time. The thermometer above shows the final state.
       </p>
+      <ControlHelp
+        label="Heat exchanged"
+        text="Inspect the two temperatures partway through mixing. The percentage tracks energy transferred, independently of elapsed time."
+      />{' '}
       <label>
         Heat exchanged · {percent}%
         <input

@@ -4,6 +4,8 @@ The [catalogue mapping](additions.md) links five new investigations per subject 
 
 In Explore, vary one control at a time and pin a reading for comparison. Experiment provides two reproducible trials and a question to explain the difference. The examples below are model checks. Section numbers refer to the project copies of the student books. The Grade 11 mathematics contents do not identify dedicated units for complex numbers or triangle solving, so both activities are labelled as extensions.
 
+See [Phase 2](phase-two.md) for the additional experiments and predictions.
+
 ## Physics
 
 | Activity and source | Experiment and limits |
@@ -20,7 +22,7 @@ The [local mass table](../../src/simulations/studio/masses.ts) contains 408 entr
 
 | Activity and source | Experiment and limits |
 | --- | --- |
-| ACT-51 Molecular Geometry · Chemistry 11 §2.3 | Choose from seven molecules and complete the central Lewis diagram. Terminal lone pairs are supplied. Methane, ammonia and water each have four central domains with representative angles of 109.47°, 107° and 104.5°. The model uses molecular gas-phase PCl₅. |
+| ACT-51 Molecular Geometry · Chemistry 11 §2.3 | Choose from ten molecules and complete the central Lewis diagram. Terminal lone pairs are supplied. Methane, ammonia and water each have four central domains with representative angles of 109.47°, 107° and 104.5°. The model uses molecular gas-phase PCl₅. |
 | ACT-52 Water Quality · Chemistry 12 §5.2.2 | Compare nutrient and organic waste pulses in a mixed pond. The daily model uses 9 mg/L air equilibrium, 22% potential decay and illustrative algae and nutrient indices. The first day with 9 mg/L oxygen, 10 mg/L demand, no nutrients and no air exchange ends at 6.71 mg/L. This exercise cannot establish water safety or measured BOD. |
 | ACT-53 Crystal Structures · Chemistry 11 Figure 2.29 | Inspect layers of NaCl and CsCl, then count shared sites. Their conventional cells contain four and one formula units respectively. The packing extension uses identical touching spheres for elemental cubic cells. |
 | ACT-54 Corrosion & Protection · Chemistry 12 Unit 2 | Compare damaged paint, galvanizing and copper. At three illustrative exposure units per day, 30 zinc units protect a scratch for ten days. These qualitative indices cannot predict service life. |

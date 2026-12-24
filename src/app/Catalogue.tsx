@@ -1,3 +1,6 @@
+import { LibraryNav, PathCard, PathGuide, Favorite, useFavorites, type Collection } from './Library'
+import { paths } from './paths'
+import type { Sessions } from '../framework/contracts'
 import { Dropdown } from '../framework/Dropdown'
 import { FeaturedScene } from '../components/FeaturedScene'
 import { LabTile } from '../components/LabPreview'
@@ -41,12 +44,27 @@ function category(pairs: string[], byGrade: boolean) {
 }
 export function Catalogue({
   filters,
+  library,
+  sessions,
   onChange,
 }: {
+  library: ReturnType<typeof useFavorites>
+  sessions: Sessions
   filters: Filters
   onChange: (v: Filters) => void
 }) {
-  const rows = catalogue
+  const { favorites, toggle, temporary } = library
+  const current = filters.collection ?? 'Browse'
+  const recent = Array.from(sessions.keys()).reverse()
+  const choose = (collection: Collection, path?: number) =>
+    onChange({ ...initialFilters, layout: filters.layout, collection, path })
+  const source =
+    current === 'Favorites'
+      ? catalogue.filter((l) => favorites.includes(l.id))
+      : current === 'Recently visited'
+        ? recent.flatMap((id) => catalogue.filter((l) => l.id === id))
+        : catalogue
+  const rows = source
     .map((lab) => ({ ...lab, pairs: matches(lab, filters) }))
     .filter((lab) => lab.pairs.length)
   const active = Boolean(filters.query.trim() || filters.subject || filters.grade)
@@ -65,126 +83,186 @@ export function Catalogue({
   }
   return (
     <>
-      {!active && (
-        <section className="feature" aria-label="Featured lab">
-          <FeaturedScene />
-          <div className="eyebrow">
-            Featured lab <span>·</span> Physics 11
-          </div>
-          <h2>Free Fall</h2>
-          <p>How does release height affect the time it takes a ball to fall?</p>
-          <Link className="primary" to="/lab/SIM-PH-03/explore">
-            Open lab <ArrowRight size={17} />
-          </Link>
-        </section>
-      )}
       <div className="title">
         <h1>Simulation library</h1>
-        <label className="search">
-          <Search size={19} />
-          <input
-            aria-label="Search simulations"
-            type="search"
-            placeholder="Search simulations or topics"
-            value={filters.query}
-            onChange={(e) => onChange({ ...filters, query: e.target.value })}
-          />
-        </label>
-      </div>
-      <div className="filters">
-        <div role="group" aria-label="Subject" className="subjects">
-          {keys.map((key) => {
-            const Icon = key ? icons[key] : LayoutGrid
-            return (
-              <button
-                key={key}
-                aria-pressed={filters.subject === key}
-                onClick={() => onChange({ ...filters, subject: key })}
-              >
-                <Icon size={17} />
-                {key ? subjects[key] : 'All subjects'}
-              </button>
-            )
-          })}
-        </div>
-        <Dropdown
-          className="grade"
-          label="Grade"
-          value={filters.grade || 'all'}
-          options={['all', '11', '12'].map((value) => ({
-            value,
-            label: value === 'all' ? 'All grades' : 'Grade ' + value,
-          }))}
-          onChange={(value) => onChange({ ...filters, grade: value === 'all' ? '' : value })}
-        />
-      </div>
-      <div className="results">
-        <span role="status">
-          {rows.length} {rows.length === 1 ? 'simulation' : 'simulations'}
-        </span>
-        {active && (
-          <button onClick={() => onChange({ ...initialFilters, layout, group })}>
-            Clear filters
-          </button>
+        {current !== 'Learning paths' && (
+          <label className="search">
+            <Search size={19} />
+            <input
+              aria-label="Search simulations"
+              type="search"
+              placeholder="Search simulations or topics"
+              value={filters.query}
+              onChange={(e) => onChange({ ...filters, query: e.target.value })}
+            />
+          </label>
         )}
       </div>
-      <div className="browse-bar">
-        <div className="group-controls" role="group" aria-label="Organize simulations">
-          <Layers size={17} />
-          {(['all', 'method', 'subject', 'grade', 'az'] as const).map((key, i) => (
-            <button
-              key={key}
-              aria-pressed={group === key}
-              onClick={() => onChange({ ...filters, group: key })}
-            >
-              {['All labs', 'By activity', 'By subject', 'By grade', 'A–Z'][i]}
-            </button>
-          ))}
-        </div>
-        <div className="layout-controls" role="group" aria-label="Layout">
-          <button
-            title="Gallery"
-            aria-label="Gallery"
-            aria-pressed={layout === 'gallery'}
-            onClick={() => onChange({ ...filters, layout: 'gallery' })}
-          >
-            <LayoutGrid size={18} />
-          </button>
-          <button
-            title="Compact list"
-            aria-label="Compact list"
-            aria-pressed={layout === 'compact'}
-            onClick={() => onChange({ ...filters, layout: 'compact' })}
-          >
-            <List size={19} />
-          </button>
-        </div>
-      </div>
-      {rows.length ? (
-        <div className={'shelves ' + layout}>
-          {[...groups].map(([name, labs]) => (
-            <section key={name + group}>
-              {name && (
-                <h2>
-                  {name}
-                  <span>{labs.length}</span>
-                </h2>
-              )}
-              <ul className="catalogue">
-                {labs.map((lab, index) => (
-                  <li key={lab.id} style={{ animationDelay: Math.min(index, 6) * 35 + 'ms' }}>
-                    <LabTile lab={lab} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      <LibraryNav
+        current={current}
+        choose={choose}
+        count={favorites.length}
+        recent={recent.length}
+      />
+      {temporary && <p role="status">Device storage unavailable. Favorites are temporary.</p>}
+      {current === 'Favorites' && (
+        <p className="collection-note">
+          Star a lab to keep it here on this device. Remove its star to forget it.
+        </p>
+      )}
+      {current === 'Recently visited' && (
+        <p className="collection-note">
+          Your most recent labs in this session. Reopen one to continue with your observations.
+        </p>
+      )}
+      {current === 'Learning paths' ? (
+        filters.path === undefined ? (
+          <div className="path-grid">
+            {paths.map((path, i) => (
+              <PathCard
+                key={path.title}
+                index={i}
+                sessions={sessions}
+                open={() => choose('Learning paths', i)}
+              />
+            ))}
+          </div>
+        ) : (
+          <PathGuide
+            index={filters.path}
+            sessions={sessions}
+            back={() => choose('Learning paths')}
+          />
+        )
       ) : (
-        <div className="panel empty">
-          <h2>No matching simulations</h2>
-          <p>Try a different topic, subject or grade.</p>
-        </div>
+        <>
+          {!active && current === 'Browse' && (
+            <div className="discovery">
+              <section className="feature" aria-label="Featured lab">
+                <FeaturedScene />
+                <div className="eyebrow">
+                  Featured lab <span>·</span> Physics 11
+                </div>
+                <h2>Free Fall</h2>
+                <p>How does release height affect the time it takes a ball to fall?</p>
+                <Link className="primary" to="/lab/SIM-PH-03/explore">
+                  Open lab <ArrowRight size={17} />
+                </Link>
+              </section>
+              <PathCard index={0} sessions={sessions} open={() => choose('Learning paths', 0)} />
+            </div>
+          )}
+          <div className="filters">
+            <div role="group" aria-label="Subject" className="subjects">
+              {keys.map((key) => {
+                const Icon = key ? icons[key] : LayoutGrid
+                return (
+                  <button
+                    key={key}
+                    aria-pressed={filters.subject === key}
+                    onClick={() => onChange({ ...filters, subject: key })}
+                  >
+                    <Icon size={17} />
+                    {key ? subjects[key] : 'All subjects'}
+                  </button>
+                )
+              })}
+            </div>
+            <Dropdown
+              className="grade"
+              label="Grade"
+              value={filters.grade || 'all'}
+              options={['all', '11', '12'].map((value) => ({
+                value,
+                label: value === 'all' ? 'All grades' : 'Grade ' + value,
+              }))}
+              onChange={(value) => onChange({ ...filters, grade: value === 'all' ? '' : value })}
+            />
+          </div>
+          <div className="results">
+            <span role="status">
+              {rows.length} {rows.length === 1 ? 'simulation' : 'simulations'}
+            </span>
+            {active && (
+              <button
+                onClick={() => onChange({ ...initialFilters, layout, group, collection: current })}
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+          <div className="browse-bar">
+            <div className="group-controls" role="group" aria-label="Organize simulations">
+              <Layers size={17} />
+              {(['all', 'method', 'subject', 'grade', 'az'] as const).map((key, i) => (
+                <button
+                  key={key}
+                  aria-pressed={group === key}
+                  onClick={() => onChange({ ...filters, group: key })}
+                >
+                  {['All labs', 'By activity', 'By subject', 'By grade', 'A–Z'][i]}
+                </button>
+              ))}
+            </div>
+            <div className="layout-controls" role="group" aria-label="Layout">
+              <button
+                title="Gallery"
+                aria-label="Gallery"
+                aria-pressed={layout === 'gallery'}
+                onClick={() => onChange({ ...filters, layout: 'gallery' })}
+              >
+                <LayoutGrid size={18} />
+              </button>
+              <button
+                title="Compact list"
+                aria-label="Compact list"
+                aria-pressed={layout === 'compact'}
+                onClick={() => onChange({ ...filters, layout: 'compact' })}
+              >
+                <List size={19} />
+              </button>
+            </div>
+          </div>
+          {rows.length ? (
+            <div className={'shelves ' + layout}>
+              {[...groups].map(([name, labs]) => (
+                <section key={name + group}>
+                  {name && (
+                    <h2>
+                      {name}
+                      <span>{labs.length}</span>
+                    </h2>
+                  )}
+                  <ul className="catalogue">
+                    {labs.map((lab, index) => (
+                      <li key={lab.id} style={{ animationDelay: Math.min(index, 6) * 35 + 'ms' }}>
+                        <LabTile lab={lab} />
+                        <Favorite lab={lab} saved={favorites.includes(lab.id)} toggle={toggle} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          ) : (
+            <div className="panel empty">
+              <h2>
+                {!active && !source.length
+                  ? current === 'Favorites'
+                    ? 'No favorites yet'
+                    : 'No visits yet'
+                  : 'No matching simulations'}
+              </h2>
+              {!active && !source.length ? (
+                <button className="primary" onClick={() => choose('Browse')}>
+                  Browse simulations
+                </button>
+              ) : (
+                <p>Try a different topic, subject or grade.</p>
+              )}
+            </div>
+          )}
+        </>
       )}
     </>
   )

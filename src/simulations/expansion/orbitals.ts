@@ -48,3 +48,18 @@ export function cloud(n: number, l: number, m: number) {
   }
   return dots
 }
+
+// Each of up to five slots stores occupancies as two bits, one per spin.
+export function filling(l: number, mask: number) {
+  const slots = 2 * l + 1
+  const values = Array.from({ length: slots }, (_, i) => (mask >> (2 * i)) & 3)
+  const paired = values.filter((v) => v === 3).length
+  const single = values.filter((v) => v === 1 || v === 2)
+  const electrons = paired * 2 + single.length
+  const early = paired > 0 && values.includes(0)
+  const parallel = new Set(single).size <= 1
+  const ground = Array.from({ length: slots }, (_, i) =>
+    i < electrons - slots ? 3 : i < electrons ? 1 : 0,
+  ).reduce<number>((m, v, i) => m + (v << (2 * i)), 0)
+  return { values, electrons, unpaired: single.length, ground, early, parallel }
+}

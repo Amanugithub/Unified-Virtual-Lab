@@ -1,0 +1,66 @@
+.field-name {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+.field-name label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+button.control-help {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #477572;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+button.control-help:is(:hover, :focus-visible, :has(+ :popover-open)) {
+  background: #d7eee7;
+  color: #074e41;
+}
+.parameter-tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border: none;
+  border-radius: 15px;
+  padding: 14px 17px;
+  width: min(278px, calc(100vw - 24px));
+  box-sizing: border-box;
+  background: #153d3c;
+  color: #fff;
+  box-shadow: 0 9px 24px #09232333;
+  font:
+    normal 14px/1.5 Inter,
+    sans-serif;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.parameter-tip strong {
+  display: block;
+  font-size: 13px;
+  color: #a5f0db;
+  margin-bottom: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .parameter-tip:popover-open {
+    animation: explain-in 0.16s ease-out;
+  }
+  @keyframes explain-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+.parameter-tip:empty {
+  visibility: hidden;
+}

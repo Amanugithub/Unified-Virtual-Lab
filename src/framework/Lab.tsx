@@ -63,9 +63,12 @@ export function Lab({
     else if (complete && !before.complete) progress.current?.focus()
     previousStep.current = { step, attempt, complete }
   }, [step, attempt, complete])
+  const visibleFields = fields.filter((f) => f.visibleWhen?.(inputs) !== false)
   const invalid = !!issue || fields.some((f) => validate(f, raw[f.key]))
   const seek = useCallback((time: number) => set((s) => ({ ...s, time })), [])
   useLayoutEffect(() => {
+    // Keep the most recently used lab at the end of the session map.
+    sessions.delete(def.id)
     sessions.set(def.id, state)
   }, [sessions, def.id, state])
   function change(values: Record<string, string>, preset = false) {
@@ -107,11 +110,16 @@ export function Lab({
   const missing = earned < targets.length
   const clear = useCallback(() => {
     setRecorded(0)
-    set((previous) => ({ ...previous, rows: [], complete: false }))
+    set((previous) => ({ ...previous, rows: [], complete: false, conclusion: '', trialNote: '' }))
   }, [])
+  const writeConclusion = useCallback(
+    (conclusion: string) => set((s) => ({ ...s, conclusion })),
+    [],
+  )
   const last = step === guide.steps.length - 1
   function capture() {
     const row: Row = {
+      note: state.trialNote?.trim(),
       custom,
       batch: batch && { ...batch, outcomes: [...batch.outcomes] },
       events: (custom ? [] : history).map((e) => ({ ...e })),
@@ -125,9 +133,11 @@ export function Lab({
       stage: guided ? guide.steps[step] : 'Explore',
       cells: {
         ...Object.fromEntries(
-          fields.map((f) => [
+          visibleFields.map((f) => [
             f.label,
-            f.options?.[(inputs[f.key] - f.min) / f.step] ?? String(inputs[f.key]),
+            f.options?.[(inputs[f.key] - f.min) / f.step] ??
+              f.displayNumber?.(inputs[f.key]) ??
+              String(inputs[f.key]),
           ]),
         ),
         ...(batch ? { Run: String(batch.run) } : {}),
@@ -136,8 +146,22 @@ export function Lab({
       },
     }
     setRecorded(rows.length + 1)
-    set((s) => ({ ...s, rows: [...s.rows, row] }))
+    set((s) => ({ ...s, rows: [...s.rows, row], trialNote: '' }))
   }
+  const presetsFirst = guided && def.fields.length > 6 && !clock
+  const presets = (
+    <div className="presets">
+      {def.presets.map((p) => (
+        <button
+          key={p.label}
+          aria-label={p.label}
+          onClick={() => change(drafts(p.apply(inputs)), !editor?.keepOnPreset)}
+        >
+          <Notation text={p.label} />
+        </button>
+      ))}
+    </div>
+  )
   return (
     <>
       {guided && (
@@ -351,9 +375,11 @@ export function Lab({
               Reset
             </button>
           </div>
-          <div className={fields.length > 6 ? 'compact-fields' : undefined}>
-            {fields.map((f) => (
+          {presetsFirst && presets}
+          <div className={visibleFields.length > 6 ? 'compact-fields' : undefined}>
+            {visibleFields.map((f) => (
               <FieldInput
+                activity={def.activity}
                 key={f.key}
                 field={f}
                 value={raw[f.key]}
@@ -367,17 +393,7 @@ export function Lab({
               Custom trials are saved for comparison. Return to the preset model for guide credit.
             </p>
           )}
-          <div className="presets">
-            {def.presets.map((p) => (
-              <button
-                key={p.label}
-                aria-label={p.label}
-                onClick={() => change(drafts(p.apply(inputs)), !editor?.keepOnPreset)}
-              >
-                <Notation text={p.label} />
-              </button>
-            ))}
-          </div>
+          {!presetsFirst && presets}
           {clock?.actions && (
             <>
               <strong>Change at {time.toFixed(2)} s</strong>
@@ -406,6 +422,15 @@ export function Lab({
               <span role="status">{batch ? 'Run ' + batch.run + ' complete' : 'Ready'}</span>
             </div>
           )}
+          <label className="trial-note">
+            Trial note <span>Optional</span>
+            <input
+              maxLength={220}
+              placeholder="What are you testing?"
+              value={state.trialNote ?? ''}
+              onChange={(e) => set((s) => ({ ...s, trialNote: e.target.value }))}
+            />
+          </label>
           <button
             className="primary record"
             aria-describedby={recordIssue ? 'record-issue' : undefined}
@@ -443,7 +468,15 @@ export function Lab({
           )}
         </section>
       </div>
-      <Observations rows={rows} guided={guided} attempt={attempt} def={def} clear={clear} />
+      <Observations
+        conclusion={state.conclusion ?? ''}
+        writeConclusion={writeConclusion}
+        rows={rows}
+        guided={guided}
+        attempt={attempt}
+        def={def}
+        clear={clear}
+      />
       <section className="model">
         <strong>Model &amp; assumptions</strong>
         <p>

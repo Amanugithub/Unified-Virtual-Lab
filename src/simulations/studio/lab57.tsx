@@ -1,3 +1,4 @@
+import { methods, Surveys } from './Compare'
 import { investigation, choice, whole, Actions, Scene, Chart, fmt, task, Explain } from './kit'
 import { population, truth, draw, estimate } from './maths'
 export default investigation({
@@ -6,13 +7,7 @@ export default investigation({
   notes:
     'A synthetic population of 100 scores is ordered by group. The first six rows form stratum A and the last four form B. Each row is a cluster. Independent seeded samples use no replacement within a draw. The repeated error summary is empirical.',
   fields: [
-    choice('method', 'Sampling design', [
-      'Simple random',
-      'Proportional stratified',
-      'Systematic',
-      'Whole clusters',
-      'Convenience',
-    ]),
+    choice('method', 'Sampling design', methods),
     whole('groups', 'Sample size in tens', 2, 1, 10),
     whole('seed', 'Starting seed', 42, 1, 99999),
     whole('trials', 'Repeated samples', 100, 10, 500),
@@ -107,6 +102,7 @@ export default investigation({
             y={[0, Math.max(...bins.map((b) => b[1])) * 1.15]}
             lines={[{ name: 'Samples', points: bins, bars: true }]}
           />
+          <Surveys p={p} />
           <Explain title="Bias versus variability">
             The mean signed error over {p.trials} draws estimates bias. The spread is{' '}
             {fmt(e.spread)} points. A repeated convenience sample can have no spread and still miss

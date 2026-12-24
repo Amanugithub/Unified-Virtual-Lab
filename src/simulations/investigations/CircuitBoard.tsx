@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { useState } from 'react'
 import { fmt, type EditorProps, type Definition } from '../../framework/contracts'
 import { type Board, network, terminals } from './network'
@@ -114,17 +115,23 @@ function Editor({ value, inputs, change }: EditorProps) {
         ))}
       </div>
       {tool === 'Resistor' && (
-        <label>
-          Resistance (Ω)
-          <input
-            type="number"
-            min="1"
-            max="100"
-            step="any"
-            value={ohms}
-            onChange={(e) => setOhms(e.target.value)}
+        <div>
+          <ControlHelp
+            label="Resistance"
+            text="Set the opposition to current for the resistor you place on the board."
           />
-        </label>
+          <label>
+            Resistance (Ω)
+            <input
+              type="number"
+              min="1"
+              max="100"
+              step="any"
+              value={ohms}
+              onChange={(e) => setOhms(e.target.value)}
+            />
+          </label>
+        </div>
       )}
       <p role="status">
         {invalid

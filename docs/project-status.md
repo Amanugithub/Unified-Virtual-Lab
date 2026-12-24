@@ -2,6 +2,10 @@
 
 UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 core investigations and 46 [additional labs](experiments/additions.md) are live in both modes. See the [handoff](project-handoff.md).
 
+[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 12 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
+
+[Phase 2](experiments/phase-two.md) revisits ACT-31–60 with eight expanded investigations and 22 prediction exercises. The guide includes worked examples, screenshots and model limits.
+
 The [latest expansion](experiments/studio.md) adds five investigations per subject after [ACT-31–45](experiments/expansion.md). All 60 labs support guest exploration and guided experiments. Complex Plane and Triangle Solver are extensions, as are selected activities within other labs. The [ranking](curriculum/consolidated/refinement-ranking.md) has 64 groups in reserve.
 
 [Phase 1](experiments/phase-one.md) reviewed the remaining 23 catalogue entries against selected textbook activities. Eight labs have deeper investigations and fifteen have new comparison exercises. The hydraulic press now accommodates the full car lift problem. This completed targeted coverage of the first 30 labs. Human evaluation remains deferred.

@@ -1,6 +1,8 @@
+import type { Definition } from '../../framework/contracts'
 import {
   investigation,
   field,
+  whole,
   choice,
   Scene,
   Handle,
@@ -11,22 +13,38 @@ import {
   task,
   Explain,
 } from './kit'
-import { capacitor } from './physics'
+import { Plates } from './Bench'
+import { capacitor, dielectric } from './physics'
 export default investigation({
   activity: 'ACT-48',
   source: 'Physics 11 §6.6 · capacitance, dielectric and networks. RC transient extension.',
   notes:
-    'Parallel plates with complete dielectric filling and negligible fringing. Each edit starts a new ideal RC calculation at the displayed elapsed time. Discharge starts from full supply voltage.',
+    'Parallel plates with full-gap dielectric filling over the inserted area and negligible fringing. Each edit starts a new ideal RC calculation at the displayed elapsed time. Discharge starts from full supply voltage.',
   fields: [
+    choice('study', 'Investigation', [
+      'RC circuit',
+      'Dielectric · connected',
+      'Dielectric · isolated',
+    ]),
+    { ...whole('fill', 'Slab insertion (%)', 100, 0, 100), visibleWhen: (p) => p.study !== 0 },
     field('area', 'Plate area (cm²)', 100, 10, 300, 5),
     field('gap', 'Plate separation (mm)', 1, 0.2, 5, 0.1),
     field('k', 'Relative permittivity', 1, 1, 10, 0.1),
     field('volts', 'Supply (V)', 10, 1, 20, 0.5),
-    field('resistance', 'Series resistor (MΩ)', 10, 1, 30, 1),
-    choice('network', 'Connection', ['One capacitor', 'Parallel', 'Series']),
-    field('second', 'Second capacitor (nF)', 1, 0.1, 10, 0.1),
-    choice('discharge', 'Switch', ['Charge', 'Discharge']),
-    { ...field('time', 'Elapsed (ms)', 0, 0, 9000, 0.01), sceneStep: 1e-8 },
+    { ...field('resistance', 'Series resistor (MΩ)', 10, 1, 30, 1), visibleWhen: (p) => !p.study },
+    {
+      ...choice('network', 'Connection', ['One capacitor', 'Parallel', 'Series']),
+      visibleWhen: (p) => !p.study,
+    },
+    {
+      ...field('second', 'Second capacitor (nF)', 1, 0.1, 10, 0.1),
+      visibleWhen: (p) => !p.study && !!p.network,
+    },
+    { ...choice('discharge', 'Switch', ['Charge', 'Discharge']), visibleWhen: (p) => !p.study },
+    {
+      ...{ ...field('time', 'Elapsed (ms)', 0, 0, 9000, 0.01), sceneStep: 1e-8 },
+      visibleWhen: (p) => !p.study,
+    },
   ],
   cases: [
     ['Air gap', {}, 'Measure capacitance without a dielectric.'],
@@ -35,7 +53,26 @@ export default investigation({
   metric: 'Capacitance (nF)',
   predict: 'What changes when a dielectric fills the gap?',
   conclude: 'Explain why the larger capacitance takes longer to reach 63% of the supply.',
-  view(p) {
+  view(p): ReturnType<Definition['view']> {
+    if (p.study) {
+      const d = dielectric(p)
+      return {
+        scene: <Plates p={p} />,
+        challenge: task(
+          'Halve the initial voltage without losing free charge.',
+          'Isolate the capacitor and double the capacitance.',
+          'At constant charge voltage varies inversely with capacitance.',
+          p.study === 2 && Math.abs(d.v / p.volts - 0.5) < 1e-8,
+        ),
+        readings: {
+          'Capacitance (nF)': fmt(d.c),
+          'Charge (nC)': fmt(d.q),
+          'Voltage (V)': fmt(d.v),
+          'Field (kV/m)': fmt(d.field),
+          'Energy (nJ)': fmt(d.energy),
+        },
+      }
+    }
     const r = capacitor(p),
       d = 20 + 20 * p.gap,
       h = 45 + p.area * 0.38
@@ -48,6 +85,12 @@ export default investigation({
       ),
       scene: (
         <div className="math-view">
+          <Actions
+            items={[
+              ['Test an isolated plate pair', { study: 2, k: 4, fill: 100 }],
+              ['Keep battery connected', { study: 1, k: 4, fill: 100 }],
+            ]}
+          />
           <strong>Drag the right plate · {fmt(r.v1)} V across the first capacitor</strong>
           <Scene label="Parallel plates with dielectric and charge">
             <rect

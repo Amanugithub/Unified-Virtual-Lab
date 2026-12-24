@@ -1,3 +1,4 @@
+import { useFavorites } from './Library'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { CircleHelp, X } from 'lucide-react'
@@ -43,7 +44,8 @@ function Header({ end }: { end: () => void }) {
           </p>
           <p>
             Reset restores model settings. Clear table removes this lab’s observations. Refresh or
-            end session clears all work in this tab.
+            end session clears your visits, observations and progress. Starred labs stay on this
+            device until you remove their stars. Download your report before leaving.
           </p>
         </dialog>
       </div>
@@ -54,6 +56,7 @@ function Header({ end }: { end: () => void }) {
 export function App() {
   // A new key prevents the previous workspace from writing into a fresh session during navigation.
   const [session, setSession] = useState(() => ({ id: 0, labs: new Map() as Sessions }))
+  const library = useFavorites()
   const navigate = useNavigate()
   const [filters, setFilters] = useState(initialFilters)
   const { pathname } = useLocation()
@@ -89,8 +92,23 @@ export function App() {
       />
       <main ref={main} className="wrap" tabIndex={-1} id="content">
         <Routes key={session.id}>
-          <Route path="/" element={<Catalogue filters={filters} onChange={setFilters} />} />
-          <Route path="/lab/:id/:mode" element={<Workspace sessions={session.labs} />} />
+          <Route
+            path="/"
+            element={
+              <Catalogue
+                library={library}
+                sessions={session.labs}
+                filters={filters}
+                onChange={setFilters}
+              />
+            }
+          />
+          <Route
+            path="/lab/:id/:mode"
+            element={
+              <Workspace pathIndex={filters.path} library={library} sessions={session.labs} />
+            }
+          />
           <Route path="*" element={<UnknownRoute />} />
         </Routes>
       </main>

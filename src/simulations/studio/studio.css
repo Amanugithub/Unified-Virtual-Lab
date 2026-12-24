@@ -58,3 +58,16 @@
     }
   }
 }
+.design-choice {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #b6d8d4;
+  background: white;
+  color: #174e50;
+  font: inherit;
+  cursor: pointer;
+}
+.design-choice[aria-pressed='true'] {
+  background: #146859;
+  color: white;
+}

@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { Chart } from '../../framework/Chart'
 import {
   type Definition,
@@ -120,6 +121,10 @@ function Sample({
             ))
           : label(n, sides)}
       </div>
+      <ControlHelp
+        label="Inspect trial"
+        text="Replay an outcome from the current run without generating a new sample."
+      />{' '}
       <input
         type="range"
         min={1}

@@ -40,13 +40,24 @@ export const species = [
     shape: 'Trigonal bipyramidal',
   },
   { formula: 'SF6', center: 'S', outer: 'F', bonds: 6, lone: 0, angle: 90, shape: 'Octahedral' },
+  { formula: 'SF4', center: 'S', outer: 'F', bonds: 4, lone: 1, angle: 90, shape: 'Seesaw' },
+  {
+    formula: 'XeF4',
+    center: 'Xe',
+    outer: 'F',
+    bonds: 4,
+    lone: 2,
+    angle: 90,
+    shape: 'Square planar',
+  },
+  { formula: 'SO2', center: 'S', outer: 'O', bonds: 2, lone: 1, angle: 119, shape: 'Bent' },
 ]
-export function geometry(i: number) {
+export function geometry(i: number, axial = false) {
   const s = species[i],
     domains = s.bonds + s.lone
   const orbit = (n: number, y = 0): V[] =>
     Array.from({ length: n }, (_, j) => {
-      const t = (j * 2 * Math.PI) / n,
+      const t = (j * 2 * Math.PI) / n - (domains === 5 ? Math.PI / 6 : 0),
         h = Math.sqrt(1 - y * y)
       return [h * Math.cos(t), y, h * Math.sin(t)]
     })
@@ -71,10 +82,34 @@ export function geometry(i: number) {
       [0, 0.65, -0.76],
     ]
   }
-  const order = i === 3 ? 2 : 1,
-    outerPairs = s.outer === 'H' ? 0 : i === 3 ? 2 : 3
+  if (i === 7 && !axial) points = [points[1], points[2], ...axis, points[0]]
+  if (i === 9) {
+    const a = (59.5 * Math.PI) / 180
+    points = [[Math.sin(a), -Math.cos(a), 0], [-Math.sin(a), -Math.cos(a), 0], axis[0]]
+  }
+  const contacts = points
+    .slice(s.bonds)
+    .map(
+      (v) =>
+        points
+          .slice(0, s.bonds)
+          .filter((u) => Math.abs(u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) < 1e-6).length,
+    )
+  const order = s.outer === 'O' ? 2 : 1,
+    outerPairs = s.outer === 'H' ? 0 : s.outer === 'O' ? 2 : 3
   return {
     ...s,
+    contacts,
+    shape: i === 7 && axial ? 'Axial trial' : s.shape,
+    arrangement: [
+      '',
+      '',
+      'Linear',
+      'Trigonal planar',
+      'Tetrahedral',
+      'Trigonal bipyramidal',
+      'Octahedral',
+    ][domains],
     points,
     order,
     outerPairs,
@@ -143,4 +178,14 @@ export function chain(p: Inputs) {
     molar: used * m.mass,
     conversion: (100 * used) / p.feed,
   }
+}
+
+// Blank dilution water contributes oxygen, no demand. No photosynthesis,
+// external oxygen exchange or seed correction in this teaching model.
+export function bottle(p: Inputs, day = p.incubation) {
+  const fraction = p.percent / 100
+  const start = fraction * p.oxygen + (1 - fraction) * 9
+  const remaining = Math.max(0, start - p.waste * fraction * (1 - 0.78 ** day))
+  const used = start - remaining
+  return { start, remaining, used, bod: day === 5 && remaining > 0 ? used / fraction : null }
 }

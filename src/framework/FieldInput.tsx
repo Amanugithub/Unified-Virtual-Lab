@@ -1,3 +1,5 @@
+import { ControlHelp } from './ControlHelp'
+import { parameterHelp } from './parameterHelp'
 import { Dropdown } from './Dropdown'
 import { Notation } from './Math'
 import { useState } from 'react'
@@ -5,10 +7,12 @@ import { type Field, type Inputs, validate } from './contracts'
 
 export function FieldInput({
   field: f,
+  activity,
   value,
   edit,
   inputs,
 }: {
+  activity: string
   field: Field
   value: string
   edit: (key: string, value: string) => void
@@ -25,9 +29,18 @@ export function FieldInput({
   const change = (v: string) => edit(f.key, v)
   return (
     <div className="field">
-      <label htmlFor={f.key}>
-        <Notation text={f.label} />
-      </label>
+      <div className="field-name">
+        <label htmlFor={f.key}>
+          <Notation text={f.label} />
+        </label>
+        <ControlHelp
+          label={f.label}
+          text={
+            parameterHelp[activity]?.[f.key] ??
+            'Change this input to explore its effect on the readings.'
+          }
+        />
+      </div>
       {f.options ? (
         <Dropdown
           id={f.key}
@@ -45,7 +58,9 @@ export function FieldInput({
             step="any"
             min={f.min}
             max={f.max}
-            value={value}
+            value={
+              f.displayNumber && value === String(draft) && !error ? f.displayNumber(draft) : value
+            }
             aria-invalid={!!error}
             aria-describedby={f.key + '-hint'}
             onChange={(e) => change(e.target.value)}

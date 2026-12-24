@@ -6,19 +6,22 @@ function Tracers({
   b,
   speed,
   running,
+  rise,
 }: {
   a: number
   b: number
   speed: number
   running: boolean
+  rise: number
 }) {
   const samples = Array.from({ length: 61 }, (_, i) => {
     const t = (i - 10) / 40,
       u = 1 - t
-    if (i <= 10) return { x: 20 + i * 12, h: a }
-    if (i >= 50) return { x: 300 + (i - 50) * 12, h: b }
+    if (i <= 10) return { x: 20 + i * 12, h: a, y: 108 + 6 * rise }
+    if (i >= 50) return { x: 300 + (i - 50) * 12, h: b, y: 108 - 6 * rise }
     return {
       x: 140 * u ** 3 + 600 * t * u ** 2 + 708 * t ** 2 * u + 300 * t ** 3,
+      y: 108 + 6 * rise - 12 * rise * t ** 2 * (3 - 2 * t),
       h: a + (b - a) * t ** 2 * (3 - 2 * t),
     }
   })
@@ -43,11 +46,11 @@ function Tracers({
                 r="3"
                 fill="#11798a"
                 cx={running ? 0 : point.x}
-                cy={running ? 0 : 108 + u * point.h}
+                cy={running ? 0 : point.y + u * point.h}
               >
                 {running && (
                   <animateMotion
-                    values={samples.map(({ x, h }) => x + ' ' + (108 + u * h)).join(';')}
+                    values={samples.map(({ x, h, y }) => x + ' ' + (y + u * h)).join(';')}
                     keyTimes={times.map((t) => t / elapsed).join(';')}
                     calcMode="linear"
                     dur={elapsed + 's'}
@@ -67,13 +70,14 @@ export default investigation({
   activity: 'ACT-35',
   source: 'Physics 12 §3.4 · continuity and Bernoulli’s principle',
   notes:
-    'Steady incompressible flow in a horizontal circular pipe. Neglect viscosity and turbulence. Pressure is absolute. Tracers use a schematic time scale and conserve volume along the pipe. The pipe cross section is scaled to diameter.',
+    'Steady incompressible flow in a circular pipe with a schematic elevation change. Neglect viscosity and turbulence. Pressure is absolute. Tracers use a schematic time scale and conserve volume along the pipe. The pipe cross section is scaled to diameter.',
   fields: [
     field('inlet', 'Inlet diameter (cm)', 8, 4, 10, 0.1),
     field('outlet', 'Outlet diameter (cm)', 8, 4, 10, 0.1),
     field('speed', 'Inlet speed (m/s)', 1, 0.1, 2, 0.1),
     field('pressure', 'Inlet pressure (kPa)', 180, 120, 300, 1),
     choice('motion', 'Flow tracers', ['Still', 'Moving']),
+    field('rise', 'Outlet elevation change (m)', 0, -3, 3, 0.1),
     field('density', 'Density (kg/m³)', 1000, 700, 1100, 10),
   ],
   cases: [
@@ -89,13 +93,13 @@ export default investigation({
       b = 6 * p.outlet
     const path = (u: number) =>
       'M20 ' +
-      (108 + a * u) +
+      (108 + 6 * p.rise + a * u) +
       'H140 C200 ' +
-      (108 + a * u) +
+      (108 + 6 * p.rise + a * u) +
       ' 236 ' +
-      (108 + b * u) +
+      (108 - 6 * p.rise + b * u) +
       ' 300 ' +
-      (108 + b * u) +
+      (108 - 6 * p.rise + b * u) +
       'H420'
     return {
       challenge: task(
@@ -107,26 +111,26 @@ export default investigation({
       scene: (
         <div className="math-view">
           <strong>Drag the outlet wall to resize the pipe</strong>
-          <Scene label="Smooth horizontal pipe with pressure and speed readings" height={208}>
+          <Scene label="Pipe with pressure and speed readings" height={208}>
             {[-1, 1].map((i) => (
               <path key={i} d={path(i)} fill="none" stroke="#39596a" strokeWidth="5" />
             ))}
             {[-0.7, -0.35, 0, 0.35, 0.7].map((i) => (
               <path key={i} d={path(i)} stroke="#76b8bd" fill="none" />
             ))}
-            <Tracers a={a} b={b} speed={p.speed} running={!!p.motion} />
+            <Tracers rise={p.rise} a={a} b={b} speed={p.speed} running={!!p.motion} />
             <Handle
               x={363}
-              y={108 - b}
+              y={108 - 6 * p.rise - b}
               label="Outlet diameter"
-              move={(_, y) => ({ outlet: (108 - y) / 6 })}
+              move={(_, y) => ({ outlet: (108 - 6 * p.rise - y) / 6 })}
             />
             {[p.pressure, r.pressure].map((n, i) => (
               <g key={i} textAnchor="middle">
-                <text x={88 + 251 * i} y="26">
+                <text x={88 + 251 * i} y="21">
                   {fmt(n)} kPa
                 </text>
-                <text x={88 + 251 * i} y="194">
+                <text x={88 + 251 * i} y="203">
                   {fmt(i ? r.speed : p.speed)} m/s
                 </text>
               </g>
@@ -135,9 +139,12 @@ export default investigation({
           <Actions
             items={[
               [p.motion ? 'Stop tracers' : 'Start tracers', { motion: 1 - p.motion }],
+              ['Raise outlet', { rise: 2 }],
+              ['Level pipe', { rise: 0 }],
+              ['Lower outlet', { rise: -2 }],
               ['Match inlet', { outlet: p.inlet }],
               ['Widen', { outlet: 10 }],
-              ['Reverse geometry', { inlet: p.outlet, outlet: p.inlet }],
+              ['Reverse geometry', { inlet: p.outlet, outlet: p.inlet, rise: -p.rise }],
             ]}
           />
           <Chart
@@ -158,8 +165,9 @@ export default investigation({
             apply={['Resize outlet', (outlet) => ({ outlet })]}
           />
           <p>
-            Both sections pass {fmt(r.rate)} litres each second. The pressure difference supplies
-            the change in kinetic energy per unit volume.
+            Both sections pass {fmt(r.rate)} litres each second. Pressure drop = kinetic change{' '}
+            {fmt((p.density * (r.speed ** 2 - p.speed ** 2)) / 2000)} kPa plus elevation change{' '}
+            {fmt((p.density * 9.81 * p.rise) / 1000)} kPa. A negative drop means a pressure gain.
           </p>
         </div>
       ),

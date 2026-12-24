@@ -6,6 +6,8 @@ In Explore, select a preset, pin a reading and change one variable. In Experimen
 
 Section references refer to the project copies of the Ethiopian Grade 11 and 12 books. The checks below use model inputs, which can differ from a printed exercise. ACT-34, ACT-41 and ACT-42 are extensions. The local Grade 11 mathematics contents do not establish dedicated units for cone slicing or transformed trigonometric graphs.
 
+See [Phase 2](phase-two.md) for the additional experiments and predictions.
+
 ## Physics
 
 [Electric field map](../design/expansion/fields.png)
@@ -16,7 +18,7 @@ Section references refer to the project copies of the Ethiopian Grade 11 and 12 
 | ACT-32 Electromagnetic Induction | Physics 12 §§4.4–4.6. Change the winding, reverse the magnet or motion and open the load. | Illustrative Gaussian flux per turn with width 4 cm. For 2 mWb peak, 100 turns, −4 cm and +4 cm/s, the signed EMF is about −0.121306 V. An open circuit has zero current. The closed model uses a pure resistance. |
 | ACT-33 Momentum & Collisions | Physics 11 §4.6. Compare a head-on collision, an overtaking cart and a pair moving apart. | Equal 1 kg carts at 4 and 0 m/s exchange velocities in an elastic collision. Sticking gives 2 m/s each and loses 4 J. Motion is one-dimensional with instantaneous impact. A separating pair receives zero impulse. |
 | ACT-34 Simple Harmonic Motion | Extension from Physics 11 §3.5 and Unit 4 spring forces. Drag a mass, replay a cycle and compare elastic and kinetic energy. The original mathematics group also mentions refraction, which is outside this investigation. | With mass 1 kg, stiffness 4 N/m and amplitude 1 m, the period is π seconds and energy is 2 J. No damping. Animation follows phase and the clock reports model time. |
-| ACT-35 Fluid Flow | Physics 12 §3.4. Resize the outlet, run flow tracers and compare pressure. | At 1 m/s, density 1000 kg/m³ and inlet pressure 180 kPa, narrowing from 8 to 4 cm gives 4 m/s and 172.5 kPa. The volume flow stays near 5.027 L/s. Steady, horizontal, incompressible flow with no viscosity. Tracers use an illustrative time scale. |
+| ACT-35 Fluid Flow | Physics 12 §3.4. Resize the outlet, run flow tracers and compare pressure. | At 1 m/s, density 1000 kg/m³ and inlet pressure 180 kPa, narrowing from 8 to 4 cm gives 4 m/s and 172.5 kPa. The volume flow stays near 5.027 L/s. Steady incompressible flow with no viscosity. This example uses a level pipe. Tracers use an illustrative time scale. |
 
 ## Chemistry
 

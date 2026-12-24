@@ -1,3 +1,5 @@
+import { downloadReport } from './report'
+import { Download } from 'lucide-react'
 import { Notation } from './Math'
 import { Columns2, Table2 } from 'lucide-react'
 import { CompareTrials, modeLabel } from './CompareTrials'
@@ -7,12 +9,16 @@ import type { Definition, Row } from './contracts'
 // Playback advances every frame, while this table changes only on capture or a session action.
 export const Observations = memo(function Observations({
   rows,
+  conclusion,
+  writeConclusion,
   guided,
   attempt,
   def,
   clear,
 }: {
   rows: Row[]
+  conclusion: string
+  writeConclusion: (text: string) => void
   guided: boolean
   attempt: number
   def: Definition
@@ -20,6 +26,8 @@ export const Observations = memo(function Observations({
 }) {
   const heading = useRef<HTMLHeadingElement>(null)
   const [comparing, compare] = useState(false)
+  const [selected, select] = useState<number[]>()
+  const pair = selected ?? [rows.length - 2, rows.length - 1]
   const columns = Array.from(new Set(rows.flatMap((row) => Object.keys(row.cells))))
   return (
     <section className="panel readings">
@@ -32,6 +40,7 @@ export const Observations = memo(function Observations({
             onClick={() => {
               if (window.confirm('Clear all observations for this lab?')) {
                 compare(false)
+                select(undefined)
                 clear()
                 heading.current?.focus()
               }
@@ -60,7 +69,7 @@ export const Observations = memo(function Observations({
             </div>
           )}
           {comparing ? (
-            <CompareTrials rows={rows} />
+            <CompareTrials rows={rows} pair={pair} setPair={select} />
           ) : (
             <div
               className="scroll-table"
@@ -84,7 +93,10 @@ export const Observations = memo(function Observations({
                 <tbody>
                   {rows.map((r, i) => (
                     <tr key={i}>
-                      <td>{i + 1}</td>
+                      <td>
+                        {i + 1}
+                        {r.note && <span className="trial-annotation">{r.note}</span>}
+                      </td>
                       <td>{modeLabel(r)}</td>
                       {columns.map((key) => (
                         <td key={key}>
@@ -100,6 +112,32 @@ export const Observations = memo(function Observations({
               </table>
             </div>
           )}
+          <div className="report-tools">
+            <label>
+              Conclusion
+              <textarea
+                rows={3}
+                maxLength={3000}
+                value={conclusion}
+                onChange={(e) => writeConclusion(e.target.value)}
+                placeholder={def.guide.conclude}
+              />
+            </label>
+            <div>
+              <button
+                className="primary"
+                onClick={() => downloadReport(def, rows, conclusion, pair)}
+              >
+                <Download size={16} /> Download report
+              </button>
+              <small>
+                Printable HTML · All observations
+                {rows.length > 1
+                  ? ' · Comparing trials ' + (pair[0] + 1) + ' and ' + (pair[1] + 1)
+                  : ''}
+              </small>
+            </div>
+          </div>
           {def.analysis?.(
             guided ? rows.filter((r) => r.mode === 'experiment' && r.attempt === attempt) : rows,
           )}

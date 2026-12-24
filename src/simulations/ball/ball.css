@@ -82,3 +82,52 @@
   padding: 3px 16px;
   background: white;
 }
+.ball-field {
+  container-type: inline-size;
+  border: 1px solid #d6e7e3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f8fbfa;
+}
+.ball-caption {
+  padding: 12px 16px;
+  background: #fff;
+}
+.ball-caption strong {
+  background: #def3eb;
+  color: #126550;
+  font-size: 13px;
+}
+.ball-caption strong:before {
+  content: '';
+  display: inline-block;
+  background: #199773;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+}
+.ball-caption span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ball-field .flight-rulers text {
+  font-size: 12px;
+  font-weight: 500;
+}
+@container (max-width:510px) {
+  .ball-field .flight-rulers text {
+    font-size: 16px;
+  }
+}
+@container (max-width:365px) {
+  .ball-field .flight-rulers text {
+    font-size: 19px;
+  }
+}
+.ball-components {
+  margin-top: 12px;
+  border: 1px solid #dfebe7;
+  border-radius: 16px;
+  background: #fff;
+}

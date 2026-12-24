@@ -1,3 +1,4 @@
+import { difference } from './report'
 import { Dropdown } from './Dropdown'
 import { Notation } from './Math'
 import { useState } from 'react'
@@ -7,8 +8,15 @@ import type { Row } from './contracts'
 export const modeLabel = (r: Row) =>
   r.mode === 'experiment' ? 'Experiment ' + r.attempt : 'Explore'
 
-export function CompareTrials({ rows }: { rows: Row[] }) {
-  const [pair, setPair] = useState([rows.length - 2, rows.length - 1])
+export function CompareTrials({
+  rows,
+  pair,
+  setPair,
+}: {
+  rows: Row[]
+  pair: number[]
+  setPair: (pair: number[]) => void
+}) {
   const [changesOnly, setChangesOnly] = useState(false)
   const [a, b] = pair.map((i) => rows[i])
   const fields = Array.from(new Set([...Object.keys(a.cells), ...Object.keys(b.cells)]))
@@ -30,6 +38,7 @@ export function CompareTrials({ rows }: { rows: Row[] }) {
               onChange={(v) => setPair(pair.map((n, i) => (side === i ? Number(v) : n)))}
             />
             <small>{modeLabel(rows[selected])}</small>
+            {rows[selected].note && <p className="trial-annotation">{rows[selected].note}</p>}
           </div>
         ))}
         <ArrowRight size={18} aria-hidden="true" />
@@ -69,6 +78,9 @@ export function CompareTrials({ rows }: { rows: Row[] }) {
                 </td>
                 <td>
                   <Notation text={b.cells[key] ?? '—'} />
+                  {difference(a.cells[key], b.cells[key]) && (
+                    <small className="delta">Change {difference(a.cells[key], b.cells[key])}</small>
+                  )}
                 </td>
               </tr>
             ))}

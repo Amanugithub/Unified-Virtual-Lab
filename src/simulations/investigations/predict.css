@@ -1,0 +1,19 @@
+.probe-lesson {
+  margin-block: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid #d6e4ea;
+  background: linear-gradient(120deg, #f0f8f7, #f4f1fc);
+  color: #204352;
+}
+.probe-lesson summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.probe-lesson .presets button[aria-pressed='true'] {
+  background: #145b54;
+  color: white;
+}
+.probe-lesson p {
+  line-height: 1.45;
+}

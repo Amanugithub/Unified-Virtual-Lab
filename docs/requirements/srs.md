@@ -29,6 +29,8 @@ The release contains 14 distinct simulations, each with Explore, Experiment and 
 
 **Working defaults for this baseline.** Use English labels and SI units where applicable, with explicit conversions for textbook units. Load the application and selected content over a network. Allow ordinary browser navigation between activities. Keep observations within the running page. The selected workflows require neither an identity service nor durable learner storage. Hosting must deliver the application and content. DEC-010 governs implementation choices.
 
+**Post-MVP extension.** [Phase 3](../experiments/phase-three.md) adds parameter explanations, favorites, recent visits, learning paths, annotated comparisons and a local HTML report. A deliberate star action stores only catalogue IDs as browser preferences. The guest data boundary in NFR-07 still applies to simulation inputs, observations, notes, history and progress. A user-requested report is a separate downloaded file.
+
 **Deferred scope.** Accounts, saved progress, grading, assignments, teacher dashboards, shared-state links, CSV export, regression tools, additional languages and guaranteed offline startup require separate scope decisions. A slope calculation prescribed by an investigation remains required. See [scope](../scope.md).
 
 ## 3. Functional requirements

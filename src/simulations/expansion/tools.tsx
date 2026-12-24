@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { useContext, useState, useEffect, useEffectEvent, type ReactNode } from 'react'
 import { Edit } from '../../framework/manipulation'
 import type { Inputs } from '../../framework/contracts'
@@ -75,6 +76,10 @@ export function Play({
       >
         Rewind
       </button>
+      <ControlHelp
+        label={name + ' position'}
+        text="Move directly to a position in the animation. Dragging pauses playback so you can inspect the model."
+      />
       <input
         aria-label={name + ' position'}
         type="range"

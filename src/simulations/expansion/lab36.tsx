@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { useState } from 'react'
 import { investigation, Actions, choice, whole, task, Pick, Formula } from './tools'
 import { Rotate, type V } from './Rotate'
@@ -7,6 +8,10 @@ function NameCheck({ answer }: { answer: string }) {
     [reveal, show] = useState(false)
   return (
     <div className="lab-task">
+      <ControlHelp
+        label="Systematic name"
+        text="Type the name that describes the displayed carbon chain and oxygen position, then check your answer."
+      />
       <label>
         Name this structure{' '}
         <input

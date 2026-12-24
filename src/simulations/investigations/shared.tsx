@@ -1,3 +1,4 @@
+import { Predict, predictions } from './Predict'
 import { useContext } from 'react'
 import type { Definition, Inputs, Field } from '../../framework/contracts'
 import { Edit } from '../../framework/manipulation'
@@ -44,8 +45,23 @@ export function investigation({
   const { id, title } = catalogue.find((l) => l.activity === activity)!
   const initial = Object.fromEntries(rest.fields.map((f) => [f.key, f.initial]))
   const presets = cases.map(([name, values]) => fixed(name, { ...initial, ...values }))
+  const exercise = predictions[activity]
   return {
     ...rest,
+    view(p, time, batch, events) {
+      const result = rest.view(p, time, batch, events)
+      return exercise
+        ? {
+            ...result,
+            scene: (
+              <>
+                {result.scene}
+                <Predict exercise={exercise} initial={initial} view={rest.view} />
+              </>
+            ),
+          }
+        : result
+    },
     id,
     activity,
     version: '1',

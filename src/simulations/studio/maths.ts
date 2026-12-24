@@ -163,3 +163,14 @@ export function integral(p: Inputs) {
     approx: slices.reduce((s, v) => s + (p.mode ? v.volume : v.area), 0),
   }
 }
+
+export function convergence(p: Inputs) {
+  const current = integral(p)
+  const exact = p.mode ? current.volume : current.exactArea
+  return [0, 1, 2].map((rule) =>
+    Array.from({ length: 80 }, (_, i): Point => {
+      const slices = i + 1
+      return [slices, integral({ ...p, slices, rule }).approx - exact]
+    }),
+  )
+}

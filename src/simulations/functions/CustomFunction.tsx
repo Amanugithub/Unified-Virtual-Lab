@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { X } from 'lucide-react'
 import { Formula } from '../../framework/Math'
 import { frame } from '../../framework/viewport'
@@ -10,9 +11,15 @@ function Editor({ value, change, error }: EditorProps) {
   return (
     <div className="function-editor">
       <div className="function-line">
-        <label htmlFor="expression">
-          <Formula tex="f(x)=" />
-        </label>
+        <span>
+          <label htmlFor="expression">
+            <Formula tex="f(x)=" />
+          </label>
+          <ControlHelp
+            label="Custom function"
+            text="Enter a rule in x to replace the example curve. Use parentheses to group operations. Trigonometric inputs are in radians."
+          />
+        </span>
         <input
           id="expression"
           autoComplete="off"

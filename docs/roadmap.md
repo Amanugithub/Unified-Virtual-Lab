@@ -21,6 +21,10 @@ The project lead manages scheduling and team availability. TASK-001 through TASK
 
 Seven contributors could cover three subjects, framework, visualization, integration and quality assurance. Each contributor maintains evidence for their work.
 
+## Platform experience
+
+[Phase 3](experiments/phase-three.md) follows the two curriculum review passes. Students can find and revisit labs, follow optional sequences, inspect parameter meanings, annotate trials, compare changes and download a report. Classroom evaluation and account-based features remain separate decisions.
+
 ## Additional catalogue work
 
 [ACT-21 through ACT-30](experiments/refinement.md) complete the second expansion to 30 investigations. The [selection record](curriculum/consolidated/refinement-ranking.md) leaves 94 groups in reserve. Every lab includes an independent challenge and a live comparison. Classroom evaluation and backend decisions remain deferred.

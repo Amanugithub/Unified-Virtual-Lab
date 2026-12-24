@@ -1,3 +1,4 @@
+import { ControlHelp } from '../../framework/ControlHelp'
 import { useState } from 'react'
 import { investigation, whole, Chart, Pick, Actions, Formula, fmt, task } from './tools'
 import { elements, energy } from './elements'
@@ -20,6 +21,10 @@ function Table({ z, other }: { z: number; other: number }) {
         </button>
       </div>
       <div className="lab-task">
+        <ControlHelp
+          label="Find an element"
+          text="Filter the periodic table by name, symbol or atomic number. Select a result to update A or B."
+        />{' '}
         <label>
           Find an element{' '}
           <input

@@ -1,0 +1,152 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { ArrowRight, Star, Check, Route, History, LibraryBig } from 'lucide-react'
+import { catalogue, type Simulation } from '../simulations/catalogue'
+import { paths } from './paths'
+import type { Sessions } from '../framework/contracts'
+import './library.css'
+
+const key = 'uvl.favorites.v1'
+export function useFavorites() {
+  const [favorites, set] = useState<string[]>(() => {
+    try {
+      const values: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
+      return catalogue
+        .filter((l) => Array.isArray(values) && values.includes(l.id))
+        .map((l) => l.id)
+    } catch {
+      return []
+    }
+  })
+  const [temporary, warn] = useState(false)
+  function toggle(id: string) {
+    const next = favorites.includes(id) ? favorites.filter((x) => x !== id) : [...favorites, id]
+    set(next)
+    try {
+      if (next.length) localStorage.setItem(key, JSON.stringify(next))
+      else localStorage.removeItem(key)
+      warn(false)
+    } catch {
+      warn(true)
+    }
+  }
+  return { favorites, toggle, temporary }
+}
+export function Favorite({
+  lab,
+  saved,
+  toggle,
+}: {
+  lab: Simulation
+  saved: boolean
+  toggle: (id: string) => void
+}) {
+  return (
+    <button
+      type="button"
+      className="save-lab"
+      aria-pressed={saved}
+      title={saved ? 'Remove from favorites' : 'Add to favorites'}
+      aria-label={'Favorite ' + lab.title}
+      onClick={() => toggle(lab.id)}
+    >
+      <Star size={18} fill={saved ? 'currentColor' : 'none'} />
+    </button>
+  )
+}
+export const collections = ['Browse', 'Favorites', 'Recently visited', 'Learning paths'] as const
+export type Collection = (typeof collections)[number]
+export function LibraryNav({
+  current,
+  choose,
+  count,
+  recent,
+}: {
+  current: Collection
+  choose: (c: Collection) => void
+  count: number
+  recent: number
+}) {
+  return (
+    <div className="collections" role="group" aria-label="My library">
+      {collections.map((name, i) => {
+        const Icon = [LibraryBig, Star, History, Route][i]
+        return (
+          <button key={name} aria-pressed={current === name} onClick={() => choose(name)}>
+            <Icon size={17} />
+            {name}
+            <span aria-hidden="true">{[catalogue.length, count, recent, paths.length][i]}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+export function PathCard({
+  index,
+  sessions,
+  open,
+}: {
+  index: number
+  sessions: Sessions
+  open: () => void
+}) {
+  const path = paths[index]
+  const done = path.labs.filter((l) => sessions.get(l.id)?.complete).length
+  return (
+    <button className={'path-card tone-' + (index % 3)} onClick={open}>
+      <span className="path-tag">
+        <Route size={17} /> Learning path <ArrowRight size={18} />
+      </span>
+      <strong>{path.title}</strong>
+      <span>{path.question}</span>
+      <span className="steps">
+        {path.labs.map((l) => (
+          <i key={l.id} className={sessions.get(l.id)?.complete ? 'done' : ''} />
+        ))}
+        <small>
+          {done} / {path.labs.length} complete
+        </small>
+      </span>
+    </button>
+  )
+}
+export function PathGuide({
+  index,
+  sessions,
+  back,
+}: {
+  index: number
+  sessions: Sessions
+  back: () => void
+}) {
+  const { title, question, labs } = paths[index]
+  const next = labs.find((l) => !sessions.get(l.id)?.complete)
+  return (
+    <section className="path-guide">
+      <button onClick={back}>← All paths</button>
+      <h2>{title}</h2>
+      <p>{question}</p>
+      <p>
+        {next
+          ? 'Finish each guided experiment to mark a step complete. Progress lasts for this session.'
+          : 'All steps completed in this session.'}
+      </p>
+      {labs.map((lab, i) => (
+        <Link key={lab.id} to={'/lab/' + lab.id + '/experiment'}>
+          <b>
+            {sessions.get(lab.id)?.complete ? <Check aria-label="Completed" size={19} /> : i + 1}
+          </b>
+          <span>
+            <strong>{lab.title}</strong>
+            {lab.objective}
+          </span>
+          <small>
+            {sessions.get(lab.id)?.complete ? 'Review' : lab === next ? 'Next step' : 'Open'}
+          </small>
+          <ArrowRight size={17} />
+        </Link>
+      ))}
+    </section>
+  )
+}
