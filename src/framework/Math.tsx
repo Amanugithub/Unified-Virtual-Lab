@@ -188,6 +188,21 @@ const equations: Record<string, string[]> = {
     "(f-g)'=f'-g'",
   ],
   'ACT-74': ['\\frac{dh}{dt}=\\frac{dV/dt}{dV/dh}'],
+  'ACT-76': ['T_R=\\frac{W\\cos\\alpha}{\\sin(\\alpha+\\beta)}'],
+  'ACT-77': ['\\vec B=\\frac{B_0}{r^3}(3(\\hat m\\cdot\\hat r)\\hat r-\\hat m)+\\vec B_E'],
+  'ACT-78': ['B=\\frac{\\mu_0 NI}{l/\\mu_r+g},\\quad F=\\frac{B^2 A}{2\\mu_0}'],
+  'ACT-79': ['P_c=kA\\Delta T/L,\\quad P_h=hA\\Delta T'],
+  'ACT-80': ['\\Delta L=\\alpha L_0\\Delta T'],
+  'ACT-81': ['d=vt/2'],
+  'ACT-82': ['R=\\rho L/A,\\quad I=V/R'],
+  'ACT-83': ['K_b(A^-)=K_w/K_a(HA)'],
+  'ACT-84': ['I=V\\kappa A/d'],
+  'ACT-85': ['\\mathrm{Fe}^{2+}\\rightarrow\\mathrm{Fe}^{3+}+e^-'],
+  'ACT-86': ['\\log_{10}P_{mmHg}=A-B/(C+T)'],
+  'ACT-87': ['2RCOO^-+Ca^{2+}\\rightarrow (RCOO)_2Ca\\downarrow'],
+  'ACT-88': ['t_*=(P-A)\\cdot\\hat u,\\quad F=A+t_*\\hat u'],
+  'ACT-89': ['\\Pi=q[p(1-d)-c]-F'],
+  'ACT-90': ['\\max(ax+by),\\quad 2x+y\\le H,\\ x+2y\\le S'],
   'ACT-75': ['C=qp+F'],
   'ACT-01': ['y=y_0+v_0t-\\tfrac12gt^2', 'v=v_0-gt'],
   'ACT-02': ["f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}"],
@@ -230,7 +245,12 @@ const equations: Record<string, string[]> = {
   'ACT-30': ['\\ce{HCl + NaOH -> NaCl + H2O}', 'C_aV_a=C_bV_{\\rm eq}'],
 }
 export function Equations({ activity, inputs }: { activity: string; inputs: Inputs }) {
-  const all = equations[activity]
+  const all =
+    activity === 'ACT-85' && inputs.kind === 2
+      ? ['SO_3^{2-}+2OH^-\\rightarrow SO_4^{2-}+H_2O+2e^-']
+      : activity === 'ACT-90' && inputs.mode
+        ? ['\\min C=\\sum_{i,j} c_{ij}x_{ij}', 'x_{ij}\\ge 0']
+        : equations[activity]
   const formulas =
     activity === 'ACT-66' && inputs.tube
       ? ['F_y=e(vB-E)']

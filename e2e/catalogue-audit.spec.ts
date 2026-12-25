@@ -26,7 +26,7 @@ test('all explore scenes fit the viewport and render readings and formulas', asy
       .soft(await page.evaluate(() => document.documentElement.scrollWidth), lab.id)
       .toBeLessThanOrEqual(width)
     const number = Number(lab.activity.slice(4))
-    if (number <= 75 && !otherControls.includes(number)) {
+    if (number <= 90 && !otherControls.includes(number)) {
       await expect.soft(page.locator('.display [data-handle]').first(), lab.id).toBeVisible()
     }
   }

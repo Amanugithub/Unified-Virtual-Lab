@@ -1,6 +1,6 @@
 # Investigation ranking after ACT-20
 
-Working selection for this expansion. The [group inventory](simulation-groups.md) contains 124 groups. Removing the first 20 live investigations leaves 104. The first ten, [ACT-31–45](../../experiments/expansion.md), [ACT-46–60](../../experiments/studio.md) and [ACT-61–75](../../experiments/frontier.md) are implemented locally. This leaves 49 groups in reserve. Activity identifiers mark implemented investigations, including partial topic coverage and extensions.
+Working selection for this expansion. The [group inventory](simulation-groups.md) contains 124 groups. Removing the first 20 live investigations leaves 104. The first ten, [ACT-31–45](../../experiments/expansion.md), [ACT-46–60](../../experiments/studio.md) [ACT-61–75](../../experiments/frontier.md) and [ACT-76–90](../../experiments/workshop.md) are implemented locally. This leaves 34 groups in reserve. Activity identifiers mark implemented investigations, including partial topic coverage and extensions.
 
 The selection prioritises a concrete experiment, a local textbook anchor, an independent calculation and a distinct opportunity for direct manipulation. The ten in the first tier cover moving geometry, measurable equipment, linked variables and a change of regime. See the [audit and source checks](../../experiments/refinement.md) for the reasoning. The reserve includes activities whose local grade mapping still needs review. Reserve membership makes no claim that the underlying topic is absent.
 
@@ -24,7 +24,7 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 14 | SIM-CH12-14 | Electrochemical potential | 42 | ACT-40 |
 | 15 | SIM-CH-05 | Quantum Numbers and Orbital Shapes | 40 | ACT-37 |
 | 16 | SIM-CH-08 | Ionic Bonding and Properties Lab | 40 | ACT-39 |
-| 17 | SIM-CH-11 | Metallic Bonding (electron-sea model) | 40 | Reserve |
+| 17 | SIM-CH-11 | Metallic Bonding (electron-sea model) | 40 | ACT-82 |
 | 18 | SIM-CH-19 | Equilibrium constants and industrial applications | 40 | Reserve |
 | 19 | SIM-CH-20 | Organic Molecule Builder and IUPAC Naming Trainer | 40 | ACT-36 |
 | 20 | SIM-M-02 | Function inverses and operations | 40 | ACT-44 |
@@ -36,7 +36,7 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 26 | SIM-M12-26 | Savings and borrowing | 40 | ACT-58 |
 | 27 | SIM-PH-02 | Vector Products (dot and cross) | 40 | Reserve |
 | 28 | SIM-PH-05 | Uniform Circular Motion | 40 | ACT-62 |
-| 29 | SIM-PH-08 | Equilibrium of Concurrent Forces | 40 | Reserve |
+| 29 | SIM-PH-08 | Equilibrium of Concurrent Forces | 40 | ACT-76 |
 | 30 | SIM-PH-11 | Impulse, Momentum and Collisions Lab | 40 | ACT-33 |
 | 31 | SIM-PH-15 | Phase Change and Latent Heat | 40 | ACT-63 |
 | 32 | SIM-PH-19 | Capacitor Lab | 40 | ACT-48 |
@@ -47,8 +47,8 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 37 | SIM-PH12-13 | Density, relative density and layering | 40 | Reserve |
 | 38 | SIM-PH12-19 | Pipe flow: flow rate, continuity and streamlines | 40 | ACT-35 |
 | 39 | SIM-PH12-20 | Pressure vessels and safety valves | 40 | Reserve |
-| 40 | SIM-PH12-21 | Magnetic field lines of magnets and the Earth | 40 | Reserve |
-| 41 | SIM-PH12-22 | Magnetic field of a straight wire and an electromagnet | 40 | Reserve |
+| 40 | SIM-PH12-21 | Magnetic field lines of magnets and the Earth | 40 | ACT-77 |
+| 41 | SIM-PH12-22 | Magnetic field of a straight wire and an electromagnet | 40 | ACT-78 |
 | 42 | SIM-PH12-26 | DC motor and AC generator | 40 | ACT-47 |
 | 43 | SIM-PH12-27 | Electric bell and reed relay | 40 | Reserve |
 | 44 | SIM-PH12-28 | Semiconductors: lattice, doping and carriers | 40 | ACT-50 |
@@ -57,12 +57,12 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 47 | SIM-CH-21 | Organic Reactions and Preparations Virtual Lab | 38 | Reserve |
 | 48 | SIM-CH12-01 | Acid–base concepts: Arrhenius, Brønsted–Lowry, Lewis | 38 | Reserve |
 | 49 | SIM-CH12-04 | Common-ion effect and buffer lab | 38 | ACT-70 |
-| 50 | SIM-CH12-05 | Salt hydrolysis predictor | 38 | Reserve |
+| 50 | SIM-CH12-05 | Salt hydrolysis predictor | 38 | ACT-83 |
 | 51 | SIM-M12-25 | Ratio, Rate, Proportion and Percentage Lab | 38 | ACT-75 |
-| 52 | SIM-PH-12 | Heat Transfer Mechanisms | 38 | Reserve |
-| 53 | SIM-PH-14 | Thermal Expansion | 38 | Reserve |
+| 52 | SIM-PH-12 | Heat Transfer Mechanisms | 38 | ACT-79 |
+| 53 | SIM-PH-14 | Thermal Expansion | 38 | ACT-80 |
 | 54 | SIM-PH-24 | Radiation Safety (time, distance, shielding) | 38 | Reserve |
-| 55 | SIM-PH12-01 | Echo ranging: radar and ultrasound | 38 | Reserve |
+| 55 | SIM-PH12-01 | Echo ranging: radar and ultrasound | 38 | ACT-81 |
 | 56 | SIM-PH12-06 | Rotational kinematics and the linear–angular analogy | 38 | Reserve |
 | 57 | SIM-PH12-10 | Universal gravitation and surface gravity | 38 | Reserve |
 | 58 | SIM-PH12-25 | Transformer | 38 | ACT-65 |
@@ -73,7 +73,7 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 63 | SIM-CH-13 | Molecular Orbital Diagram Builder | 36 | ACT-68 |
 | 64 | SIM-CH-14 | Crystal Structures and Unit Cells | 36 | ACT-53 |
 | 65 | SIM-CH-17 | Reaction Rate Lab and Collision Theory | 36 | ACT-69 |
-| 66 | SIM-CH12-09 | Conductivity test virtual lab (Exp 2.1) | 36 | Reserve |
+| 66 | SIM-CH12-09 | Conductivity test virtual lab (Exp 2.1) | 36 | ACT-84 |
 | 67 | SIM-CH12-13 | Industrial electrolysis cells: aluminium and chlor-alkali | 36 | Reserve |
 | 68 | SIM-CH12-17 | Batteries and hydrogen–oxygen fuel cell | 36 | Reserve |
 | 69 | SIM-CH12-23 | Solvay process for sodium carbonate | 36 | Reserve |
@@ -81,23 +81,23 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 71 | SIM-CH12-28 | Addition (chain-growth) polymerisation | 36 | ACT-55 |
 | 72 | SIM-CH12-29 | Nylon and condensation polymerisation lab (Exp 4.1) | 36 | Reserve |
 | 73 | SIM-CH12-30 | Polymer structure, classification and properties viewer | 36 | Reserve |
-| 74 | SIM-M-06 | Line and Distance Explorer | 36 | Reserve |
+| 74 | SIM-M-06 | Line and Distance Explorer | 36 | ACT-88 |
 | 75 | SIM-M-07 | Conic Explorer | 36 | Reserve |
 | 76 | SIM-M-16 | Complex Plane Lab | 36 | ACT-56 |
 | 77 | SIM-M-24 | Triangle Solver (sine and cosine rules) | 36 | ACT-59 |
-| 78 | SIM-M12-24 | LP Applications Workshop and Spreadsheet-Solver Model | 36 | Reserve |
+| 78 | SIM-M12-24 | LP Applications Workshop and Spreadsheet-Solver Model | 36 | ACT-90 |
 | 79 | SIM-PH-20 | Household Circuit Components (resistor colour code, lamp efficiency) | 36 | Reserve |
 | 80 | SIM-CH-03 | Electromagnetic Radiation and the Photoelectric Effect | 34 | ACT-67 |
 | 81 | SIM-CH-06 | Electron Configuration Builder | 34 | Reserve |
 | 82 | SIM-CH-07 | Periodic Table and Periodic Trends Explorer | 34 | ACT-38 |
 | 83 | SIM-CH-10 | Intermolecular Forces and Covalent Compound Properties | 34 | Reserve |
-| 84 | SIM-CH-16 | Liquids: Vapor Pressure, Boiling and Energy Changes | 34 | Reserve |
-| 85 | SIM-CH12-08 | Redox balancing step engine | 34 | Reserve |
+| 84 | SIM-CH-16 | Liquids: Vapor Pressure, Boiling and Energy Changes | 34 | ACT-86 |
+| 85 | SIM-CH12-08 | Redox balancing step engine | 34 | ACT-85 |
 | 86 | SIM-CH12-10 | Electrolysis and preferential discharge lab (Exp 2.2) | 34 | Reserve |
 | 87 | SIM-CH12-18 | Iron corrosion and protection | 34 | ACT-54 |
 | 88 | SIM-CH12-20 | Ammonia preparation and fountain lab (Exp 3.1, 3.2) | 34 | Reserve |
 | 89 | SIM-CH12-21 | Nitric acid: Ostwald process and lab (Exp 3.3, 3.4) | 34 | Reserve |
-| 90 | SIM-CH12-24 | Soap and detergent lab (Exp 3.6, 3.7) | 34 | Reserve |
+| 90 | SIM-CH12-24 | Soap and detergent lab (Exp 3.6, 3.7) | 34 | ACT-87 |
 | 91 | SIM-CH12-25 | Ethanol by fermentation and distillation (Exp 3.5) | 34 | Reserve |
 | 92 | SIM-CH12-31 | Greenhouse effect and climate chemistry | 34 | Reserve |
 | 93 | SIM-CH12-32 | Water quality: dissolved oxygen, BOD, eutrophication | 34 | ACT-52 |
@@ -110,5 +110,5 @@ Within each tier the score out of 50 uses four times education, four times curri
 | 100 | SIM-M12-21 | Sampling Techniques Simulator | 34 | ACT-57 |
 | 101 | SIM-CH12-26 | Materials manufacturing line stepper (glass, ceramics, cement) | 32 | Reserve |
 | 102 | SIM-CH12-34 | Atom economy calculator | 30 | Reserve |
-| 103 | SIM-M-27 | Business Mathematics Calculators | 30 | Reserve |
+| 103 | SIM-M-27 | Business Mathematics Calculators | 30 | ACT-89 |
 | 104 | SIM-M12-30 | Tax Calculator | 30 | Reserve |

@@ -92,7 +92,7 @@ test('comparison choices change the sample and integration rule', async ({ page 
   await expect(right).toHaveAttribute('aria-pressed', 'true')
 })
 for (const entry of catalogue
-  .slice(30, 75)
+  .slice(30, 90)
   .filter((l) => ![31, 35, 37, 48, 51, 52, 57, 60].includes(Number(l.activity.slice(4))))) {
   test(entry.activity + ' compares two computed readings and loads a setup', async ({ page }) => {
     await lab(page).open(entry.id.slice(4))

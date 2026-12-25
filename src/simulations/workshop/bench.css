@@ -1,0 +1,55 @@
+.bench-meters {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--bench-bg, #edf5f3);
+  border-radius: 16px;
+  margin: 10px 0;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.bench-meters > div {
+  display: grid;
+  grid-template-columns: minmax(70px, 1fr) 1.2fr minmax(60px, auto);
+  gap: 9px;
+  align-items: center;
+}
+.bench-meters b {
+  text-align: right;
+}
+.bench-meters > div > div {
+  background: #dce9e7;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bench-meters i {
+  height: 9px;
+  display: block;
+  border-radius: 8px;
+}
+.workshop .lab-art {
+  background:
+    radial-gradient(circle, #22685819 1px, transparent 1px) 0 0/18px 18px,
+    linear-gradient(150deg, #f6fbfa, #e3f1ee);
+  border: 1px solid #d3e6e2;
+}
+.workshop .bench-note {
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: #f2effc;
+  color: #48377b;
+  line-height: 1.5;
+}
+.workshop .bench-eq {
+  overflow-x: auto;
+  padding: 8px 0;
+  text-align: center;
+}
+.workshop .bench-eq .katex {
+  font-size: 1em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bench-meters i {
+    transition: width 0.16s ease-out;
+  }
+}

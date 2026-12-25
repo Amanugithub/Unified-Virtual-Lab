@@ -80,6 +80,21 @@ const examples: Inputs[] = [
   { rule: 1, x: 2 },
   { shape: 1, depth: 25 },
   { fee: 60, people: 4 },
+  { left: 30, right: 60, pull: 52 },
+  { x: 2, angle: 90, earth: 15 },
+  { current: -2, core: 2, gap: 1 },
+  { hot: 10, emissivity: 0 },
+  { clearance: 6 },
+  { medium: 2, spacing: 0.5 },
+  { volts: -20, shear: 80 },
+  { kind: 3, pkb: 4.76 },
+  { kind: 2, c: 0.003, volts: -2 },
+  { kind: 1, water: 7, protons: 14, iron: 6 },
+  { kind: 1, temp: 35, external: 10 },
+  { hardness: 4, dose: 24, time: 60 },
+  { angle: 45, trial: 4.95 },
+  { discount: 20, units: 67 },
+  { mode: 1, ship: 10 },
 ]
 for (const [i, { id, activity }] of catalogue.entries()) {
   it(activity + ' has a reachable independent challenge', async () => {

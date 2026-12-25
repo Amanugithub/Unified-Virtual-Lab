@@ -6,14 +6,14 @@ test('gallery and compact views preserve a single link per lab across grouping m
 }) => {
   await page.goto('/')
   const links = page.locator('.catalogue a')
-  await expect(links).toHaveCount(75)
+  await expect(links).toHaveCount(90)
   expect(
     new Set(
       await links
         .locator('svg:first-child > path:nth-of-type(3)')
         .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('d'))),
     ).size,
-  ).toBe(75)
+  ).toBe(90)
   await links.nth(8).hover()
   await expect(links.nth(8).locator('animateMotion')).toHaveCount(1)
   const dot = links.nth(8).locator('.traveller')
@@ -26,10 +26,10 @@ test('gallery and compact views preserve a single link per lab across grouping m
     await button(page, name).click()
     expect(
       new Set(await links.evaluateAll((els) => els.map((e) => e.getAttribute('href')))).size,
-    ).toBe(75)
+    ).toBe(90)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   }
-  await expect(links.first()).toContainText('Area & Accumulation')
+  await expect(links.first()).toContainText('Applied Linear Programming')
   await links.first().click()
   await page.getByRole('link', { name: 'Simulation library' }).click()
   await expect(button(page, 'Compact list')).toHaveAttribute('aria-pressed', 'true')
