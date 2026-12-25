@@ -1,6 +1,6 @@
 # Additional catalogue investigations
 
-The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All 61 additions use the existing guest workflow.
+The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All 76 additions use the existing guest workflow.
 
 | Activity | Simulation | Pair | Candidates |
 | --- | --- | --- | --- |
@@ -65,8 +65,23 @@ The first six optional entries follow the [backlog order](mvp-backlog.md#integra
 | ACT-73 | SIM-M12-09 | M12 | M12-09 |
 | ACT-74 | SIM-M12-12 | M12 | M12-12 |
 | ACT-75 | SIM-M12-25 | M12 | M12-25 |
+| ACT-76 | SIM-PH-08 | P11 | PH-08 |
+| ACT-77 | SIM-PH12-21 | P12 | PH12-21 |
+| ACT-78 | SIM-PH12-22 | P12 | PH12-22 |
+| ACT-79 | SIM-PH-12 | P11 | PH-12 |
+| ACT-80 | SIM-PH-14 | P11 | PH-14 |
+| ACT-81 | SIM-PH12-01 | P12 | PH12-01 |
+| ACT-82 | SIM-CH-11 | C11 | CH-11 |
+| ACT-83 | SIM-CH12-05 | C12 | CH12-05 |
+| ACT-84 | SIM-CH12-09 | C12 | CH12-09 |
+| ACT-85 | SIM-CH12-08 | C12 | CH12-08 |
+| ACT-86 | SIM-CH-16 | C11 | CH-16 |
+| ACT-87 | SIM-CH12-24 | C12 | CH12-24 |
+| ACT-88 | SIM-M-06 | M11 | M-06 |
+| ACT-89 | SIM-M-27 | M12 | M-27 |
+| ACT-90 | SIM-M12-24 | M12 | M12-24 |
 
-See [investigations 21–30](refinement.md), [investigations 31–45](expansion.md), [investigations 46–60](studio.md) and [investigations 61–75](frontier.md) for sources, limits and checks.
+See [investigations 21–30](refinement.md), [investigations 31–45](expansion.md), [investigations 46–60](studio.md), [investigations 61–75](frontier.md) and [investigations 76–90](workshop.md) for sources, limits and checks.
 
 ## ACT-15 · Electrolysis
 

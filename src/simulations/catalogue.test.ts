@@ -8,7 +8,7 @@ it('matches every SRS activity, simulation and curriculum pair exactly once', ()
   expect(rows).toHaveLength(14)
   const optional = readFileSync('docs/experiments/additions.md', 'utf8')
   const additions = [...optional.matchAll(/^\| (ACT-\d+) \| (SIM-\S+) \| ([PMC0-9, ]+) \|/gm)]
-  expect(additions).toHaveLength(61)
+  expect(additions).toHaveLength(76)
   expect(new Set(catalogue.map((l) => l.id)).size).toBe(catalogue.length)
   expect(new Set(catalogue.map((l) => l.activity)).size).toBe(catalogue.length)
   expect(catalogue.map((l) => [l.activity, l.id, l.pairs])).toEqual(

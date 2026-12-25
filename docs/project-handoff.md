@@ -6,13 +6,15 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 ## Resume work
 
+[ACT-76–90](experiments/workshop.md) adds six physics, six chemistry and three mathematics investigations across three new learning paths.
+
 [ACT-61–75](experiments/frontier.md) adds five labs per subject and three paths through the new material.
 
-[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 15 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
+[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
 
 [Phase 2](experiments/phase-two.md) revisits ACT-31–60 with eight expanded investigations and 22 prediction exercises. The guide includes worked examples, screenshots and model limits.
 
-The catalogue has 75 labs. Read the [ACT-61–75 guide](experiments/frontier.md), the [ACT-46–60 review](experiments/studio.md) and the [ACT-31–45 review](experiments/expansion.md) for the latest additions, data sources and limits. The [ranked inventory](curriculum/consolidated/refinement-ranking.md) has 49 groups left. Run the model checks and browser workflows when changing a lab.
+The catalogue has 90 labs. Read the [ACT-76–90 guide](experiments/workshop.md), the [ACT-61–75 guide](experiments/frontier.md), the [ACT-46–60 review](experiments/studio.md) and the [ACT-31–45 review](experiments/expansion.md) for the latest additions, data sources and limits. The [ranked inventory](curriculum/consolidated/refinement-ranking.md) has 49 groups left. Run the model checks and browser workflows when changing a lab.
 
 The [Phase 1 review](experiments/phase-one.md) covers 23 earlier investigations. The browser tests in [curriculum.spec.ts](../e2e/curriculum.spec.ts) cover all 23. Preserve the distinction between the guided rate experiment and the separate gas model. No scope decision about accounts or backend storage has been made.
 
