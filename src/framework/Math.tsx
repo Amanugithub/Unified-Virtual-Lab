@@ -168,6 +168,27 @@ const equations: Record<string, string[]> = {
   'ACT-58': ['i=r/12', 'B_{t+1}=(1+i)B_t+C_t'],
   'ACT-59': ['\\frac a{\\sin A}=\\frac b{\\sin B}', 'a^2=b^2+c^2-2bc\\cos A'],
   'ACT-60': ['A=\\int_a^b\\lvert f-g\\rvert\\,dx', 'V=\\pi\\int_a^b(R^2-r^2)\\,dx'],
+  'ACT-61': ['K+U+Q=E_0'],
+  'ACT-62': ['a_c=v^2/r'],
+  'ACT-63': ['Q=mc\\Delta T,\\quad Q=mL'],
+  'ACT-64': ['x_{hit}=x_c+h_c\\tan\\theta'],
+  'ACT-65': ['V_s/V_p=N_s/N_p'],
+  'ACT-66': ['2E|b|\\sin(\\theta/2)=kZ_1Z_2e^2\\cos(\\theta/2)'],
+  'ACT-67': ['K_{max}=\\max(0,hf-\\phi)'],
+  'ACT-68': ['BO=(N_b-N_a)/2'],
+  'ACT-69': ['k=Ae^{-E_a/(RT)}'],
+  'ACT-70': ['pH=pK_a+\\log_{10}([A^-]/[HA])'],
+  'ACT-71': ['P=A+t\\mathbf{d}'],
+  'ACT-72': ['\\frac{(x-a)(x-b)}{(x-a)(x-c)}'],
+  'ACT-73': [
+    "(fg)'=f'g+fg'",
+    "(f/g)'=\\frac{f'g-fg'}{g^2}",
+    "(f\\circ g)'=f'(g(x))g'(x)",
+    "(f+g)'=f'+g'",
+    "(f-g)'=f'-g'",
+  ],
+  'ACT-74': ['\\frac{dh}{dt}=\\frac{dV/dt}{dV/dh}'],
+  'ACT-75': ['C=qp+F'],
   'ACT-01': ['y=y_0+v_0t-\\tfrac12gt^2', 'v=v_0-gt'],
   'ACT-02': ["f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}"],
   'ACT-03': ['\\mathrm{pH}=-\\log_{10}[\\ce{H3O+}]', 'K_w=[\\ce{H3O+}][\\ce{OH-}]'],
@@ -211,13 +232,21 @@ const equations: Record<string, string[]> = {
 export function Equations({ activity, inputs }: { activity: string; inputs: Inputs }) {
   const all = equations[activity]
   const formulas =
-    activity === 'ACT-07' && inputs.minimize
-      ? ['\\min(ux+vy)', all[1]]
-      : activity === 'ACT-18'
-        ? [all[inputs.kind], all[2]]
-        : activity === 'ACT-13' && inputs.from === inputs.to
-          ? [all[0]]
-          : all
+    activity === 'ACT-66' && inputs.tube
+      ? ['F_y=e(vB-E)']
+      : activity === 'ACT-24' && inputs.angle
+        ? ['N=mg\\cos\\theta', 'F_{net}=F+mg\\sin\\theta-f']
+        : activity === 'ACT-73'
+          ? [all[inputs.rule]]
+          : activity === 'ACT-62' && inputs.release
+            ? ['\\mathbf a=0', '\\mathbf r=\\mathbf r_0+t\\mathbf v_0']
+            : activity === 'ACT-07' && inputs.minimize
+              ? ['\\min(ux+vy)', all[1]]
+              : activity === 'ACT-18'
+                ? [all[inputs.kind], all[2]]
+                : activity === 'ACT-13' && inputs.from === inputs.to
+                  ? [all[0]]
+                  : all
   return (
     formulas && (
       <div className="equations" aria-label="Model equations">

@@ -16,7 +16,7 @@ export default investigation({
   activity: 'ACT-32',
   source: 'Physics 12 §§4.4–4.6 · Faraday and Lenz',
   notes:
-    'A moving bar magnet produces an illustrative Gaussian flux profile of width 4 cm. Positive travel is to the right. EMF follows the signed derivative of flux linkage. Resistive load only. Playback advances in 0.2 second steps at about four times real speed.',
+    'A moving bar magnet produces an illustrative Gaussian flux profile of width 4 cm. Positive travel is to the right. EMF follows the signed derivative of flux linkage. Resistive load only. Playback runs at about four times real speed.',
   fields: [
     { ...field('position', 'Magnet centre (cm)', -4, -12, 12, 0.1), sceneStep: 1e-9 },
     whole('turns', 'Coil turns', 100, 10, 300),

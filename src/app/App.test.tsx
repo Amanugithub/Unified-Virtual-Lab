@@ -23,7 +23,7 @@ it('recovers from an empty search and preserves a filter on return', async () =>
   expect(screen.getByRole('button', { name: 'Chemistry' }).getAttribute('aria-pressed')).toBe(
     'true',
   )
-  expect(screen.getAllByRole('listitem')).toHaveLength(18)
+  expect(screen.getAllByRole('listitem')).toHaveLength(23)
 })
 it('offers recovery for an unknown mode', () => {
   render(

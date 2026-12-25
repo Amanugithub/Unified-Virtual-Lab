@@ -1,6 +1,15 @@
 import { it, expect } from 'vitest'
 import { balance, inferDensity } from './model'
 const p = { mass: 2, volume: 0.001, density: 1000, gravity: 9.8, mode: 1 }
+it('balances weight, tension and downward restraint at intermediate depths', () => {
+  const half = balance({ ...p, mode: 3, immersion: 50 })
+  expect(half.buoyancy).toBeCloseTo(4.9, 10)
+  expect(half.tension).toBeCloseTo(14.7, 10)
+  const held = balance({ ...p, mass: 0.25, mode: 3, immersion: 50 })
+  expect(held.tension).toBe(0)
+  expect(held.restraint).toBeCloseTo(2.45, 10)
+  expect(held.inferred).toBeNull()
+})
 it('loses the weight of displaced water and infers coin density', () => {
   expect(balance({ ...p, mode: 0 }).tension).toBeCloseTo(19.6, 10)
   expect(balance(p)).toMatchObject({ tension: 9.8, buoyancy: 9.8 })

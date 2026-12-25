@@ -1,4 +1,15 @@
-import { investigation, choice, field, Actions, Scene, Chart, task, fmt, Formula } from './tools'
+import {
+  investigation,
+  choice,
+  field,
+  Actions,
+  Handle,
+  Scene,
+  Chart,
+  task,
+  fmt,
+  Formula,
+} from './tools'
 import { cell, electrodes } from './electro'
 const names = electrodes.map((m) => m.symbol)
 export default investigation({
@@ -87,6 +98,13 @@ export default investigation({
                 <text x={i ? 113 : 76} y="91" textAnchor="middle" className="light">
                   {m.symbol}
                 </text>
+                <path d={'M' + (i ? 154 : 34) + ' 132v74'} stroke="#186d75" strokeDasharray="3 3" />
+                <Handle
+                  label={i ? 'Right concentration' : 'Left concentration'}
+                  x={i ? 154 : 34}
+                  y={206 - (74 * Math.log((i ? p.cb : p.ca) / 0.001)) / Math.log(2000)}
+                  move={(_, y) => ({ [i ? 'cb' : 'ca']: 0.001 * 2000 ** ((206 - y) / 74) })}
+                />
                 <text x="94" y="242" textAnchor="middle">
                   {!r.voltage ? 'Equal' : !!i === forward ? 'Cathode (+)' : 'Anode (−)'}
                 </text>
@@ -112,6 +130,10 @@ export default investigation({
               </g>
             )}
           </Scene>
+          <small>
+            Drag either orange point to change ion concentration on a logarithmic scale. The liquid
+            volumes stay fixed.
+          </small>
           <small>
             {r.active
               ? 'Salt bridge anions migrate to the anode and cations to the cathode. The dashed wire shows electron flow.'

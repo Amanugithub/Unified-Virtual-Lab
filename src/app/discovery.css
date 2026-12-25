@@ -1,0 +1,361 @@
+/* Catalogue surfaces. Keep workspace controls independent of the library theme. */
+body:has(.library-heading) {
+  background:
+    radial-gradient(ellipse at 8% 0, #ddf2ea, transparent 480px),
+    radial-gradient(ellipse at 93% 170px, #e8e8fa, transparent 490px), #f6f8fa;
+}
+body:has(.library-heading) header {
+  background: #ffffffde;
+}
+body:has(.library-heading) .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+body:has(.library-heading) .header-actions button:first-child {
+  color: #506763;
+  font-size: 13px;
+}
+.library-heading h1 {
+  font-size: clamp(29px, 3.5vw, 43px);
+  letter-spacing: -0.062em;
+  line-height: 1.15;
+}
+.library-heading .search {
+  background: white;
+  border-color: #cedfdd;
+  box-shadow: 0 3px 10px #173f3c08;
+}
+.library-heading .search:focus-within {
+  box-shadow: 0 0 0 4px #2293731a;
+}
+.collections button span {
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: #174c4312;
+}
+.collections button[aria-pressed='true'] span {
+  background: #ffffff27;
+}
+.discovery {
+  margin-bottom: 22px;
+}
+.discovery .feature {
+  background: #0e4544;
+  color: white;
+  box-shadow: 0 9px 18px -12px #10373266;
+  padding: 30px 34px;
+}
+.discovery .feature .feature-scene {
+  height: 100%;
+  right: 0;
+  bottom: 0;
+  width: 82%;
+  mask-image: linear-gradient(90deg, transparent, #000 53%);
+}
+.discovery .feature::before {
+  background: linear-gradient(105deg, #103f41 15%, #0d4243e6 35%, transparent 66%);
+}
+.discovery .feature .eyebrow {
+  color: #a5f5da;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+}
+.discovery .eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #79ebc5;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #83ecc325;
+  margin-right: 5px;
+}
+.discovery .feature h2 {
+  font-size: clamp(42px, 4.6vw, 62px);
+  line-height: 1.08;
+  margin: 13px 0 8px;
+}
+.discovery .feature p {
+  color: #e1f5ef;
+  max-width: min(48%, 295px);
+  font-size: 15px;
+}
+.discovery .feature .primary {
+  background: #b3f4d6;
+  color: #0f423d;
+  font-weight: 680;
+  padding: 12px 22px;
+}
+.discovery .feature .primary:hover {
+  background: #e8fff6;
+}
+.discovery .path-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 110% 5%, #8c75d1, transparent 60%),
+    linear-gradient(155deg, #463f88, #31275f);
+  color: white;
+  box-shadow: 0 9px 18px -12px #2d235b66;
+}
+.discovery .path-card .path-tag {
+  color: #e1dafb;
+}
+.discovery .path-tag svg:last-child {
+  background: #ffffff25;
+  padding: 7px;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+}
+.discovery .path-card strong {
+  font-size: clamp(25px, 2.25vw, 32px);
+  line-height: 1.07;
+}
+.discovery .path-card .steps {
+  color: white;
+}
+.discovery .path-card .steps i {
+  opacity: 0.32;
+}
+.discovery .path-card .steps .done {
+  opacity: 1;
+  background: #86f2d4;
+}
+.path-flight {
+  display: none;
+}
+@media (min-width: 921px) {
+  .discovery .path-flight {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    width: 100%;
+    height: 54px;
+    bottom: 45px;
+    opacity: 0.8;
+  }
+  .discovery .path-card {
+    gap: 8px;
+    padding: 23px 26px;
+  }
+  .discovery .path-card > strong + span {
+    max-width: 80%;
+    color: #f4f1ff;
+  }
+  .discovery .path-card .steps {
+    padding-top: 46px;
+  }
+}
+.flight-trail {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.library-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  margin: 0 0 19px;
+}
+.library-tools .filters {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.library-tools .results {
+  grid-column: 1;
+  grid-row: 2;
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 0;
+}
+.library-tools .results [role='status'] {
+  font-weight: 650;
+  font-size: 15px;
+  color: #274544;
+}
+.library-tools .browse-bar {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 0;
+  gap: 18px;
+}
+.library-tools .subjects button:not([aria-pressed='true']) {
+  background: white;
+}
+.library-tools .subjects button:nth-child(2):not([aria-pressed='true']) svg {
+  color: #1f70b1;
+}
+.library-tools .subjects button:nth-child(3):not([aria-pressed='true']) svg {
+  color: #bd5119;
+}
+.library-tools .subjects button:nth-child(4):not([aria-pressed='true']) svg {
+  color: #7353bf;
+}
+.library-tools .group-controls button[aria-pressed='true'] {
+  background: #daebe6;
+}
+.shelves.gallery .catalogue a.lab-tile {
+  border-color: #dae4e6;
+  box-shadow: 0 5px 12px -7px #2f555332;
+  padding: 8px 8px 17px;
+  border-radius: 23px;
+  gap: 15px;
+}
+.gallery .lab-tile .sketch {
+  height: 140px;
+  background:
+    radial-gradient(circle at 55% 115%, #ffffff93, transparent 70%),
+    linear-gradient(128deg, var(--tint), color-mix(in srgb, var(--tone) 17%, var(--tint)));
+  isolation: isolate;
+}
+.gallery .lab-tile .sketch:before,
+.gallery .lab-tile .sketch:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.gallery .lab-tile .sketch:before {
+  background: radial-gradient(var(--tone) 0.9px, transparent 1px) 0 0/13px 13px;
+  opacity: 0.18;
+  mask-image: linear-gradient(110deg, #000, transparent 45%, #000);
+}
+.gallery .lab-tile .sketch:after {
+  inset: auto -29px -67px auto;
+  width: 187px;
+  height: 187px;
+  border: 1px solid var(--tone);
+  border-radius: 50%;
+  opacity: 0.09;
+  box-shadow:
+    0 0 0 12px var(--tint),
+    0 0 0 13px var(--tone),
+    0 0 0 28px var(--tint),
+    0 0 0 29px var(--tone);
+}
+.gallery .lab-tile.M .sketch:after {
+  border-radius: 20%;
+  rotate: 35deg;
+}
+.gallery .lab-tile.C .sketch:after {
+  height: 97px;
+  width: 260px;
+  bottom: -25px;
+  rotate: -27deg;
+}
+.gallery .lab-tile .sketch > svg:first-child {
+  height: 109px;
+  filter: drop-shadow(0 4px 5px #1e384917);
+}
+.gallery .tile-body strong {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.gallery .catalogue a.lab-tile:is(:hover, :focus-visible) {
+  border-color: var(--tone);
+  box-shadow: 0 12px 25px -10px color-mix(in srgb, var(--tone) 25%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .discovery .path-card:is(:hover, :focus-visible) .flight-trail {
+    animation: trace-flight 1.2s ease-out forwards;
+  }
+  @keyframes trace-flight {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .gallery .lab-tile .sketch > svg:first-child,
+  .gallery .sketch:after,
+  .discovery .primary svg,
+  .discovery .path-tag svg:last-child {
+    transition: transform 0.42s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .gallery .lab-tile:is(:hover, :focus-visible) .sketch > svg:first-child {
+    transform: scale(1.07);
+  }
+  .gallery .lab-tile:is(:hover, :focus-visible) .sketch:after {
+    transform: translate(-18px, -12px);
+  }
+  .discovery .primary:hover svg,
+  .discovery .path-card:hover .path-tag svg:last-child {
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 920px) {
+  .library-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+  .library-tools .browse-bar {
+    gap: 6px;
+  }
+  .discovery .path-card strong {
+    font-size: 20px;
+  }
+}
+@media (max-width: 650px) {
+  body:has(.library-heading) .header-actions {
+    gap: 6px;
+    font-size: 12px;
+  }
+  body:has(.library-heading) .header-actions button:first-child {
+    font-size: 11px;
+  }
+  .discovery .feature {
+    padding: 22px 18px;
+  }
+  .discovery .feature .feature-scene {
+    width: 118%;
+    height: 100%;
+    right: -28%;
+  }
+  .discovery .feature::before {
+    background: linear-gradient(105deg, #103f41 19%, #103f41c4 48%, transparent 70%);
+  }
+  .discovery .feature p {
+    max-width: 57%;
+    font-size: 14px;
+  }
+  .discovery .feature .eyebrow {
+    font-size: 10px;
+  }
+  .discovery .path-card {
+    padding: 13px 18px;
+  }
+  .discovery .path-card .path-tag {
+    margin: 0;
+    font-size: 10px;
+  }
+  .library-tools .results {
+    pointer-events: auto;
+  }
+  .library-tools .browse-bar {
+    gap: 4px;
+  }
+  .library-tools .group-controls {
+    gap: 2px;
+  }
+  .library-tools .group-controls button {
+    padding: 8px 6px;
+  }
+}
+@media (max-width: 410px) {
+  body:has(.library-heading) .header-actions {
+    flex-direction: column;
+    gap: 0;
+  }
+  body:has(.library-heading) .header-actions .help {
+    min-height: 30px;
+  }
+}

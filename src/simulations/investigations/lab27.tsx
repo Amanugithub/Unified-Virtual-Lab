@@ -2,42 +2,15 @@ import { Chart } from '../../framework/Chart'
 import { Formula } from '../../framework/Math'
 import { fmt } from '../../framework/contracts'
 import { Handle } from '../../framework/Handle'
-import { useState, useEffect, useContext, useEffectEvent } from 'react'
-import { Edit } from '../../framework/manipulation'
+import { Play } from '../expansion/tools'
 import { orbit, orbitalPhase, periodYears } from './mechanics'
 import { field, investigation, Actions } from './shared'
 function Playback({ phase }: { phase: number }) {
-  const edit = useContext(Edit)
-  const [playing, play] = useState(false)
-  const tick = useEffectEvent(() => {
-    if (phase >= 360) {
-      play(false)
-      return
-    }
-    edit({ phase: Math.min(360, phase + 1) })
-  })
-  useEffect(() => {
-    if (!playing) return
-    const timer = window.setInterval(tick, 40)
-    const stop = () => play(false)
-    document.addEventListener('visibilitychange', stop)
-    return () => {
-      window.clearInterval(timer)
-      document.removeEventListener('visibilitychange', stop)
-    }
-  }, [playing])
   return (
-    <div className="presets">
-      <button
-        onClick={() => {
-          if (!playing && phase === 360) edit({ phase: 0 })
-          play(!playing)
-        }}
-      >
-        {playing ? 'Pause orbit' : 'Play orbit'}
-      </button>
+    <>
+      <Play name="orbit" param="phase" value={phase} end={360} step={1.25} />
       <small>Playback uses the same duration for every orbit.</small>
-    </div>
+    </>
   )
 }
 export default investigation({
@@ -49,7 +22,7 @@ export default investigation({
     field('a', 'Semi-major axis (AU)', 1, 0.5, 6, 0.001),
     field('span', 'Sector duration (degrees of phase)', 30, 5, 90, 5),
     field('e', 'Eccentricity', 0.5, 0, 0.85, 0.001),
-    field('phase', 'Elapsed phase (degrees)', 0, 0, 360, 1),
+    { ...field('phase', 'Elapsed phase (degrees)', 0, 0, 360, 1), sceneStep: 0.01 },
   ],
   cases: [
     ['One AU', {}, 'Record the period and compare the sectors near and far from the star.'],

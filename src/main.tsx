@@ -12,3 +12,5 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 )
 import './motion.css'
+import './app/discovery.css'
+import './framework/apparatus.css'

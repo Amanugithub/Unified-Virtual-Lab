@@ -1,14 +1,18 @@
 # Unified Virtual Lab project handoff
 
+See the [75-lab refinement audit](experiments/refinement-audit.md) for textbook references, student actions and model limits.
+
 Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Science and Mathematics is a fourth-year software engineering capstone at Adama Science and Technology University, Ethiopia. The team of seven or more is delivering a working browser product and a Software Requirements Specification (SRS). The project lead manages deadlines and team availability. Use the [MVP backlog](experiments/mvp-backlog.md) for the 14 required simulations and guided investigations (DEC-011 and DEC-014).
 
 ## Resume work
 
-[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 12 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
+[ACT-61–75](experiments/frontier.md) adds five labs per subject and three paths through the new material.
+
+[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 15 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
 
 [Phase 2](experiments/phase-two.md) revisits ACT-31–60 with eight expanded investigations and 22 prediction exercises. The guide includes worked examples, screenshots and model limits.
 
-The catalogue has 60 labs. Read the [ACT-46–60 review](experiments/studio.md) and the [ACT-31–45 review](experiments/expansion.md) for the latest additions, data sources and limits. The [ranked inventory](curriculum/consolidated/refinement-ranking.md) has 64 groups left. Run the model checks and browser workflows when changing a lab.
+The catalogue has 75 labs. Read the [ACT-61–75 guide](experiments/frontier.md), the [ACT-46–60 review](experiments/studio.md) and the [ACT-31–45 review](experiments/expansion.md) for the latest additions, data sources and limits. The [ranked inventory](curriculum/consolidated/refinement-ranking.md) has 49 groups left. Run the model checks and browser workflows when changing a lab.
 
 The [Phase 1 review](experiments/phase-one.md) covers 23 earlier investigations. The browser tests in [curriculum.spec.ts](../e2e/curriculum.spec.ts) cover all 23. Preserve the distinction between the guided rate experiment and the separate gas model. No scope decision about accounts or backend storage has been made.
 

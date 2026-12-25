@@ -1,20 +1,31 @@
+import { Handle } from '../../framework/Handle'
+import { Actions } from '../investigations/shared'
 import { TrialSet } from '../TrialSet'
 import { VolumeView } from '../../framework/VolumeView'
 import { fmt, type Definition } from '../../framework/contracts'
 import { choice, fixed, target } from '../math'
 import { balance } from './model'
-const air = { mass: 2, volume: 0.001, density: 1000, gravity: 9.8, mode: 0 }
+const air = { immersion: 50, mass: 2, volume: 0.001, density: 1000, gravity: 9.8, mode: 0 }
 const water = { ...air, mode: 1 }
 const coin = { ...water, mass: 0.00863, volume: 0.00000083 }
 export default {
   id: 'SIM-PH12-17',
   activity: 'ACT-11',
-  version: '1.1',
+  version: '1.2',
   source: 'Physics 12 §3.3 · Activities 3.9–3.10 and Example 3.14',
   notes:
-    'Air buoyancy and string volume are neglected. The spring reads force in N. Its equivalent mass is tension divided by g. For full suspension, density equals liquid density × air mass / apparent mass loss. A light object held fully under water needs a downward force. The upper string goes slack. Free sinking shows a fully submerged snapshot.',
+    'Air buoyancy and string volume are neglected. The spring reads force in N. Its equivalent mass is tension divided by g. For full suspension, density equals liquid density × air mass / apparent mass loss. A light object held fully under water needs a downward force. The upper string goes slack. Free sinking shows a fully submerged snapshot. In the depth test a separate downward restraint holds a buoyant block when the string goes slack. The tank drawing uses a normalized block.',
   fields: [
-    choice('mode', 'Support', ['In air', 'Full immersion', 'Free release']),
+    choice('mode', 'Support', ['In air', 'Full immersion', 'Free release', 'Depth test']),
+    {
+      key: 'immersion',
+      label: 'Submerged volume (%)',
+      min: 0,
+      max: 100,
+      initial: 50,
+      step: 1,
+      visibleWhen: (p) => p.mode === 3,
+    },
     { key: 'mass', label: 'Mass (kg)', min: 0.001, max: 5, initial: 2, step: 0.001 },
     {
       key: 'volume',
@@ -48,11 +59,13 @@ export default {
     const top =
       p.mode === 0
         ? 92
-        : p.mode === 1
-          ? 200
-          : r.fraction < 1
-            ? surface - 54 * (1 - r.fraction)
-            : 204
+        : p.mode === 3
+          ? surface - 54 * (1 - r.fraction)
+          : p.mode === 1
+            ? 200
+            : r.fraction < 1
+              ? surface - 54 * (1 - r.fraction)
+              : 204
     const max = Math.max(1, Math.ceil(r.weight / 5) * 5)
     const pointer = 30 + (190 * (r.tension ?? 0)) / max
     const reading = r.tension === null ? 'Detached' : fmt(r.tension) + ' N'
@@ -74,6 +87,16 @@ export default {
               r.status + ', ' + fmt(r.fraction * 100) + '% submerged, spring balance ' + reading
             }
           >
+            <defs>
+              <linearGradient id="tank-fluid" x2="0" y2="1">
+                <stop stopColor="#a6e5ed" />
+                <stop offset="1" stopColor="#459bba" />
+              </linearGradient>
+              <linearGradient id="sample-block" x2=".3" y2="1">
+                <stop stopColor="#ffb574" />
+                <stop offset="1" stopColor="#c36030" />
+              </linearGradient>
+            </defs>
             <rect width="430" height="300" rx="16" fill="#eef7f5" />
             <path
               d="M35 115V260Q35 275 50 275H215Q230 275 230 260V115"
@@ -81,7 +104,14 @@ export default {
               fill="white"
               strokeWidth="5"
             />
-            <rect x="38" width="189" y={surface} height={271 - surface} rx="6" fill="#a6dcea" />
+            <rect
+              x="38"
+              width="189"
+              y={surface}
+              height={271 - surface}
+              rx="6"
+              fill="url(#tank-fluid)"
+            />
             {p.mode !== 2 && (
               <>
                 <path
@@ -102,7 +132,7 @@ export default {
               width="74"
               height="54"
               rx="6"
-              fill="#d37742"
+              fill="url(#sample-block)"
               stroke="#8c4526"
               strokeWidth="2"
             />
@@ -115,6 +145,31 @@ export default {
               opacity=".42"
             />
             <path d={'M38 ' + surface + 'H227'} stroke="#236880" strokeWidth="3" />
+            <path d="M50 130V250" stroke="#ffffff99" strokeWidth="6" strokeLinecap="round" />
+            <path
+              className="fluid-sheen"
+              d={'M43 ' + (surface + 4) + 'h38m100 0h38'}
+              stroke="white"
+              strokeWidth="2.5"
+            />
+            <path d="M251 71V211" stroke="#7eaaa6" strokeWidth="4" strokeLinecap="round" />
+            {[0, 25, 50, 75, 100].map((n) => (
+              <path key={n} d={'M242 ' + (71 + n * 1.4) + 'h18'} stroke="#457d75" />
+            ))}
+            <Handle
+              x={251}
+              y={71 + 140 * r.fraction}
+              label="Immersion depth"
+              move={(_, y) => ({ mode: 3, immersion: (y - 71) / 1.4 })}
+            />
+            {r.restraint > 0 && (
+              <path
+                d={'M132 ' + (top - 24) + 'v28m-5 -6l5 6 5 -6'}
+                stroke="#9e3716"
+                strokeWidth="3"
+                fill="none"
+              />
+            )}
             <path d="M292 30V220" stroke="#568e82" strokeWidth="4" />
             {[0, 1, 2, 3, 4, 5].map((n) => (
               <g key={n}>
@@ -129,6 +184,17 @@ export default {
               Spring balance
             </text>
           </svg>
+          <small>
+            Drag the orange depth control. Watch the spring reading as more of the block enters the
+            liquid.
+          </small>
+          <Actions
+            items={[
+              ['Hold halfway', { mode: 3, immersion: 50 }],
+              ['Detach support', { mode: 2 }],
+              ['Weigh dry', { mode: 0 }],
+            ]}
+          />
           <VolumeView kind="tank" fraction={r.fraction} air={p.mode === 0} />
           <p className="quotient">
             Air mass {fmt(p.mass * 1000)} g · Balance equivalent{' '}
@@ -156,6 +222,8 @@ export default {
         'Weight (N)': fmt(r.weight),
         'Buoyant force (N)': fmt(r.buoyancy),
         'Spring balance': reading,
+        'Downward restraint (N)': fmt(r.restraint),
+        'Submerged (%)': fmt(100 * r.fraction),
         'Displaced (m³)': fmt(r.displaced),
         'Inferred density (g/cm³)':
           r.inferred === null ? 'Requires taut immersion' : fmt(r.inferred / 1000),

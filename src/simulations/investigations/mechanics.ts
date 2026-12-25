@@ -1,9 +1,13 @@
 import type { Inputs } from '../../framework/contracts'
-export function friction({ mass, push, mu, ratio, sliding }: Inputs) {
-  const limit = mu * mass * 9.8
-  const moving = !!sliding || push > limit + 1e-12
-  const opposing = moving ? limit * ratio : push
-  return { limit, moving, opposing, acceleration: (push - opposing) / mass }
+export function friction({ mass, push, mu, ratio, sliding, angle = 0 }: Inputs) {
+  const radians = (angle * Math.PI) / 180,
+    normal = mass * 9.8 * Math.cos(radians),
+    downhill = mass * 9.8 * Math.sin(radians)
+  const limit = mu * normal,
+    drive = push + downhill
+  const moving = !!sliding || drive > limit + 1e-12
+  const opposing = moving ? limit * ratio : drive
+  return { limit, moving, normal, downhill, opposing, acceleration: (drive - opposing) / mass }
 }
 export function circuit({ voltage, r1, r2, parallel, open }: Inputs) {
   const resistance = parallel ? (r1 * r2) / (r1 + r2) : r1 + r2

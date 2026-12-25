@@ -20,6 +20,7 @@ type Grid = {
   x: (v: number) => number
   y: (v: number) => number
   point: (p: Point) => string
+  unproject: (px: number, py: number) => Point
   scale: number
   left: number
   right: number
@@ -37,6 +38,7 @@ type Props = {
   apply?: [string, (x: number, y: number) => Inputs]
   inspect?: (x: number, y: number) => string
   discrete?: boolean
+  lastSample?: number
   integerY?: boolean
   independent?: boolean
   edgeMarkers?: boolean
@@ -69,6 +71,7 @@ export function Plane({
   apply,
   inspect,
   discrete = false,
+  lastSample,
   integerY = false,
   independent = false,
   edgeMarkers = false,
@@ -121,6 +124,10 @@ export function Plane({
       x,
       y,
       scale: w / (right - left),
+      unproject: (px: number, py: number): Point => [
+        left + ((px - l) * (right - left)) / w,
+        bottom + ((b - py) * (top - bottom)) / h,
+      ],
       point: ([a, b]: Point) => x(a) + ',' + y(b),
     }
   }, [left, right, top, bottom, l, w, b, h, width, height])
@@ -311,6 +318,7 @@ export function Plane({
         vertical={vertical}
         bounds={bounds}
         snap={discrete}
+        endPosition={lastSample === undefined ? 1 : (lastSample - left) / (right - left)}
         camera={[view.u, view.v, view.size, pan, progress !== null].join(',')}
         panning={pan}
         sweep={animation ? null : progress}

@@ -111,7 +111,6 @@
 .graph-frame.panning .plot-surface * {
   touch-action: none;
   cursor: grab;
-  user-select: none;
 }
 .graph-frame.panning .plot-surface:active * {
   cursor: grabbing;

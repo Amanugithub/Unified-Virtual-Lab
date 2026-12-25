@@ -22,6 +22,21 @@ async function activate(page: Page, name: string, reverse = false) {
 }
 
 const workflows: Record<string, string[][]> = {
+  'SIM-PH-09': [['Smooth slope'], ['Rough slope']],
+  'SIM-PH-05': [['Small orbit'], ['Large orbit']],
+  'SIM-PH-15': [['Melting ice'], ['Heating water']],
+  'SIM-PH12-03': [['Low load'], ['High load']],
+  'SIM-PH12-25': [['Equal windings'], ['Step down']],
+  'SIM-CH-01': [['Gold foil'], ['Light target']],
+  'SIM-CH-03': [['Violet beam'], ['Red beam']],
+  'SIM-CH-13': [['Nitrogen pair'], ['Oxygen pair']],
+  'SIM-CH-17': [['Coarse solid'], ['Powdered solid']],
+  'SIM-CH12-04': [['Balanced buffer'], ['Base challenge']],
+  'SIM-M-18': [['Secant line'], ['Tangent line']],
+  'SIM-M-05': [['Single hole'], ['Double cancellation']],
+  'SIM-M12-09': [['Product rule'], ['Chain rule']],
+  'SIM-M12-12': [['Cylinder'], ['Cone']],
+  'SIM-M12-25': [['Direct proportion'], ['Delivery fee']],
   'SIM-PH-16': [['Opposite charges'], ['Equal positives']],
   'SIM-PH12-23': [['Slow pass'], ['Fast pass']],
   'SIM-PH-11': [['Elastic impact'], ['Stick together']],

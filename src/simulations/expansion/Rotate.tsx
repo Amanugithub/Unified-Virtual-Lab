@@ -1,3 +1,4 @@
+import { GroundGrid, Orientation } from '../../framework/Orientation'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { useState, useEffect, useRef, useId, type ReactNode } from 'react'
 export type V = [number, number, number]
@@ -17,7 +18,7 @@ export function Rotate({
     let frame = 0,
       last = performance.now()
     function step(now: number) {
-      if (now - last >= 32) {
+      if (now > last) {
         const change = Math.min(now - last, 100) * 0.0006
         set(([a, b]) => [a + change, b])
         last = now
@@ -81,8 +82,10 @@ export function Rotate({
           </defs>
           <rect fill={'url(#' + id + ')'} width="440" height="320" />
           <g transform={'translate(220 160) scale(' + zoom + ') translate(-220 -160)'}>
+            <GroundGrid project={project} />
             {children(project)}
           </g>
+          <Orientation project={project} />
         </svg>
       </div>
       <div className="presets">

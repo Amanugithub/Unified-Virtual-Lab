@@ -1,5 +1,5 @@
 import { useId, useRef, useLayoutEffect, useState } from 'react'
-import { CircleHelp } from 'lucide-react'
+import { CircleHelp, SlidersHorizontal } from 'lucide-react'
 import './controlHelp.css'
 
 export function ControlHelp({ label, text }: { label: string; text: string }) {
@@ -19,10 +19,18 @@ export function ControlHelp({ label, text }: { label: string; text: string }) {
       }
       el.style.left =
         Math.max(10, Math.min(innerWidth - el.offsetWidth - 12, rect.left - 18)) + 'px'
-      el.style.top =
-        (rect.bottom + el.offsetHeight + 16 < innerHeight
-          ? rect.bottom + 6
-          : Math.max(10, rect.top - el.offsetHeight - 6)) + 'px'
+      const below =
+        rect.bottom + el.offsetHeight + 22 < innerHeight || rect.top < innerHeight - rect.bottom
+      const y = below ? rect.bottom + 10 : rect.top - el.offsetHeight - 10
+      el.style.top = Math.max(10, Math.min(y, innerHeight - el.offsetHeight - 10)) + 'px'
+      el.dataset.side = below ? 'below' : 'above'
+      el.style.setProperty(
+        '--pin',
+        Math.max(
+          20,
+          Math.min(el.offsetWidth - 20, rect.left + rect.width / 2 - parseFloat(el.style.left)),
+        ) + 'px',
+      )
     }
     place()
     window.addEventListener('resize', place)
@@ -54,8 +62,11 @@ export function ControlHelp({ label, text }: { label: string; text: string }) {
       >
         {open && (
           <>
-            <strong>{label}</strong>
-            {text}
+            <strong>
+              <SlidersHorizontal size={16} aria-hidden="true" />
+              {label}
+            </strong>
+            <span className="tip-copy">{text}</span>
           </>
         )}
       </span>

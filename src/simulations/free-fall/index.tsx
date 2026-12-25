@@ -76,6 +76,27 @@ const def: Definition = {
         <>
           <div className="drop-scene" role="img" aria-label={'Ball at ' + fmt(y) + ' metres'}>
             <div className="drop-track" data-impact={t >= duration}>
+              <i
+                className="ball-shadow"
+                style={{
+                  opacity: 0.12 + 0.4 * (1 - y / peak),
+                  transform: 'scale(' + (1 - (0.56 * y) / peak) + ')',
+                }}
+              />
+              {Array.from({ length: 6 }, (_, i) => {
+                const previous = t - ((i + 1) * duration) / 30
+                return previous >= 0 ? (
+                  <i
+                    key={i}
+                    className="fall-trail"
+                    style={{
+                      bottom: (100 * sample(previous).y) / peak + '%',
+                      opacity: (6 - i) * 0.115,
+                      transform: 'scale(' + (1 - i * 0.12) + ')',
+                    }}
+                  />
+                ) : null
+              })}
               <span style={{ bottom: (y / peak) * 100 + '%' }} />
             </div>
             <div className="scale-labels">

@@ -1,3 +1,4 @@
+import { Handle } from './Handle'
 import { Plane } from './Plane'
 import { type KeyItem } from './Plot'
 import { Notation } from './Math'
@@ -20,6 +21,7 @@ export function Chart({
   y,
   lines,
   marker,
+  draggable = true,
   tall = false,
   cursor = false,
   marks = [],
@@ -32,6 +34,7 @@ export function Chart({
   y: Point
   lines: Series[]
   marker?: Point
+  draggable?: boolean
   tall?: boolean
   cursor?: boolean
   marks?: number[]
@@ -43,7 +46,8 @@ export function Chart({
     color ?? '#125c50',
     scatter || (dots && points.length === 1) ? 'point' : dash,
   ])
-  if (marker) keys.push(['Current point', '#e26326', 'point'])
+  if (marker)
+    keys.push([apply && draggable ? 'Drag current point' : 'Current point', '#e26326', 'point'])
   if (marks.length) keys.push(['Change', '#9b502e', 'dashed'])
   function sample(t: number) {
     return lines.map(({ points, name, scatter }) => {
@@ -85,13 +89,16 @@ export function Chart({
         vertical={false}
         edgeMarkers
         discrete={discrete}
+        lastSample={
+          discrete ? Math.max(...lines.map((line) => line.points.at(-1)?.[0] ?? x[0])) : undefined
+        }
         xRange={x}
         yRange={y}
         inspect={inspect}
         apply={apply}
         trace={(t) => sample(t).map(({ value }) => [t, value ?? NaN])}
       >
-        {({ x: px, y: py, point, top, bottom, left, right }) => (
+        {({ x: px, y: py, point, top, bottom, left, right, unproject }) => (
           <>
             {marks
               .filter((v) => v >= left && v <= right)
@@ -161,7 +168,19 @@ export function Chart({
               marker[0] >= left &&
               marker[0] <= right &&
               marker[1] >= bottom &&
-              marker[1] <= top && (
+              marker[1] <= top &&
+              (apply && draggable ? (
+                <Handle
+                  label={apply[0]}
+                  x={px(marker[0])}
+                  y={py(marker[1])}
+                  color="#e26326"
+                  move={(u, v) => {
+                    const [a, b] = unproject(u, v)
+                    return apply[1](Math.min(x[1], Math.max(x[0], discrete ? Math.round(a) : a)), b)
+                  }}
+                />
+              ) : (
                 <circle
                   cx={px(marker[0])}
                   cy={py(marker[1])}
@@ -170,7 +189,7 @@ export function Chart({
                   stroke="white"
                   strokeWidth="2"
                 />
-              )}
+              ))}
           </>
         )}
       </Plane>
