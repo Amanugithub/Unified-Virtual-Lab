@@ -1,3 +1,4 @@
+import { Handle } from '../../framework/Handle'
 import { Formula } from '../../framework/Math'
 import { type Definition, fmt } from '../../framework/contracts'
 import type { Point } from '../../framework/Chart'
@@ -151,6 +152,9 @@ export default {
             ))}
             <Formula tex="x,y\ge0" />
           </p>
+          <small>
+            Drag a coloured boundary point to change its limit while keeping its slope fixed.
+          </small>
           <Plane
             apply={['Move limit I here', (x, y) => ({ c: p.a * x + p.b * y })]}
             xRange={frame([extent])}
@@ -265,6 +269,36 @@ export default {
                       />
                     ))}
                   </g>
+                  {constraints.map(([a, b, c], i) => {
+                    if (!a && !b) return null
+                    const s = signs[i] ? -1 : 1
+                    const candidates: Point[] = []
+                    for (const x of [grid.left, grid.right])
+                      if (b) candidates.push([x, (c - a * x) / b])
+                    for (const y of [grid.bottom, grid.top])
+                      if (a) candidates.push([(c - b * y) / a, y])
+                    const ends = candidates.filter(
+                      ([x, y]) =>
+                        x >= grid.left && x <= grid.right && y >= grid.bottom && y <= grid.top,
+                    )
+                    if (ends.length < 2 || t < 1) return null
+                    const [x, y] = ends[0],
+                      [u, v] = ends[1],
+                      f = [0.36, 0.62, 0.48][i]
+                    return (
+                      <Handle
+                        key={i}
+                        label={'Limit ' + names[i]}
+                        color={['#155b4f', '#6648aa', '#b0671a'][i]}
+                        x={grid.x(x + (u - x) * f)}
+                        y={grid.y(y + (v - y) * f)}
+                        move={(px, py) => {
+                          const [x, y] = grid.unproject(px, py)
+                          return { [['c', 'f', 'k'][i]]: s * (a * x + b * y) }
+                        }}
+                      />
+                    )
+                  })}
                 </>
               )
             }}

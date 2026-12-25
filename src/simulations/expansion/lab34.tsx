@@ -16,12 +16,12 @@ export default investigation({
   activity: 'ACT-34',
   source: 'Extension · Physics 11 §3.5 circular motion and Unit 4 spring forces',
   notes:
-    'Ideal mass on a massless spring, released from the right extreme. No damping or friction. Playback advances a fixed fraction of the cycle. The elapsed reading is physical time.',
+    'Ideal mass on a massless spring, released from the right extreme. No damping or friction. Playback runs at half speed. The elapsed reading is physical time.',
   fields: [
     field('mass', 'Mass (kg)', 1, 0.25, 5, 0.25),
     field('spring', 'Spring constant (N/m)', 4, 1, 25, 0.5),
     field('amplitude', 'Amplitude (m)', 1, 0.1, 2, 0.1),
-    field('phase', 'Phase (degrees)', 0, 0, 360, 1),
+    { ...field('phase', 'Phase (degrees)', 0, 0, 360, 1), sceneStep: 0.01 },
   ],
   cases: [
     ['Light cart', {}, 'Record the period and total energy.'],
@@ -88,7 +88,15 @@ export default investigation({
               </g>
             ))}
           </Scene>
-          <Play name="cycle" param="phase" value={p.phase} start={0} end={360} step={3} />
+          <Play
+            duration={2 * r.period}
+            name="cycle"
+            param="phase"
+            value={p.phase}
+            start={0}
+            end={360}
+            step={3}
+          />
           <Actions
             items={[
               ['Midpoint', { phase: 90 }],

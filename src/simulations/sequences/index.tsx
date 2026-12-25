@@ -47,12 +47,13 @@ export default {
             <Formula tex={p.kind ? 'r=' + texNumber(fmt(p.step)) : 'd=' + texNumber(fmt(p.step))} />
           </strong>
           <Chart
+            marker={[p.n, term]}
             apply={['Stop at term', (x) => ({ n: x })]}
             title="Term and accumulated total"
             xLabel="Index"
             tall
             discrete
-            x={[1, Math.max(2, p.n)]}
+            x={[1, 20]}
             y={y}
             lines={[
               { name: 'Term', points: points('value'), dots: true },

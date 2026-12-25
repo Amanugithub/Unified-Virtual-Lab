@@ -29,38 +29,99 @@ button.control-help:is(:hover, :focus-visible, :has(+ :popover-open)) {
   position: fixed;
   inset: auto;
   margin: 0;
-  border: none;
-  border-radius: 15px;
-  padding: 14px 17px;
-  width: min(278px, calc(100vw - 24px));
+  width: min(304px, calc(100vw - 24px));
+  max-height: calc(100dvh - 20px);
   box-sizing: border-box;
-  background: #153d3c;
-  color: #fff;
-  box-shadow: 0 9px 24px #09232333;
+  padding: 15px 18px 17px;
+  border: 1px solid #cddfd9;
+  border-radius: 18px;
+  background: #fcfefc
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13'%3E%3Ccircle cx='6' cy='6' r='.75' fill='%23dceae5'/%3E%3C/svg%3E");
+  box-shadow:
+    0 3px 0 -1px #daeae4,
+    0 12px 28px -7px #142f363d;
+  color: #264644;
   font:
-    normal 14px/1.5 Inter,
+    normal 14px/1.55 'Inter Variable',
     sans-serif;
   white-space: normal;
   text-align: left;
   overflow-wrap: anywhere;
+  transform-origin: var(--pin) top;
+  --lift: -9px;
+}
+.parameter-tip[data-side='above'] {
+  transform-origin: var(--pin) bottom;
+  --lift: 9px;
+}
+.parameter-tip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--pin);
+  translate: -50% 0;
+  width: 32px;
+  height: 3px;
+  border-radius: 3px;
+  background: #176358;
+}
+.parameter-tip[data-side='above']::before {
+  top: auto;
+  bottom: 0;
 }
 .parameter-tip strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: -0.025em;
+  color: #093d38;
+  margin-bottom: 9px;
+  padding-bottom: 9px;
+  border-bottom: 1px dashed #b8d4cb;
+}
+.parameter-tip strong svg {
+  flex: none;
+  background: #d7eee7;
+  color: #074e41;
+  padding: 6px;
+  border-radius: 10px;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+}
+.tip-copy {
   display: block;
-  font-size: 13px;
-  color: #a5f0db;
-  margin-bottom: 4px;
+}
+.parameter-tip:empty {
+  visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .parameter-tip:popover-open {
-    animation: explain-in 0.16s ease-out;
+  button.control-help {
+    transition:
+      background 0.2s,
+      transform 0.2s;
   }
-  @keyframes explain-in {
+  button.control-help[aria-expanded='true'] {
+    transform: scale(1.12);
+    background: #0b6659;
+    color: white;
+  }
+  .parameter-tip:popover-open[data-side] {
+    animation: tip-unfold 0.24s cubic-bezier(0.2, 0.82, 0.32, 1.1) both;
+  }
+  .parameter-tip:popover-open .tip-copy {
+    animation: tip-copy 0.25s 0.06s ease-out both;
+  }
+  @keyframes tip-unfold {
+    from {
+      transform: translateY(var(--lift)) rotate(-2deg) scale(0.96);
+    }
+  }
+  @keyframes tip-copy {
     from {
       opacity: 0;
       transform: translateY(4px);
     }
   }
-}
-.parameter-tip:empty {
-  visibility: hidden;
 }

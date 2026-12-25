@@ -1,4 +1,5 @@
-import { ControlHelp } from '../../framework/ControlHelp'
+import { Handle } from '../../framework/Handle'
+import { PairEditor } from '../functions/PairEditor'
 import { type Inputs, type EditorProps, type Definition } from '../../framework/contracts'
 import { parseFunction, sampleFunction } from '../functions/expression'
 import { frame } from '../../framework/viewport'
@@ -20,43 +21,8 @@ const modes = [
   'Product',
   'Quotient',
 ]
-function Editor({ value, change, error }: EditorProps) {
-  if (!value)
-    return (
-      <div className="presets">
-        <button onClick={() => change(JSON.stringify(rules[0]))}>Write two functions</button>
-      </div>
-    )
-  const texts: string[] = JSON.parse(value)
-  return (
-    <div className="lab-task">
-      {['f(x)', 'g(x)'].map((label, i) => (
-        <div key={i}>
-          <ControlHelp
-            label={label}
-            text="Enter a rule in x. The chosen operation determines whether its output is passed to the other rule or combined with it."
-          />
-          <label>
-            {label}{' '}
-            <input
-              maxLength={100}
-              value={texts[i]}
-              onChange={(e) =>
-                change(JSON.stringify(texts.map((s, j) => (j === i ? e.target.value : s))))
-              }
-            />
-          </label>
-        </div>
-      ))}
-      <p>
-        {error ||
-          'Use x, parentheses, powers, sqrt, abs and trigonometric functions in radians. Choose the operation under Parameters.'}
-      </p>
-      <div className="presets">
-        <button onClick={() => change('')}>Return to examples</button>
-      </div>
-    </div>
-  )
+function Editor(props: EditorProps) {
+  return <PairEditor {...props} initial={rules[props.inputs.pair]} />
 }
 import { combine } from './maths'
 const read = (v: number) => (Number.isFinite(v) ? fmt(v) : 'Not defined')
@@ -169,7 +135,12 @@ function display(p: Inputs, custom?: string[]): ReturnType<Definition['view']> {
                 ),
               )}
               {Number.isFinite(out) && out <= grid.top && out >= grid.bottom && (
-                <circle cx={grid.x(x)} cy={grid.y(out)} r="6" fill="#b64f14" />
+                <Handle
+                  label="Function input"
+                  x={grid.x(x)}
+                  y={grid.y(out)}
+                  move={(u, v) => ({ x: grid.unproject(u, v)[0] })}
+                />
               )}
             </>
           )}

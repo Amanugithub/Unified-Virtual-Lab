@@ -32,6 +32,21 @@ const directions: Record<string, number> = {
   56: 0,
   58: -1,
   59: 0,
+  61: 0,
+  62: 1,
+  63: 0,
+  64: -1,
+  65: 1,
+  66: -1,
+  67: 0,
+  68: 1,
+  69: -1,
+  70: -1,
+  71: -1,
+  72: 0,
+  73: -1,
+  74: -1,
+  75: -1,
 }
 for (const [index, expected] of Object.entries(directions)) {
   it('checks both prediction setups for ACT-' + index, async () => {

@@ -7,6 +7,7 @@ import {
   Actions,
   Rotate,
   Plane,
+  Handle,
   fmt,
   task,
   Explain,
@@ -117,13 +118,25 @@ export default investigation({
                     strokeWidth="3"
                   />
                 ))}
+                <Handle
+                  label="Inspect strip"
+                  x={g.x(((index + 0.5) * p.length) / p.slices)}
+                  y={g.y(strip.outer)}
+                  move={(u, v) => ({
+                    strip: Math.min(
+                      p.slices,
+                      Math.floor((g.unproject(u, v)[0] * p.slices) / p.length) + 1,
+                    ),
+                  })}
+                />
               </>
             )}
           </Plane>
           <p>
-            Strip {index + 1} of {p.slices} · sample at {fmt(strip.u * p.length)}. Outer height{' '}
-            {fmt(strip.outer)}, inner height {fmt(strip.inner)}. Contribution{' '}
-            {fmt(p.mode ? strip.volume : strip.area)} {p.mode ? 'cubic' : 'square'} units.
+            Drag the orange point to inspect a strip. Strip {index + 1} of {p.slices} · sample at{' '}
+            {fmt(strip.u * p.length)}. Outer height {fmt(strip.outer)}, inner height{' '}
+            {fmt(strip.inner)}. Contribution {fmt(p.mode ? strip.volume : strip.area)}{' '}
+            {p.mode ? 'cubic' : 'square'} units.
           </p>
           <Actions
             items={[

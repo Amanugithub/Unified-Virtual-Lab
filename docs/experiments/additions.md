@@ -1,6 +1,6 @@
 # Additional catalogue investigations
 
-The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All 46 additions use the existing guest workflow.
+The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All 61 additions use the existing guest workflow.
 
 | Activity | Simulation | Pair | Candidates |
 | --- | --- | --- | --- |
@@ -50,8 +50,23 @@ The first six optional entries follow the [backlog order](mvp-backlog.md#integra
 | ACT-58 | SIM-M12-26 | M12 | M12-26, M12-27, M12-28, M12-29 |
 | ACT-59 | SIM-M-24 | M11 | M-24 |
 | ACT-60 | SIM-M12-17 | M12 | M12-17 |
+| ACT-61 | SIM-PH-09 | P11 | PH-09, PH-10 |
+| ACT-62 | SIM-PH-05 | P11 | PH-05 |
+| ACT-63 | SIM-PH-15 | P11 | PH-15 |
+| ACT-64 | SIM-PH12-03 | P12 | PH12-03 |
+| ACT-65 | SIM-PH12-25 | P12 | PH12-25 |
+| ACT-66 | SIM-CH-01 | C11 | CH-01 |
+| ACT-67 | SIM-CH-03 | C11 | CH-03 |
+| ACT-68 | SIM-CH-13 | C11 | CH-13 |
+| ACT-69 | SIM-CH-17 | C11 | CH-17 |
+| ACT-70 | SIM-CH12-04 | C12 | CH12-04 |
+| ACT-71 | SIM-M-18 | M11 | M-18 |
+| ACT-72 | SIM-M-05 | M11 | M-05 |
+| ACT-73 | SIM-M12-09 | M12 | M12-09 |
+| ACT-74 | SIM-M12-12 | M12 | M12-12 |
+| ACT-75 | SIM-M12-25 | M12 | M12-25 |
 
-See [investigations 21–30](refinement.md), [investigations 31–45](expansion.md) and [investigations 46–60](studio.md) for sources, limits and checks.
+See [investigations 21–30](refinement.md), [investigations 31–45](expansion.md), [investigations 46–60](studio.md) and [investigations 61–75](frontier.md) for sources, limits and checks.
 
 ## ACT-15 · Electrolysis
 

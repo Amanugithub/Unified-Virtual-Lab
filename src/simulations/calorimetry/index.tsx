@@ -115,6 +115,12 @@ export default {
             role="img"
             aria-label={'Mixture at ' + fmt(final) + ' °C, starting water at ' + p.cold + ' °C'}
           >
+            <defs>
+              <linearGradient id="mixture" x2=".1" y2="1">
+                <stop stopColor="#9fe6e9" />
+                <stop offset="1" stopColor="#459bb5" />
+              </linearGradient>
+            </defs>
             <rect width="410" height="278" rx="18" fill="#eff7f4" />
             <ellipse cx="143" cy="237" rx="106" ry="9" fill="#d3e7df" />
             <path
@@ -125,7 +131,7 @@ export default {
             />
             <path
               d={`M54 ${level}q44 -7 88 0t90 0V214Q232 227 218 227H68Q54 227 54 214Z`}
-              fill="#91d6e2"
+              fill="url(#mixture)"
             />
             <rect
               x={143 - 80 * Math.sqrt(p.sample)}
@@ -135,6 +141,14 @@ export default {
               rx="5"
               fill="#536974"
             />
+            <path
+              className="fluid-sheen"
+              d={`M56 ${level + 1}q43 -7 87 0t86 0`}
+              stroke="white"
+              strokeWidth="3"
+              fill="none"
+            />
+            <path d="M66 79V204" stroke="#ffffff94" strokeWidth="7" strokeLinecap="round" />
             <rect x="39" y="50" width="208" height="17" rx="7" fill="#164c45" />
             <text x="143" y="38" textAnchor="middle">
               {fmt(p.water)} kg water

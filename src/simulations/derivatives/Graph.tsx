@@ -55,12 +55,17 @@ export function Graph({ m }: { m: Measurement }) {
   useEffect(() => {
     if (!running) return
     const stop = () => run(false)
-    const timer = window.setInterval(() => advance(), 40)
+    let frame: number
+    function draw() {
+      advance()
+      frame = requestAnimationFrame(draw)
+    }
+    frame = requestAnimationFrame(draw)
     document.addEventListener('visibilitychange', stop)
     document.addEventListener('pointerdown', stop)
     document.addEventListener('keydown', stop)
     return () => {
-      window.clearInterval(timer)
+      cancelAnimationFrame(frame)
       document.removeEventListener('visibilitychange', stop)
       document.removeEventListener('pointerdown', stop)
       document.removeEventListener('keydown', stop)

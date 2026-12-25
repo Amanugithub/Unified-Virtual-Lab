@@ -38,17 +38,21 @@ export default {
         <div className="math-view">
           <strong>{fmt(p.seconds / p.half)} half-lives elapsed</strong>
           <Chart
+            marker={[p.seconds, expected]}
             apply={['Set elapsed time', (x) => ({ seconds: x })]}
             title="Surviving nuclei"
             xLabel="Time (s)"
-            x={[0, p.seconds]}
+            x={[0, Math.min(120, Math.max(p.seconds, 4 * p.half))]}
             y={[0, p.initial]}
             discrete
             tall
             lines={[
               {
                 name: 'Expected',
-                points: Array.from({ length: p.seconds + 1 }, (_, t) => [t, decay(p, t).expected]),
+                points: Array.from(
+                  { length: Math.min(120, Math.max(p.seconds, 4 * p.half)) + 1 },
+                  (_, t) => [t, decay(p, t).expected],
+                ),
                 dash: '6 4',
                 color: '#624daa',
               },

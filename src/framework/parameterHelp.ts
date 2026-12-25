@@ -1,4 +1,110 @@
 export const parameterHelp: Record<string, Record<string, string>> = {
+  'ACT-61': {
+    mass: 'Increase the block mass to scale all energies. Compare the speed.',
+    length: 'Set the path length from release to the foot of the slope.',
+    angle: 'Raise the upper end to increase the downhill component of weight.',
+    mu: 'Increase the fraction of the normal force opposing motion.',
+    travel: 'Inspect the block at a fraction of the total slope length.',
+  },
+  'ACT-62': {
+    radius: 'Set the distance between the particle and the centre.',
+    speed: 'Set how fast the particle travels along its circular path.',
+    mass: 'Increase the mass and compare the force needed to maintain the same orbit.',
+    phase: 'Inspect velocity and acceleration at a chosen position in the turn.',
+    release: 'Remove the inward force and advance along the tangent for this many milliseconds.',
+  },
+  'ACT-63': {
+    cool: 'Reverse the energy flow. Cooling starts at the upper energy limit and retraces the curve toward ice.',
+    heat: 'Select the heat retained above the initial ice state. Move backwards to remove heat.',
+    mass: 'More water requires proportionally more energy for a phase change.',
+    power: 'Set the energy transferred each second. Watch the time needed to reach a given state.',
+  },
+  'ACT-64': {
+    width: 'Widen the support across the slope.',
+    height: 'Raise the combined centre of mass above the base.',
+    offset: 'Shift the centre toward either edge as a percentage of half the width.',
+    tilt: 'Tilt the support downhill to the right and inspect the line of weight.',
+  },
+  'ACT-65': {
+    primary: 'Choose the number of loops connected to the alternating supply.',
+    secondary: 'Increase the output winding to increase the voltage ratio.',
+    volts: 'Set the effective alternating voltage across the primary.',
+    load: 'Increase resistance to reduce current drawn from the secondary.',
+    phase: 'Inspect the instantaneous input and output voltages through one cycle.',
+    open: 'Disconnect the resistor to investigate open-circuit voltage.',
+  },
+  'ACT-66': {
+    tube: 'Switch between nuclear scattering and the earlier electron beam experiment.',
+    beam: 'Increase the horizontal electron speed. This changes the magnetic force and the time inside the field.',
+    electric:
+      'A positive electric field points up. Negative electrons feel a downward electric force.',
+    magnetic:
+      'Positive magnetic field points out of the screen. A rightward electron then bends upward.',
+
+    impact: 'Aim above or below the nuclear centre. Zero gives a head-on encounter.',
+    energy: 'Faster incoming particles turn less at the same offset.',
+    target: 'Choose the positive charge responsible for repulsion.',
+    progress: 'Follow the scattering path or advance the electron along the tube.',
+    spread: 'Spread neighbouring rays across different impact parameters.',
+  },
+  'ACT-67': {
+    wave: 'Shorten the wavelength to increase the energy per photon.',
+    work: 'Set the energy needed to free one electron from the surface.',
+    flux: 'Change the number of photons arriving each second at fixed wavelength.',
+    bias: 'Apply an opposing voltage to stop electrons before they reach the collector.',
+    phase: 'Follow one illustrative packet of photons and emitted electrons.',
+  },
+  'ACT-68': {
+    charge: 'Subtract electrons for a positive charge or add them for a negative charge.',
+    atom: 'Select a pair of identical second-period atoms and its orbital ordering.',
+    manual: 'Try the filling order yourself and compare it with the ground state.',
+    mask: 'Use the spin buttons to construct your own orbital configuration.',
+  },
+  'ACT-69': {
+    temp: 'Increase the fraction of collisions energetic enough to react.',
+    area: 'Expose more reactive surface while keeping the amount of solid fixed.',
+    initial: 'Increase the number of dissolved reactant particles in a fixed volume.',
+    cat: 'Compare two pathways with different activation energies.',
+    time: 'Inspect the reactant and product concentrations after this interval.',
+  },
+  'ACT-70': {
+    acid: 'Set the amount of weak acid in one litre.',
+    salt: 'Supply the common ion in the form of a fully dissociated salt.',
+    dose: 'Positive adds strong base and negative adds strong acid at fixed total volume.',
+    pka: 'Choose the acid strength. Equal equilibrium amounts give pH equal to pKa.',
+  },
+  'ACT-71': {
+    ax: 'Move the starting point horizontally.',
+    ay: 'Raise or lower the starting point.',
+    angle: 'Turn the unit direction vector counterclockwise.',
+    radius: 'Change the distance from the origin to the circle.',
+    t: 'Walk this signed distance from the anchor along the line.',
+  },
+  'ACT-72': {
+    a: 'Choose a factor shared by numerator and denominator.',
+    b: 'Move the remaining numerator zero.',
+    c: 'Move the remaining denominator zero. Try matching the numerator.',
+    x: 'Test the original and reduced expressions at the same input.',
+  },
+  'ACT-73': {
+    x: 'Move the tangent along the combined function.',
+    rule: 'Choose the operation whose derivative you want to construct.',
+    pair: 'Try a pair or enter two custom functions.',
+    h: 'Compare the derivative with the symmetric difference over twice this distance.',
+  },
+  'ACT-74': {
+    depth: 'Set water depth as a percentage of tank height.',
+    radius: 'Change the radius at the top of the tank.',
+    height: 'Change the maximum depth.',
+    flow: 'Choose the coefficient of pi in the incoming volume per second.',
+    shape: 'Compare straight sides with a cone whose tip points down.',
+  },
+  'ACT-75': {
+    quantity: 'Buy more kilograms at the same quoted price per kilogram.',
+    price: 'Set the cost per kilogram before delivery.',
+    fee: 'Add a single delivery charge for the entire group.',
+    people: 'Divide both the goods and the full payment equally.',
+  },
   'ACT-01': {
     height:
       'Set how far above the ground the object starts. A higher release gives it more time to fall.',
@@ -81,7 +187,9 @@ export const parameterHelp: Record<string, Record<string, string>> = {
     cold: 'Set the water temperature before the sample is added.',
   },
   'ACT-11': {
-    mode: 'Choose whether the object is held in air, held underwater or allowed to settle freely.',
+    mode: 'Weigh in air, immerse, detach the block or hold a chosen fraction under water.',
+    immersion:
+      'Choose the percentage of the block below the surface. If the buoyant force exceeds its weight, a downward restraint holds the block in place.',
     mass: 'Set the object’s mass. More mass at the same volume makes it denser.',
     volume: 'Change the space occupied by the object and the most liquid it can displace.',
     density:
@@ -167,7 +275,8 @@ export const parameterHelp: Record<string, Record<string, string>> = {
     d: 'Choose where the second line crosses the vertical axis.',
   },
   'ACT-24': {
-    push: 'Set the horizontal force trying to move the block.',
+    push: 'Push parallel to the track, in the downhill direction.',
+    angle: 'Raise the left end. The downhill part of weight grows while the normal force falls.',
     mass: 'Change the block’s weight and its resistance to acceleration.',
     mu: 'Set the maximum static friction as a fraction of the normal force.',
     ratio: 'Scale the static coefficient to obtain the friction coefficient while sliding.',

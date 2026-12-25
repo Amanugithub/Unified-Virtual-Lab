@@ -18,6 +18,7 @@ type Props = {
   bounds: [number, number, number, number]
   read: (u: number, v: number) => string
   steps?: number
+  endPosition?: number
   vertical?: boolean
   snap?: boolean
   apply?: [string, (u: number, v: number) => Inputs]
@@ -35,6 +36,7 @@ export function Plot({
   bounds,
   read,
   steps = 100,
+  endPosition = 1,
   vertical = false,
   snap = false,
   apply,
@@ -110,7 +112,7 @@ export function Plot({
               set([0, v])
               break
             case 'End':
-              set([1, v])
+              set([clamp(endPosition), v])
               break
             case 'Enter':
             case ' ':

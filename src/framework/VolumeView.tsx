@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { fmt } from './contracts'
+import { GroundGrid, Orientation } from './Orientation'
 import { Box } from 'lucide-react'
 
 type Point3 = [number, number, number]
@@ -96,6 +97,7 @@ export function VolumeView(model: Model) {
         }}
       >
         <rect width="410" height="312" rx="20" fill="#ebf5f2" />
+        <GroundGrid project={project} light />
         <polygon points={path(ring(74, 0))} fill="#b2d7cd" />
         {ring(74, 0).map(([x, , z], i) => (
           <polyline
@@ -137,6 +139,7 @@ export function VolumeView(model: Model) {
           strokeDasharray="4 4"
           fill="none"
         />
+        <Orientation project={project} />
       </svg>
       <strong>{label}</strong>
       <p>

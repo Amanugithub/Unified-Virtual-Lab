@@ -93,8 +93,8 @@ export function Ball({
     </g>
   )
 }
-export function Bars({ items }: { items: [string, number][] }) {
-  const max = Math.max(...items.map(([, v]) => Math.abs(v)), 1e-15)
+export function Bars({ items, ceiling = 0 }: { items: [string, number][]; ceiling?: number }) {
+  const max = Math.max(ceiling, ...items.map(([, v]) => Math.abs(v)), 1e-15)
   return (
     <div className="study-bars">
       {items.map(([label, v], i) => (

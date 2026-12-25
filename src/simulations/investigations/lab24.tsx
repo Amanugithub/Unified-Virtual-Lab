@@ -8,12 +8,13 @@ export default investigation({
   activity: 'ACT-24',
   source: 'Physics 11 §§4.1–4.2',
   notes:
-    'Horizontal surface at 9.8 m/s². Static friction matches the applied force up to and including its limit. Kinetic friction is a chosen fraction of that limit. Sliding gives the instantaneous acceleration while moving right. Negative acceleration means slowing down.',
+    'Gravity is 9.8 m/s². The push acts downhill along the track. Static friction balances the combined push and downhill weight up to and including its limit. Kinetic friction is a chosen fraction of that limit. Sliding gives the instantaneous acceleration while moving right. Negative acceleration means slowing down.',
   fields: [
     { ...field('push', 'Push (N)', 24.5, 0, 100, 0.1), sceneStep: 1e-9 },
     field('mass', 'Mass (kg)', 5, 1, 10, 0.1),
     field('mu', 'Static coefficient', 0.5, 0, 1, 0.01),
     { ...field('ratio', 'Kinetic to static ratio', 0.8, 0, 1, 0.01), sceneStep: 1e-10 },
+    field('angle', 'Downhill tilt (°)', 0, 0, 45, 0.5),
     choice('sliding', 'Initial state', ['At rest', 'Sliding right']),
   ],
   cases: [
@@ -28,8 +29,10 @@ export default investigation({
   predict: 'Does a small push always start the block moving?',
   conclude: 'Why can the same push produce different accelerations at rest and during sliding?',
   view(p) {
-    const { limit, moving, opposing, acceleration } = friction(p)
-    const kinetic = limit * p.ratio
+    const { limit, moving, opposing, acceleration, normal, downhill } = friction(p)
+    const kinetic = limit * p.ratio,
+      threshold = limit - downhill,
+      theta = (p.angle * Math.PI) / 180
     return {
       challenge: {
         goal: 'Make the moving block slow down.',
@@ -42,11 +45,11 @@ export default investigation({
           <strong>{moving ? 'Kinetic friction' : 'Static friction'} · drag the push tip</strong>
           <svg
             className="plane"
-            viewBox="0 0 440 242"
+            viewBox="0 0 440 384"
             role="img"
-            aria-label="Applied force points right and friction points left"
+            aria-label="Forces in track coordinates and adjustable ramp below"
           >
-            <rect width="440" height="242" rx="18" fill="#eef7f3" />
+            <rect width="440" height="384" rx="18" fill="#eef7f3" />
             <path d="M15 155H425" stroke="#516968" strokeWidth="6" />
             <rect x="164" y="70" width="112" height="82" rx="10" fill="#e9bc78" stroke="#aa6e30" />
             <g textAnchor="middle">
@@ -77,18 +80,68 @@ export default investigation({
               />
             )}
             <text x="24" y="193">
-              Static limit · {fmt(limit)} N
+              {threshold < -1e-10
+                ? 'Gravity overcomes static friction'
+                : 'Push limit · ' + fmt(Math.max(0, threshold)) + ' N'}
             </text>
             <path d="M25 215H415" stroke="#ccdfd7" strokeWidth="10" />
             <path d={'M25 215h' + 3.9 * p.push} stroke={green} strokeWidth="10" />
-            <path d={'M' + (25 + 3.9 * limit) + ' 202v26'} stroke="#9b462e" strokeWidth="3" />
+            <path
+              d={'M' + (25 + 3.9 * Math.max(0, threshold)) + ' 202v26'}
+              stroke="#9b462e"
+              strokeWidth="3"
+            />
+            <path
+              d={'M326 364l' + -140 * Math.cos(theta) + ' ' + -140 * Math.sin(theta) + 'V364Z'}
+              fill="#a7ccc6"
+            />
+            <g transform={'translate(326 364) rotate(' + p.angle + ')'}>
+              <path d="M-140 0H0" stroke={green} strokeWidth="5" />
+              <rect x="-91" y="-33" width="42" height="31" rx="6" fill="#e9bc78" stroke="#aa6e30" />
+            </g>
+            <Handle
+              x={326 - 140 * Math.cos(theta)}
+              y={364 - 140 * Math.sin(theta)}
+              label="Ramp tilt"
+              move={(x, y) => ({
+                angle: (180 * Math.atan2(364 - y, Math.max(0, 326 - x))) / Math.PI,
+              })}
+            />
+            <text x="22" y="278">
+              Tilt · {p.angle}°
+            </text>
+            <text x="22" y="304">
+              Downhill weight
+            </text>
+            <text x="22" y="326">
+              {fmt(downhill)} N
+            </text>
           </svg>
+          <small>
+            Drag the ramp end below. The upper diagram shows the applied push and friction along the
+            track. Gravity adds a downhill force.
+          </small>
           <Actions
             items={[
               [p.sliding ? 'Start at rest' : 'Start sliding', { sliding: 1 - p.sliding }],
               ['Remove push', { push: 0 }],
-              ['At static limit', { push: limit, sliding: 0 }],
-              ['Balance sliding friction', { push: kinetic, sliding: 1 }],
+              [
+                threshold < 0 ? 'Level at static limit' : 'At static limit',
+                {
+                  push: threshold < 0 ? p.mass * 9.8 * p.mu : threshold,
+                  angle: threshold < 0 ? 0 : p.angle,
+                  sliding: 0,
+                },
+              ],
+              [
+                kinetic < downhill ? 'Balance on level ground' : 'Balance sliding friction',
+                {
+                  push: kinetic < downhill ? p.mass * 9.8 * p.mu * p.ratio : kinetic - downhill,
+                  angle: kinetic < downhill ? 0 : p.angle,
+                  sliding: 1,
+                },
+              ],
+              ['Gravity alone', { angle: 30, push: 0, sliding: 0 }],
               ['Wood on wood', { mu: 0.42, ratio: 0.3 / 0.42 }],
               ['Steel on steel', { mu: 0.74, ratio: 0.57 / 0.74 }],
               ['Dry asphalt · rubber', { mu: 0.85, ratio: 0.67 / 0.85 }],
@@ -106,10 +159,13 @@ export default investigation({
             lines={[
               {
                 name: 'At rest up to the limit',
-                points: [
-                  [0, 0],
-                  [limit, limit],
-                ],
+                points:
+                  threshold >= 0
+                    ? [
+                        [0, downhill],
+                        [threshold, limit],
+                      ]
+                    : [],
                 dots: true,
               },
               {
@@ -123,7 +179,7 @@ export default investigation({
               },
             ]}
             marker={[p.push, opposing]}
-            marks={[limit]}
+            marks={threshold >= 0 ? [threshold] : []}
             apply={['Set push', (push) => ({ push })]}
           />
         </div>
@@ -131,7 +187,8 @@ export default investigation({
       readings: {
         'Static limit (N)': fmt(limit),
         'Friction (N)': fmt(opposing),
-        'Normal force (N)': fmt(p.mass * 9.8),
+        'Normal force (N)': fmt(normal),
+        'Downhill weight (N)': fmt(downhill),
         'Kinetic coefficient': fmt(p.mu * p.ratio),
         'Acceleration (m/s²)': fmt(acceleration),
         Regime: moving ? 'Kinetic' : 'Static',

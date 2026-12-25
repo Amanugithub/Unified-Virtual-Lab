@@ -5,6 +5,7 @@ import {
   Actions,
   Scene,
   Play,
+  Trend,
   Formula,
   fmt,
   task,
@@ -129,6 +130,18 @@ export default investigation({
               two radical ends combine, growth at those ends stops.
             </p>
           </details>
+          <Trend
+            title="Repeat units"
+            axis="Addition steps"
+            max={p.feed}
+            discrete
+            value={m.used}
+            curves={[
+              ['In chain', (s) => s],
+              ['In feed', (s) => p.feed - s],
+            ]}
+            set={['Build to this step', 'steps']}
+          />
           <Explain title="Track atoms and mass" tex="M_{chain}\approx nM_{repeat}">
             One double bond supplies a new backbone connection at each step. The substituent is{' '}
             {m.group}. Each addition contributes {m.mass} g/mol. Growth stops when the feed runs

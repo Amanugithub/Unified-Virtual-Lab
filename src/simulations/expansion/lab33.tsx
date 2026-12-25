@@ -22,7 +22,7 @@ export default investigation({
     field('u', 'Green velocity (m/s)', 4, -6, 6, 0.1),
     field('v', 'Purple velocity (m/s)', 0, -6, 6, 0.1),
     field('bounce', 'Restitution', 1, 0, 1, 0.05),
-    field('time', 'Timeline (s)', -0.8, -1, 1, 0.02),
+    { ...field('time', 'Timeline (s)', -0.8, -1, 1, 0.02), sceneStep: 0.001 },
   ],
   cases: [
     ['Elastic impact', {}, 'Compare both carts before and after impact.'],
@@ -50,7 +50,9 @@ export default investigation({
             {!r.approaching ? 'No impact' : after ? 'After impact' : 'Approaching'} · {fmt(time)} s
           </strong>
           <Scene label="Two carts with velocity arrows and centre of mass" height={200}>
-            <path d="M20 140H420" stroke="#748f8e" strokeWidth="5" />
+            <rect x="16" y="139" width="408" height="11" rx="4" fill="#63887e" />
+            <path d="M20 141H420" stroke="#bedbd4" strokeWidth="2" />
+            <path d="M26 148H414" stroke="#224b46" strokeWidth="3" strokeDasharray="1 10" />
             {[p.left, p.right].map((m, i) => {
               const v = after ? (i ? r.b : r.a) : i ? p.v : p.u
               const x = 220 + (i ? gap : -gap) + v * time * scale
@@ -64,8 +66,18 @@ export default investigation({
                     rx="6"
                     fill={i ? violet : green}
                   />
+                  <rect x="-23" y={111 - 6 * m} width="46" height="3" rx="1.5" fill="#ffffff55" />
                   {[-15, 15].map((u) => (
-                    <circle key={u} cx={u} cy="133" r="6" fill="#1d3947" />
+                    <g
+                      key={u}
+                      transform={
+                        'translate(' + u + ' 133) rotate(' + (x * 180) / (Math.PI * 6) + ')'
+                      }
+                    >
+                      <circle r="6" fill="#1d3947" />
+                      <circle r="3" fill="#cadeda" />
+                      <path d="M0 0H5" stroke="#fff" />
+                    </g>
                   ))}
                   <text textAnchor="middle" y={120} className="light">
                     {fmt(m)}

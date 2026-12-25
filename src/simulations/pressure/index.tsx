@@ -73,13 +73,26 @@ export default {
             aria-label={'U-tube. Open minus gas level ' + p.level + ' metres'}
             viewBox="0 0 420 254"
           >
+            <defs>
+              <linearGradient id="tube-fluid" x2="0" y2="1">
+                <stop stopColor="#59cbbf" />
+                <stop offset="1" stopColor="#157d87" />
+              </linearGradient>
+            </defs>
             <rect width="420" height="254" rx="18" fill="#f1f7f6" />
             <path d={tube} stroke="#557e80" strokeWidth="46" fill="none" />
             <path d={tube} stroke="white" strokeWidth="40" fill="none" />
             <path
               d={`M105 ${left}V180Q105 221 148 221H272Q315 221 315 180V${right}`}
-              stroke="#379f99"
+              stroke="url(#tube-fluid)"
               strokeWidth="40"
+              fill="none"
+            />
+            <path
+              d="M94 48V178Q94 229 148 232H272Q326 232 326 180V48"
+              stroke="#ffffff6b"
+              strokeWidth="5"
+              strokeLinecap="round"
               fill="none"
             />
             <g textAnchor="middle" fontWeight="bold">

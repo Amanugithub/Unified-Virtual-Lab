@@ -1,3 +1,27 @@
+import { useContext } from 'react'
+import { Edit } from '../../framework/manipulation'
+function ScaleThumb({ ph }: { ph: number }) {
+  const edit = useContext(Edit)
+  return (
+    <i
+      data-handle="Solution pH"
+      style={{ left: (ph / 14) * 100 + '%', touchAction: 'none', cursor: 'ew-resize' }}
+      onPointerDown={(e) => {
+        if (e.button !== 0 || !e.isPrimary) return
+        e.stopPropagation()
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }}
+      onPointerMove={(e) => {
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
+        e.stopPropagation()
+        const rect = e.currentTarget.parentElement!.getBoundingClientRect()
+        const value =
+          Math.round(1400 * Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))) / 100
+        edit({ h: 10 ** -value })
+      }}
+    />
+  )
+}
 import { fmt } from '../../framework/contracts'
 import { TrialSet } from '../TrialSet'
 import { Formula } from '../../framework/Math'
@@ -56,7 +80,7 @@ const def: Definition = {
             apply={['Set pH', (u) => ({ h: 10 ** (-14 * u) })]}
             label="pH scale"
             keys={[
-              ['Solution', '#162f33'],
+              ['Drag solution', '#162f33'],
               ['Neutral', '#263531', 'dash'],
             ]}
             bounds={[0, 0, 1, 1]}
@@ -77,7 +101,7 @@ const def: Definition = {
           >
             <div className="scale" aria-hidden="true">
               <span className="neutral-mark" style={{ left: (neutralPH / 14) * 100 + '%' }} />
-              <i style={{ left: (ph / 14) * 100 + '%' }} />
+              <ScaleThumb ph={ph} />
             </div>
             <div className="settings-head">
               <small>0</small>

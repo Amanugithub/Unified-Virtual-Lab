@@ -1,4 +1,4 @@
-import { investigation, whole, field, Actions, task, fmt, Play } from './tools'
+import { investigation, whole, field, Actions, task, fmt, Play, Scene, Handle } from './tools'
 import { Plane } from '../../framework/Plane'
 import { section, conicGraph } from './maths'
 import { Rotate, type V } from './Rotate'
@@ -23,6 +23,7 @@ export default investigation({
     const r = section(p)
     const t = Math.atan(r.slope)
     const scale = 20
+    const pivot = 110 - scale * p.offset
     const start = -p.offset / (Math.sin(t) + Math.cos(t)),
       end = p.tilt === 45 ? start + p.offset * 6 : -p.offset / (Math.sin(t) - Math.cos(t))
     const margin = Math.abs(end - start) * (p.tilt < 45 ? 0.16 : 0.7)
@@ -96,6 +97,38 @@ export default investigation({
               )
             }}
           </Rotate>
+          <Scene label="Side view of the cut through the axis" height={204}>
+            <path d="M140 30H300L140 190H300Z" fill="#d7eee9" stroke="#39867a" strokeWidth={2} />
+            <path d="M220 14V198M114 110H326" stroke="#5c827d" strokeDasharray="4 5" />
+            <text x="18" y="36">
+              Side view
+            </text>
+            <text x="346" y="110">
+              {fmt(p.tilt)}°
+            </text>
+            <g transform={'translate(220 ' + pivot + ') rotate(' + -p.tilt + ')'}>
+              <path d="M-72 0H60" stroke="#6943ab" strokeWidth={4} strokeLinecap="round" />
+            </g>
+            <Handle
+              label="Cut height"
+              x={220}
+              y={pivot}
+              move={(_, y) => ({ offset: (110 - y) / scale })}
+            />
+            <Handle
+              label="Cut angle"
+              color="#6943ab"
+              x={220 + 60 * Math.cos(t)}
+              y={pivot - 60 * Math.sin(t)}
+              move={(x, y) => ({
+                tilt: (Math.atan2(pivot - y, Math.max(0, x - 220)) * 180) / Math.PI,
+              })}
+            />
+          </Scene>
+          <p>
+            Drag orange vertically to raise the cut. Turn purple until the cut is parallel to the
+            cone’s side.
+          </p>
           <Play name="tilt" value={p.tilt} param="tilt" end={80} step={1} />
           <Actions
             items={[

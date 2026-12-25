@@ -65,6 +65,21 @@ const examples: Inputs[] = [
   { mode: 1, extra: 500 },
   { mode: 2, branch: 1 },
   { mode: 1, kind: 3, sweep: 360 },
+  { mu: 0.25, travel: 100 },
+  { speed: 6, radius: 3 },
+  { heat: 1800 },
+  { height: 3, tilt: 30 },
+  { secondary: 200 },
+  { impact: 0 },
+  { wave: 300, bias: 2 },
+  { atom: 3, charge: -1 },
+  { cat: 1, area: 2 },
+  { dose: 12 },
+  { ay: 4 },
+  { a: 3 },
+  { rule: 1, x: 2 },
+  { shape: 1, depth: 25 },
+  { fee: 60, people: 4 },
 ]
 for (const [i, { id, activity }] of catalogue.entries()) {
   it(activity + ' has a reachable independent challenge', async () => {

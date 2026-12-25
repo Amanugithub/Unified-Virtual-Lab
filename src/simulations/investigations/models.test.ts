@@ -3,6 +3,12 @@ import { transform, matrix, intersect } from './geometry'
 import { press, circuit, friction, orbit, orbitalPhase } from './mechanics'
 import { average, abundance, ionisation, titrate, light, heavy } from './chemistry'
 
+it('accounts for normal force and downhill gravity on a slope', () => {
+  const r = friction({ angle: 30, mass: 2, push: 0, mu: 0.4, ratio: 0.5, sliding: 0 })
+  expect(r.normal).toBeCloseTo(9.8 * Math.sqrt(3), 10)
+  expect(r.downhill).toBeCloseTo(9.8, 10)
+  expect(r.acceleration).toBeCloseTo(4.9 - 0.98 * Math.sqrt(3), 10)
+})
 it('ACT-21 rigid motions preserve distances and only reflections reverse orientation', () => {
   for (const kind of [0, 1, 2, 3]) {
     const { image, reversed } = transform({ kind, x: 1, y: 2, angle: 90, dx: 3, dy: -2 })

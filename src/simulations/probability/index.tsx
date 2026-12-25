@@ -291,6 +291,7 @@ function display({ event, count }: Inputs, batch?: Batch, selection?: string) {
           )}
         </div>
         <Chart
+          draggable={false}
           apply={['Set trial count', (x) => ({ count: x })]}
           title="Running proportion"
           xLabel="Trials completed"

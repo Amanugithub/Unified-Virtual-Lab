@@ -14,6 +14,15 @@ async function drag(page: Page, name: string, dx: number, dy: number) {
 test('dragging apparatus edits actual fields and never creates evidence', async ({ page }) => {
   test.setTimeout(60000)
   const cases: [string, string, string, number, number][] = [
+    ['PH-06', 'Ramp tilt', 'angle', 0, -55],
+    ['PH12-25', 'Wind secondary', 'secondary', 0, 40],
+    ['CH12-04', 'Weak acid amount', 'acid', 0, -32],
+    ['M-18', 'Line anchor', 'ax', 34, 0],
+    ['M12-09', 'Evaluation point', 'x', 38, 0],
+    ['PH-05', 'Turn particle', 'phase', 0, -38],
+    ['PH-09', 'Move block', 'travel', 36, 0],
+    ['M-08', 'Cut angle', 'tilt', -20, -52],
+    ['M12-17', 'Inspect strip', 'strip', 95, 0],
     ['M-17', 'A', 'ax', 35, 0],
     ['M-01', 'Shift', 'h', -55, 0],
     ['M-10', 'Value 1', 'v0', 0, -39],
@@ -159,4 +168,40 @@ test('a swipe moves the manometer past equilibrium without scrolling', async ({
   } finally {
     await page.close()
   }
+})
+
+test('dragging from air engages depth testing and crossed fields balance the beam', async ({
+  page,
+}) => {
+  await page.goto('/#/lab/SIM-PH12-17/explore')
+  await drag(page, 'Immersion depth', 0, 75)
+  await expect(page.locator('#immersion')).toBeVisible()
+  await page.goto('/#/lab/SIM-CH-01/explore')
+  await button(page, 'Explore cathode rays').click()
+  await button(page, 'Cross the fields').click()
+  await expect(
+    page.locator('.metrics dt[aria-label="Screen displacement (mm)"] + dd'),
+  ).toHaveAttribute('aria-label', '0')
+  await drag(page, 'Electron screen spot', 0, 32)
+  await expect(page.locator('#electric')).not.toHaveValue('500')
+  await button(page, 'Back to scattering').click()
+  await expect(page.locator('#impact')).toBeVisible()
+})
+
+test('the input stays draggable at an excluded root and the pH scale edits concentration', async ({
+  page,
+}) => {
+  await page.goto('/#/lab/SIM-M-05/explore')
+  for (const name of ['Test common root', 'Test denominator root']) {
+    await button(page, name).click()
+    const point = page.locator('[data-handle="Evaluation point"]')
+    await expect(point).toContainText('×')
+    await drag(page, 'Evaluation point', 45, 0)
+    await expect(point).not.toContainText('×')
+  }
+  await page.goto('/#/lab/SIM-CH12-02/explore')
+  const concentration = page.locator('#h')
+  const initial = Number(await concentration.inputValue())
+  await drag(page, 'Solution pH', 60, 0)
+  await expect.poll(async () => Number(await concentration.inputValue())).toBeLessThan(initial)
 })

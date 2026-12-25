@@ -1,3 +1,4 @@
+import { coordinate, timeFraction, type Timing } from './playback'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { useContext, useState, useEffect, useEffectEvent, type ReactNode } from 'react'
 import { Edit } from '../../framework/manipulation'
@@ -31,6 +32,8 @@ export function Play({
   start = 0,
   end,
   step,
+  timing = 'linear',
+  duration,
 }: {
   name: string
   param: string
@@ -38,24 +41,51 @@ export function Play({
   start?: number
   end: number
   step: number
+  timing?: Timing
+  duration?: number
 }) {
   const edit = useContext(Edit)
   const [playing, set] = useState(false)
   const first = step < 0 ? end : start
-  const tick = useEffectEvent(() => {
-    if (step > 0 ? value >= end : value <= start) return set(false)
-    edit({ [param]: Math.max(start, Math.min(end, value + step)) })
+  const origin = useEffectEvent(() => value)
+  const advance = useEffectEvent((next: number) => {
+    if (value !== next) edit({ [param]: next })
   })
   useEffect(() => {
     if (!playing) return
-    const timer = setInterval(tick, 50)
     const stop = () => set(false)
+    if (!step || end <= start) {
+      stop()
+      return
+    }
+    // Keep a continuous playhead. Quantizing each frame separately loses sub-step motion.
+    let position = timeFraction(origin(), start, end, timing)
+    const seconds = duration ?? ((end - start) * 0.05) / Math.abs(step)
+    let last = performance.now(),
+      frame: number
+    function draw(now: number) {
+      const elapsed = Math.max(0, Math.min(100, now - last))
+      last = now
+      position = Math.min(1, Math.max(0, position + (Math.sign(step) * elapsed) / (1000 * seconds)))
+      advance(coordinate(position, start, end, timing))
+      if (step > 0 ? position >= 1 : position <= 0) stop()
+      else frame = requestAnimationFrame(draw)
+    }
+    frame = requestAnimationFrame(draw)
+    const interrupt = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest('.grip,.field,.plot-surface'))
+        stop()
+    }
+    document.addEventListener('pointerdown', interrupt, true)
+    document.addEventListener('keydown', interrupt, true)
     document.addEventListener('visibilitychange', stop)
     return () => {
-      clearInterval(timer)
+      cancelAnimationFrame(frame)
+      document.removeEventListener('pointerdown', interrupt, true)
+      document.removeEventListener('keydown', interrupt, true)
       document.removeEventListener('visibilitychange', stop)
     }
-  }, [playing])
+  }, [playing, step, start, end, timing, duration])
   return (
     <div className="presets">
       <button

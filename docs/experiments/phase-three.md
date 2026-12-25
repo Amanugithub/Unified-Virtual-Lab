@@ -4,7 +4,7 @@
 
 The [library](../design/phase-three/library.png) keeps subject, grade, activity, alphabetical ordering and compact display controls. Use the star on a card or inside a workspace to add a favorite. The Favorites view lists starred labs. Recently visited shows the last lab used first, without duplicate entries when switching modes. Use the shared search and filters to narrow either view.
 
-The [12 learning paths](../design/phase-three/paths.png) organize all 60 labs into sequences of five. Choose a question and open a step to enter Experiment. Use the next lab link to move forward or return to the path to review completed steps. Each step uses the existing completion rules of its guided experiment. Opening a lab alone does not earn credit. These are suggested teaching sequences, and students may start at any step.
+The [original 12 learning paths](../design/phase-three/paths.png) and [three additional paths](frontier.md) organize all 75 labs into sequences of five. Choose a question and open a step to enter Experiment. Use the next lab link to move forward or return to the path to review completed steps. Each step uses the existing completion rules of its guided experiment. Opening a lab alone does not earn credit. These are suggested teaching sequences, and students may start at any step.
 
 ## Investigate
 

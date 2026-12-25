@@ -32,6 +32,14 @@ The three live modules share the settings panel, observation table and guided pr
 
 ## Interaction and motion
 
+The [catalogue](refinement/home.jpg) uses a dark landscape feature, a learning path with an animated trajectory and a compact filter area. The three subjects have different preview backgrounds. The [parameter help card](refinement/orientation.jpg) opens from the selected icon and flips above it near the lower edge. The card and decorative movement respect reduced motion.
+
+Both interactive 3D cameras project a grid on the horizontal XZ plane, with Y representing height. The corner compass follows the camera independently of zoom. The grid fades as it turns edge-on. Its spacing is illustrative, with no unit scale.
+
+The shared playback control advances by elapsed frame time, with a 100 ms cap after a stalled frame. It pauses on document visibility changes and direct instrument edits. The [ramp](refinement/ramp.jpg) uses distance proportional to elapsed time squared. In the cone, volume increases linearly with elapsed time. The ramp, circular motion and spring run at half speed. The filling animation rescales duration to 2–12 seconds. Model time and recorded values stay in physical units. Free Fall trail dots are spaced by one thirtieth of the flight duration. Reaction particles reflect at boundaries to illustrate movement, while the rate equation determines concentrations.
+
+[Browser checks](../../e2e/visuals.spec.ts) exercise rotation, zoom, manual playback interruption and help card placement.
+
 The featured drop runs once and can be replayed. The catalogue uses a short stagger capped at 210 ms. Mode selection slides between Explore and Experiment. Guide progress advances through the instructions and fills on completion. Recording briefly confirms the observation number on the button. The persistent count remains available to screen readers.
 
 Use CSS for presentation and leave the simulation clock, plots and numerical values synchronized. With reduced motion enabled, the landscape stays still, the preview replay button is hidden and feedback appears immediately. Learners can still play or step through Free Fall.

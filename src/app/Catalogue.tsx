@@ -29,10 +29,12 @@ const icons = { P: Orbit, M: ChartSpline, C: FlaskConical }
 const keys = ['', 'P', 'C', 'M'] as const
 
 const methods: Record<string, number[]> = {
-  'Plot & compare': [56, 57, 58, 60, 41, 42, 43, 44, 2, 5, 6, 7, 16, 18, 23, 29],
-  'Build & transform': [49, 51, 53, 55, 59, 36, 37, 39, 45, 4, 19, 21, 22, 25],
-  'Run an experiment': [48, 50, 52, 54, 38, 40, 3, 8, 10, 13, 14, 15, 20, 28, 30],
-  'Explore motion & forces': [46, 47, 31, 32, 33, 34, 35, 1, 9, 11, 12, 17, 24, 26, 27],
+  'Plot & compare': [
+    63, 69, 72, 73, 74, 56, 57, 58, 60, 41, 42, 43, 44, 2, 5, 6, 7, 16, 18, 23, 29,
+  ],
+  'Build & transform': [65, 68, 71, 75, 49, 51, 53, 55, 59, 36, 37, 39, 45, 4, 19, 21, 22, 25],
+  'Run an experiment': [66, 67, 70, 48, 50, 52, 54, 38, 40, 3, 8, 10, 13, 14, 15, 20, 28, 30],
+  'Explore motion & forces': [61, 62, 64, 46, 47, 31, 32, 33, 34, 35, 1, 9, 11, 12, 17, 24, 26, 27],
 }
 function category(pairs: string[], byGrade: boolean) {
   const labels = [
@@ -83,7 +85,7 @@ export function Catalogue({
   }
   return (
     <>
-      <div className="title">
+      <div className="title library-heading">
         <h1>Simulation library</h1>
         {current !== 'Learning paths' && (
           <label className="search">
@@ -152,75 +154,79 @@ export function Catalogue({
               <PathCard index={0} sessions={sessions} open={() => choose('Learning paths', 0)} />
             </div>
           )}
-          <div className="filters">
-            <div role="group" aria-label="Subject" className="subjects">
-              {keys.map((key) => {
-                const Icon = key ? icons[key] : LayoutGrid
-                return (
+          <div className="library-tools">
+            <div className="filters">
+              <div role="group" aria-label="Subject" className="subjects">
+                {keys.map((key) => {
+                  const Icon = key ? icons[key] : LayoutGrid
+                  return (
+                    <button
+                      key={key}
+                      aria-pressed={filters.subject === key}
+                      onClick={() => onChange({ ...filters, subject: key })}
+                    >
+                      <Icon size={17} />
+                      {key ? subjects[key] : 'All subjects'}
+                    </button>
+                  )
+                })}
+              </div>
+              <Dropdown
+                className="grade"
+                label="Grade"
+                value={filters.grade || 'all'}
+                options={['all', '11', '12'].map((value) => ({
+                  value,
+                  label: value === 'all' ? 'All grades' : 'Grade ' + value,
+                }))}
+                onChange={(value) => onChange({ ...filters, grade: value === 'all' ? '' : value })}
+              />
+            </div>
+            <div className="results">
+              <span role="status">
+                {rows.length} {rows.length === 1 ? 'simulation' : 'simulations'}
+              </span>
+              {active && (
+                <button
+                  onClick={() =>
+                    onChange({ ...initialFilters, layout, group, collection: current })
+                  }
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+            <div className="browse-bar">
+              <div className="group-controls" role="group" aria-label="Organize simulations">
+                <Layers size={17} />
+                {(['all', 'method', 'subject', 'grade', 'az'] as const).map((key, i) => (
                   <button
                     key={key}
-                    aria-pressed={filters.subject === key}
-                    onClick={() => onChange({ ...filters, subject: key })}
+                    aria-pressed={group === key}
+                    onClick={() => onChange({ ...filters, group: key })}
                   >
-                    <Icon size={17} />
-                    {key ? subjects[key] : 'All subjects'}
+                    {['All labs', 'By activity', 'By subject', 'By grade', 'A–Z'][i]}
                   </button>
-                )
-              })}
-            </div>
-            <Dropdown
-              className="grade"
-              label="Grade"
-              value={filters.grade || 'all'}
-              options={['all', '11', '12'].map((value) => ({
-                value,
-                label: value === 'all' ? 'All grades' : 'Grade ' + value,
-              }))}
-              onChange={(value) => onChange({ ...filters, grade: value === 'all' ? '' : value })}
-            />
-          </div>
-          <div className="results">
-            <span role="status">
-              {rows.length} {rows.length === 1 ? 'simulation' : 'simulations'}
-            </span>
-            {active && (
-              <button
-                onClick={() => onChange({ ...initialFilters, layout, group, collection: current })}
-              >
-                Clear filters
-              </button>
-            )}
-          </div>
-          <div className="browse-bar">
-            <div className="group-controls" role="group" aria-label="Organize simulations">
-              <Layers size={17} />
-              {(['all', 'method', 'subject', 'grade', 'az'] as const).map((key, i) => (
+                ))}
+              </div>
+              <div className="layout-controls" role="group" aria-label="Layout">
                 <button
-                  key={key}
-                  aria-pressed={group === key}
-                  onClick={() => onChange({ ...filters, group: key })}
+                  title="Gallery"
+                  aria-label="Gallery"
+                  aria-pressed={layout === 'gallery'}
+                  onClick={() => onChange({ ...filters, layout: 'gallery' })}
                 >
-                  {['All labs', 'By activity', 'By subject', 'By grade', 'A–Z'][i]}
+                  <LayoutGrid size={18} />
                 </button>
-              ))}
-            </div>
-            <div className="layout-controls" role="group" aria-label="Layout">
-              <button
-                title="Gallery"
-                aria-label="Gallery"
-                aria-pressed={layout === 'gallery'}
-                onClick={() => onChange({ ...filters, layout: 'gallery' })}
-              >
-                <LayoutGrid size={18} />
-              </button>
-              <button
-                title="Compact list"
-                aria-label="Compact list"
-                aria-pressed={layout === 'compact'}
-                onClick={() => onChange({ ...filters, layout: 'compact' })}
-              >
-                <List size={19} />
-              </button>
+                <button
+                  title="Compact list"
+                  aria-label="Compact list"
+                  aria-pressed={layout === 'compact'}
+                  onClick={() => onChange({ ...filters, layout: 'compact' })}
+                >
+                  <List size={19} />
+                </button>
+              </div>
             </div>
           </div>
           {rows.length ? (

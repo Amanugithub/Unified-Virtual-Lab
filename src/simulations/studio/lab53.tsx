@@ -3,6 +3,7 @@ import {
   choice,
   field,
   Rotate,
+  Trend,
   Ball,
   Actions,
   fmt,
@@ -119,6 +120,19 @@ export default investigation({
           <p>
             Visible contribution · {fmt(shown.reduce((s, a) => s + a.share, 0))} particles. Readings
             always describe the entire cell.
+          </p>
+          <Trend
+            title="Particles per nm³"
+            axis="Cell side (nm)"
+            min={0.2}
+            max={1}
+            value={p.side}
+            curves={[['Full cell', (a) => total / a ** 3]]}
+            set={['Change cell side', 'side']}
+          />
+          <p>
+            Drag the density point. The 3D view fits the cell to the screen. Doubling its side
+            multiplies the physical volume by eight.
           </p>
           <Explain title="Count shared sites" tex="N=N_c/8+N_e/4+N_f/2+N_i">
             {[0.125, 0.25, 0.5, 1]

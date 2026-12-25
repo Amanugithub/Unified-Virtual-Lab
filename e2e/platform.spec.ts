@@ -35,7 +35,7 @@ test('favorites survive reload, recent labs last one session, paths link to guid
   await expect(page.locator('.display')).toBeVisible()
   await page.getByRole('link', { name: 'Simulation library' }).click()
   await click('Learning paths')
-  await expect(page.locator('.path-card')).toHaveCount(12)
+  await expect(page.locator('.path-card')).toHaveCount(15)
   await page.locator('.path-card').first().click()
   await page.locator('.path-guide a').first().click()
   await expect(page.locator('.guide .instruction')).toBeVisible()
