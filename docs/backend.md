@@ -61,6 +61,12 @@ Each sync request carries kind, lab, key, revision, mutation and data. Use revis
 
 The idb library queues unsent changes in IndexedDB by student ID. A loaded lab can keep working through an interruption. Sync resumes on reconnection, page visibility changes, sign-in or **Sync now**. Initial sign-in, loading uncached labs, grading and server reports require connectivity. Browser storage can be blocked or cleared. Wait for **Saved** before leaving a shared computer and always sign out. Workspaces have limits of 200 rows, 150 interventions, 100 saved designs and a 2 MiB request body. Up to 1,000 active notebook copies are allowed. The current API reads a whole personal library and calculates progress from attempt history. Measure and paginate those queries before a large rollout.
 
+## Render API with Vercel and Neon
+
+Use the repository root as the build context and Dockerfile as the Dockerfile path. Leave the Docker command override empty. Render builds the default stage, applies pending migrations with Prisma and starts NestJS on the injected PORT. The named web stage is only for the separate Compose deployment.
+
+Set DATABASE_URL to your Neon connection string in Render, APP_ORIGIN to `https://unified-virtual-lab.vercel.app` without a trailing slash or hash and TRUST_PROXY to `1` behind Render’s proxy. Set the health check path to `/api/health`. Check that both the Render and Vercel URLs return HTTP 200 and `{"ok":true}` at that path. Vercel forwards API requests through the rewrite in vercel.json.
+
 ## Deployment and operations
 
 For the Compose stack set SITE_HOST to the public DNS name without scheme or port. Set POSTGRES_PASSWORD to a new URL-safe secret such as the output of `openssl rand -hex 32`. Do not deploy the example values. Point DNS at the server, allow ports 80 and 443 and run `docker compose up --build -d`. Caddy serves the static build and forwards /api to one internal API container. The migration job waits for PostgreSQL and must succeed before the API starts. Database and certificate data live in named volumes. Localhost HTTPS may require trusting Caddy's local CA.

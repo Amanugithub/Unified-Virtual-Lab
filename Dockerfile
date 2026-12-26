@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 COPY package*.json ./
 RUN npm ci --ignore-scripts
 COPY . .
-RUN npm run api:build && npm run build
+RUN npm run api:build
 
 FROM build AS migrate
 USER node
@@ -21,6 +21,14 @@ ENV NODE_ENV=production HOST=0.0.0.0 PORT=3100
 USER node
 CMD ["node","build/api.mjs"]
 
+FROM build AS frontend
+RUN npm run build
+
 FROM caddy:2-alpine AS web
-COPY --from=build /app/dist /srv
+COPY --from=frontend /app/dist /srv
 COPY Caddyfile /etc/caddy/Caddyfile
+
+# Single-service hosts build the last stage. Keep Prisma CLI for startup migrations.
+FROM migrate AS render
+ENV NODE_ENV=production HOST=0.0.0.0
+CMD ["sh", "-c", "npm run db:migrate && exec node build/api.mjs"]
