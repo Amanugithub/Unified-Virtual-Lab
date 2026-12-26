@@ -1,5 +1,7 @@
 # Unified Virtual Lab project handoff
 
+**Student account extension · DEC-029** — The [student backend](backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.
+
 See the [75-lab refinement audit](experiments/refinement-audit.md) for textbook references, student actions and model limits.
 
 Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Science and Mathematics is a fourth-year software engineering capstone at Adama Science and Technology University, Ethiopia. The team of seven or more is delivering a working browser product and a Software Requirements Specification (SRS). The project lead manages deadlines and team availability. Use the [MVP backlog](experiments/mvp-backlog.md) for the 14 required simulations and guided investigations (DEC-011 and DEC-014).
@@ -10,7 +12,7 @@ Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Scienc
 
 [ACT-61–75](experiments/frontier.md) adds five labs per subject and three paths through the new material.
 
-[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
+[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. For guests, only starred lab IDs persist in browser storage. Download a report before ending a session.
 
 [Phase 2](experiments/phase-two.md) revisits ACT-31–60 with eight expanded investigations and 22 prediction exercises. The guide includes worked examples, screenshots and model limits.
 

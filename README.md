@@ -1,5 +1,9 @@
 # Unified Virtual Lab
 
+**Student account extension · DEC-029** — The [student backend](docs/backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.
+
+With Node 24 and local PostgreSQL tools installed, run `npm ci --ignore-scripts`, then `npm run api:local` and `npm run dev -- --strictPort` in separate terminals. Open [Sign in](http://localhost:5173/#/student) to create an account.
+
 See the [75-lab refinement audit](docs/experiments/refinement-audit.md) for textbook references, student actions and model limits.
 
 **Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Science and Mathematics** is an Ethiopian software engineering capstone. Students will use a browser to explore mathematics, physics and chemistry and carry out guided investigations.
@@ -12,7 +16,7 @@ The team has [checked curriculum evidence and calculations](docs/curriculum/cons
 
 [ACT-61–75](docs/experiments/frontier.md) adds five labs per subject and three paths through the new material.
 
-[Phase 3](docs/experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
+[Phase 3](docs/experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. For guests, only starred lab IDs persist in browser storage. Download a report before ending a session.
 
 [Phase 2](docs/experiments/phase-two.md) revisits ACT-31–60 with eight expanded investigations and 22 prediction exercises. The guide includes worked examples, screenshots and model limits.
 
@@ -37,7 +41,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open the local address printed by Vite. Use `npm run check` for formatting, lint, tests, type checking and the production build. After building, `npm run preview` serves the static files in `dist/`. The host needs no backend or special route rewrites. See [contribution guidelines](CONTRIBUTING.md) for browser tests and conventions.
+Open the local address printed by Vite. Use `npm run check` for formatting, lint, tests, type checking and the production build. After building, `npm run preview` serves the static files in `dist/`. Guest access needs no API or special route rewrites. See [contribution guidelines](CONTRIBUTING.md) for browser tests and conventions.
 
 ## Working in this repository
 

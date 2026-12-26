@@ -1,0 +1,152 @@
+import { useState } from 'react'
+import { BookOpenCheck, NotebookPen } from 'lucide-react'
+import type { Definition, Session } from '../framework/contracts'
+import { catalogue } from '../simulations/catalogue'
+import { problem, useStudent } from './store'
+type Question = { question: string; options: string[] }
+type Result = { passed: boolean; feedback: string }
+export function StudentLab({
+  def,
+  state,
+  invalid,
+}: {
+  def: Definition
+  state: Session
+  invalid: boolean
+}) {
+  const store = useStudent()
+  const [quiz, setQuiz] = useState<Question>()
+  const [result, show] = useState('')
+  const [pending, wait] = useState(false)
+  if (!store) return null
+  const base = 'learning/' + def.id + '/'
+  async function attempt(choice?: number) {
+    if (!store) return
+    wait(true)
+    try {
+      const { inputs, custom, time, events, batch } = state
+      const data =
+        choice === undefined
+          ? { kind: 'challenge', trial: { inputs, custom, time, events, batch } }
+          : { kind: 'quiz', choice }
+      const solution = await store.call<Result>(base + 'attempts', 'POST', {
+        ...data,
+        id: crypto.randomUUID(),
+      })
+      show((solution.passed ? 'Correct. ' : 'Try again. ') + solution.feedback)
+    } catch (e) {
+      show(problem(e))
+    } finally {
+      wait(false)
+    }
+  }
+  return (
+    <>
+      <p className="retention" role="status">
+        {store.status} · My labs
+      </p>
+      <details className="student-box">
+        <summary>
+          <BookOpenCheck size={18} />
+          Check my understanding
+        </summary>
+        <p>
+          Earn one check for the quiz and one for solving this lab’s challenge. Only the latest
+          results count toward mastery.
+        </p>
+        <div className="presets">
+          <button
+            disabled={pending}
+            onClick={async () => {
+              try {
+                show('')
+                setQuiz(await store.call<Question>(base + 'quiz'))
+              } catch (e) {
+                show(problem(e))
+              }
+            }}
+          >
+            Start quiz
+          </button>
+          <button disabled={pending || invalid} onClick={() => void attempt()}>
+            Check current challenge
+          </button>
+        </div>
+        {quiz && (
+          <>
+            <strong>{quiz.question}</strong>
+            <div className="presets">
+              {quiz.options.map((s, i) => (
+                <button disabled={pending} key={s} onClick={() => void attempt(i)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        <p role="status">{result}</p>
+      </details>
+    </>
+  )
+}
+export function SaveEntry({ id, pair }: { id: string; pair: number[] }) {
+  const store = useStudent()
+  const [message, show] = useState('')
+  if (!store) return null
+  return (
+    <details className="student-box">
+      <summary>
+        <NotebookPen size={18} />
+        Save to my notebook
+      </summary>
+      <form
+        className="student-form"
+        onSubmit={(e) => {
+          e.preventDefault()
+          const session = store.labs.get(id)
+          if (!session) return
+          const data = new FormData(e.currentTarget)
+          const title = String(data.get('title')).trim()
+          if (!title) {
+            show('Enter a title.')
+            return
+          }
+          store.saveNote(id, {
+            title,
+            notes: String(data.get('notes')),
+            hypothesis: String(data.get('hypothesis')),
+            session,
+            pair: session.rows.length >= 2 ? pair : [],
+          })
+          e.currentTarget.reset()
+          show('Added to My labs. ' + store.status)
+          void store.flush().then(() => show('Added to My labs. ' + store.status))
+        }}
+      >
+        <label>
+          Experiment title
+          <input
+            name="title"
+            required
+            maxLength={120}
+            defaultValue={catalogue.find((l) => l.id === id)?.title}
+          />
+        </label>
+        <label>
+          Hypothesis
+          <textarea name="hypothesis" maxLength={3000} />
+        </label>
+        <label>
+          Personal notes
+          <textarea name="notes" maxLength={10000} />
+        </label>
+        <small>
+          Keep a copy of the setup, observations, selected comparison and conclusion. Reopen the
+          experiment to explore its graphs.
+        </small>
+        <button className="primary">Save experiment</button>
+        <span role="status">{message}</span>
+      </form>
+    </details>
+  )
+}

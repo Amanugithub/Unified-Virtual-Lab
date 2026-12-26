@@ -14,7 +14,13 @@ function escape(value: string) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
 }
-export function report(def: Definition, rows: Row[], conclusion: string, pair: number[]) {
+export function report(
+  def: Definition,
+  rows: Row[],
+  conclusion: string,
+  pair: number[],
+  notebook?: { title: string; hypothesis: string; notes: string },
+) {
   const lab = catalogue.find((l) => l.id === def.id)
   const name = escape(lab?.title ?? def.id)
   const [a, b] = pair.map((i) => rows[i])
@@ -39,6 +45,7 @@ export function report(def: Definition, rows: Row[], conclusion: string, pair: n
  </style><header>Unified Virtual Lab · ${escape(def.activity)} · ${new Date().toISOString().slice(0, 10)}<h1>${name}</h1>
  <small>${escape(def.id)} · Model ${escape(def.version)} · ${rows.length} observations</small></header>
  <p>${escape(lab?.objective ?? def.guide.title)}</p>
+ ${notebook ? '<h2>' + escape(notebook.title) + '</h2><h3>Hypothesis</h3><blockquote>' + escape(notebook.hypothesis) + '</blockquote><h3>Notebook</h3><blockquote>' + escape(notebook.notes) + '</blockquote>' : ''}
  <h2>Investigation</h2><p>${escape(def.guide.predict)}</p>
  ${
    a && b

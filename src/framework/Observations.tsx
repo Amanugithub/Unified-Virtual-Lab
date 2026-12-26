@@ -1,3 +1,4 @@
+import { SaveEntry } from '../student/StudentLab'
 import { downloadReport } from './report'
 import { Download } from 'lucide-react'
 import { Notation } from './Math'
@@ -51,9 +52,12 @@ export const Observations = memo(function Observations({
         )}
       </div>
       {!rows.length ? (
-        <p className="notice">
-          Record a reading to compare trials here. Reset keeps your observations.
-        </p>
+        <>
+          <SaveEntry id={def.id} pair={[]} />
+          <p className="notice">
+            Record a reading to compare trials here. Reset keeps your observations.
+          </p>
+        </>
       ) : (
         <>
           {rows.length > 1 && (
@@ -138,6 +142,7 @@ export const Observations = memo(function Observations({
               </small>
             </div>
           </div>
+          <SaveEntry id={def.id} pair={pair} />
           {def.analysis?.(
             guided ? rows.filter((r) => r.mode === 'experiment' && r.attempt === attempt) : rows,
           )}

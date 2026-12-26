@@ -133,7 +133,7 @@ function Loader({
   if (error)
     return (
       <div role="alert">
-        Could not load {lab.title}. Retry the connection. Refreshing the page clears this session.
+        Could not load {lab.title}. Retry the connection. Refreshing the page clears guest work.
         <button
           onClick={() => {
             fail(false)

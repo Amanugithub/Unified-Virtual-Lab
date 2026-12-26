@@ -1,3 +1,6 @@
+import { StudentLab } from '../student/StudentLab'
+import { StudentContext } from '../student/store'
+import { useContext } from 'react'
 import { Edit } from './manipulation'
 import { Reference } from './Reference'
 import { Notation, Equations } from './Math'
@@ -31,6 +34,7 @@ export function Lab({
   guided: boolean
   objective: string
 }) {
+  const student = useContext(StudentContext)
   const [state, set] = useState(() => sessions.get(def.id) ?? fresh(def))
   const [draft, setDraft] = useState(state.custom ?? '')
   const editor = def.custom
@@ -71,6 +75,24 @@ export function Lab({
     sessions.delete(def.id)
     sessions.set(def.id, state)
   }, [sessions, def.id, state])
+  useLayoutEffect(() => {
+    if (!student) return
+    const save = () => {
+      const latest = sessions.get(def.id)
+      if (latest) student.saveLab(def.id, latest)
+    }
+    window.addEventListener('pagehide', save)
+    return () => {
+      window.removeEventListener('pagehide', save)
+      save()
+    }
+  }, [student, sessions, def.id])
+  useEffect(() => {
+    if (!student) return
+    // Avoid persisting every animation frame or pointer movement.
+    const timer = window.setTimeout(() => student.saveLab(def.id, state), 160)
+    return () => window.clearTimeout(timer)
+  }, [student, def.id, state])
   function change(values: Record<string, string>, preset = false) {
     if (preset) customize('')
     setRecorded(0)
@@ -453,7 +475,11 @@ export function Lab({
               {recordIssue}
             </p>
           )}
-          <p className="retention">Saved only in this tab until refresh or session end.</p>
+          {student ? (
+            <StudentLab def={def} state={state} invalid={invalid} />
+          ) : (
+            <p className="retention">Saved only in this tab until refresh or session end.</p>
+          )}
           <span role="status">
             {rows.length
               ? rows.length +

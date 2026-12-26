@@ -1,5 +1,7 @@
 # Unified Virtual Lab · Software Requirements Specification
 
+**Student account extension · DEC-029** — The [student backend](../backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.
+
 **MVP baseline 1.0 · TASK-007 · 15 December 2026**
 
 Adama Science and Technology University · Fourth-year software engineering capstone

@@ -3,6 +3,8 @@ import ts from 'typescript-eslint'
 import hooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 export default [
+  { ignores: ['api/generated/**'] },
+  { files: ['api/**/*.mjs'], languageOptions: { globals: globals.node } },
   js.configs.recommended,
   ...ts.configs.recommended,
   {

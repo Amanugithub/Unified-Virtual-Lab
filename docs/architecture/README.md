@@ -1,5 +1,7 @@
 # Architecture and technical decisions
 
+**Student account extension · DEC-029** — The [student backend](../backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.
+
 TASK-008A–D · 15 December 2026 · Working design for the [SRS](../requirements/srs.md) and [14 investigations](../experiments/mvp-backlog.md)
 
 | Decision area | Record |
