@@ -16,12 +16,14 @@ export function StudentLab({
 }) {
   const store = useStudent()
   const [quiz, setQuiz] = useState<Question>()
+  const [selection, select] = useState<number>()
   const [result, show] = useState('')
   const [pending, wait] = useState(false)
   if (!store) return null
   const base = 'learning/' + def.id + '/'
   async function attempt(choice?: number) {
     if (!store) return
+    select(choice)
     wait(true)
     try {
       const { inputs, custom, time, events, batch } = state
@@ -59,6 +61,7 @@ export function StudentLab({
             disabled={pending}
             onClick={async () => {
               try {
+                select(undefined)
                 show('')
                 setQuiz(await store.call<Question>(base + 'quiz'))
               } catch (e) {
@@ -75,9 +78,15 @@ export function StudentLab({
         {quiz && (
           <>
             <strong>{quiz.question}</strong>
-            <div className="presets">
+            <div className="presets answer-list">
               {quiz.options.map((s, i) => (
-                <button disabled={pending} key={s} onClick={() => void attempt(i)}>
+                <button
+                  data-letter={String.fromCharCode(65 + i)}
+                  aria-pressed={selection === i}
+                  disabled={pending}
+                  key={s}
+                  onClick={() => void attempt(i)}
+                >
                   {s}
                 </button>
               ))}

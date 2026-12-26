@@ -1,3 +1,28 @@
+import {
+  ArrowLeft,
+  BookOpenCheck,
+  Target,
+  Flame,
+  CheckCheck,
+  Atom,
+  FlaskConical,
+  Shapes,
+  Trophy,
+  ArrowUpRight,
+  History,
+  Compass,
+  LayoutGrid,
+  NotebookPen,
+  Settings2,
+  RefreshCw,
+  Search,
+  Download,
+  Trash2,
+  Play,
+  Clock3,
+  CloudCheck,
+  CloudOff,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { catalogue } from '../simulations/catalogue'
@@ -17,6 +42,15 @@ type Summary = {
 }
 const title = (id: string) => catalogue.find((l) => l.id === id)?.title ?? id
 const day = (date: string) => new Date(date).toLocaleDateString()
+function SubjectIcon({ id }: { id: string }) {
+  const subject = catalogue.find((l) => l.id === id)?.pairs[0][0]
+  const Icon = subject === 'P' ? Atom : subject === 'C' ? FlaskConical : Shapes
+  return (
+    <span aria-hidden="true" className={'subject-stamp stamp-' + subject}>
+      <Icon />
+    </span>
+  )
+}
 function Overview({ store }: { store: StudentStore }) {
   const [data, set] = useState<Summary>()
   const [error, warn] = useState('')
@@ -44,68 +78,107 @@ function Overview({ store }: { store: StudentStore }) {
           [data.mastered, 'Labs mastered'],
           [data.passed + ' / ' + data.attempts, 'Checks passed'],
           [data.streak, 'Day streak'],
-        ].map(([n, label]) => (
-          <div key={label}>
-            <b>{n}</b>
-            <small>{label}</small>
-          </div>
-        ))}
+        ].map(([n, label], i) => {
+          const Icon = [BookOpenCheck, Target, CheckCheck, Flame][i]
+          return (
+            <div key={label}>
+              <Icon />
+              <b>{n}</b>
+              <small>{label}</small>
+            </div>
+          )
+        })}
       </div>
-      <p>
-        Mastery requires a correct quiz and a successful challenge in the same lab. Your most recent
-        result for each counts. Streaks use UTC days.
-      </p>
+      <details className="score-key">
+        <summary>How progress works</summary>
+        <p>
+          Mastery requires a correct quiz and a successful challenge in the same lab. Your most
+          recent result for each counts. Streaks use UTC days.
+        </p>
+      </details>
       {!!data.achievements.length && (
         <div className="student-awards">
           {data.achievements.map((a) => (
-            <span key={a}>{a}</span>
+            <span key={a}>
+              <Trophy size={16} />
+              {a}
+            </span>
           ))}
         </div>
       )}
       <div className="student-grid">
         <section className="student-card">
-          <h2>Suggested next</h2>
+          <h2>
+            <Compass />
+            Suggested next
+          </h2>
           {data.recommendations.map((r) => (
             <Link className="student-row" key={r.lab} to={'/lab/' + r.lab + '/explore'}>
+              <SubjectIcon id={r.lab} />
               <b>{title(r.lab)}</b>
-              <small>{r.reason} →</small>
+              <small>{r.reason}</small>
+              <ArrowUpRight />
             </Link>
           ))}
           {!data.recommendations.length && <p>You have mastered all available labs.</p>}
         </section>
         <section className="student-card">
-          <h2>Resume an experiment</h2>
+          <h2>
+            <History />
+            Resume an experiment
+          </h2>
           {Array.from(store.labs.entries())
             .reverse()
             .map(([id, s]) => (
               <Link key={id} className="student-row" to={'/lab/' + id + '/experiment'}>
+                <SubjectIcon id={id} />
                 <b>{title(id)}</b>
                 <small>
                   {s.rows.length} observations · {s.complete ? 'Complete' : 'Step ' + (s.step + 1)}
                 </small>
+                <ArrowUpRight />
               </Link>
             ))}
-          {!store.labs.size && <Link to="/">Choose your first lab →</Link>}
+          {!store.labs.size && (
+            <div className="student-empty">
+              <FlaskConical />
+              <b>No experiments yet</b>
+              <p>Open a lab to start saving your work.</p>
+              <Link className="primary" to="/">
+                Explore the library <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          )}
         </section>
       </div>
       <div className="student-grid">
         <section className="student-card">
-          <h2>Topic mastery</h2>
+          <h2>
+            <Target />
+            Topic mastery
+          </h2>
           {!data.mastery.length && <p>Start a quiz in any lab to see your results.</p>}
           {data.mastery.map((m) => (
             <Link key={m.lab} className="student-row" to={'/lab/' + m.lab + '/explore'}>
-              {title(m.lab)}
+              <SubjectIcon id={m.lab} />
+              <b>{title(m.lab)}</b>
               <small>
                 {m.score} / 2 · {m.reason}
               </small>
+              <ArrowUpRight />
             </Link>
           ))}
         </section>
         <section className="student-card">
-          <h2>Recent checks</h2>
+          <h2>
+            <Clock3 />
+            Recent checks
+          </h2>
+          {!data.recent.length && <p>Quiz and challenge results will appear here.</p>}
           {data.recent.map((m, i) => (
             <div className="student-row" key={i}>
-              {title(m.lab)}
+              <SubjectIcon id={m.lab} />
+              <b>{title(m.lab)}</b>
               <small>
                 {day(m.createdAt)} · {m.kind} · {m.passed ? 'Passed' : 'Review'}
               </small>
@@ -161,20 +234,37 @@ function Notebook({ store }: { store: StudentStore }) {
   )
   return (
     <>
-      <label className="student-form">
-        Search experiments
-        <input type="search" value={query} onChange={(e) => search(e.target.value)} />
-      </label>
+      <div className="student-line notebook-bar">
+        <h2>
+          <NotebookPen />
+          My notebook <small>{notes.length}</small>
+        </h2>
+        <label className="student-form">
+          <Search />
+          <input
+            type="search"
+            aria-label="Search experiments"
+            placeholder="Search experiments"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
+      </div>
       {error && <p role="alert">{error}</p>}
       {!notes.length && (
-        <p>
-          {query
-            ? 'No matching entries.'
-            : 'Choose Save to my notebook in the Observations section of any lab.'}
-        </p>
+        <div className="student-card student-empty">
+          <NotebookPen />
+          <b>{query ? 'Try another search' : 'Your notebook is empty'}</b>
+          <p>
+            {query
+              ? 'No matching entries.'
+              : 'Choose Save to my notebook in the Observations section of any lab.'}
+          </p>
+        </div>
       )}
       {notes.map(({ data: n, key, lab, updatedAt }) => (
-        <article key={key} className="student-card">
+        <article key={key} className="student-card notebook-entry">
+          <SubjectIcon id={lab} />
           <small>
             {title(lab)} · {day(updatedAt)}
           </small>
@@ -185,17 +275,34 @@ function Notebook({ store }: { store: StudentStore }) {
               {n.hypothesis}
             </p>
           )}
-          <p>{n.notes}</p>
-          <p>{n.session.conclusion}</p>
+          {n.notes && (
+            <p>
+              <strong>Notes </strong>
+              {n.notes}
+            </p>
+          )}
+          {n.session.conclusion && (
+            <p>
+              <strong>Conclusion </strong>
+              {n.session.conclusion}
+            </p>
+          )}
           <div className="presets">
-            <button onClick={() => restore(lab, n.session)}>Reopen experiment</button>
-            <button onClick={() => void download(lab, key)}>Download report</button>
+            <button onClick={() => restore(lab, n.session)}>
+              <Play />
+              Reopen experiment
+            </button>
+            <button onClick={() => void download(lab, key)}>
+              <Download />
+              Download report
+            </button>
             <button
               onClick={() => {
                 if (window.confirm('Remove this notebook entry and its report?'))
                   store.saveNote(lab, null, key)
               }}
             >
+              <Trash2 />
               Delete entry
             </button>
           </div>
@@ -292,31 +399,39 @@ export function Dashboard({ store, exit }: { store: StudentStore; exit: () => vo
   const [revision, refresh] = useState(0)
   return (
     <div className="student-page">
-      <Link to="/">← Simulation library</Link>
+      <Link to="/">
+        <ArrowLeft size={16} />
+        Simulation library
+      </Link>
       <div className="student-line">
         <h1>{store.student.name}’s labs</h1>
-        <button
-          onClick={async () => {
-            await store.flush()
-            if (store.dirty) {
-              show('')
-              return
-            }
-            try {
-              await store.load()
-              refresh((n) => n + 1)
-              show(store.dirty ? '' : 'Up to date.')
-            } catch (e) {
-              show(problem(e))
-            }
-          }}
-        >
-          Sync now
-        </button>
+        <div className="sync-tools">
+          <span role="status">
+            {store.dirty ? <CloudOff /> : <CloudCheck />}
+            {store.status}
+          </span>
+          <button
+            onClick={async () => {
+              await store.flush()
+              if (store.dirty) {
+                show('')
+                return
+              }
+              try {
+                await store.load()
+                refresh((n) => n + 1)
+                show(store.dirty ? '' : 'Up to date.')
+              } catch (e) {
+                show(problem(e))
+              }
+            }}
+          >
+            <RefreshCw />
+            Sync now
+          </button>
+        </div>
       </div>
-      <p role="status">
-        {store.status} {message === 'Up to date.' && store.dirty ? '' : message}
-      </p>
+      {message && !(store.dirty && message === 'Up to date.') && <p role="status">{message}</p>}
       {[...store.rejected].map(([id, { change, message }]) => (
         <section key={id} className="student-card">
           <h2>
@@ -354,12 +469,16 @@ export function Dashboard({ store, exit }: { store: StudentStore; exit: () => vo
           </div>
         </section>
       ))}
-      <div role="group" className="presets" aria-label="Student pages">
-        {['Overview', 'Notebook', 'Settings'].map((t) => (
-          <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
-            {t}
-          </button>
-        ))}
+      <div role="group" className="student-tabs" aria-label="Student pages">
+        {['Overview', 'Notebook', 'Settings'].map((t, i) => {
+          const Icon = [LayoutGrid, NotebookPen, Settings2][i]
+          return (
+            <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
+              <Icon />
+              {t}
+            </button>
+          )
+        })}
       </div>
       {tab === 'Overview' ? (
         <Overview key={revision} store={store} />
