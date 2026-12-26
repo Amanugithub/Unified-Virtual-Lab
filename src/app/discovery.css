@@ -52,9 +52,12 @@ body:has(.library-heading) .header-actions button:first-of-type {
 }
 .discovery .feature .feature-scene {
   height: 100%;
-  right: 0;
+  /* Anchor the drop line (x = 445 of 780) as the card crops the landscape. */
+  left: 65%;
+  right: auto;
   bottom: 0;
-  width: 82%;
+  width: auto;
+  transform: translateX(-57.051282%);
   mask-image: linear-gradient(90deg, transparent, #000 53%);
 }
 .discovery .feature::before {
@@ -291,6 +294,9 @@ body:has(.library-heading) .header-actions button:first-of-type {
   }
 }
 @media (max-width: 920px) {
+  .discovery .feature .feature-scene {
+    left: 71%;
+  }
   .library-tools {
     display: flex;
     flex-direction: column;
@@ -316,9 +322,7 @@ body:has(.library-heading) .header-actions button:first-of-type {
     padding: 22px 18px;
   }
   .discovery .feature .feature-scene {
-    width: 118%;
-    height: 100%;
-    right: -28%;
+    left: 74%;
   }
   .discovery .feature::before {
     background: linear-gradient(105deg, #103f41 19%, #103f41c4 48%, transparent 70%);

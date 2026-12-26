@@ -3,16 +3,19 @@ import { Dropdown } from './Dropdown'
 import { Notation } from './Math'
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import type { Row } from './contracts'
+import { LabOrbit } from './LabOrbit'
+import type { Field, Row } from './contracts'
 
 export const modeLabel = (r: Row) =>
   r.mode === 'experiment' ? 'Experiment ' + r.attempt : 'Explore'
 
 export function CompareTrials({
+  fields: controls,
   rows,
   pair,
   setPair,
 }: {
+  fields: Field[]
   rows: Row[]
   pair: number[]
   setPair: (pair: number[]) => void
@@ -21,6 +24,12 @@ export function CompareTrials({
   const [a, b] = pair.map((i) => rows[i])
   const fields = Array.from(new Set([...Object.keys(a.cells), ...Object.keys(b.cells)]))
   const changed = fields.filter((key) => a.cells[key] !== b.cells[key])
+  const reading = changed.find(
+    (key) =>
+      key !== 'Run' &&
+      !controls.some((f) => f.label === key) &&
+      difference(a.cells[key], b.cells[key]),
+  )
   const visible = changesOnly ? changed : fields
   return (
     <section className="comparison" aria-label="Trial comparison">
@@ -57,6 +66,25 @@ export function CompareTrials({
           />{' '}
           Differences only
         </label>
+      </div>
+      <div className="orbit-note" role="status">
+        <LabOrbit mood={reading ? 'surprised' : 'curious'} />
+        <span>
+          {reading ? (
+            <>
+              <b>
+                <Notation text={reading} />
+              </b>{' '}
+              went from <Notation text={a.cells[reading]} /> in trial {pair[0] + 1} to{' '}
+              <Notation text={b.cells[reading]} /> in trial {pair[1] + 1}. What else changed between
+              these trials?
+            </>
+          ) : changed.length ? (
+            'Which differences did you choose, and which did the model produce?'
+          ) : (
+            'These trials match at the displayed precision. Try changing one setting and predict which reading will change.'
+          )}
+        </span>
       </div>
       {visible.length > 0 && (
         <table className="comparison-values" aria-label="Side by side readings">

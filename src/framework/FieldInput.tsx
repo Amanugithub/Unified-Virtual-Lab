@@ -1,3 +1,4 @@
+import { ParameterSlider } from './ParameterSlider'
 import { ControlHelp } from './ControlHelp'
 import { parameterHelp } from './parameterHelp'
 import { Dropdown } from './Dropdown'
@@ -65,8 +66,8 @@ export function FieldInput({
             aria-describedby={f.key + '-hint'}
             onChange={(e) => change(e.target.value)}
           />
-          <input
-            type="range"
+          <ParameterSlider
+            logarithmic={f.log}
             aria-label={f.label + ' slider'}
             min={min}
             max={max}
@@ -84,12 +85,17 @@ export function FieldInput({
             className={error ? 'error' : ''}
             role={error ? 'alert' : undefined}
           >
-            {error ||
-              (f.log ? 'Log scale · ' : '') +
-                f.min +
-                ' to ' +
-                f.max +
-                (focus ? ' · Arrow keys to adjust' : '')}
+            {error || (
+              <>
+                <span>{f.min}</span>
+                <span>
+                  {[f.log && 'Log scale', focus && 'Arrow keys to adjust']
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+                <span>{f.max}</span>
+              </>
+            )}
           </small>
         </>
       )}

@@ -99,27 +99,24 @@ export function PathCard({
         <Route size={17} /> Learning path <ArrowRight size={18} />
       </span>
       {index === 0 && (
-        <svg
-          className="path-flight"
-          viewBox="0 0 350 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 82Q175 -54 350 82"
-            fill="none"
-            stroke="#c5baff"
-            strokeDasharray="4 6"
-            strokeWidth="2"
-          />
-          <path
-            d="M0 82Q175 -54 350 82"
-            fill="none"
-            stroke="#f9c88b"
-            strokeWidth="3"
-            className="flight-trail"
-            pathLength="1"
-          />
+        <svg className="path-flight" aria-hidden="true">
+          <svg viewBox="0 0 350 100" preserveAspectRatio="none">
+            <path
+              d="M0 82Q175 -54 350 82"
+              fill="none"
+              stroke="#c5baff"
+              strokeDasharray="4 6"
+              strokeWidth="2"
+            />
+            <path
+              d="M0 82Q175 -54 350 82"
+              fill="none"
+              stroke="#f9c88b"
+              strokeWidth="3"
+              className="flight-trail"
+              pathLength="1"
+            />
+          </svg>
           {[
             [18, 69],
             [96, 28],
@@ -129,8 +126,8 @@ export function PathCard({
           ].map(([x, y], i) => (
             <circle
               key={i}
-              cx={x}
-              cy={y}
+              cx={(x / 350) * 100 + '%'}
+              cy={y + '%'}
               r="5"
               fill={sessions.get(path.labs[i].id)?.complete ? '#7af2cd' : '#fff'}
               stroke="#6154a2"

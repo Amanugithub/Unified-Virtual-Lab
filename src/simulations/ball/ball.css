@@ -60,11 +60,6 @@
     font-size: 13px;
   }
 }
-/* The two component presets retain their precise angles. */
-.field:has(#angle) {
-  grid-template-columns: auto minmax(0, 1fr);
-}
-
 .ball-caption button {
   font-size: 13px;
   border: 1px solid #90beb4;

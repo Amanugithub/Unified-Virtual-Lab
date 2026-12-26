@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parameter sliders · Unified Virtual Lab</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f3f7f6;
+      color: #162f33;
+      margin: 0;
+      font:
+        14px/1.45 Inter,
+        system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 28px;
+    }
+    header,
+    .row,
+    .ends,
+    h2,
+    .entry,
+    .adjust {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header,
+    .row,
+    .ends {
+      justify-content: space-between;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 26px;
+      letter-spacing: -1px;
+    }
+    p {
+      color: #52686b;
+      margin: 4px 0 20px;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: white;
+      border: 1px solid #d5e2de;
+      border-radius: 20px;
+      padding: 8px 15px;
+      font-weight: 600;
+      color: #125c50;
+    }
+    button:hover {
+      background: #e1f4ed;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    article {
+      --accent: #125c50;
+      --soft: #e1f5ed;
+      --size: 24px;
+      --thumb: 22px;
+      --height: 22px;
+      --rail: 6px;
+      background: white;
+      border-radius: 24px;
+      padding: 20px 24px;
+      border: 1px solid #dbe6e3;
+      box-shadow: 0 4px 10px #143e3605;
+    }
+    h2 {
+      font-size: 17px;
+      letter-spacing: -0.5px;
+      gap: 10px;
+    }
+    h2 b {
+      font-size: 13px;
+      border-radius: 10px;
+      color: var(--accent);
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+    }
+    .field {
+      margin-top: 17px;
+    }
+    .field + .field {
+      border-top: 1px solid #eaf0ee;
+      padding-top: 16px;
+      margin-top: 14px;
+    }
+    label {
+      font-weight: 600;
+    }
+    .row {
+      justify-content: start;
+      position: relative;
+      gap: 5px;
+    }
+    .help {
+      border: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 28px;
+      color: #637d79;
+    }
+    .tip {
+      position: absolute;
+      top: 100%;
+      z-index: 3;
+      background: #fff;
+      border: 1px solid #dae4e0;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px #173c3424;
+      padding: 13px;
+      max-width: 255px;
+    }
+    .entry {
+      margin-left: auto;
+      border-radius: 11px;
+      background: var(--soft);
+      padding: 0 11px;
+      height: 34px;
+      gap: 5px;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .entry span {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    input[type='number'] {
+      text-align: right;
+      background: transparent;
+      padding: 0;
+      border: 0;
+      width: 46px;
+      appearance: textfield;
+      outline: 0;
+    }
+    input::-webkit-inner-spin-button {
+      appearance: none;
+    }
+    .entry:focus-within,
+    .control:has(:focus-visible) {
+      outline: 2px solid #246eac;
+      outline-offset: 3px;
+    }
+    .entry:has(:invalid) {
+      outline: 2px solid #ad3333;
+    }
+    .control {
+      height: 44px;
+      position: relative;
+      flex: 1;
+      display: grid;
+      align-items: center;
+      border-radius: 12px;
+      isolation: isolate;
+    }
+    input[type='range'] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: grab;
+      appearance: none;
+      z-index: 2;
+      touch-action: pan-y;
+    }
+    input[type='range']:active {
+      cursor: grabbing;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      appearance: none;
+      width: var(--size);
+      height: 40px;
+    }
+    input[type='range']::-moz-range-thumb {
+      width: var(--size);
+      height: 40px;
+      border: 0;
+    }
+    .track {
+      position: relative;
+      margin: 0 calc(var(--size) / 2);
+      height: var(--rail);
+      pointer-events: none;
+    }
+    .track:before,
+    .track:after,
+    .thumb,
+    .thumb:after {
+      content: '';
+      position: absolute;
+      border-radius: 50px;
+    }
+    .track:before,
+    .track:after {
+      inset: 0 calc(var(--size) / -2);
+      background: #e1ebe8;
+      z-index: -2;
+    }
+    .track:after {
+      right: calc(100% - var(--p));
+      background: var(--accent);
+      z-index: -1;
+    }
+    .thumb {
+      left: var(--p);
+      top: 50%;
+      width: var(--thumb);
+      height: var(--height);
+      translate: -50% -50%;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .ends {
+      font-size: 12px;
+      color: #5c7374;
+      margin-top: -4px;
+    }
+    .a {
+      --rail: 13px;
+      --thumb: 7px;
+      --height: 31px;
+    }
+    .a .thumb {
+      box-shadow: 0 0 0 4px white;
+    }
+    .a .track:after {
+      border-radius: 20px 0 0 20px;
+    }
+    .a .track:before {
+      background:
+        radial-gradient(circle at calc(100% - 7px) center, #759d94 2px, transparent 2.5px), #dbede7;
+    }
+    .a .control:active .thumb {
+      width: 4px;
+      height: 36px;
+    }
+    .b {
+      --rail: 4px;
+      --thumb: 20px;
+      --height: 25px;
+    }
+    .b .entry {
+      background: white;
+      border: 1px solid #c8d9d5;
+    }
+    :is(.b, .e) .track {
+      top: -5px;
+    }
+    :is(.b, .e) .tick {
+      position: absolute;
+      top: 8px;
+      width: 1px;
+      height: 5px;
+      background: #aec2bd;
+    }
+    :is(.b, .e) .major {
+      height: 10px;
+      background: #6e8d86;
+    }
+    .b .thumb {
+      border-radius: 8px 8px 6px 6px;
+      box-shadow: 0 2px 5px #123e3533;
+      outline: 2px solid white;
+    }
+    .b .thumb:after {
+      width: 2px;
+      height: 13px;
+      background: #c3f7e2;
+    }
+    .b .control:active .thumb {
+      height: 32px;
+    }
+    .c {
+      --rail: 32px;
+      --size: 34px;
+      --thumb: 26px;
+      --height: 26px;
+    }
+    .c .entry {
+      background: #f0f5f4;
+    }
+    .c .track:before {
+      background: #edf3f1;
+    }
+    .c .track:after {
+      right: calc(100% - var(--p) - 16px);
+      background: #9ae4c9;
+    }
+    .c .thumb {
+      box-shadow: 0 2px 4px #16423d25;
+    }
+    :is(.c, .e) .thumb:after {
+      height: 10px;
+      width: 2px;
+      background: #caffeb;
+      box-shadow:
+        -4px 0 #caffeb,
+        4px 0 #caffeb;
+    }
+    .c .control:active .thumb {
+      width: 31px;
+      height: 31px;
+    }
+    .e {
+      --size: 28px;
+      --thumb: 26px;
+      --height: 26px;
+      order: -1;
+      grid-column: 1/-1;
+      border-color: #a2d6c6;
+    }
+    .e .thumb {
+      outline: 2px solid white;
+      box-shadow: 0 2px 6px #125c5044;
+    }
+    .e .tick {
+      top: 11px;
+    }
+    .e .ends {
+      margin: 0 9px;
+    }
+    .e .control {
+      margin-top: 4px;
+    }
+    .e .control:active .thumb {
+      box-shadow: 0 0 0 7px #7de1bd59;
+    }
+    @media (min-width: 741px) {
+      .e {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 68px;
+      }
+      .e h2 {
+        grid-column: 1/-1;
+      }
+      .e .field + .field {
+        border: 0;
+        padding: 0;
+        margin-top: 17px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .e .control .thumb {
+        transition:
+          scale 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .e .control:active .thumb {
+        scale: 1.13;
+      }
+    }
+    .d {
+      --accent: #574b99;
+      --soft: #f0edff;
+      --rail: 5px;
+    }
+    .d .track:before {
+      background: #e6e3f5;
+    }
+    .d .thumb {
+      background: white;
+      border: 5px solid var(--accent);
+      box-shadow: 0 2px 5px #362a6b30;
+    }
+    .d .thumb:after {
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+    }
+    .d .control:active .thumb {
+      box-shadow: 0 0 0 7px #574b991c;
+    }
+    .d .ends {
+      margin-inline: 44px;
+    }
+    .adjust button {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--soft);
+      border: 0;
+    }
+    .adjust button:active {
+      background: #dcd4ff;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .thumb {
+        transition:
+          width 0.15s,
+          height 0.15s,
+          box-shadow 0.15s;
+      }
+      .control:hover .thumb {
+        scale: 1.06;
+        transition: scale 0.15s;
+      }
+    }
+    @media (max-width: 740px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      main {
+        padding: 16px;
+        max-width: 470px;
+      }
+      article {
+        padding: 17px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      p {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>Parameter sliders</h1>
+      <button id="reset">Reset</button>
+    </header>
+    <p>Ball trajectory · Drag a slider or type a value to compare all five designs.</p>
+    <section></section>
+  </main>
+  <script>
+    const parameters = [
+      {
+        key: 'speed',
+        label: 'Initial speed',
+        unit: 'm/s',
+        min: 1,
+        max: 40,
+        start: 24,
+        tip: 'How fast the ball moves as it leaves the launcher.',
+      },
+      {
+        key: 'angle',
+        label: 'Angle',
+        unit: '°',
+        min: 0,
+        max: 90,
+        start: 32,
+        tip: 'The launch direction above the horizontal. At 90° the ball goes straight up.',
+      },
+    ]
+    const designs = [
+      'Split rail',
+      'Precision ruler',
+      'Soft fill',
+      'Fine steps',
+      'Ruler with round grip',
+    ]
+    function renderField({ key, label, unit, min, max, tip }, letter) {
+      const id = letter + key
+      const interval = key === 'speed' ? 1 : 2
+      let ticks = ''
+      if (letter === 'b' || letter === 'e') {
+        for (let n = min; n <= max; n += interval) {
+          const major = n % (5 * interval) === 0 || n === min
+          ticks += `<i class="tick ${major ? 'major' : ''}" style="left:${(100 * (n - min)) / (max - min)}%"></i>`
+        }
+      }
+      const slider = `<div class="control"><div class="track">${ticks}<i class="thumb"></i></div><input type="range" aria-label="${label} slider" min="${min}" max="${max}" step=".1"></div>`
+      return `<div class="field" data-key="${key}">
+<div class="row"><label for="${id}">${label}</label>
+<button class="help" aria-label="About ${label}" aria-expanded="false" aria-controls="${id}tip"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="8.4"/><path d="M7.5 7.5a2.5 2.5 0 1 1 4 2L10 11M10 14v.1"/></svg></button>
+<div hidden class="tip" id="${id}tip">${tip}</div>
+<div class="entry"><input type="number" id="${id}" min="${min}" max="${max}" step=".1" aria-label="${label} (${unit})"><span>${unit}</span></div></div>
+${letter === 'd' ? `<div class="adjust"><button data-step="-1" aria-label="Decrease ${label}">−</button>${slider}<button data-step="1" aria-label="Increase ${label}">+</button></div>` : slider}
+<div class="ends"><span>${min}</span><span>${max}</span></div></div>`
+    }
+    document.querySelector('section').innerHTML = designs
+      .map((name, i) => {
+        const letter = 'abcde'[i]
+        return `<article id="${letter}" class="${letter}"><h2><b>${letter.toUpperCase()}</b>${name}</h2>${parameters.map((p) => renderField(p, letter)).join('')}</article>`
+      })
+      .join('')
+    for (const { key, start, min, max, unit } of parameters) {
+      const fields = [...document.querySelectorAll('[data-key=' + key + ']')]
+      let current
+      function sync(value, source) {
+        current = Math.max(min, Math.min(max, Math.round(value * 10) / 10))
+        for (const f of fields) {
+          f.style.setProperty('--p', ((current - min) / (max - min)) * 100 + '%')
+          for (const input of f.querySelectorAll('input'))
+            if (input !== source) input.value = current
+          f.querySelector('[type=range]').setAttribute('aria-valuetext', current + ' ' + unit)
+        }
+      }
+      for (const f of fields) {
+        for (const input of f.querySelectorAll('input')) {
+          input.oninput = () => {
+            if (input.value && input.validity.valid) sync(+input.value, input)
+          }
+          input.onblur = () => sync(current)
+        }
+        for (const button of f.querySelectorAll('[data-step]'))
+          button.onclick = () => sync(current + 0.1 * button.dataset.step)
+      }
+      document.querySelector('#reset').addEventListener('click', () => sync(start))
+      sync(start)
+    }
+    function closeTips() {
+      for (const btn of document.querySelectorAll('.help')) {
+        btn.setAttribute('aria-expanded', 'false')
+        btn.nextElementSibling.hidden = true
+      }
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.help'),
+        open = btn?.nextElementSibling.hidden
+      closeTips()
+      if (open) {
+        btn.nextElementSibling.hidden = false
+        btn.setAttribute('aria-expanded', 'true')
+      }
+    })
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTips()
+    })
+  </script>
+</html>

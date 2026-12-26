@@ -1,3 +1,4 @@
+import { ParameterSlider } from '../../framework/ParameterSlider'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { Handle } from '../../framework/Handle'
 import { fmt, type Definition } from '../../framework/contracts'
@@ -22,10 +23,9 @@ function Mixing({ p }: { p: import('../../framework/contracts').Inputs }) {
       />{' '}
       <label>
         Heat exchanged · {percent}%
-        <input
-          type="range"
-          min="0"
-          max="100"
+        <ParameterSlider
+          min={0}
+          max={100}
           value={percent}
           onChange={(e) => setPercent(+e.target.value)}
         />

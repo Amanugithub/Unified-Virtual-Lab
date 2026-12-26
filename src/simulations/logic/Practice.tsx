@@ -1,3 +1,4 @@
+import { AnswerOrbit } from '../../framework/LabOrbit'
 import { useRef, useState } from 'react'
 import { BookOpen, X } from 'lucide-react'
 import { Formula } from '../../framework/Math'
@@ -177,6 +178,7 @@ function Exercise({
         </>
       )}
       <div className="lesson-feedback" role="status">
+        {checked && <AnswerOrbit correct={done} />}
         {checked ? (
           done ? (
             <>
