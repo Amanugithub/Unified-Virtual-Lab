@@ -1,0 +1,68 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../api/generated"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id        String    @id @default(uuid()) @db.Uuid
+  username  String    @unique
+  password  String
+  recovery  String    @unique
+  grade     Int?
+  name      String
+  createdAt DateTime  @default(now())
+  sessions  Login[]
+  items     Item[]
+  attempts  Attempt[]
+}
+
+model Login {
+  digest    String   @id
+  studentId String   @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  expires   DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expires])
+  @@index([studentId])
+}
+
+enum ItemKind {
+  lab
+  star
+  notebook
+}
+
+model Item {
+  studentId String   @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  kind      ItemKind
+  key       String
+  lab       String
+  revision  Int      @default(1)
+  mutation  String   @db.Uuid
+  data      Json?
+  updatedAt DateTime @updatedAt
+
+  @@id([studentId, kind, key])
+  @@index([studentId, updatedAt])
+}
+
+model Attempt {
+  studentId String   @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  id        String   @db.Uuid
+  lab       String
+  kind      String
+  passed    Boolean
+  feedback  String
+  createdAt DateTime @default(now())
+
+  @@id([studentId, id])
+  @@index([studentId, createdAt])
+}

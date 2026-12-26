@@ -1,0 +1,15 @@
+**
+!src/
+!src/**
+!public/
+!public/**
+!api/
+!api/**
+api/generated/
+!prisma/
+!prisma/**
+!package*.json
+!*.config.ts
+!tsconfig.json
+!index.html
+!Caddyfile

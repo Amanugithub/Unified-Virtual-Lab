@@ -40,3 +40,5 @@ venv/
 # Browser test artifacts
 /test-results/
 /playwright-report/
+
+/api/generated/

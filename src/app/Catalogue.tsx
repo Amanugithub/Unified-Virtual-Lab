@@ -114,13 +114,11 @@ export function Catalogue({
       />
       {temporary && <p role="status">Device storage unavailable. Favorites are temporary.</p>}
       {current === 'Favorites' && (
-        <p className="collection-note">
-          Star a lab to keep it here on this device. Remove its star to forget it.
-        </p>
+        <p className="collection-note">Star a lab to keep it here. Remove its star to forget it.</p>
       )}
       {current === 'Recently visited' && (
         <p className="collection-note">
-          Your most recent labs in this session. Reopen one to continue with your observations.
+          Your most recent labs. Reopen one to continue with your observations.
         </p>
       )}
       {current === 'Learning paths' ? (

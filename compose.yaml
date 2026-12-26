@@ -1,0 +1,50 @@
+x-database: &database
+  DATABASE_URL: postgresql://uvl:${POSTGRES_PASSWORD:?Set a random URL-safe POSTGRES_PASSWORD}@db:5432/uvl
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: uvl
+      POSTGRES_DB: uvl
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U uvl -d uvl']
+      interval: 5s
+      retries: 15
+  migrate:
+    build: { context: ., target: migrate }
+    environment: *database
+    depends_on:
+      db: { condition: service_healthy }
+  api:
+    build: { context: ., target: api }
+    environment:
+      <<: *database
+      APP_ORIGIN: https://${SITE_HOST:-localhost}
+      TRUST_PROXY: '1'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3100/api/health').then(r=>process.exit(r.ok?0:1))",
+        ]
+      interval: 10s
+      retries: 10
+  web:
+    build: { context: ., target: web }
+    environment:
+      SITE_HOST: ${SITE_HOST:-localhost}
+    ports: ['80:80', '443:443']
+    volumes: ['certs:/data']
+    depends_on:
+      api: { condition: service_healthy }
+volumes:
+  postgres:
+  certs:

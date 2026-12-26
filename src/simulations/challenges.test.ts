@@ -1,3 +1,6 @@
+import { gradeChallenge, checkState, state } from '../../api/models'
+import { quiz } from '../../api/questions'
+import { fresh } from '../framework/contracts'
 import { expect, it } from 'vitest'
 import { defaults, validate, type Inputs } from '../framework/contracts'
 import { registry } from './registry'
@@ -109,5 +112,18 @@ for (const [i, { id, activity }] of catalogue.entries()) {
         ? def.custom!.view(inputs, '110000', batch)
         : def.view(inputs, i === 0 ? 1.2 : (def.clock?.duration(inputs) ?? 0), batch)
     expect(view.challenge?.met).toBe(true)
+    checkState(def, state.parse(fresh(def)))
+    expect(
+      gradeChallenge(def, {
+        inputs,
+        batch,
+        time: i === 0 ? 1.2 : (def.clock?.duration(inputs) ?? 0),
+        custom: activity === 'ACT-08' ? '110000' : undefined,
+      }).passed,
+    ).toBe(true)
+    const q = quiz(def)
+    expect(q.correct).toBeOneOf([0, 1, 2])
+    expect(new Set(q.options).size).toBe(3)
+    expect(q.why).toBeTruthy()
   })
 }

@@ -8,7 +8,7 @@
   flex-wrap: wrap;
   gap: 14px;
 }
-.header-actions button:first-child {
+.header-actions button:first-of-type {
   font-size: 13px;
   color: var(--muted);
 }

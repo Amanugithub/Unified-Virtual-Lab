@@ -1,5 +1,7 @@
 # Project status
 
+**Student account extension · DEC-029** — The [student backend](backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.
+
 See the [75-lab refinement audit](experiments/refinement-audit.md) for textbook references, student actions and model limits.
 
 UVL is an ASTU browser-based mathematics, physics and chemistry capstone for Ethiopian Grades 11–12. DEC-011 establishes the 14-simulation MVP backlog. The SRS is a working baseline. All 14 core investigations and 76 [additional labs](experiments/additions.md) are live in both modes. See the [handoff](project-handoff.md).
@@ -10,7 +12,7 @@ The [visual refinement](design/README.md#interaction-and-motion) adds camera ori
 
 [ACT-61–75](experiments/frontier.md) adds five labs per subject and three paths through the new material.
 
-[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. Only starred lab IDs persist in browser storage. Download a report before ending a session.
+[Phase 3](experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. For guests, only starred lab IDs persist in browser storage. Download a report before ending a session.
 
 [Phase 2](experiments/phase-two.md) revisits ACT-31–60 with eight expanded investigations and 22 prediction exercises. The guide includes worked examples, screenshots and model limits.
 
