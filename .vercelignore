@@ -1,0 +1,5 @@
+# NestJS runs on Render. Exclude it from Vercel function discovery.
+/api/
+# These tests import the server's grading and validation modules.
+/src/simulations/challenges.test.ts
+/src/student/validation.test.ts
