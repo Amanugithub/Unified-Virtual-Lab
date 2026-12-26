@@ -126,6 +126,7 @@ export function AccountForm({ start }: { start: (s: StudentStore) => void }) {
   const [code, setCode] = useState('')
   const [account, setAccount] = useState<Student>()
   const [message, show] = useState('')
+  const [field, focusField] = useState<HTMLInputElement | null>(null)
   const [busy, wait] = useState(false)
   const action =
     mode === 'login' ? 'Sign in' : mode === 'register' ? 'Create account' : 'Reset password'
@@ -154,6 +155,7 @@ export function AccountForm({ start }: { start: (s: StudentStore) => void }) {
         data,
       )
       if (result.recoveryCode) {
+        focusField(null)
         setAccount(result.student)
         setCode(result.recoveryCode)
       } else await open(result.student)
@@ -171,7 +173,23 @@ export function AccountForm({ start }: { start: (s: StudentStore) => void }) {
       </Link>
       <div className="auth-shell">
         <aside className="auth-art">
-          <Orbit />
+          <Orbit
+            interactive
+            lookAt={field}
+            mood={
+              busy
+                ? 'thinking'
+                : message
+                  ? 'surprised'
+                  : code
+                    ? 'celebrating'
+                    : field
+                      ? field.name === 'username'
+                        ? 'curious'
+                        : 'closed'
+                      : 'idle'
+            }
+          />
           <div>
             <h2>
               Your lab, wherever
@@ -200,7 +218,19 @@ export function AccountForm({ start }: { start: (s: StudentStore) => void }) {
                   : 'Open your notebook and continue your experiments.'}
             </p>
           )}
-          <form key={mode + !!code} className="student-form" onSubmit={submit}>
+          <form
+            key={mode + !!code}
+            className="student-form"
+            onSubmit={submit}
+            onFocus={(event) => {
+              if (event.target instanceof HTMLInputElement) {
+                focusField(event.target)
+                show('')
+              }
+            }}
+            onBlur={() => focusField(null)}
+            onInput={() => show('')}
+          >
             {code ? (
               <RecoveryCode code={code} />
             ) : (
@@ -233,6 +263,7 @@ export function AccountForm({ start }: { start: (s: StudentStore) => void }) {
                     key={m}
                     disabled={busy}
                     onClick={() => {
+                      focusField(null)
                       choose(m)
                       show('')
                     }}

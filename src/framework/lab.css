@@ -144,7 +144,7 @@ button:disabled {
 }
 .field {
   display: grid;
-  grid-template-columns: 1fr minmax(98px, 39%);
+  grid-template-columns: minmax(0, 1fr) clamp(112px, 34%, 128px);
   align-items: center;
   gap: 5px 12px;
   margin: 14px 0;
@@ -154,8 +154,11 @@ button:disabled {
   font-weight: 580;
 }
 .field input[type='number'] {
-  border: 1px solid #b9cbc6;
-  background: #fff;
+  border: 1px solid #c8d9d5;
+  background: white;
+  color: var(--green);
+  font-weight: 650;
+  text-align: right;
   padding: 7px 9px;
   border-radius: 10px;
   width: 100%;
@@ -168,8 +171,16 @@ button:disabled {
   outline: 3px solid #156bb1;
   outline-offset: 2px;
 }
-.field small,
-.field input[type='range'] {
+.field small:not(.error) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.field small {
+  margin-top: -6px;
   grid-column: 1/-1;
   color: var(--muted);
 }
@@ -837,29 +848,6 @@ button:disabled {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.lab-challenge {
-  background: #f3f2ff;
-  color: #453b7a;
-  padding: 10px 14px;
-  border-radius: 16px;
-  font-size: 14px;
-  margin-bottom: 15px;
-  line-height: 1.5;
-}
-.lab-challenge summary {
-  cursor: pointer;
-  font-weight: 650;
-}
-.lab-challenge strong {
-  display: block;
-  margin: 9px 0 3px;
-}
-.lab-challenge details {
-  margin-top: 6px;
-}
-.lab-challenge p {
-  margin: 3px 0;
-}
 .trial-note,
 .report-tools label {
   display: block;
@@ -922,4 +910,202 @@ button:disabled {
   font-size: 12px;
   color: #18594c;
   margin-top: 4px;
+}
+
+.lab-orbit {
+  display: inline-block;
+  width: 52px;
+  flex: none;
+  vertical-align: middle;
+  pointer-events: none;
+}
+.lab-orbit .orbit-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.orbit-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.guide .orbit-note,
+.comparison .orbit-note {
+  padding: 8px 12px;
+  background: #fff;
+  color: #174743;
+  border-radius: 16px;
+  margin: 8px 0;
+}
+.comparison .orbit-note {
+  background: #eff8f4;
+}
+.orbit-help summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 650;
+}
+.lab-challenge {
+  --challenge-ink: #554592;
+  --challenge-line: #dbd6f3;
+  --challenge-art: 148px;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  border: 1px solid var(--challenge-line);
+  color: #24263f;
+  background: linear-gradient(106deg, #e7e3ff, #f5f4ff 36%, #f1effe);
+}
+.lab-challenge[data-solved='true'] {
+  --challenge-ink: #125c50;
+  --challenge-line: #bcdfd4;
+  background: linear-gradient(106deg, #d6f5e9, #effaf5 36%, #e6f7f1);
+  color: var(--ink);
+}
+.lab-challenge > summary {
+  display: grid;
+  grid-template-columns: var(--challenge-art) minmax(0, 1fr) auto;
+  grid-template-areas: 'art label toggle' 'art goal toggle';
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  column-gap: 18px;
+  padding: 8px 24px 8px 8px;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.lab-challenge summary::-webkit-details-marker {
+  display: none;
+}
+.challenge-art {
+  grid-area: art;
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  background:
+    radial-gradient(circle at 86% 18%, #a695e7 2px, transparent 2.5px),
+    radial-gradient(circle at 15% 74%, #afa2ec 2px, transparent 2.5px);
+}
+.challenge-art .lab-orbit {
+  width: 116px;
+}
+.challenge-art::before,
+.challenge-art::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 14%;
+  top: 16%;
+  background: var(--challenge-ink);
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+}
+.challenge-art::after {
+  left: 79%;
+  top: 66%;
+  width: 10px;
+  height: 10px;
+}
+.challenge-label {
+  grid-area: label;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  align-self: end;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  color: var(--challenge-ink);
+}
+.lab-challenge summary strong {
+  grid-area: goal;
+  align-self: start;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.4;
+  font-weight: 630;
+  letter-spacing: -0.025em;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.challenge-toggle {
+  width: 132px;
+  grid-area: toggle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 24px;
+  border: 1px solid var(--challenge-line);
+  background: white;
+  color: var(--challenge-ink);
+}
+.lab-challenge summary:hover .challenge-toggle {
+  border-color: var(--challenge-ink);
+}
+.lab-challenge[open] .challenge-toggle svg:last-child {
+  transform: rotate(180deg);
+}
+.challenge-answer {
+  margin: 0 24px 0 calc(var(--challenge-art) + 26px);
+  border-top: 1px solid var(--challenge-line);
+  padding: 14px 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .challenge-toggle svg:last-child {
+    transition: transform 0.2s ease;
+  }
+  .challenge-toggle {
+    transition: border-color 0.2s ease;
+  }
+  .lab-challenge[open] .challenge-answer {
+    animation: challenge-hint 0.22s ease-out;
+  }
+  @keyframes challenge-hint {
+    from {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .lab-challenge {
+    --challenge-art: 94px;
+    margin-bottom: 14px;
+  }
+  .lab-challenge > summary {
+    grid-template-columns: var(--challenge-art) 1fr;
+    grid-template-areas: 'art label' 'art toggle' 'goal goal';
+    column-gap: 10px;
+    padding: 8px 16px 16px;
+  }
+  .challenge-art .lab-orbit {
+    width: 88px;
+  }
+  .challenge-art::before {
+    left: 0;
+  }
+  .challenge-art::after {
+    left: 88%;
+  }
+  .challenge-toggle {
+    justify-self: start;
+    width: 120px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .challenge-answer {
+    margin: 0 16px;
+  }
 }

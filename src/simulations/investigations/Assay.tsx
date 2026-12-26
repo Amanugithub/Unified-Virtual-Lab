@@ -1,3 +1,4 @@
+import { ParameterSlider } from '../../framework/ParameterSlider'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { fmt, type Definition, type EditorProps } from '../../framework/contracts'
 import { Formula } from '../../framework/Math'
@@ -114,8 +115,7 @@ function Editor({ value, change }: EditorProps) {
       />{' '}
       <label>
         Dispense NaOH (mL)
-        <input
-          type="range"
+        <ParameterSlider
           min={0}
           max={25 - p.initial}
           step=".05"

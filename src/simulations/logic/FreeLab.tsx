@@ -1,3 +1,4 @@
+import { AnswerOrbit } from '../../framework/LabOrbit'
 import { useState, type ReactNode } from 'react'
 import { Formula } from '../../framework/Math'
 import type { EditorProps } from '../../framework/contracts'
@@ -373,9 +374,12 @@ export function FreeLab({
             </button>
           ))}
           {answer?.pattern === bits.join('') && (
-            <span role="status">
-              {answer.bit === values.Y ? 'Correct.' : 'Check the trace above.'} Y for{' '}
-              {bits.join('')} is {values.Y}.
+            <span role="status" className="orbit-note">
+              <AnswerOrbit correct={answer.bit === values.Y} />
+              <span>
+                {answer.bit === values.Y ? 'Correct.' : 'Check the trace above.'} Y for{' '}
+                {bits.join('')} is {values.Y}.
+              </span>
             </span>
           )}
         </div>

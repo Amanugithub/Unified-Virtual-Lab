@@ -1,8 +1,11 @@
+import { pulseAction } from './app/actionPulse'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router'
 import { App } from './app/App'
 import './style.css'
+
+document.addEventListener('click', pulseAction, true)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,3 +1,4 @@
+import { AnswerOrbit } from '../framework/LabOrbit'
 import { useState } from 'react'
 import { BookOpenCheck, NotebookPen } from 'lucide-react'
 import type { Definition, Session } from '../framework/contracts'
@@ -17,12 +18,13 @@ export function StudentLab({
   const store = useStudent()
   const [quiz, setQuiz] = useState<Question>()
   const [selection, select] = useState<number>()
-  const [result, show] = useState('')
+  const [result, show] = useState<Result | string>('')
   const [pending, wait] = useState(false)
   if (!store) return null
   const base = 'learning/' + def.id + '/'
   async function attempt(choice?: number) {
     if (!store) return
+    show('')
     select(choice)
     wait(true)
     try {
@@ -35,7 +37,7 @@ export function StudentLab({
         ...data,
         id: crypto.randomUUID(),
       })
-      show((solution.passed ? 'Correct. ' : 'Try again. ') + solution.feedback)
+      show(solution)
     } catch (e) {
       show(problem(e))
     } finally {
@@ -93,7 +95,19 @@ export function StudentLab({
             </div>
           </>
         )}
-        <p role="status">{result}</p>
+        <p role="status" className="orbit-note">
+          {typeof result === 'string' ? (
+            result
+          ) : (
+            <>
+              <AnswerOrbit correct={result.passed} />
+              <span>
+                {result.passed ? 'Correct. ' : 'Try again. '}
+                {result.feedback}
+              </span>
+            </>
+          )}
+        </p>
       </details>
     </>
   )

@@ -73,7 +73,7 @@ export const Observations = memo(function Observations({
             </div>
           )}
           {comparing ? (
-            <CompareTrials rows={rows} pair={pair} setPair={select} />
+            <CompareTrials fields={def.fields} rows={rows} pair={pair} setPair={select} />
           ) : (
             <div
               className="scroll-table"

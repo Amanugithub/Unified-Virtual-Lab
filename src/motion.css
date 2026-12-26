@@ -227,3 +227,17 @@
     stroke-dashoffset: 26;
   }
 }
+
+.action-pulse {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: #baffea42;
+}
+
+.account-link > .action-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--green);
+}

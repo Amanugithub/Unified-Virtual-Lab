@@ -49,3 +49,13 @@ Use CSS for presentation and leave the simulation clock, plots and numerical val
 [Desktop comparison](trials-1366.png) · [Phone comparison](trials-360.png)
 
 After recording two observations, choose **Compare trials**. The latest pair opens first. Select any two different trial numbers and use **Differences only** to hide matching displayed values. Each trial retains its learning mode and attempt. The comparison reads the captured display values, so it keeps their units and precision. Return to **All trials** to inspect the complete table and guide stages.
+
+## Orbit in the lab
+
+Orbit introduces the optional challenge in a separate card above the simulation and parameter panels. The goal stays visible. Open **Hint** for a clue or **Explain** after solving it. In Experiment mode, open **Ask Orbit for a hint** to check the current setup against the remaining observations. The preview uses the guide’s evidence rules without saving a trial. Recording and completing the experiment remain student actions.
+
+In **Compare trials**, Orbit calls out the first changed numeric reading in the selected pair, skipping parameter labels and run numbers. The question invites interpretation without assigning a cause. Prediction and quiz reactions follow the existing answer checks. Text carries the feedback even with motion disabled.
+
+## Parameter sliders
+
+The labs use option B from the [interactive comparison](sliders.html). The precision ruler marks each decade on logarithmic scales and mirrors a native range input with a 44 px touch area. Numeric entry stays available for precise values. Logarithmic fields position the handle in log space and report the physical value to assistive technology. Playback and camera controls retain their own styling.

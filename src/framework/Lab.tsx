@@ -1,3 +1,4 @@
+import { GuideHint, LabOrbit } from './LabOrbit'
 import { StudentLab } from '../student/StudentLab'
 import { StudentContext } from '../student/store'
 import { useContext } from 'react'
@@ -6,7 +7,7 @@ import { Reference } from './Reference'
 import { Notation, Equations } from './Math'
 import { Observations } from './Observations'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { RotateCcw, Plus, Check } from 'lucide-react'
+import { ChevronDown, Lightbulb, RotateCcw, Plus, Check } from 'lucide-react'
 import {
   defaults,
   evidence,
@@ -129,7 +130,14 @@ export function Lab({
     custom && editor ? editor.view(inputs, custom, batch) : def.view(inputs, time, batch, events)
   const targets = useMemo(() => evidence(def, rows, attempt), [def, rows, attempt])
   const earned = targets.filter((t) => t.row).length
-  const missing = earned < targets.length
+  const pending = targets.find((t) => !t.row)
+  const missing = !!pending
+  const latest = rows.at(-1)
+  const missed =
+    latest?.mode === 'experiment' &&
+    latest.attempt === attempt &&
+    !targets.some((t) => t.row === latest)
+  const solved = challenge?.met && !invalid && !recordIssue
   const clear = useCallback(() => {
     setRecorded(0)
     set((previous) => ({ ...previous, rows: [], complete: false, conclusion: '', trialNote: '' }))
@@ -139,8 +147,8 @@ export function Lab({
     [],
   )
   const last = step === guide.steps.length - 1
-  function capture() {
-    const row: Row = {
+  function observation(): Row {
+    return {
       note: state.trialNote?.trim(),
       custom,
       batch: batch && { ...batch, outcomes: [...batch.outcomes] },
@@ -167,6 +175,9 @@ export function Lab({
         ...extraCells,
       },
     }
+  }
+  function capture() {
+    const row = observation()
     setRecorded(rows.length + 1)
     set((s) => ({ ...s, rows: [...s.rows, row], trialNote: '' }))
   }
@@ -219,6 +230,34 @@ export function Lab({
               <p>
                 <Notation text={guide.conclude} />
               </p>
+            )}
+            {complete ? (
+              <div className="orbit-note" role="status">
+                <LabOrbit mood="celebrating" />
+                <span>
+                  <b>Experiment complete!</b> What did your observations tell you about your
+                  prediction?
+                </span>
+              </div>
+            ) : (
+              pending && (
+                <GuideHint
+                  key={attempt}
+                  def={def}
+                  targets={targets}
+                  pending={pending.target}
+                  missed={missed}
+                  observation={observation}
+                  blocked={
+                    invalid
+                      ? 'Fix the highlighted input first.'
+                      : custom
+                        ? 'Switch back to the preset model to collect guide evidence.'
+                        : recordIssue ||
+                          (def.batch && !batch ? 'Run a batch before recording.' : undefined)
+                  }
+                />
+              )
             )}
             {last && !complete && missing && (
               <p>Record the outstanding observations below to finish.</p>
@@ -274,27 +313,41 @@ export function Lab({
           Showing the last valid readings. Correct the highlighted fields to continue.
         </p>
       )}
+      {challenge && (
+        <details className="lab-challenge" data-solved={!!solved}>
+          <summary>
+            <span className="challenge-art" aria-hidden="true">
+              <LabOrbit mood={solved ? 'celebrating' : 'curious'} />
+            </span>
+            <span className="challenge-label" role="status">
+              {solved ? (
+                <>
+                  <Check size={16} aria-hidden="true" />
+                  Solved
+                </>
+              ) : (
+                'Try a challenge'
+              )}
+            </span>
+            <strong>{challenge.goal}</strong>
+            <span className="challenge-toggle">
+              <Lightbulb size={17} aria-hidden="true" />
+              {solved ? 'Explain' : 'Hint'}
+              <ChevronDown size={16} aria-hidden="true" />
+            </span>
+          </summary>
+          <div className="challenge-answer" role="status">
+            {invalid
+              ? 'Correct the highlighted inputs to check your result. '
+              : recordIssue
+                ? recordIssue + ' '
+                : ''}
+            {solved ? challenge.why : challenge.hint}
+          </div>
+        </details>
+      )}
       <div className="workspace live">
         <section className="panel display" aria-label="Simulation">
-          {challenge && (
-            <details className="lab-challenge">
-              <summary>Try a challenge</summary>
-              <strong>{challenge.goal}</strong>
-              <div role="status">
-                {invalid || recordIssue
-                  ? 'Correct the setup to check your result.'
-                  : challenge.met
-                    ? 'Solved · ' + challenge.why
-                    : 'Keep experimenting'}
-              </div>
-              {!challenge.met && (
-                <details>
-                  <summary>Show a hint</summary>
-                  <p>{challenge.hint}</p>
-                </details>
-              )}
-            </details>
-          )}
           {def.extendTrials && (
             <div className="presets trial-buttons">
               {[1, 10, 100].map((n) => (

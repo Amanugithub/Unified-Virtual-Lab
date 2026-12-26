@@ -1,0 +1,113 @@
+.parameter-slider {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  position: relative;
+  height: 44px;
+  border-radius: 10px;
+  --handle: 24px;
+  container-type: inline-size;
+  --rail-color: var(--green);
+}
+.parameter-slider input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.parameter-slider input:active {
+  cursor: grabbing;
+}
+.parameter-slider:has(input:focus-visible) {
+  outline: 3px solid #156bb1;
+}
+.parameter-slider:has([aria-invalid='true']) {
+  --rail-color: #942b24;
+}
+/* Match the native thumb's travel so the visible grip stays under the pointer. */
+.parameter-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--handle);
+  height: 40px;
+}
+.parameter-slider input::-moz-range-thumb {
+  width: var(--handle);
+  height: 40px;
+  border: none;
+}
+.precision-rail {
+  pointer-events: none;
+  margin-inline: calc(var(--handle) / 2);
+  height: 4px;
+  top: -5px;
+  position: relative;
+}
+.precision-rail::before,
+.precision-rail::after {
+  content: '';
+  position: absolute;
+  border-radius: 12px;
+}
+.precision-rail::before {
+  inset: 0 calc(var(--handle) / -2);
+  background:
+    linear-gradient(to right, var(--rail-color) calc(var(--handle) / 2), transparent 0),
+    linear-gradient(to right, var(--rail-color) var(--position), transparent 0) center /
+      calc(100% - var(--handle)) 100% no-repeat,
+    #e1ebe8;
+}
+.precision-rail i {
+  position: absolute;
+  top: 8px;
+  height: 5px;
+  width: 1px;
+  background: #aec2bd;
+}
+.precision-rail .major {
+  height: 10px;
+  background: #6e8d86;
+}
+@container (max-width: 205px) {
+  .precision-rail i:not(.major) {
+    display: none;
+  }
+}
+.precision-rail::after {
+  top: 50%;
+  left: var(--position);
+  translate: -50% -50%;
+  width: 20px;
+  height: 25px;
+  border-radius: 8px 8px 6px 6px;
+  background:
+    linear-gradient(#c3f7e2, #c3f7e2) center / 2px 13px no-repeat,
+    var(--rail-color);
+  outline: 2px solid white;
+  box-shadow: 0 2px 5px #123e3533;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .precision-rail::after {
+    transition: height 0.15s ease;
+  }
+  .parameter-slider input:active + .precision-rail::after {
+    height: 32px;
+  }
+}
+@media (forced-colors: active) {
+  .parameter-slider input[type='range'] {
+    opacity: 1;
+    appearance: auto;
+  }
+  .precision-rail {
+    display: none;
+  }
+}

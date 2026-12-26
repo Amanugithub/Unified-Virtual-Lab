@@ -5,13 +5,7 @@ export function FeaturedScene() {
   const [run, replay] = useState(0)
   return (
     <>
-      <svg
-        key={run}
-        className="feature-scene"
-        viewBox="0 0 780 320"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
+      <svg key={run} className="feature-scene" viewBox="0 0 780 320" aria-hidden="true">
         <image href="/tower.svg" width="780" height="320" />
         <defs>
           <radialGradient id="preview-ball" cx=".3" cy=".2" r=".8">

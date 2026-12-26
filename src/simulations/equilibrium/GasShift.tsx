@@ -1,3 +1,4 @@
+import { ParameterSlider } from '../../framework/ParameterSlider'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { type Definition, type EditorProps, fmt } from '../../framework/contracts'
 import { Formula } from '../../framework/Math'
@@ -53,8 +54,7 @@ function Editor({ value, change }: EditorProps) {
           />
           <label>
             {label} · {p[key]} {unit}
-            <input
-              type="range"
+            <ParameterSlider
               min={min}
               max={max}
               step={step}

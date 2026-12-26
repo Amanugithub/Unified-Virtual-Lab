@@ -1,3 +1,4 @@
+import { Orbit } from '../student/Orbit'
 import {
   ApiError,
   StudentContext,
@@ -78,6 +79,12 @@ function Header({ end }: { end: () => void }) {
 
 const marker = 'uvl.signedIn'
 export function App() {
+  const [welcome, setWelcome] = useState(false)
+  useEffect(() => {
+    if (!welcome) return
+    const timer = window.setTimeout(() => setWelcome(false), 2600)
+    return () => window.clearTimeout(timer)
+  }, [welcome])
   const [store, setStore] = useState<StudentStore | null>(null)
   const [loading, wait] = useState(() => {
     try {
@@ -116,18 +123,21 @@ export function App() {
       document.removeEventListener('visibilitychange', sync)
     }
   }, [store])
-  if (loading)
-    return (
-      <main className="wrap" role="status">
-        Opening your labs…
-      </main>
-    )
+  // The initial HTML keeps the same animation running throughout session restore.
+  if (loading) return null
   return (
     <StudentContext.Provider value={store}>
+      {welcome && store && (
+        <div className="orbit-welcome" role="status">
+          <Orbit mood="celebrating" />
+          Signed in
+        </div>
+      )}
       <Shell
         key={store?.student.id ?? 'guest'}
         switchAccount={(s) => {
           store?.stop()
+          setWelcome(Boolean(s))
           setStore(s)
           try {
             if (s) localStorage.setItem(marker, '1')

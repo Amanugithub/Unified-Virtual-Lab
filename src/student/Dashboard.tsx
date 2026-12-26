@@ -28,6 +28,7 @@ import { Link, useNavigate } from 'react-router'
 import { catalogue } from '../simulations/catalogue'
 import type { Session } from '../framework/contracts'
 import { problem, type StudentStore, type Entry, type Change } from './store'
+import { Orbit } from './Orbit'
 import { Settings } from './account'
 type Topic = { lab: string; score: number; reason: string }
 type Summary = {
@@ -253,7 +254,7 @@ function Notebook({ store }: { store: StudentStore }) {
       {error && <p role="alert">{error}</p>}
       {!notes.length && (
         <div className="student-card student-empty">
-          <NotebookPen />
+          <Orbit mood="curious" />
           <b>{query ? 'Try another search' : 'Your notebook is empty'}</b>
           <p>
             {query

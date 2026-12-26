@@ -1,3 +1,4 @@
+import { AnswerOrbit } from '../../framework/LabOrbit'
 import { useContext, useState, useMemo } from 'react'
 import { Edit } from '../../framework/manipulation'
 import type { Definition, Inputs } from '../../framework/contracts'
@@ -459,9 +460,12 @@ export function Predict({
       </div>
       {guess !== null && (
         <>
-          <p role="status">
-            {guess === correct ? 'Correct.' : 'Compare the two readings.'} {key} ·{' '}
-            {results.join(' → ')}
+          <p role="status" className="orbit-note">
+            <AnswerOrbit correct={guess === correct} />
+            <span>
+              {guess === correct ? 'Correct.' : 'Compare the two readings.'} {key} ·{' '}
+              {results.join(' → ')}
+            </span>
           </p>
           <Formula tex={tex} />
           <p>{why}</p>
