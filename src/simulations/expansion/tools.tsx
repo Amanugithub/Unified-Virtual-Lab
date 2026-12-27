@@ -1,3 +1,5 @@
+import { Diagram } from '../../framework/Diagram'
+import { PlaybackControls } from '../../framework/PlaybackStage'
 import { coordinate, timeFraction, type Timing } from './playback'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { useContext, useState, useEffect, useEffectEvent, type ReactNode } from 'react'
@@ -20,9 +22,9 @@ export function Scene({
   height?: number
 }) {
   return (
-    <svg role="img" aria-label={label} className="plane lab-art" viewBox={'0 0 440 ' + height}>
+    <Diagram role="img" aria-label={label} className="plane lab-art" viewBox={'0 0 440 ' + height}>
       {children}
-    </svg>
+    </Diagram>
   )
 }
 export function Play({
@@ -34,6 +36,7 @@ export function Play({
   step,
   timing = 'linear',
   duration,
+  inline,
 }: {
   name: string
   param: string
@@ -42,6 +45,7 @@ export function Play({
   end: number
   step: number
   timing?: Timing
+  inline?: boolean
   duration?: number
 }) {
   const edit = useContext(Edit)
@@ -87,7 +91,7 @@ export function Play({
     }
   }, [playing, step, start, end, timing, duration])
   return (
-    <div className="presets">
+    <PlaybackControls inline={inline}>
       <button
         disabled={!step}
         onClick={() => {
@@ -122,7 +126,7 @@ export function Play({
           edit({ [param]: +e.target.value })
         }}
       />
-    </div>
+    </PlaybackControls>
   )
 }
 export function Pick({

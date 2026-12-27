@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { TrialSet } from '../TrialSet'
 import { Handle } from '../../framework/Handle'
 import { fmt, type Definition, type Row } from '../../framework/contracts'
@@ -106,7 +107,7 @@ export default {
         <>
           <details>
             <summary>Aim by dragging the velocity tip</summary>
-            <svg
+            <Diagram
               className="plane"
               viewBox="0 0 350 170"
               role="img"
@@ -144,7 +145,7 @@ export default {
               <text x="185" y="99">
                 {fmt(p.angle)} degrees
               </text>
-            </svg>
+            </Diagram>
           </details>
           <Field path={path} s={s} />
           <Components path={path} s={s} />

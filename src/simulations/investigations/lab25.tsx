@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { builder } from './CircuitBoard'
 import { fmt } from '../../framework/contracts'
 import { Handle } from '../../framework/Handle'
@@ -41,7 +42,7 @@ const preset = investigation({
               [p.parallel ? 'Wire in series' : 'Wire in parallel', { parallel: 1 - p.parallel }],
             ]}
           />
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 440 298"
             role="img"
@@ -91,7 +92,7 @@ const preset = investigation({
               y={270}
               move={(x) => ({ voltage: (x - 52) / 14 })}
             />
-          </svg>
+          </Diagram>
           <small>Drag the source dial. Green is the first resistor, purple the second.</small>
         </div>
       ),

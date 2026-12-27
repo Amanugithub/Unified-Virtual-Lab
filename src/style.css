@@ -55,7 +55,6 @@ a,
 button,
 .grade,
 .search,
-.bar,
 .title,
 .filters,
 .results,
@@ -106,7 +105,6 @@ header {
   background: white;
   border-bottom: 1px solid var(--line);
 }
-.bar,
 .title,
 .filters,
 .workspace-head,
@@ -114,16 +112,6 @@ header {
 dl div {
   justify-content: space-between;
 }
-.bar {
-  height: 74px;
-}
-.brand {
-  font-weight: 720;
-  font-size: 20px;
-  letter-spacing: -0.85px;
-  gap: 11px;
-}
-.help,
 .back {
   min-height: 44px;
   color: #395653;
@@ -486,17 +474,6 @@ td {
 @media (max-width: 760px) {
   .wrap {
     width: 92%;
-  }
-  .bar {
-    height: 64px;
-  }
-  .brand {
-    font-size: 17px;
-    gap: 7px;
-  }
-  .brand img {
-    width: 32px;
-    height: 32px;
   }
   main.wrap {
     padding: 18px 0 40px;

@@ -1,7 +1,14 @@
 import { useSounds } from './Sounds'
 import { Orbit as GuideOrbit } from '../student/Orbit'
-import { LibraryNav, PathCard, PathGuide, Favorite, useFavorites, type Collection } from './Library'
-import { paths } from './paths'
+import {
+  LibraryNav,
+  PathCard,
+  PathGuide,
+  PathList,
+  Favorite,
+  useFavorites,
+  type Collection,
+} from './Library'
 import type { Sessions } from '../framework/contracts'
 import { Dropdown } from '../framework/Dropdown'
 import { FeaturedScene } from '../components/FeaturedScene'
@@ -85,7 +92,7 @@ export function Catalogue({
   return (
     <>
       <div className="title library-heading">
-        <h1>Simulation library</h1>
+        <h1>{current === 'Learning paths' ? 'Learning paths' : 'Simulation library'}</h1>
         {current !== 'Learning paths' && (
           <label className="search">
             <Search size={19} />
@@ -118,21 +125,17 @@ export function Catalogue({
       )}
       {current === 'Learning paths' ? (
         filters.path === undefined ? (
-          <div className="path-grid">
-            {paths.map((path, i) => (
-              <PathCard
-                key={path.title}
-                index={i}
-                sessions={sessions}
-                open={() => choose('Learning paths', i)}
-              />
-            ))}
-          </div>
+          <PathList
+            sessions={sessions}
+            filters={filters}
+            update={onChange}
+            open={(path) => onChange({ ...filters, path })}
+          />
         ) : (
           <PathGuide
             index={filters.path}
             sessions={sessions}
-            back={() => choose('Learning paths')}
+            back={() => onChange({ ...filters, path: undefined })}
           />
         )
       ) : (

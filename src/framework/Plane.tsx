@@ -14,7 +14,7 @@ import { GraphTools } from './GraphTools'
 import { Plot, type KeyItem } from './Plot'
 import type { Point } from './Chart'
 import { fmt, type Inputs } from './contracts'
-import { home, clamp, span, navigate, ticks, windowRange, type View } from './viewport'
+import { home, clamp, span, navigate, ticks, windowRange, tickLabels, type View } from './viewport'
 
 type Grid = {
   x: (v: number) => number
@@ -56,12 +56,6 @@ function spacing(labels: number[], length: number, pixels: number) {
   const divisor = Math.round(step / 10 ** Math.floor(Math.log10(step))) === 5 ? 5 : 4
   return Math.max(5, (pixels * step) / length / divisor)
 }
-function tickText(n: number) {
-  if (n === 0) return '0'
-  return Math.abs(n) >= 1e5 || Math.abs(n) < 0.001
-    ? n.toExponential(2).replace(/\.?0+e/, 'e')
-    : String(+n.toPrecision(6))
-}
 export function Plane({
   xRange,
   yRange,
@@ -93,15 +87,16 @@ export function Plane({
   const [running, play] = useState(false)
   const [progress, move] = useState<number | null>(null)
   const bounded = !!xLabel
-  const height = expanded
+  const frameHeight = expanded
     ? clamp(width * 0.65, 400, 645)
     : compact
       ? clamp(width * 0.55, 200, 295)
       : clamp(width * 0.64, 290, 430)
+  const height = frameHeight - (bounded ? 21 : 0)
   const l = bounded ? 52 : 42,
     r = width - 22,
     t = 24,
-    b = height - (bounded ? 50 : 29)
+    b = height - 29
   const w = r - l,
     h = b - t
   const scale = Math.min(w / span(xRange), h / span(yRange))
@@ -145,6 +140,8 @@ export function Plane({
     discrete && right - left <= 5
       ? Array.from({ length: right - left + 1 }, (_, i) => left + i)
       : xt
+  const xTicks = tickLabels(xs, x, width)
+  const yTicks = tickLabels(yt)
   const progressX =
     progress === null ? null : discrete ? Math.round(world(progress)) : world(progress)
   const bounds: [number, number, number, number] = [l / width, t / height, r / width, b / height]
@@ -313,6 +310,7 @@ export function Plane({
         />
       )}
       <Plot
+        xLabel={xLabel}
         label={label}
         keys={keys}
         vertical={vertical}
@@ -353,39 +351,31 @@ export function Plane({
             </pattern>
           </defs>
           <rect x={l} y={t} width={w} height={h} fill={`url(#${id}minor)`} />
-          {xs.map((n) => (
+          {xs.map((n, i) => (
             <g key={n}>
               <path d={`M${x(n)} ${t}V${b}`} stroke={n ? '#d8e7e2' : '#74938c'} />
-              <text
-                x={x(n)}
-                y={b + 18}
-                textAnchor={x(n) > width - 29 && tickText(n).length > 5 ? 'end' : 'middle'}
-              >
-                {tickText(n)}
+              <text x={xTicks[i].center} y={b + 18} textAnchor="middle">
+                {xTicks[i].label}
               </text>
             </g>
           ))}
-          {yt.map((n) => (
+          {yt.map((n, i) => (
             <g key={n}>
               <path d={`M${l} ${y(n)}H${r}`} stroke={n ? '#d8e7e2' : '#74938c'} />
               <text
                 x={l - 7}
                 y={y(n) + 4}
                 textAnchor="end"
-                style={{ fontSize: tickText(n).length > 5 ? 10 : 12 }}
+                textLength={yTicks[i].label.length * 7 > l - 10 ? l - 10 : undefined}
+                lengthAdjust="spacingAndGlyphs"
               >
-                {tickText(n)}
+                {yTicks[i].label}
               </text>
             </g>
           ))}
           {bounded ? (
             <>
               <path d={`M${l} ${t}V${b}H${r}`} stroke="#74938c" fill="none" />
-              <foreignObject x={l} y={b + 24} width={w} height="25">
-                <div style={{ textAlign: 'center' }}>
-                  <Notation text={xLabel} />
-                </div>
-              </foreignObject>
               {yLabel && (
                 <foreignObject x={l} y="0" width={w} height="24">
                   <Notation text={yLabel} />

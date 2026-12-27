@@ -67,13 +67,14 @@ test('guest inputs, batch and guide progress stay in this page only', async ({
     expect(await context.cookies()).toEqual([])
     expect(
       await page.evaluate(async () => [
-        localStorage.length,
+        // The homepage stores only its featured card ID, never the guest workspace.
+        Object.entries(localStorage),
         sessionStorage.length,
         (await indexedDB.databases()).length,
         (await caches.keys()).length,
         (await navigator.serviceWorker.getRegistrations()).length,
       ]),
-    ).toEqual([0, 0, 0, 0, 0])
+    ).toEqual([[['uvl.lastFeature', 'SIM-PH-03']], 0, 0, 0, 0])
     expect(violations).toEqual([])
   }
   const button = (name: string) => page.getByRole('button', { name, exact: true })

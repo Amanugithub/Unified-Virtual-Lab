@@ -1,0 +1,92 @@
+.press-bench {
+  background: linear-gradient(135deg, #f1faf7, #e2efef);
+  border: 1px solid #d7e7e4;
+  border-radius: 22px;
+  overflow: hidden;
+  max-width: 580px;
+  margin: auto;
+  container-type: inline-size;
+}
+.press-bench > svg {
+  display: block;
+  width: 100%;
+}
+.press-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  padding-top: 16px;
+  line-height: 1.3;
+}
+.press-values div {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  color: #155e54;
+}
+.press-values div:last-child {
+  color: #5c479b;
+}
+.press-values div:nth-child(2) {
+  color: #254c57;
+  justify-self: center;
+}
+.press-values span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: clamp(11px, 2.55cqw, 14px);
+  font-weight: 600;
+}
+.press-values b {
+  font-size: clamp(13px, 3.6cqw, 21px);
+  font-weight: 730;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.press-values small,
+.press-hint {
+  color: #48666b;
+  font-size: clamp(11px, 2.8cqw, 14px);
+}
+.press-travel {
+  padding: 10px 0 14px;
+  background: #ffffff91;
+}
+.press-travel b {
+  font-size: clamp(12px, 3.2cqw, 18px);
+}
+.press-bench .grip {
+  cursor: ns-resize;
+}
+.press-hint {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.press-hint button {
+  display: inline;
+  color: var(--green);
+  text-decoration: underline;
+  margin-left: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .press-needle {
+    transition: transform 0.25s ease-out;
+  }
+}
+.press-lift {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4%;
+  font-size: clamp(11px, 2.7cqw, 15px);
+  font-weight: 650;
+  color: #254c57;
+  font-variant-numeric: tabular-nums;
+}
+.press-lift progress {
+  width: 100%;
+  accent-color: #6247ab;
+}

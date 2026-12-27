@@ -1,4 +1,3 @@
-.header-actions,
 .actions,
 .transport,
 .presets,
@@ -7,10 +6,6 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-}
-.header-actions button:first-of-type {
-  font-size: 13px;
-  color: var(--muted);
 }
 .live-label {
   font-size: 11px;
@@ -261,23 +256,9 @@ button:disabled {
   }
 }
 @media (max-width: 600px) {
-  .header-actions {
-    gap: 8px;
-  }
-  .header-actions button {
-    font-size: 12px;
-  }
-  .header-actions svg {
-    display: none;
-  }
   .plots {
     grid-template-columns: 1fr;
     gap: 12px;
-  }
-  .bar {
-    height: auto;
-    padding: 9px 0;
-    flex-wrap: wrap;
   }
   .transport input {
     order: 4;
@@ -1160,5 +1141,120 @@ main:has(.lab-challenge) {
   }
   .lab-challenge[open] .lab-orbit {
     width: 88px;
+  }
+}
+
+/* Keep the clock with its scene, then release it before the readings. */
+.display:has(.transport, .playback-dock:not(:empty)) {
+  overflow: clip;
+}
+.playback-dock:empty {
+  display: none;
+}
+.playback-dock,
+.playback-stage .transport {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: #f5faf8;
+  border-top: none;
+  border-bottom: 1px solid #d3e6df;
+  padding: 11px 16px;
+  gap: 12px;
+  box-shadow: 0 3px 12px #163d3610;
+}
+.playback-stage .transport button {
+  min-height: 40px;
+  font-weight: 650;
+  font-size: 14px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.playback-stage .transport button.primary {
+  min-width: 106px;
+  padding: 10px 13px;
+}
+.playback-stage .transport button:not(.primary) {
+  color: var(--green);
+}
+.playback-stage .transport button:disabled {
+  opacity: 0.48;
+}
+.playback-stage .transport input {
+  margin: 0;
+  min-height: 26px;
+}
+.playback-stage .transport output {
+  min-width: 68px;
+  font-weight: 650;
+  text-align: right;
+  margin-left: auto;
+}
+.playback-stage :focus-visible {
+  scroll-margin-top: 108px;
+}
+@media (max-width: 600px) {
+  .playback-stage .transport {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    padding: 10px 12px 4px;
+    gap: 3px 10px;
+  }
+  .playback-stage .transport input {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .playback-stage .transport button.primary {
+    min-width: 94px;
+    padding: 9px;
+  }
+  .playback-stage .transport button,
+  .playback-stage .transport output {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+
+.playback-dock .presets {
+  margin: 0;
+  gap: 10px;
+}
+.playback-dock .presets .control-help {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+.playback-dock .presets button:not(.control-help) {
+  min-height: 38px;
+  font-weight: 650;
+}
+.playback-dock .presets button:first-child {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+  padding-inline: 16px;
+}
+.playback-dock .presets button:first-child:hover {
+  background: #0c453c;
+}
+.playback-dock input {
+  flex: 1;
+  min-width: 100px;
+  margin: 0;
+  min-height: 24px;
+}
+@media (max-width: 600px) {
+  .playback-dock {
+    padding: 9px 12px;
+  }
+  .playback-dock .presets {
+    gap: 5px;
+  }
+  .playback-dock .presets button:first-child {
+    padding-inline: 11px;
+  }
+  .playback-dock input {
+    flex-basis: 100%;
   }
 }

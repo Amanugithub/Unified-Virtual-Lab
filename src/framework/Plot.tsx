@@ -10,6 +10,7 @@ type Props = {
   label: string
   keys: KeyItem[]
   legend?: ReactNode
+  xLabel?: string
   camera?: string
   panning?: boolean
   sweep?: number | null
@@ -29,6 +30,7 @@ export function Plot({
   label,
   keys,
   legend,
+  xLabel,
   camera,
   panning,
   sweep = null,
@@ -153,6 +155,11 @@ export function Plot({
           </>
         )}
       </div>
+      {xLabel && (
+        <div className="plot-axis-title">
+          <Notation text={xLabel} />
+        </div>
+      )}
       <div className="plot-key">
         {legend ??
           keys.map(([name, color, style]) => (

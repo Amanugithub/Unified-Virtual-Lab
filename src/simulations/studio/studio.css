@@ -71,3 +71,40 @@
   background: #146859;
   color: white;
 }
+.survey-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(24px, 1fr));
+  gap: 2px;
+  margin-block: 10px;
+  overflow-x: auto;
+}
+.survey-grid button {
+  justify-content: center;
+  text-align: center;
+  min-height: 34px;
+  border-radius: 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #174d43;
+  background: #d6ede6;
+  opacity: 1;
+}
+.survey-grid button:disabled {
+  cursor: default;
+}
+.survey-grid button[data-stratum='B'] {
+  color: #503487;
+  background: #e6def3;
+}
+.survey-grid button[aria-pressed='true'] {
+  color: white;
+  background: #166657;
+}
+.survey-grid button[data-stratum='B'][aria-pressed='true'] {
+  background: #694da4;
+}
+.survey-grid button:focus-visible {
+  outline-offset: -3px;
+}

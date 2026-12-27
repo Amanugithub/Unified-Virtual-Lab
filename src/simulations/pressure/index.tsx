@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { TrialSet } from '../TrialSet'
 import { Handle } from '../../framework/Handle'
 import { Chart } from '../../framework/Chart'
@@ -67,7 +68,7 @@ export default {
                 ? 'Gas above atmospheric pressure'
                 : 'Gas below atmospheric pressure'}
           </strong>
-          <svg
+          <Diagram
             className="plane"
             role="img"
             aria-label={'U-tube. Open minus gas level ' + p.level + ' metres'}
@@ -116,7 +117,7 @@ export default {
               label="Open arm"
               move={(_, v) => ({ level: (116 - v) / 60 })}
             />
-          </svg>
+          </Diagram>
           <small>Drag either liquid surface to reverse the pressure difference.</small>
           <Chart
             apply={['Set level', (x) => ({ level: x })]}

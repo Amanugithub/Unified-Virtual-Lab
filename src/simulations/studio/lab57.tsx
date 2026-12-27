@@ -1,6 +1,74 @@
+import { useState } from 'react'
 import { methods, Surveys } from './Compare'
-import { investigation, choice, whole, Actions, Scene, Chart, fmt, task, Explain } from './kit'
-import { population, truth, draw, estimate } from './maths'
+import { investigation, choice, whole, Actions, Chart, fmt, task, Explain } from './kit'
+import { population, truth, draw, estimate, sampleStats } from './maths'
+function SampleGrid({ ids, error }: { ids: number[]; error: number }) {
+  const [picks, choose] = useState<number[] | null>(null)
+  const selection = picks ?? ids
+  const manual = picks && sampleStats(picks)
+  return (
+    <>
+      <div className="presets">
+        <button aria-pressed={picks !== null} onClick={() => choose(picks ? null : [])}>
+          {picks ? 'Show generated sample' : 'Choose my own sample'}
+        </button>
+        {picks && <button onClick={() => choose([])}>Clear picks</button>}
+      </div>
+      {picks && (
+        <p>
+          Tap scores to compare your choices with the generated draw. Only the generated draw feeds
+          the chart and notebook.
+        </p>
+      )}
+      <div className="survey-grid" role="group" aria-label="Scores in ten clusters">
+        {population.map((score, i) => {
+          const selected = selection.includes(i),
+            group = i < 60 ? 'A' : 'B'
+          return (
+            <button
+              key={i}
+              disabled={!picks}
+              aria-pressed={selected}
+              data-stratum={group}
+              aria-label={
+                group +
+                ' row ' +
+                (Math.floor(i / 10) + 1) +
+                ', column ' +
+                ((i % 10) + 1) +
+                ', score ' +
+                score
+              }
+              onClick={() =>
+                choose(selected ? selection.filter((x) => x !== i) : [...selection, i])
+              }
+            >
+              {score}
+            </button>
+          )
+        })}
+      </div>
+      <small>Group A · rows 1–6. Group B · rows 7–10.</small>
+      {picks && (
+        <p role="status">
+          {manual
+            ? 'Your sample · ' +
+              picks.length +
+              ' scores · A ' +
+              (picks.length - manual.groupB) +
+              ' · B ' +
+              manual.groupB +
+              ' · mean ' +
+              fmt(manual.mean) +
+              ' · error ' +
+              fmt(manual.error)
+            : 'Select a score to start.'}{' '}
+          Generated error {fmt(error)}
+        </p>
+      )}
+    </>
+  )
+}
 export default investigation({
   activity: 'ACT-57',
   source: 'Mathematics 12 §3.4 · sampling techniques',
@@ -20,9 +88,8 @@ export default investigation({
   predict: 'Will more repeated samples correct a biased selection rule?',
   conclude: 'Compare the spread of errors for clusters and strata at equal sample sizes.',
   view(p) {
-    const { ids, mean, error } = draw(p),
-      e = estimate(p),
-      group = ids.filter((i) => i >= 60).length
+    const { ids, mean, error, groupB: group } = draw(p),
+      e = estimate(p)
     const bins = Array.from({ length: 61 }, (_, i): [number, number] => [i - 30, 0])
     for (const v of e.errors) bins[30 + Math.round(v)][1]++
     return {
@@ -35,44 +102,9 @@ export default investigation({
       scene: (
         <div className="math-view">
           <strong>
-            Selected {ids.length} · A {ids.length - group} · B {group}
+            Generated sample · {ids.length} · A {ids.length - group} · B {group}
           </strong>
-          <Scene label="Sampled scores in ten clusters with two strata" height={319}>
-            {population.map((v, i) => (
-              <g
-                key={i}
-                transform={
-                  'translate(' + (45 + (i % 10) * 39) + ' ' + (19 + Math.floor(i / 10) * 31) + ')'
-                }
-              >
-                <rect
-                  x="-17"
-                  y="-13"
-                  width="34"
-                  height="26"
-                  rx="6"
-                  fill={
-                    ids.includes(i)
-                      ? i < 60
-                        ? '#166657'
-                        : '#694da4'
-                      : i < 60
-                        ? '#cfe6df'
-                        : '#e6def3'
-                  }
-                />
-                <text y="5" textAnchor="middle" className={ids.includes(i) ? 'light' : ''}>
-                  {v}
-                </text>
-              </g>
-            ))}
-            <text x="6" y="96">
-              A
-            </text>
-            <text x="6" y="254">
-              B
-            </text>
-          </Scene>
+          <SampleGrid ids={ids} error={error} />
           <p>
             Dark cells form one sample. Population mean {fmt(truth)}.{' '}
             {

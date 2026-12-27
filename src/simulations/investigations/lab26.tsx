@@ -1,9 +1,9 @@
 import { TrialSet } from '../TrialSet'
 import { fmt } from '../../framework/contracts'
-import { Handle } from '../../framework/Handle'
+import { HydraulicPress } from './HydraulicPress'
 import { whole } from '../math'
 import { press } from './mechanics'
-import { green, violet, field, investigation, Actions } from './shared'
+import { field, investigation, Actions } from './shared'
 export default investigation({
   activity: 'ACT-26',
   source: 'Physics 12 §3.2 · Activities 3.3–3.4 and Example 3.8',
@@ -24,9 +24,6 @@ export default investigation({
   conclude: 'Use the two strokes to show why the output work equals the input work.',
   view(p) {
     const r = press(p)
-    const scale = 9 * Math.min(1, r.gain) * Math.min(1, 10 / Math.max(1, p.stroke))
-    const y1 = 77 + p.stroke * scale,
-      y2 = 170 - r.distance * scale
     return {
       challenge: {
         goal: 'Triple the force with a nonzero stroke and load.',
@@ -36,57 +33,7 @@ export default investigation({
       },
       scene: (
         <div className="math-view">
-          <strong>Drag either piston vertically</strong>
-          <svg
-            className="plane"
-            viewBox="0 0 440 265"
-            role="img"
-            aria-label="Hydraulic press with connected pistons"
-          >
-            <rect width="440" height="265" rx="22" fill="#f0f7f5" />
-            <path
-              d="M105 200V224H335V200"
-              stroke="#83c8cf"
-              strokeWidth="28"
-              fill="none"
-              strokeLinejoin="round"
-            />
-            {[p.a, p.b].map((a, i) => {
-              const x = i ? 335 : 105,
-                y = i ? y2 : y1,
-                w = 10 * Math.sqrt(a) * Math.min(1, Math.sqrt(40 / Math.max(p.a, p.b)))
-              return (
-                <g key={i}>
-                  <text x={x} y="28" textAnchor="middle">
-                    {i ? 'Output' : 'Input'} · {fmt(i ? r.output : p.force)} N
-                  </text>
-                  <path
-                    d={`M${x - w} 56V215H${x + w}V56`}
-                    fill="white"
-                    stroke="#456c6d"
-                    strokeWidth="4"
-                  />
-                  <rect x={x - w} y={y} width={2 * w} height={216 - y} fill="#83c8cf" />
-                  <path
-                    d={`M${x - w} ${y}h${2 * w}M${x} ${y}v-27`}
-                    stroke={i ? violet : green}
-                    strokeWidth="10"
-                  />
-                  <Handle
-                    label={i ? 'Output piston' : 'Input piston'}
-                    x={x}
-                    y={y}
-                    move={(_, v) => ({
-                      stroke: i ? ((170 - v) * r.gain) / scale : (v - 77) / scale,
-                    })}
-                  />
-                  <text x={x} y="256" textAnchor="middle">
-                    {fmt(i ? r.distance : p.stroke)} cm
-                  </text>
-                </g>
-              )
-            })}
-          </svg>
+          <HydraulicPress key={p.a + '-' + p.b} inputs={p} />
           <Actions
             items={[
               ['Reverse pistons', { a: p.b, b: p.a }],

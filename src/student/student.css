@@ -139,17 +139,6 @@
   .student-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  header .bar .brand {
-    font-size: 0;
-    gap: 0;
-  }
-  header .bar .header-actions {
-    gap: 0.3rem;
-  }
-  header .bar .header-actions :is(button, a) {
-    padding: 0.55rem;
-    font-size: 0.8rem;
-  }
 }
 body:has(.student-page) {
   background: radial-gradient(ellipse at 5% 0, #ddf2ea, transparent 44rem), #f6f8fa;
@@ -671,16 +660,11 @@ body:has(.student-page) {
     display: none;
   }
 }
-body:has(.student-page, .discoveries) .header-actions,
 .student-page .presets {
   display: flex;
   gap: 14px;
   align-items: center;
   flex-wrap: wrap;
-}
-body:has(.student-page) .account-link {
-  background: #e3f5ee;
-  padding: 0.6rem 1rem;
 }
 .student-page .presets button {
   border: 1px solid var(--line);
@@ -727,12 +711,6 @@ body:has(.student-page) .account-link {
   font-size: 0.8rem;
 }
 @media (max-width: 740px) {
-  body:has(.student-page) .bar .header-actions {
-    gap: 4px;
-  }
-  body:has(.student-page) .header-actions .help svg {
-    display: none;
-  }
   .student-page .presets {
     gap: 0.5rem;
   }

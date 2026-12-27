@@ -88,7 +88,8 @@ export default K.investigation({
             Green heads face water. Tails touch the oil. Brown sediment represents soap lost to hard
             water.
           </p>
-          <K.Play name="Mixing" param="time" value={p.time} end={120} step={0.1} />
+          <small>Playback runs at 10× speed.</small>
+          <K.Play duration={12} name="Mixing" param="time" value={p.time} end={120} step={0.1} />
           <K.Actions
             items={[
               ['Soften water', { hardness: 0 }],

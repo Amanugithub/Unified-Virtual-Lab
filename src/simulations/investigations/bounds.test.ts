@@ -4,7 +4,7 @@ import { defaults, checkDefinition } from '../../framework/contracts'
 import { catalogue } from '../catalogue'
 import { registry } from '../registry'
 
-for (const { id, activity } of catalogue.slice(20)) {
+for (const { id, activity } of catalogue) {
   it(activity + ' renders valid instruments and readings at each parameter limit', async () => {
     const { default: def } = await registry[id]!()
     checkDefinition(def, id, activity)

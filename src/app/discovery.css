@@ -4,19 +4,6 @@ body:has(.library-heading) {
     radial-gradient(ellipse at 8% 0, #ddf2ea, transparent 480px),
     radial-gradient(ellipse at 93% 170px, #e8e8fa, transparent 490px), #f6f8fa;
 }
-body:has(.library-heading) header {
-  background: #ffffffde;
-}
-body:has(.library-heading) .header-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 14px;
-}
-body:has(.library-heading) .header-actions button:first-of-type {
-  color: #506763;
-  font-size: 13px;
-}
 .library-heading h1 {
   font-size: clamp(29px, 3.5vw, 43px);
   letter-spacing: -0.062em;
@@ -311,13 +298,6 @@ body:has(.library-heading) .header-actions button:first-of-type {
   }
 }
 @media (max-width: 650px) {
-  body:has(.library-heading) .header-actions {
-    gap: 6px;
-    font-size: 12px;
-  }
-  body:has(.library-heading) .header-actions button:first-of-type {
-    font-size: 11px;
-  }
   .discovery .feature {
     padding: 22px 18px;
   }
@@ -352,13 +332,5 @@ body:has(.library-heading) .header-actions button:first-of-type {
   }
   .library-tools .group-controls button {
     padding: 8px 6px;
-  }
-}
-@media (max-width: 410px) {
-  body:has(.library-heading) .header-actions {
-    gap: 0;
-  }
-  body:has(.library-heading) .header-actions .help {
-    min-height: 30px;
   }
 }

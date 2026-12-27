@@ -24,6 +24,7 @@ import {
 } from './contracts'
 import { FieldInput } from './FieldInput'
 import { Clock } from './Clock'
+import { PlaybackStage } from './PlaybackStage'
 import './lab.css'
 
 const drafts = (p: Inputs) =>
@@ -370,41 +371,43 @@ export function Lab({
               error={issue}
             />
           )}
-          <Edit.Provider
-            value={(values) => {
-              if (invalid) return
-              if (clock && Number.isFinite(values.seek)) {
-                resetClock((n) => n + 1)
-                seek(Math.max(0, Math.min(values.seek, clock.duration(inputs, events))))
-                return
-              }
-              const next = { ...raw }
-              for (const f of fields) {
-                const value = values[f.key]
-                if (!Number.isFinite(value)) continue
-                const increment = f.sceneStep ?? f.step
-                const rounded =
-                  f.log || f.options
-                    ? value
-                    : Number((Math.round(value / increment) * increment).toPrecision(12))
-                const result = String(Math.min(f.max, Math.max(f.min, rounded)))
-                if (!validate(f, result)) next[f.key] = result
-              }
-              if (fields.some((f) => next[f.key] !== raw[f.key])) change(next)
-            }}
-          >
-            {scene}
-          </Edit.Provider>
-          {clock && (
-            <Clock
-              key={revision}
-              duration={clock.duration(inputs, events)}
-              step={clock.step}
-              seek={seek}
-              time={time}
-              disabled={invalid}
-            />
-          )}
+          <PlaybackStage>
+            {clock && (
+              <Clock
+                key={revision}
+                duration={clock.duration(inputs, events)}
+                step={clock.step}
+                seek={seek}
+                time={time}
+                disabled={invalid}
+              />
+            )}
+            <Edit.Provider
+              value={(values) => {
+                if (invalid) return
+                if (clock && Number.isFinite(values.seek)) {
+                  resetClock((n) => n + 1)
+                  seek(Math.max(0, Math.min(values.seek, clock.duration(inputs, events))))
+                  return
+                }
+                const next = { ...raw }
+                for (const f of fields) {
+                  const value = values[f.key]
+                  if (!Number.isFinite(value)) continue
+                  const increment = f.sceneStep ?? f.step
+                  const rounded =
+                    f.log || f.options
+                      ? value
+                      : Number((Math.round(value / increment) * increment).toPrecision(12))
+                  const result = String(Math.min(f.max, Math.max(f.min, rounded)))
+                  if (!validate(f, result)) next[f.key] = result
+                }
+                if (fields.some((f) => next[f.key] !== raw[f.key])) change(next)
+              }}
+            >
+              {scene}
+            </Edit.Provider>
+          </PlaybackStage>
           <dl className="metrics">
             {Object.entries(readings).map(([key, v]) => (
               <div key={key}>

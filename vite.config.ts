@@ -6,5 +6,11 @@ export default defineConfig({
   preview: { proxy },
   base: './',
   plugins: [react()],
+  // Keep the stable React runtime cacheable across catalogue and interface updates.
+  build: {
+    rollupOptions: {
+      output: { manualChunks: { 'react-runtime': ['react', 'react-dom/client'] } },
+    },
+  },
   test: { include: ['src/**/*.test.{ts,tsx}'] },
 })

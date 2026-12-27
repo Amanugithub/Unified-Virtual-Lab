@@ -39,3 +39,29 @@ export function ticks(low: number, high: number, pixels: number) {
     (_, i) => +((start + i) * step).toPrecision(10),
   )
 }
+
+// Preserve distinct readings after zooming. Suppress only crowded captions, never grid lines.
+export function tickLabels(values: number[], project?: (n: number) => number, width = 0) {
+  let labels: string[] = []
+  for (let precision = 3; precision <= 12; precision++) {
+    labels = values.map((n) => {
+      if (!n) return '0'
+      return Math.abs(n) >= 1e5 || Math.abs(n) < 0.001
+        ? n
+            .toExponential(precision - 1)
+            .replace(/\.?0+e\+?/, 'e')
+            .replace('e+', 'e')
+        : String(+n.toPrecision(Math.max(6, precision)))
+    })
+    if (new Set(labels).size === labels.length) break
+  }
+  let edge = -Infinity
+  return labels.map((label, i) => {
+    if (!project) return { label, center: 0 }
+    const half = 4 * label.length
+    const center = clamp(project(values[i]), half + 2, width - half - 2)
+    if (center - half < edge + 5) return { label: '', center }
+    edge = center + half
+    return { label, center }
+  })
+}
