@@ -89,3 +89,27 @@ test('a fast sweep makes Orbit dizzy, then tracking resumes', async ({ page }) =
   await sweep()
   await expect(orbit).toHaveAttribute('data-mood', 'idle')
 })
+
+test('students can greet Orbit with touch or keyboard without changing progress', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    reducedMotion: 'reduce',
+    viewport: { width: 320, height: 760 },
+  })
+  await page.goto('/#/discoveries')
+  const greet = page.getByRole('button', { name: 'Say hi to Orbit' })
+  const face = greet.locator('.orbit-art')
+  await greet.tap()
+  await expect(face).toHaveAttribute('data-mood', 'winking')
+  await expect(page.locator('.progress-planet [role="status"]')).toHaveText('Orbit winks back.')
+  for (const mood of ['starstruck', 'puzzled', 'inspired', 'affectionate']) {
+    await greet.press('Enter')
+    await expect(face).toHaveAttribute('data-mood', mood)
+    expect(await face.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0)
+  }
+  await expect(face).toHaveAttribute('data-mood', 'curious')
+  await expect(page.locator('.progress-kicker')).toContainText('0 of 90 discoveries')
+  await page.close()
+})

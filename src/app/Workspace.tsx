@@ -6,7 +6,7 @@ import type { Lab as LabComponent } from '../framework/Lab'
 import { checkDefinition, type Definition, type Sessions } from '../framework/contracts'
 import { Link, NavLink, useParams } from 'react-router'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { catalogue } from '../simulations/catalogue'
+import { catalogue, type Subject } from '../simulations/catalogue'
 import { Curriculum } from '../components/Curriculum'
 
 function Back() {
@@ -21,7 +21,10 @@ export function UnknownRoute() {
     <>
       <Back />
       <h1>Lab not found</h1>
-      <p>Check the link or choose a lab from the library.</p>
+      <p>
+        This link doesn’t point to a lab we can open. Find it by title or topic in the simulation
+        library.
+      </p>
     </>
   )
 }
@@ -66,7 +69,7 @@ export function Workspace({
       {library.temporary && <p role="status">Favorites are temporary on this device.</p>}
       <div className="workspace-head">
         <div>
-          <Curriculum pairs={lab.pairs} />
+          <Curriculum key={lab.id + mode} pairs={lab.pairs} illustrated />
           <h1>{lab.title}</h1>
         </div>
         {load && (
@@ -133,7 +136,8 @@ function Loader({
   if (error)
     return (
       <div role="alert">
-        Could not load {lab.title}. Retry the connection. Refreshing the page clears guest work.
+        We couldn’t open {lab.title}. Check your connection, then choose Retry. Refreshing clears
+        guest work.
         <button
           onClick={() => {
             fail(false)
@@ -145,11 +149,12 @@ function Loader({
         <Back />
       </div>
     )
-  if (!loaded) return <p role="status">Loading {lab.title}…</p>
+  if (!loaded) return <p role="status">Setting up {lab.title}…</p>
   return (
     <loaded.Lab
       key={String(guided)}
       def={loaded.definition}
+      subject={lab.pairs[0][0] as Subject}
       sessions={sessions}
       guided={guided}
       objective={lab.objective}

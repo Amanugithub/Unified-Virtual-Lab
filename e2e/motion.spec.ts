@@ -90,3 +90,112 @@ test('action feedback survives navigation, replays and respects reduced motion',
   await expect(body).toHaveAttribute('data-pulses', '3')
   await page.close()
 })
+
+test('featured labs rotate across visits and stay selected during a lab visit', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 320, height: 780 })
+  await page.goto('/')
+  const card = page.getByRole('region', { name: 'Featured lab' })
+  const next = card.getByRole('button', { name: 'Next featured lab' })
+  const open = card.getByRole('link', { name: 'Open lab' })
+  const ids = [
+    'SIM-PH-03',
+    'SIM-CH12-02',
+    'SIM-M-17',
+    'SIM-PH12-08',
+    'SIM-CH-20',
+    'SIM-M-08',
+    'SIM-PH12-17',
+    'SIM-CH-04',
+    'SIM-M-24',
+    'SIM-PH-05',
+    'SIM-CH-14',
+    'SIM-M-14',
+  ]
+  for (const id of ids) {
+    await expect(open).toHaveAttribute('href', '#/lab/' + id + '/explore')
+    if (id !== ids[0]) await expect(card.locator('.banner-art svg > *').first()).toBeAttached()
+    expect(await card.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0)
+    const box = (await open.boundingBox())!
+    expect(box.x + box.width).toBeLessThan(
+      (await card.locator('.feature-controls').boundingBox())!.x,
+    )
+    await next.press('Enter')
+  }
+  await expect(card.locator('h2')).toHaveText('Free Fall')
+  await page.reload()
+  await expect(card.locator('h2')).toHaveText('pH & Indicators')
+  await open.click()
+  await page.getByRole('link', { name: 'Simulation library' }).click()
+  await expect(card.locator('h2')).toHaveText('pH & Indicators')
+  await card.getByRole('button', { name: 'Previous featured lab' }).click()
+  await expect(card.locator('h2')).toHaveText('Free Fall')
+})
+
+test('the featured planet stays round throughout its elliptical path', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => localStorage.setItem('uvl.lastFeature', 'SIM-M-17'))
+  await page.goto('/')
+  const planet = page.locator('.planet-sweep circle')
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.getByRole('button', { name: 'Replay planetary orbits preview' }).click()
+    const samples = await planet.evaluate(async (node) => {
+      const animations = node.closest('svg')!.getAnimations({ subtree: true })
+      for (const animation of animations) animation.pause()
+      const positions = []
+      for (const time of [0, 950, 1900, 2850, 3800]) {
+        for (const animation of animations) animation.currentTime = time
+        await new Promise(requestAnimationFrame)
+        const { a, b, c, d, e } = (node as SVGCircleElement).getScreenCTM()!
+        // A round silhouette requires perpendicular axes of equal length, even when tilted.
+        positions.push({
+          x: e,
+          ratio: Math.hypot(a, b) / Math.hypot(c, d),
+          shear: (a * c + b * d) / (a * a + b * b),
+        })
+      }
+      return positions
+    })
+    for (const sample of samples) {
+      expect(sample.ratio).toBeCloseTo(1, 4)
+      expect(sample.shear).toBeCloseTo(0, 4)
+    }
+    expect(samples[4].x - samples[0].x).toBeGreaterThan(50)
+  }
+})
+
+test('the buoy bobs without distortion and the wheel keeps its cabins upright', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => localStorage.setItem('uvl.lastFeature', 'SIM-M-08'))
+  await page.goto('/')
+  for (const selector of ['.buoy-bob', '.gondola']) {
+    const item = page.locator(selector).first()
+    const positions = await item.evaluate(async (node) => {
+      const animations = node.closest('svg')!.getAnimations({ subtree: true })
+      for (const animation of animations) animation.pause()
+      const frames = []
+      for (const time of [0, 850, 1700, 2600, 3400]) {
+        for (const animation of animations) animation.currentTime = time
+        await new Promise(requestAnimationFrame)
+        const { a, b, c, d, f } = (node as SVGGraphicsElement).getScreenCTM()!
+        frames.push({ a, b, c, d, f })
+      }
+      return frames
+    })
+    for (const { a, b, c, d } of positions) {
+      expect(a).toBeGreaterThan(0)
+      expect(a).toBeCloseTo(d, 4)
+      expect(b).toBeCloseTo(0, 4)
+      expect(c).toBeCloseTo(0, 4)
+    }
+    expect(Math.abs(positions[0].f - positions[4].f)).toBeGreaterThan(5)
+    if (selector === '.buoy-bob')
+      for (let i = 0; i < 3; i++)
+        await page.getByRole('button', { name: 'Next featured lab' }).click()
+  }
+})

@@ -1,3 +1,5 @@
+import { SoundProvider, SoundSettings, SoundSwitch } from './Sounds'
+import { Discoveries } from '../student/Discoveries'
 import { Orbit } from '../student/Orbit'
 import {
   ApiError,
@@ -36,6 +38,7 @@ function Header({ end }: { end: () => void }) {
             {store ? 'My labs' : 'Sign in'}
           </Link>
           <button onClick={end}>{store ? 'Sign out' : 'End session'}</button>
+          <SoundSwitch />
           <button className="help" onClick={() => dialog.current?.showModal()}>
             <CircleHelp size={19} /> Help
           </button>
@@ -47,13 +50,14 @@ function Header({ end }: { end: () => void }) {
             </button>
           </form>
           <h2 id="help-title">Using the lab</h2>
+          <SoundSettings />
           <p>
-            Choose a lab from the library. Explore freely or switch to Experiment for guided steps.
-            Both modes share settings and observations.
+            Pick one setting to change. What do you think will happen? Try it in Explore, or follow
+            a guide in Experiment. Your settings and observations move with you.
           </p>
           <p>
-            Record at least two different trials in Experiment. Only the current attempt counts
-            toward completion. Answer prompts aloud or on paper.
+            Follow the required observations in Experiment. Only this attempt counts. Ask Orbit for
+            a hint if you get stuck.
           </p>
           <p>
             Use Compare trials to see two observations side by side. Select Differences only to
@@ -194,7 +198,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
     document.documentElement.scrollTop = 0
   }, [pathname])
   return (
-    <>
+    <SoundProvider key={session.id}>
       <a
         href="#content"
         className="skip"
@@ -209,7 +213,9 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
         end={() => {
           if (store) return void logout()
           if (
-            !window.confirm('End this session and clear all observations, settings and progress?')
+            !window.confirm(
+              'End this session? Your observations, settings and progress will be cleared. Download any reports you want to keep first.',
+            )
           )
             return
           setSession((previous) => ({ id: previous.id + 1, labs: new Map() }))
@@ -250,9 +256,13 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
               )
             }
           />
+          <Route
+            path="/discoveries"
+            element={<Discoveries sessions={store?.labs ?? session.labs} />}
+          />
           <Route path="*" element={<UnknownRoute />} />
         </Routes>
       </main>
-    </>
+    </SoundProvider>
   )
 }

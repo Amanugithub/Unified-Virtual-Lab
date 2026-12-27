@@ -122,7 +122,6 @@
   .receipt {
     animation: arrive 0.2s ease-out;
   }
-  .receipt path,
   .earned path {
     stroke-dasharray: 26;
     animation: checkmark 0.34s ease-out;

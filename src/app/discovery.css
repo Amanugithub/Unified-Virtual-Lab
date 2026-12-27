@@ -356,7 +356,6 @@ body:has(.library-heading) .header-actions button:first-of-type {
 }
 @media (max-width: 410px) {
   body:has(.library-heading) .header-actions {
-    flex-direction: column;
     gap: 0;
   }
   body:has(.library-heading) .header-actions .help {

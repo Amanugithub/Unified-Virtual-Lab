@@ -1,3 +1,5 @@
+import { useSounds } from './Sounds'
+import { Orbit as GuideOrbit } from '../student/Orbit'
 import { LibraryNav, PathCard, PathGuide, Favorite, useFavorites, type Collection } from './Library'
 import { paths } from './paths'
 import type { Sessions } from '../framework/contracts'
@@ -5,17 +7,7 @@ import { Dropdown } from '../framework/Dropdown'
 import { FeaturedScene } from '../components/FeaturedScene'
 import { LabTile } from '../components/LabPreview'
 import './gallery.css'
-import { Link } from 'react-router'
-import {
-  ArrowRight,
-  List,
-  Layers,
-  Search,
-  Orbit,
-  FlaskConical,
-  ChartSpline,
-  LayoutGrid,
-} from 'lucide-react'
+import { List, Layers, Search, Orbit, FlaskConical, ChartSpline, LayoutGrid } from 'lucide-react'
 import {
   catalogue,
   initialFilters,
@@ -61,6 +53,7 @@ export function Catalogue({
   filters: Filters
   onChange: (v: Filters) => void
 }) {
+  const { play } = useSounds()
   const { favorites, toggle, temporary } = library
   const current = filters.collection ?? 'Browse'
   const recent = Array.from(sessions.keys()).reverse()
@@ -112,7 +105,9 @@ export function Catalogue({
         count={favorites.length}
         recent={recent.length}
       />
-      {temporary && <p role="status">Device storage unavailable. Favorites are temporary.</p>}
+      {temporary && (
+        <p role="status">Your browser can’t keep these stars after you leave this page.</p>
+      )}
       {current === 'Favorites' && (
         <p className="collection-note">Star a lab to keep it here. Remove its star to forget it.</p>
       )}
@@ -144,17 +139,7 @@ export function Catalogue({
         <>
           {!active && current === 'Browse' && (
             <div className="discovery">
-              <section className="feature" aria-label="Featured lab">
-                <FeaturedScene />
-                <div className="eyebrow">
-                  Featured lab <span>·</span> Physics 11
-                </div>
-                <h2>Free Fall</h2>
-                <p>How does release height affect the time it takes a ball to fall?</p>
-                <Link className="primary" to="/lab/SIM-PH-03/explore">
-                  Open lab <ArrowRight size={17} />
-                </Link>
-              </section>
+              <FeaturedScene />
               <PathCard index={0} sessions={sessions} open={() => choose('Learning paths', 0)} />
             </div>
           )}
@@ -167,7 +152,11 @@ export function Catalogue({
                     <button
                       key={key}
                       aria-pressed={filters.subject === key}
-                      onClick={() => onChange({ ...filters, subject: key })}
+                      data-subject={key}
+                      onClick={() => {
+                        if (key && key !== filters.subject) play(key)
+                        onChange({ ...filters, subject: key })
+                      }}
                     >
                       <Icon size={17} />
                       {key ? subjects[key] : 'All subjects'}
@@ -256,6 +245,7 @@ export function Catalogue({
             </div>
           ) : (
             <div className="panel empty">
+              <GuideOrbit mood="puzzled" />
               <h2>
                 {!active && !source.length
                   ? current === 'Favorites'
@@ -264,11 +254,18 @@ export function Catalogue({
                   : 'No matching simulations'}
               </h2>
               {!active && !source.length ? (
-                <button className="primary" onClick={() => choose('Browse')}>
-                  Browse simulations
-                </button>
+                <>
+                  <p>
+                    {current === 'Favorites'
+                      ? 'Tap the star on a lab to keep it here for your next experiment.'
+                      : 'Open a lab and it’ll appear here, ready for your next trial.'}
+                  </p>
+                  <button className="primary" onClick={() => choose('Browse')}>
+                    Browse simulations
+                  </button>
+                </>
               ) : (
-                <p>Try a different topic, subject or grade.</p>
+                <p>Try a shorter search or clear the filters to see more labs.</p>
               )}
             </div>
           )}

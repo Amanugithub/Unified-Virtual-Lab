@@ -189,7 +189,7 @@ body:has(.student-page) {
   font-weight: 440;
   color: var(--muted);
 }
-.student-page button svg,
+.student-page button svg:not(.orbit-art),
 .student-box summary svg,
 .sync-tools svg,
 .account-label svg {
@@ -671,7 +671,7 @@ body:has(.student-page) {
     display: none;
   }
 }
-body:has(.student-page) .header-actions,
+body:has(.student-page, .discoveries) .header-actions,
 .student-page .presets {
   display: flex;
   gap: 14px;
@@ -912,13 +912,49 @@ body:has(.student-page) .account-link {
   .orbit-face {
     transition: transform 0.15s ease-out;
   }
+  .orbit-art[data-mood='puzzled'] .orbit-reaction {
+    rotate: -11deg;
+  }
+  .orbit-art[data-mood='determined'] .orbit-reaction {
+    rotate: 14deg;
+  }
+  .progress-planet .orbit-art[data-mood='winking'] .orbit-reaction,
+  .orbit-art[data-mood='inspired'] .orbit-reaction {
+    animation: orbit-startle 0.45s ease-out;
+  }
+  .orbit-art[data-mood='proud'] .orbit-reaction {
+    animation: orbit-nod 0.58s ease-in-out;
+  }
+  .orbit-glint,
+  .orbit-art:is([data-mood='starstruck'], [data-mood='affectionate']) .orbit-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: orbit-twinkle 0.48s ease-out;
+  }
+  @keyframes orbit-twinkle {
+    from {
+      transform: scale(0.32) rotate(-12deg);
+    }
+    56% {
+      transform: scale(1.12) rotate(4deg);
+    }
+  }
+  @keyframes orbit-nod {
+    36% {
+      transform: translateY(7px) rotate(8deg);
+    }
+    75% {
+      transform: translateY(-4px) rotate(-3deg);
+    }
+  }
   .orbit-art[data-mood='thinking'] .orbit-reaction {
     rotate: 7deg;
   }
   .orbit-art[data-mood='surprised'] .orbit-reaction {
     animation: orbit-startle 0.5s ease-out;
   }
-  .orbit-art[data-mood='celebrating'] .orbit-reaction {
+  .orbit-art:is([data-mood='celebrating'], [data-mood='starstruck'], [data-mood='affectionate'])
+    .orbit-reaction {
     animation: orbit-joy 0.65s ease-in-out;
   }
   .orbit-art .orbit-reaction {

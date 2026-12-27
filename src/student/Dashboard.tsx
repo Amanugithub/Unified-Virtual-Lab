@@ -1,3 +1,7 @@
+import { useSummary } from './useSummary'
+import { ProgressBanner } from './Discoveries'
+import { progress } from './progress'
+import { Medal } from './Medal'
 import {
   ArrowLeft,
   BookOpenCheck,
@@ -7,7 +11,6 @@ import {
   Atom,
   FlaskConical,
   Shapes,
-  Trophy,
   ArrowUpRight,
   History,
   Compass,
@@ -23,24 +26,13 @@ import {
   CloudCheck,
   CloudOff,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { catalogue } from '../simulations/catalogue'
 import type { Session } from '../framework/contracts'
 import { problem, type StudentStore, type Entry, type Change } from './store'
 import { Orbit } from './Orbit'
 import { Settings } from './account'
-type Topic = { lab: string; score: number; reason: string }
-type Summary = {
-  attempts: number
-  passed: number
-  mastered: number
-  streak: number
-  achievements: string[]
-  recommendations: Topic[]
-  mastery: Topic[]
-  recent: { lab: string; kind: string; passed: boolean; createdAt: string }[]
-}
 const title = (id: string) => catalogue.find((l) => l.id === id)?.title ?? id
 const day = (date: string) => new Date(date).toLocaleDateString()
 function SubjectIcon({ id }: { id: string }) {
@@ -53,26 +45,28 @@ function SubjectIcon({ id }: { id: string }) {
   )
 }
 function Overview({ store }: { store: StudentStore }) {
-  const [data, set] = useState<Summary>()
-  const [error, warn] = useState('')
-  useEffect(() => {
-    let active = true
-    store.call<Summary>('learning/summary').then(
-      (v) => {
-        if (active) set(v)
-      },
-      (e) => {
-        if (active) warn(problem(e))
-      },
+  const { data, error, retry } = useSummary()
+  const report = progress(store.labs, store.entries, data)
+  if (error)
+    return (
+      <>
+        <ProgressBanner report={report} name={store.student.name} compact />
+        <p role="alert">
+          {error}
+          <button onClick={retry}>Retry checks</button>
+        </p>
+      </>
     )
-    return () => {
-      active = false
-    }
-  }, [store])
-  if (!data) return <p role="status">{error || 'Loading your progress…'}</p>
+  if (!data) return <p role="status">Gathering your trials and checks…</p>
   const completed = [...store.labs.values()].filter((s) => s.complete).length
   return (
     <>
+      <ProgressBanner
+        report={report}
+        name={store.student.name}
+        grade={store.student.grade}
+        compact
+      />
       <div className="student-stats">
         {[
           [completed, 'Guides complete'],
@@ -97,16 +91,20 @@ function Overview({ store }: { store: StudentStore }) {
           recent result for each counts. Streaks use UTC days.
         </p>
       </details>
-      {!!data.achievements.length && (
-        <div className="student-awards">
-          {data.achievements.map((a) => (
-            <span key={a}>
-              <Trophy size={16} />
-              {a}
-            </span>
+      <Link className="badge-preview" to="/discoveries?view=badges">
+        <div>
+          {(report.earned.length ? report.earned : report.awards).slice(-4).map((a) => (
+            <Medal key={a.id} id={a.id} earned={a.earned} />
           ))}
         </div>
-      )}
+        <span>
+          <b>
+            {report.earned.length} of {report.awards.length} badges
+          </b>
+          <small>{report.earned.at(-1)?.title ?? 'Record a trial to earn your first badge'}</small>
+        </span>
+        <ArrowUpRight size={18} />
+      </Link>
       <div className="student-grid">
         <section className="student-card">
           <h2>
@@ -121,7 +119,9 @@ function Overview({ store }: { store: StudentStore }) {
               <ArrowUpRight />
             </Link>
           ))}
-          {!data.recommendations.length && <p>You have mastered all available labs.</p>}
+          {!data.recommendations.length && (
+            <p>You’ve mastered every lab. What prediction would you test differently now?</p>
+          )}
         </section>
         <section className="student-card">
           <h2>
@@ -143,8 +143,8 @@ function Overview({ store }: { store: StudentStore }) {
           {!store.labs.size && (
             <div className="student-empty">
               <FlaskConical />
-              <b>No experiments yet</b>
-              <p>Open a lab to start saving your work.</p>
+              <b>Where will you start?</b>
+              <p>Choose a lab and try a change. You can pick up here next time.</p>
               <Link className="primary" to="/">
                 Explore the library <ArrowUpRight size={16} />
               </Link>
@@ -158,7 +158,11 @@ function Overview({ store }: { store: StudentStore }) {
             <Target />
             Topic mastery
           </h2>
-          {!data.mastery.length && <p>Start a quiz in any lab to see your results.</p>}
+          {!data.mastery.length && (
+            <p>
+              Open Check my understanding in a lab. Pass its quiz and challenge to earn mastery.
+            </p>
+          )}
           {data.mastery.map((m) => (
             <Link key={m.lab} className="student-row" to={'/lab/' + m.lab + '/explore'}>
               <SubjectIcon id={m.lab} />
@@ -175,7 +179,9 @@ function Overview({ store }: { store: StudentStore }) {
             <Clock3 />
             Recent checks
           </h2>
-          {!data.recent.length && <p>Quiz and challenge results will appear here.</p>}
+          {!data.recent.length && (
+            <p>After your first check, come back here to see what to try again.</p>
+          )}
           {data.recent.map((m, i) => (
             <div className="student-row" key={i}>
               <SubjectIcon id={m.lab} />
@@ -209,7 +215,7 @@ function Notebook({ store }: { store: StudentStore }) {
   async function download(id: string, key: string) {
     await store.flush()
     if (store.dirty) {
-      warn('Resolve pending changes before downloading.')
+      warn('Sync your changes first so the report includes your latest work.')
       return
     }
     try {
@@ -224,7 +230,9 @@ function Notebook({ store }: { store: StudentStore }) {
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 10000)
     } catch {
-      warn('Connect and sign in to download this report.')
+      warn(
+        'We couldn’t download your report. Check your connection and make sure you’re signed in.',
+      )
     }
   }
   const notes = store.entries.filter((i) =>
@@ -255,11 +263,11 @@ function Notebook({ store }: { store: StudentStore }) {
       {!notes.length && (
         <div className="student-card student-empty">
           <Orbit mood="curious" />
-          <b>{query ? 'Try another search' : 'Your notebook is empty'}</b>
+          <b>{query ? 'Try a different clue' : 'Keep a trial worth revisiting'}</b>
           <p>
             {query
-              ? 'No matching entries.'
-              : 'Choose Save to my notebook in the Observations section of any lab.'}
+              ? 'Search by lab, experiment title, hypothesis or a word in your notes.'
+              : 'Record a trial, then choose Save to my notebook under Observations. Add a note about what surprised you.'}
           </p>
         </div>
       )}

@@ -139,9 +139,6 @@
   font-size: 13px;
   color: #224d47;
   font-weight: 600;
-  transition:
-    background 0.16s,
-    border-color 0.16s;
 }
 .graph-bar button:hover,
 .graph-bar button[aria-pressed='true'] {
@@ -173,6 +170,11 @@
   min-height: 38px;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .graph-bar button {
+    transition:
+      background 0.16s,
+      border-color 0.16s;
+  }
   .graph-frame .plot-surface > svg {
     animation: graph-arrive 0.26s ease-out;
   }

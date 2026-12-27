@@ -68,7 +68,7 @@ export function CompareTrials({
         </label>
       </div>
       <div className="orbit-note" role="status">
-        <LabOrbit mood={reading ? 'surprised' : 'curious'} />
+        <LabOrbit mood={reading ? 'surprised' : changed.length ? 'curious' : 'puzzled'} />
         <span>
           {reading ? (
             <>
