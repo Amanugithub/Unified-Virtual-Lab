@@ -250,7 +250,17 @@ export function AccountForm({ start }: { start: (s: StudentStore) => void }) {
             )}
             {message && <p role="alert">{message}</p>}
             <button disabled={busy} className="primary">
-              {busy ? 'Please wait…' : code ? 'I saved the code' : action}
+              {busy
+                ? code
+                  ? 'Opening your labs…'
+                  : mode === 'register'
+                    ? 'Creating your account…'
+                    : mode === 'recover'
+                      ? 'Checking your recovery code…'
+                      : 'Signing you in…'
+                : code
+                  ? 'I saved the code'
+                  : action}
               <ArrowRight size={18} />
             </button>
           </form>

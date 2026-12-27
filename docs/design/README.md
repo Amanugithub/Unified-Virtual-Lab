@@ -4,7 +4,7 @@ The [first concepts](catalogue/index.html), [interactive studies](round-2/index.
 
 ## E · Catalogue and workspace
 
-Use a single panoramic free-fall scene to introduce a featured investigation. Follow with a searchable [gallery](exploration-gallery.png) and [compact list](exploration-compact.png). Support grouping by activity, subject and grade, plus alphabetical ordering. Hide the feature during filtering to prevent nonmatching results. Give shared investigations one row with paired subject and grade labels. Keep search and filters when returning. Each investigation has a subject symbol and its own animated diagram. Keep the diagram static when reduced motion is preferred.
+The [featured lab card](featured-labs.png) cycles through Free Fall, pH & Indicators, Planar Vectors, Planetary Orbits, Molecule Builder and Conic Sections, followed by [six more scenes](featured-labs-2.png) for Buoyancy, Hydrogen Spectra, Triangle Solver, Circular Motion, Crystal Structures and Matrix Studio. The browser remembers the last featured lab ID locally and advances on the next load. Returning from a lab or clearing filters keeps the selection. Without storage, the initial selection is random. Previous and next controls switch labs on demand so the question stays still while students read. Reduced motion keeps the illustrations and hides replay. Follow with a searchable [gallery](exploration-gallery.png) and [compact list](exploration-compact.png). Support grouping by activity, subject and grade, plus alphabetical ordering. Hide the feature during filtering to prevent nonmatching results. Give shared investigations one row with paired subject and grade labels. Keep search and filters when returning. Each investigation has a subject symbol and its own animated diagram. Keep the diagram static when reduced motion is preferred.
 
 Open an investigation by stable ID. Keep Explore and Experiment together in the workspace header. Reserve the largest area for one scene. Place settings or guided steps alongside it, with readings and observations below. On narrow screens stack the panels. Keep the current objective visible in Experiment. Avoid asking learners to sign in. Preserve a path back to the catalogue and a recovery action for invalid links.
 
@@ -56,6 +56,10 @@ Orbit floats beside the favorite star. Select **Try a challenge** to open the go
 
 In **Compare trials**, Orbit calls out the first changed numeric reading in the selected pair, skipping parameter labels and run numbers. The question invites interpretation without assigning a cause. Prediction and quiz reactions follow the existing answer checks. Text carries the feedback even with motion disabled.
 
+[Orbit’s expressions](orbit-expressions.png) use distinct eye shapes and brows so that reactions still read at the size of a hint. Orbit lifts gently and winks on hover or keyboard focus, looks determined at an open challenge and lights up when a clue is revealed. A first recording gets stars and later trials get a proud nod. A solved challenge keeps its celebration. A puzzled face marks matching trials or an empty search. These reactions use existing results and never change the model or grade an answer.
+
+In **My discoveries** and the account progress banner, select Orbit to say hello. The illustration fills its own column beside the greeting, with the next step below on small screens. Each greeting lasts two seconds. The button works with touch and keyboard, announces the response and leaves progress unchanged. With reduced motion, the expressions change without movement.
+
 ## Parameter sliders
 
 The labs use option B from the [interactive comparison](sliders.html). The precision ruler marks each decade on logarithmic scales and mirrors a native range input with a 44 px touch area. Numeric entry stays available for precise values. Logarithmic fields position the handle in log space and report the physical value to assistive technology. Playback and camera controls retain their own styling.
@@ -72,3 +76,21 @@ Orbit greets students by their display name and local time. The next activity pr
 - Without the learning summary, the collection remains available from loaded workspaces and notebook entries. Account checks show as unavailable until a successful retry. Reduced motion keeps the text and illustrations while disabling decorative movement.
 
 Run `npm run check`, `npx playwright test e2e/discoveries.spec.ts` and the local student browser test described in [the backend guide](../backend.md) to check progression, session boundaries, accessibility and synchronization.
+
+## Voice, subject cues and sound
+
+Orbit encourages students to predict, change one setting and compare evidence. Messages describe what happened, what remains saved and the next useful action. Keep account and data-loss messages direct. A missed prediction should invite another look at the readings.
+
+Subject cues appear when selecting a subject, entering a workspace, trying a preset and recording an observation. Shared labs display both curriculum labels. Their first listed subject sets the workspace motion and recording sound.
+
+| Subject | Visual cue | Recording sound |
+| --- | --- | --- |
+| Physics | A ball follows a bounce and the panel settles into place | Two soft impacts |
+| Chemistry | Bubbles rise from a flask as the panel appears | Two bubble pops |
+| Mathematics | A point appears along a traced curve | Two drafting clicks |
+
+The speaker beside **Help** turns effects on or off. Open **Help** to adjust volume and preview each subject. Selecting a subject, starring a lab, recording an observation and completing a guide can play a brief effect. Continuous playback, slider movement and validation errors stay silent.
+
+Sound starts muted and stays local to the current session. Refreshing, changing accounts or ending a session restores silence. The browser creates the Web Audio context only after opt-in and closes it on mute. Effects are synthesized locally without audio files or network requests. Visual confirmations and text remain available without sound. The reduced-motion preference independently suppresses decorative animation.
+
+Run `npx playwright test e2e/personality.spec.ts e2e/motion.spec.ts e2e/shell.spec.ts` to verify opt-in, mute, unavailable audio, responsive layout and lab navigation.

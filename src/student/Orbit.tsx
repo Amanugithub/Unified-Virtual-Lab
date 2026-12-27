@@ -1,14 +1,100 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-type Mood = 'idle' | 'curious' | 'closed' | 'thinking' | 'surprised' | 'celebrating'
+// Matching path commands let the eyes and brows ease between poses.
+const relaxed = 'M-33 -54Q-16 -71 2 -61M57 -60Q74 -64 85 -48'
+const lifted = 'M-29 -64Q-16 -80 1 -72M46 -72Q65 -81 79 -65'
+const expressions = {
+  idle: { eyes: 'M-4 -24Q-4 -8 -4 9M66 -24Q66 -8 66 9', brows: relaxed, width: 20 },
+  curious: {
+    eyes: 'M-4 -17Q-4 -5 -4 9M66 -30Q66 -10 66 9',
+    brows: 'M-32 -58Q-20 -42 0 -49M48 -60Q65 -81 85 -60',
+    width: 20,
+  },
+  closed: {
+    eyes: 'M-20 -10Q-4 4 12 -10M50 -10Q66 4 82 -10',
+    brows: 'M-24 -44Q-8 -52 5 -44M51 -44Q66 -52 80 -44',
+    width: 10,
+  },
+  thinking: {
+    eyes: 'M-20 -9Q-4 -9 12 -9M50 -9Q66 -9 82 -9',
+    brows: 'M-28 -49Q-13 -44 2 -39M51 -39Q65 -44 79 -49',
+    width: 12,
+  },
+  surprised: {
+    eyes: 'M-4 -17Q-4 -9 -4 0M66 -17Q66 -9 66 0',
+    brows: lifted,
+    width: 36,
+  },
+  celebrating: {
+    eyes: 'M-23 -2Q-4 -41 15 -2M47 -2Q66 -41 85 -2',
+    brows: relaxed,
+    width: 12,
+  },
+  winking: {
+    eyes: 'M-4 -23Q-4 -9 -4 7M46 -3Q64 -23 85 -6',
+    brows: 'M-30 -54Q-15 -76 3 -62M47 -48Q63 -39 81 -46',
+    width: 16,
+  },
+  determined: {
+    eyes: 'M-4 -9Q-4 0 -4 9M66 -9Q66 0 66 9',
+    brows: 'M-32 -53Q-15 -36 10 -35M50 -35Q72 -35 88 -52',
+    width: 21,
+  },
+  puzzled: {
+    eyes: 'M-20 -6Q-4 -16 12 -6M66 -23Q66 -8 66 6',
+    brows: 'M-32 -42Q-14 -32 3 -44M46 -62Q64 -81 83 -66',
+    width: 16,
+  },
+  proud: {
+    eyes: 'M-24 -20Q-4 -5 16 -20M46 -20Q66 -5 86 -20',
+    brows: relaxed,
+    width: 12,
+  },
+  inspired: {
+    eyes: 'M-4 -29Q-4 -17 -4 -5M66 -29Q66 -17 66 -5',
+    brows: lifted,
+    width: 24,
+  },
+  starstruck: { eyes: '', brows: lifted, width: 0 },
+  affectionate: { eyes: '', brows: relaxed, width: 0 },
+}
+type Mood = keyof typeof expressions
 
-const eyes: Record<Mood, string> = {
-  idle: 'M-4 -24Q-4 -8 -4 9M66 -24Q66 -8 66 9',
-  curious: 'M-4 -19Q-4 -5 -4 9M66 -29Q66 -10 66 9',
-  closed: 'M-20 -10Q-4 2 12 -10 M50 -10Q66 2 82 -10',
-  thinking: 'M-16 -9Q-4 -9 8 -9 M54 -9Q66 -9 78 -9',
-  surprised: 'M-4 -28Q-4 -10 -4 9M66 -28Q66 -10 66 9',
-  celebrating: 'M-23 -4Q-4 -39 15 -4 M47 -4Q66 -39 85 -4',
+function Accent({ mood }: { mood: Mood }) {
+  if (mood === 'celebrating')
+    return (
+      <path
+        d="M306 45l10 -21 M322 49l20 -13 M357 63l19 -6 M64 147l-16 -17 M44 165l-21 -6"
+        stroke="#ff936f"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+    )
+  if (mood === 'puzzled')
+    return (
+      <path
+        d="M54 71C47 43 94 40 85 67Q83 74 74 80L75 88M79 107v1"
+        stroke="#ff936f"
+        strokeWidth="11"
+        strokeLinecap="round"
+      />
+    )
+  if (mood === 'thinking')
+    return (
+      <g fill="#58dcae">
+        <circle cx="83" cy="99" r="6" />
+        <circle cx="66" cy="79" r="9" />
+        <circle cx="42" cy="51" r="13" />
+      </g>
+    )
+  if (mood === 'inspired' || mood === 'starstruck' || mood === 'winking')
+    return (
+      <g className="orbit-glint">
+        <path d="M68 41Q70 69 94 72Q70 75 68 103Q65 75 41 72Q65 69 68 41" fill="#ff936f" />
+        <path d="M38 88Q39 102 52 104Q39 106 38 120Q36 106 24 104Q36 102 38 88" fill="#49c69f" />
+      </g>
+    )
+  return null
 }
 
 export function Orbit({
@@ -114,6 +200,7 @@ export function Orbit({
       document.documentElement.removeEventListener('pointerleave', leave)
     }
   }, [interactive, mood, lookAt])
+  const { eyes, brows, width } = expressions[mood]
   const id = useId()
   const paint = (name: string) => 'url(#' + id + name + ')'
   return (
@@ -151,7 +238,7 @@ export function Orbit({
           <stop offset="1" stopColor="#006052" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <ellipse cx="200" cy="289" rx="115" ry="13" fill={paint('shadow')} />
+      <ellipse className="orbit-shadow" cx="200" cy="289" rx="115" ry="13" fill={paint('shadow')} />
       <g className="orbit-float">
         <g className="orbit-reaction">
           <g transform="translate(200 146) rotate(-18)">
@@ -159,14 +246,28 @@ export function Orbit({
             <circle r="121" fill={paint('planet')} />
             <circle r="121" fill={paint('rim')} />
             <g ref={face} className="orbit-face" stroke="#9fffd5" strokeLinecap="round">
-              <g
-                className="orbit-eyes"
-                strokeWidth={
-                  mood === 'surprised' ? 27 : mood === 'idle' || mood === 'curious' ? 20 : 10
-                }
-              >
-                <path d={eyes[mood]} />
+              <g className="orbit-eyes" strokeWidth={width}>
+                {eyes ? (
+                  <path d={eyes} />
+                ) : (
+                  [-4, 66].map((x) => (
+                    <path
+                      key={x}
+                      transform={'translate(' + x + ' -9)'}
+                      stroke="none"
+                      fill={mood === 'starstruck' ? '#bcffe2' : '#ff9877'}
+                      d={
+                        mood === 'starstruck'
+                          ? 'M0 -33Q3 -4 29 0Q3 4 0 33Q-3 4 -29 0Q-3 -4 0 -33'
+                          : 'M0 23C-56 -12 -13 -38 0 -16C13 -38 56 -12 0 23'
+                      }
+                    />
+                  ))
+                )}
               </g>
+              {(mood === 'proud' || mood === 'winking' || mood === 'affectionate') && (
+                <path d="M-43 11h16M87 11h16" stroke="#ff9877" strokeWidth="11" />
+              )}
               {interactive && (
                 <g className="orbit-spirals" strokeWidth="5">
                   {[-4, 66].map((x) => (
@@ -176,20 +277,7 @@ export function Orbit({
                   ))}
                 </g>
               )}
-              <path
-                strokeWidth="7"
-                d={
-                  mood === 'curious'
-                    ? 'M-32 -64Q-20 -49 0 -56 M48 -60Q65 -81 85 -60'
-                    : mood === 'surprised'
-                      ? 'M-29 -64Q-16 -80 1 -72 M46 -72Q65 -81 79 -65'
-                      : mood === 'thinking'
-                        ? 'M-28 -49Q-13 -44 2 -39 M51 -39Q65 -44 79 -49'
-                        : mood === 'closed'
-                          ? 'M-24 -44Q-8 -52 5 -44 M51 -44Q66 -52 80 -44'
-                          : 'M-33 -54Q-16 -71 2 -61 M57 -60Q74 -64 85 -48'
-                }
-              />
+              <path strokeWidth="8" d={brows} />
             </g>
             <path
               d="M-175 0A175 45 0 0 0 175 0"
@@ -200,15 +288,7 @@ export function Orbit({
             <circle cx="147" cy="-24.4" r="18" fill={paint('bead')} />
           </g>
         </g>
-        {mood === 'celebrating' && (
-          <path
-            className="orbit-sparks"
-            d="M326 54l10 -21 M344 64l20 -13 M352 83l23 -2 M65 150l-15 -12 M55 167l-22 -3"
-            stroke="#ff936f"
-            strokeWidth="9"
-            strokeLinecap="round"
-          />
-        )}
+        <Accent mood={mood} />
       </g>
     </svg>
   )

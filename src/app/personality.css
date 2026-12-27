@@ -1,0 +1,320 @@
+/* Sound is always reachable without opening a settings screen. */
+.bar .header-actions .sound-switch,
+.sound-settings .sound-switch {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf3f1;
+  color: #486460;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  padding: 0;
+}
+.bar .header-actions .sound-switch svg {
+  display: block;
+}
+:is(.bar, .sound-settings) .sound-switch[aria-pressed='true'] {
+  background: #c1f3de;
+  color: #075349;
+}
+.sound-switch:hover {
+  box-shadow: 0 0 0 3px #165d5114;
+}
+.sound-error {
+  position: absolute;
+  z-index: 120;
+  pointer-events: none;
+  top: 65px;
+  right: 5%;
+  max-width: min(340px, 90%);
+  background: #fff;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #123b3422;
+  font-size: 13px;
+}
+.sound-settings {
+  background: #eff7f4;
+  margin-top: 16px;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+.sound-settings div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sound-settings small {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.sound-settings .sound-switch {
+  background: white;
+}
+.sound-settings .sound-error {
+  display: none;
+}
+.sound-settings label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-block: 12px;
+}
+.sound-settings .sound-previews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sound-settings .sound-previews button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  font-size: 12px;
+  background: white;
+  color: var(--green);
+  border-radius: 14px;
+}
+.sound-previews .subject-mark {
+  color: var(--tone);
+}
+.sound-previews button:not(:is(:hover, :focus-visible, :active)) .subject-mark * {
+  animation: none;
+}
+.sound-settings button:not(.sound-switch):hover {
+  background: #d8efe6;
+}
+@media (max-width: 760px) {
+  body header .wrap.bar .header-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 3px;
+  }
+  body header .wrap.bar .header-actions :is(a, button) {
+    font-size: 12px;
+    padding-inline: 7px;
+    white-space: nowrap;
+  }
+  body header .wrap.bar .header-actions .help svg {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  body header .wrap.bar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 380px) {
+  body header .wrap.bar .header-actions :is(a, button) {
+    padding-inline: 4px;
+  }
+  body header .bar .brand img {
+    width: 31px;
+    height: 31px;
+  }
+  dialog:has(.sound-settings) {
+    padding: 20px;
+  }
+}
+.panel.empty {
+  text-align: center;
+}
+.panel.empty .orbit-art {
+  width: 102px;
+}
+.panel.empty p {
+  margin-top: 6px;
+}
+.panel.empty .primary {
+  margin: 18px auto 0;
+}
+.workspace-head .subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.subject-mark {
+  width: 23px;
+  height: 20px;
+  overflow: visible;
+  flex: none;
+}
+.receipt .subject-mark {
+  width: 27px;
+  height: 23px;
+}
+[data-subject='P'] {
+  --accent-ink: #215f94;
+  --accent-wash: #e7f2fe;
+}
+[data-subject='C'] {
+  --accent-ink: #93480e;
+  --accent-wash: #fff0de;
+}
+[data-subject='M'] {
+  --accent-ink: #62469d;
+  --accent-wash: #f1ebfe;
+}
+.guide[data-subject] .guide-progress {
+  background: var(--accent-ink);
+}
+.live[data-subject] .settings .presets button:is(:hover, :focus-visible) {
+  background: var(--accent-wash);
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+.subjects button[data-subject]:not([data-subject=''])[aria-pressed='true'] {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sound-switch[aria-pressed='true'] svg {
+    animation: pop 0.32s ease-out;
+  }
+  .subject-mark .projectile {
+    animation: flight-dot 0.88s ease-out backwards;
+  }
+  .subject-mark .bubble {
+    animation: beaker-bubble 0.8s ease-in-out backwards;
+    transform-origin: center;
+  }
+  .subject-mark .bubble:last-child {
+    animation-delay: 0.14s;
+  }
+  .subject-mark .curve {
+    stroke-dasharray: 1;
+    animation: draw-curve 0.7s ease-out backwards;
+  }
+  .subject-mark .point {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop 0.34s 0.34s backwards;
+  }
+  .live[data-subject='P'] .display {
+    animation: momentum 0.35s ease-out backwards;
+  }
+  .live[data-subject='C'] .display {
+    animation: rise-in 0.34s ease-out backwards;
+  }
+  .live[data-subject='M'] .display {
+    animation: plot-in 0.32s ease-out backwards;
+  }
+  .subjects [data-subject='P'][aria-pressed='true'] svg {
+    animation: spin-orbit 0.56s ease-out;
+  }
+  .subjects [data-subject='C'][aria-pressed='true'] svg {
+    animation: swirl 0.55s ease-out;
+  }
+  .subjects [data-subject='M'][aria-pressed='true'] svg path {
+    stroke-dasharray: 48;
+    animation: plot-line 0.5s ease-out;
+  }
+  .live[data-subject='P'] .settings .presets button:active {
+    translate: 2px 0;
+  }
+  .live[data-subject='C'] .settings .presets button:active {
+    rotate: -3deg;
+  }
+  .live[data-subject='M'] .settings .presets button:active {
+    translate: 0 -2px;
+  }
+  .live .settings .presets button {
+    transition:
+      translate 0.15s,
+      rotate 0.15s,
+      background-color 0.18s,
+      scale 0.14s;
+  }
+  @keyframes flight-dot {
+    0% {
+      transform: translate(-20px, -12px);
+      animation-timing-function: ease-in;
+    }
+    38% {
+      transform: translate(-13px, 0);
+      animation-timing-function: ease-out;
+    }
+    69% {
+      transform: translate(-6px, -8px);
+      animation-timing-function: ease-in;
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes beaker-bubble {
+    0% {
+      opacity: 0;
+      translate: 0 2px;
+    }
+    25% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 0;
+      translate: 1px -13px;
+    }
+    71% {
+      opacity: 0;
+      translate: 0 2px;
+    }
+  }
+  @keyframes draw-curve {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes momentum {
+    from {
+      opacity: 0;
+      translate: -10px 0;
+    }
+    75% {
+      translate: 1px 0;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+  @keyframes plot-in {
+    from {
+      opacity: 0;
+      clip-path: inset(0 30% 0 0 round 22px);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0 round 22px);
+    }
+  }
+  @keyframes spin-orbit {
+    from {
+      rotate: -140deg;
+    }
+  }
+  @keyframes swirl {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    30% {
+      rotate: -18deg;
+    }
+    70% {
+      rotate: 10deg;
+    }
+  }
+  @keyframes plot-line {
+    from {
+      stroke-dashoffset: 48;
+    }
+  }
+}

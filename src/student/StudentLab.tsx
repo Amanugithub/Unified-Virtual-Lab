@@ -153,7 +153,7 @@ export function SaveEntry({ id, pair }: { id: string; pair: number[] }) {
           const data = new FormData(e.currentTarget)
           const title = String(data.get('title')).trim()
           if (!title) {
-            show('Enter a title.')
+            show('Give this experiment a title so you can find it later.')
             return
           }
           store.saveNote(id, {
@@ -164,8 +164,8 @@ export function SaveEntry({ id, pair }: { id: string; pair: number[] }) {
             pair: session.rows.length >= 2 ? pair : [],
           })
           e.currentTarget.reset()
-          show('Added to My labs. ' + store.status)
-          void store.flush().then(() => show('Added to My labs. ' + store.status))
+          show('Added to your notebook · ' + store.status)
+          void store.flush().then(() => show('Added to your notebook · ' + store.status))
         }}
       >
         <label>

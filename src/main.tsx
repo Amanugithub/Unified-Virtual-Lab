@@ -17,3 +17,4 @@ createRoot(document.getElementById('root')!).render(
 import './motion.css'
 import './app/discovery.css'
 import './framework/apparatus.css'
+import './app/personality.css'

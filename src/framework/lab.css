@@ -1005,6 +1005,9 @@ main:has(.lab-challenge) {
   background: var(--challenge-ink);
   clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
 }
+.challenge-art:has(.orbit-glint)::before {
+  display: none;
+}
 .challenge-art::after {
   left: 88%;
   top: 66%;
@@ -1102,11 +1105,21 @@ main:has(.lab-challenge) {
   line-height: 1.5;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .lab-challenge:not([open]) .lab-orbit {
-    animation: orbit-drift 5.6s ease-in-out infinite;
+  .lab-challenge:not([open]) .orbit-float {
+    transition: translate 0.32s cubic-bezier(0.2, 0.75, 0.25, 1);
   }
-  .lab-challenge:not([open]) summary:is(:hover, :focus-visible) .orbit-art {
-    animation: orbit-hop 0.58s ease-in-out;
+  .lab-challenge:not([open]) .orbit-shadow {
+    transform-origin: 200px 289px;
+    transition:
+      transform 0.32s ease,
+      opacity 0.32s ease;
+  }
+  .lab-challenge:not([open]) > summary:is(:hover, :focus-visible) .orbit-float {
+    translate: 0 -15px;
+  }
+  .lab-challenge:not([open]) > summary:is(:hover, :focus-visible) .orbit-shadow {
+    transform: scaleX(0.72);
+    opacity: 0.55;
   }
   .lab-challenge[open] {
     transform-origin: top right;
@@ -1114,27 +1127,6 @@ main:has(.lab-challenge) {
   }
   .challenge-toggle svg:last-child {
     transition: transform 0.2s ease;
-  }
-  @keyframes orbit-drift {
-    0%,
-    65%,
-    100% {
-      transform: none;
-    }
-    75% {
-      transform: translate(-3px, -5px) rotate(-10deg);
-    }
-    86% {
-      transform: translate(2px, 1px) rotate(7deg);
-    }
-  }
-  @keyframes orbit-hop {
-    40% {
-      transform: translateY(-6px) rotate(12deg);
-    }
-    75% {
-      transform: translateY(1px) rotate(-6deg);
-    }
   }
   @keyframes challenge-open {
     from {

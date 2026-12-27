@@ -92,7 +92,8 @@
   background: #e2fff4;
 }
 .progress-planet {
-  width: clamp(160px, 22vw, 260px);
+  width: clamp(200px, 25vw, 300px);
+  margin-block: -16px;
   flex: none;
   position: relative;
   margin-right: 4%;
@@ -115,14 +116,17 @@
   rotate: 17deg;
   box-shadow: none;
 }
-.progress-planet svg {
+.progress-planet .orbit-art {
   display: block;
+  width: 100%;
+  height: auto;
 }
 .progress-banner.short {
   padding-block: 20px;
 }
 .short .progress-planet {
-  width: 165px;
+  width: clamp(190px, 23vw, 248px);
+  margin-block: -14px;
 }
 .short h2 {
   font-size: 26px;
@@ -478,21 +482,11 @@
   }
   .progress-banner {
     padding: 20px;
-    display: block;
-  }
-  .progress-banner h2 {
-    max-width: 68%;
-    min-height: 55px;
   }
   .progress-planet,
   .short .progress-planet {
-    position: absolute;
-    top: 30px;
-    right: 0;
-    width: 29%;
-  }
-  .progress-kicker {
-    font-size: 10px;
+    width: 37%;
+    margin: 0;
   }
   .progress-tools > div,
   .progress-tools label {
@@ -516,6 +510,47 @@
     display: none;
   }
 }
+@media (max-width: 520px) {
+  .progress-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(43%, 156px);
+    gap: 0 6px;
+  }
+  .progress-banner > div:first-child {
+    display: contents;
+  }
+  .progress-banner h2 {
+    overflow-wrap: anywhere;
+    align-self: start;
+    margin: 8px 0;
+  }
+  .progress-banner :is(p, a) {
+    grid-column: 1 / -1;
+  }
+  .progress-planet,
+  .short .progress-planet {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+  }
+  .progress-kicker {
+    font-size: 10px;
+    align-self: end;
+  }
+}
+@media (max-width: 400px) {
+  .progress-kicker {
+    grid-column: 1 / -1;
+  }
+  .progress-banner h2 {
+    align-self: center;
+    font-size: 22px;
+  }
+  .progress-planet,
+  .short .progress-planet {
+    grid-row: 2;
+  }
+}
 @media (max-width: 740px) {
   body:has(.discoveries) .bar .header-actions {
     gap: 4px;
@@ -527,5 +562,32 @@
   body:has(.discoveries) .header-actions :is(a, button) {
     white-space: nowrap;
     padding-inline: 6px;
+  }
+}
+
+.progress-planet button {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  border-radius: 50%;
+  outline-color: #bcffe2;
+}
+.progress-planet [role='status'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.progress-planet::before,
+.progress-planet::after {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress-planet::before {
+    transition: rotate 0.35s ease-out;
+  }
+  .progress-planet:has(button:is(:hover, :focus-visible))::before {
+    rotate: -8deg;
   }
 }

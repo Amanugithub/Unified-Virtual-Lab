@@ -1,5 +1,8 @@
+import { useSounds } from '../app/Sounds'
+import { SubjectMark } from '../components/SubjectMark'
+import type { Subject } from '../simulations/catalogue'
 import { Milestone } from '../student/Milestone'
-import { GuideHint, LabOrbit } from './LabOrbit'
+import { Challenge, GuideHint, LabOrbit } from './LabOrbit'
 import { StudentLab } from '../student/StudentLab'
 import { StudentContext } from '../student/store'
 import { useContext } from 'react'
@@ -8,7 +11,7 @@ import { Reference } from './Reference'
 import { Notation, Equations } from './Math'
 import { Observations } from './Observations'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, Lightbulb, X, RotateCcw, Plus, Check } from 'lucide-react'
+import { RotateCcw, Plus, Check } from 'lucide-react'
 import {
   defaults,
   evidence,
@@ -29,13 +32,16 @@ export function Lab({
   def,
   sessions,
   guided,
+  subject,
   objective,
 }: {
   def: Definition
   sessions: Sessions
+  subject: Subject
   guided: boolean
   objective: string
 }) {
+  const { play } = useSounds()
   const student = useContext(StudentContext)
   const [state, set] = useState(() => sessions.get(def.id) ?? fresh(def))
   const [draft, setDraft] = useState(state.custom ?? '')
@@ -138,22 +144,6 @@ export function Lab({
     latest?.mode === 'experiment' &&
     latest.attempt === attempt &&
     !targets.some((t) => t.row === latest)
-  const challengeCard = useRef<HTMLDetailsElement>(null)
-  useEffect(() => {
-    function dismiss(event: Event) {
-      const card = challengeCard.current
-      if (card?.open && event.target instanceof Node && !card.contains(event.target)) {
-        card.open = false
-      }
-    }
-    document.addEventListener('pointerdown', dismiss)
-    document.addEventListener('focusin', dismiss)
-    return () => {
-      document.removeEventListener('pointerdown', dismiss)
-      document.removeEventListener('focusin', dismiss)
-    }
-  }, [])
-  const solved = challenge?.met && !invalid && !recordIssue
   const clear = useCallback(() => {
     setRecorded(0)
     set((previous) => ({ ...previous, rows: [], complete: false, conclusion: '', trialNote: '' }))
@@ -194,6 +184,7 @@ export function Lab({
   }
   function capture() {
     const row = observation()
+    play(subject)
     setRecorded(rows.length + 1)
     set((s) => ({ ...s, rows: [...s.rows, row], trialNote: '' }))
   }
@@ -214,7 +205,7 @@ export function Lab({
   return (
     <>
       {guided && (
-        <section className="panel guide">
+        <section className="panel guide" data-subject={subject}>
           <span
             className="guide-progress"
             aria-hidden="true"
@@ -251,8 +242,12 @@ export function Lab({
               <div className="orbit-note" role="status">
                 <LabOrbit mood="celebrating" />
                 <span>
-                  <b>Experiment complete!</b> What did your observations tell you about your
-                  prediction?
+                  <b>Experiment complete!</b>{' '}
+                  {subject === 'P'
+                    ? 'Which measurement best supports your prediction?'
+                    : subject === 'C'
+                      ? 'What changed between your trials, and what stayed the same?'
+                      : 'What pattern did you find? Try a new value to test it.'}
                 </span>
               </div>
             ) : (
@@ -276,7 +271,7 @@ export function Lab({
               )
             )}
             {last && !complete && missing && (
-              <p>Record the outstanding observations below to finish.</p>
+              <p>Record each pending observation below, then come back to finish.</p>
             )}
             <div className="actions">
               <button disabled={!step} onClick={() => set((s) => ({ ...s, step: s.step - 1 }))}>
@@ -294,7 +289,10 @@ export function Lab({
                   <button
                     className="primary"
                     disabled={missing || invalid}
-                    onClick={() => set((s) => ({ ...s, complete: true }))}
+                    onClick={() => {
+                      play('complete')
+                      set((s) => ({ ...s, complete: true }))
+                    }}
                   >
                     <Check size={16} />
                     I’ve answered the question
@@ -326,60 +324,19 @@ export function Lab({
       )}
       {invalid && (
         <p role="alert" className="error">
-          Showing the last valid readings. Correct the highlighted fields to continue.
+          These readings use your last valid settings. Fix the highlighted values to try the new
+          setup.
         </p>
       )}
       {challenge && (
-        <details
-          className="lab-challenge"
-          ref={challengeCard}
-          data-solved={!!solved}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape' && event.currentTarget.open) {
-              event.currentTarget.open = false
-              event.currentTarget.querySelector('summary')?.focus()
-            }
-          }}
-        >
-          <summary>
-            <span className="challenge-art" aria-hidden="true">
-              <LabOrbit mood={solved ? 'celebrating' : 'curious'} />
-            </span>
-            <span className="challenge-label" role="status">
-              {solved ? (
-                <>
-                  <Check size={16} aria-hidden="true" />
-                  Solved
-                </>
-              ) : (
-                'Try a challenge'
-              )}
-            </span>
-            <X className="challenge-close" size={18} aria-hidden="true" />
-          </summary>
-          <div className="challenge-body">
-            <strong>{challenge.goal}</strong>
-            <details>
-              <summary>
-                <span className="challenge-toggle">
-                  <Lightbulb size={17} aria-hidden="true" />
-                  {solved ? 'Explain' : 'Hint'}
-                  <ChevronDown size={16} aria-hidden="true" />
-                </span>
-              </summary>
-              <div className="challenge-answer" role="status">
-                {invalid
-                  ? 'Correct the highlighted inputs to check your result. '
-                  : recordIssue
-                    ? recordIssue + ' '
-                    : ''}
-                {solved ? challenge.why : challenge.hint}
-              </div>
-            </details>
-          </div>
-        </details>
+        <Challenge
+          challenge={challenge}
+          invalid={invalid}
+          recordIssue={recordIssue}
+          recorded={recorded}
+        />
       )}
-      <div className="workspace live">
+      <div className="workspace live" data-subject={subject}>
         <section className="panel display" aria-label="Simulation">
           {def.extendTrials && (
             <div className="presets trial-buttons">
@@ -551,7 +508,7 @@ export function Lab({
             </span>
             {!!recorded && (
               <span key={recorded} className="receipt" aria-hidden="true">
-                <Check size={18} />
+                <SubjectMark subject={subject} />
                 Recorded · {recorded}
               </span>
             )}
@@ -564,7 +521,10 @@ export function Lab({
           {student ? (
             <StudentLab def={def} state={state} invalid={invalid} />
           ) : (
-            <p className="retention">Saved only in this tab until refresh or session end.</p>
+            <p className="retention">
+              Your trials stay in this tab. Download a report before refreshing or ending the
+              session.
+            </p>
           )}
           <span role="status">
             {rows.length

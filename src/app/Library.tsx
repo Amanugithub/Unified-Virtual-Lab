@@ -1,3 +1,4 @@
+import { useSounds } from './Sounds'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, Star, Check, Route, History, LibraryBig, Award } from 'lucide-react'
@@ -41,6 +42,7 @@ export function Favorite({
   saved: boolean
   toggle: (id: string) => void
 }) {
+  const { play } = useSounds()
   return (
     <button
       type="button"
@@ -48,7 +50,10 @@ export function Favorite({
       aria-pressed={saved}
       title={saved ? 'Remove from favorites' : 'Add to favorites'}
       aria-label={'Favorite ' + lab.title}
-      onClick={() => toggle(lab.id)}
+      onClick={() => {
+        toggle(lab.id)
+        if (!saved) play('favorite')
+      }}
     >
       <Star size={18} fill={saved ? 'currentColor' : 'none'} />
     </button>

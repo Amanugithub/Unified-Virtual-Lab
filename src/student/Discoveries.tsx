@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import {
   ArrowLeft,
@@ -50,6 +50,41 @@ function nextStep(p: Progress, grade?: number | null) {
     label: 'Browse labs',
   }
 }
+const greetings = [
+  ['winking', 'Orbit winks back.'],
+  ['starstruck', 'Orbit has stars in his eyes.'],
+  ['puzzled', 'Orbit looks puzzled.'],
+  ['inspired', 'Orbit has an idea!'],
+  ['affectionate', 'Orbit sends you a little love.'],
+] as const
+
+function GreetOrbit({ count }: { count: number }) {
+  const [taps, setTaps] = useState(0)
+  const [responding, setResponding] = useState(false)
+  useEffect(() => {
+    if (!taps) return
+    const timer = window.setTimeout(() => setResponding(false), 2000)
+    return () => window.clearTimeout(timer)
+  }, [taps])
+  const [mood, description] = greetings[(taps + greetings.length - 1) % greetings.length]
+  return (
+    <div className="progress-planet">
+      <button
+        type="button"
+        aria-label="Say hi to Orbit"
+        title="Say hi to Orbit"
+        onClick={() => {
+          setTaps((n) => n + 1)
+          setResponding(true)
+        }}
+      >
+        <Orbit mood={responding ? mood : count ? 'proud' : 'curious'} />
+      </button>
+      <span role="status">{responding && description}</span>
+    </div>
+  )
+}
+
 export function ProgressBanner({
   report,
   name,
@@ -76,9 +111,7 @@ export function ProgressBanner({
           <ArrowRight size={16} />
         </Link>
       </div>
-      <div className="progress-planet">
-        <Orbit mood={count ? 'celebrating' : 'curious'} />
-      </div>
+      <GreetOrbit count={count} />
     </div>
   )
 }
@@ -274,7 +307,7 @@ export function Discoveries({ sessions }: { sessions: Sessions }) {
           {error} Showing available trials. <button onClick={retry}>Retry checks</button>
         </p>
       ) : store && !data ? (
-        <p role="status">Loading mastery…</p>
+        <p role="status">Checking your latest quiz and challenge results…</p>
       ) : null}
       <h2>{data ? 'Subject mastery' : 'Subject discoveries'}</h2>
       <p className="progress-info">

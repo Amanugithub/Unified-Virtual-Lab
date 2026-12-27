@@ -1,5 +1,7 @@
 # Project status
 
+**Phase 4 · Personality** — Twelve illustrated labs across [the original series](design/featured-labs.png) and [six new scenes](design/featured-labs-2.png) rotate across visits. [Subject cues and sound](design/README.md#voice-subject-cues-and-sound) add distinct motion and feedback to physics, chemistry and mathematics. The speaker control is muted by default. Help includes volume and previews. [Orbit’s expressions](design/README.md#orbit-in-the-lab) react to challenges, hints and trial recordings. Select Orbit in **My discoveries** to say hello.
+
 **Learning rewards** · [My discoveries](design/README.md#learning-rewards) connects all 90 labs to illustrated observation cards, twelve achievement badges and three subject mastery emblems. Guest collections last for the session. Student accounts reuse synced workspaces, notebook entries and server checks.
 
 **Student account extension · DEC-029** — The [student backend](backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.

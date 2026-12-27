@@ -48,20 +48,22 @@ export async function request<T>(
     signal: AbortSignal.timeout(15000),
   })
   if (!response.headers.get('content-type')?.includes('application/json'))
-    throw new Error('Student service unavailable. Check your connection.')
+    throw new Error('We couldn’t reach My labs. Check your connection and try again.')
   const result = await response.json()
   if (!response.ok)
     throw new ApiError(
       response.status === 429
-        ? 'Too many requests. Try again shortly.'
-        : (result.message ?? 'Please retry.'),
+        ? 'Give My labs a moment, then try again.'
+        : (result.message ?? 'That didn’t go through. Try again.'),
       response.status,
       result.current,
     )
   return result
 }
 export const problem = (e: unknown) =>
-  e instanceof ApiError ? e.message : 'Student service unavailable. Check your connection.'
+  e instanceof ApiError
+    ? e.message
+    : 'We couldn’t reach My labs. Check your connection and try again.'
 const drafts = () =>
   openDB('uvl-drafts-v1', 1, {
     upgrade(db) {
@@ -201,7 +203,7 @@ export class StudentStore {
     this.persist(update, this.pending.get(id))
     this.pending.set(id, update)
     this.show({ ...update, updatedAt: new Date().toISOString() })
-    this.status = this.conflicts.size ? 'Resolve changes' : 'Saving…'
+    this.status = this.conflicts.size ? 'Choose which version to keep' : 'Saving…'
     this.notify()
     clearTimeout(this.timer)
     this.timer = window.setTimeout(() => void this.flush(), 550)
@@ -269,7 +271,7 @@ export class StudentStore {
       }
       await this.writing
       this.status = this.conflicts.size
-        ? 'Resolve changes'
+        ? 'Choose which version to keep'
         : this.rejected.size
           ? 'Review unsaved changes'
           : this.pending.size
@@ -280,8 +282,8 @@ export class StudentStore {
         e instanceof ApiError
           ? e.message
           : this.syncedBrowser
-            ? 'Offline · changes queued'
-            : 'Unsaved · keep tab open'
+            ? 'Offline · changes queued until you reconnect'
+            : 'Unsaved · keep this tab open and reconnect to sync'
     }
     this.notify()
   }

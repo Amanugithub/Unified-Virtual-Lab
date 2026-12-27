@@ -39,7 +39,11 @@ export const Observations = memo(function Observations({
         {!!rows.length && (
           <button
             onClick={() => {
-              if (window.confirm('Clear all observations for this lab?')) {
+              if (
+                window.confirm(
+                  'Clear every trial and the conclusion for this lab? This also resets guide completion.',
+                )
+              ) {
                 compare(false)
                 select(undefined)
                 clear()
@@ -55,7 +59,8 @@ export const Observations = memo(function Observations({
         <>
           <SaveEntry id={def.id} pair={[]} />
           <p className="notice">
-            Record a reading to compare trials here. Reset keeps your observations.
+            Record one trial, change a setting, then record another. Compare trials will show what
+            changed. Reset keeps your recordings.
           </p>
         </>
       ) : (

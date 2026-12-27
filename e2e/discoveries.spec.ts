@@ -58,8 +58,21 @@ test('account progress uses verified checks, filters shared labs and respects re
   )
   await page.goto('/#/student')
   await expect(page.locator('.progress-banner h2')).toContainText('Hana')
+  const checkOrbit = async () => {
+    const art = page.locator('.progress-planet .orbit-art')
+    for (const width of [320, 520, 1280]) {
+      await page.setViewportSize({ width, height: 800 })
+      const box = (await art.boundingBox())!
+      expect(box.width).toBeGreaterThanOrEqual(width === 1280 ? 220 : 100)
+      expect(box.height / box.width).toBeCloseTo(310 / 400, 2)
+      const heading = (await page.locator('.progress-banner h2').boundingBox())!
+      expect(heading.x + heading.width).toBeLessThanOrEqual(box.x)
+    }
+  }
+  await checkOrbit()
   await page.getByRole('link', { name: 'My discoveries', exact: true }).click()
   await expect(page.locator('.progress-banner')).toContainText('One more check to master Free Fall')
+  await checkOrbit()
   await expect(page.locator('.subject-emblem.tone-C')).toContainText('Explorer')
   await expect(page.locator('.discovery-print')).toHaveCount(1)
   await page.getByRole('button', { name: /Badges/ }).click()
