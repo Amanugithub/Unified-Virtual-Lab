@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { Atlas } from './Atlas'
 import { series } from './model'
 import { Handle } from '../../framework/Handle'
@@ -68,7 +69,7 @@ export default {
                 : 'Level ' + n + ' · ' + fmt(energy(n)) + ' J'
             }}
           >
-            <svg
+            <Diagram
               className="plane"
               viewBox="0 0 440 365"
               role="img"
@@ -190,7 +191,7 @@ export default {
                 label="Final level"
                 move={(_, v) => ({ to: (265 - v) / 39 })}
               />
-            </svg>
+            </Diagram>
           </Plot>
           <small>Drag green to start on a level and orange to choose the destination.</small>
           <p className="quotient">

@@ -42,7 +42,9 @@ export function Handle({
         e.stopPropagation()
         const inverse = e.currentTarget.ownerSVGElement?.getScreenCTM()?.inverse()
         if (!inverse) return
-        drag.current = { inverse, map: move }
+        // Preserve the grab offset, especially on enlarged touch targets.
+        const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse)
+        drag.current = { inverse, map: (px, py) => move(x + (px - point.x), y + (py - point.y)) }
         e.currentTarget.setPointerCapture(e.pointerId)
       }}
       onPointerMove={(e) => {

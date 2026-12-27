@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { ParameterSlider } from '../../framework/ParameterSlider'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { Handle } from '../../framework/Handle'
@@ -109,7 +110,7 @@ export default {
           <p>
             Sample {p.hot} °C · Water {p.cold} °C
           </p>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 410 278"
             role="img"
@@ -185,7 +186,7 @@ export default {
               label="Water mass"
               move={(_, v) => ({ water: (183 - v) / 100 })}
             />
-          </svg>
+          </Diagram>
           <small>Drag the water line to change the mass before mixing.</small>
           <p className="quotient">
             {heat === 0

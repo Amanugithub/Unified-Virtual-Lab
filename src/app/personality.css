@@ -1,5 +1,4 @@
 /* Sound is always reachable without opening a settings screen. */
-.bar .header-actions .sound-switch,
 .sound-settings .sound-switch {
   display: inline-grid;
   place-items: center;
@@ -11,10 +10,7 @@
   flex: none;
   padding: 0;
 }
-.bar .header-actions .sound-switch svg {
-  display: block;
-}
-:is(.bar, .sound-settings) .sound-switch[aria-pressed='true'] {
+.sound-settings .sound-switch[aria-pressed='true'] {
   background: #c1f3de;
   color: #075349;
 }
@@ -86,40 +82,6 @@
 }
 .sound-settings button:not(.sound-switch):hover {
   background: #d8efe6;
-}
-@media (max-width: 760px) {
-  body header .wrap.bar .header-actions {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 3px;
-  }
-  body header .wrap.bar .header-actions :is(a, button) {
-    font-size: 12px;
-    padding-inline: 7px;
-    white-space: nowrap;
-  }
-  body header .wrap.bar .header-actions .help svg {
-    display: none;
-  }
-}
-@media (max-width: 740px) {
-  body header .wrap.bar .brand {
-    font-size: 0;
-    gap: 0;
-  }
-}
-@media (max-width: 380px) {
-  body header .wrap.bar .header-actions :is(a, button) {
-    padding-inline: 4px;
-  }
-  body header .bar .brand img {
-    width: 31px;
-    height: 31px;
-  }
-  dialog:has(.sound-settings) {
-    padding: 20px;
-  }
 }
 .panel.empty {
   text-align: center;

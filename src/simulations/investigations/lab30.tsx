@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { blind } from './Assay'
 import { fmt } from '../../framework/contracts'
 import { Chart } from '../../framework/Chart'
@@ -63,7 +64,7 @@ const normal = investigation({
       scene: (
         <div className="math-view">
           <strong>Drag the burette level or add a drop</strong>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 440 222"
             role="img"
@@ -99,7 +100,7 @@ const normal = investigation({
             <text x="297" y="32" textAnchor="middle">
               {color} · pH {fmt(ph)}
             </text>
-          </svg>
+          </Diagram>
           <Actions
             items={[
               ['Add 1 mL', { added: Math.min(50, added + 1) }],

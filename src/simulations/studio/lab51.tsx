@@ -160,7 +160,7 @@ export default investigation({
                   bonds here are one Lewis convention.
                 </p>
               )}
-              <Rotate label="Molecular geometry">
+              <Rotate label="Molecular geometry" initialYaw={0}>
                 {(project) => {
                   const pts = m.points
                     .map((v, i) => ({

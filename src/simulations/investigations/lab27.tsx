@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { Chart } from '../../framework/Chart'
 import { Formula } from '../../framework/Math'
 import { fmt } from '../../framework/contracts'
@@ -54,7 +55,7 @@ export default investigation({
       scene: (
         <div className="math-view">
           <strong>Two equal times · each spans {fmt((o.period * p.span) / 360)} years</strong>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 440 425"
             role="img"
@@ -100,7 +101,7 @@ export default investigation({
               y={399}
               move={(x) => ({ phase: ((x - 38) * 360) / 364 })}
             />
-          </svg>
+          </Diagram>
           <small>
             Drag the planet or time strip. Mint starts now, purple starts half a period later. The
             star marks a focus.

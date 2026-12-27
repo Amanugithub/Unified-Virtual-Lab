@@ -118,7 +118,14 @@ export default K.investigation({
               </text>
             </K.Scene>
           )}
-          <K.Play name="Pulse" param="progress" value={p.progress} end={100} step={0.1} />
+          <K.Play
+            duration={6}
+            name="Pulse"
+            param="progress"
+            value={p.progress}
+            end={100}
+            step={0.1}
+          />
           <K.Actions
             items={[
               ['First return', { progress: (100 * r.time) / (r.second + p.width / r.speed) }],

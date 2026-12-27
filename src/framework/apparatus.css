@@ -27,6 +27,7 @@
 .axis-compass {
   isolation: isolate;
 }
+.display .diagram .plane,
 .display .math-view > svg.plane,
 .display .chem-view > svg.plane,
 .display .lab-art {
@@ -63,7 +64,8 @@
   }
   .display
     .math-view
-    > svg.plane:not(.piston, .lab-art):not(:active)
+    > .diagram
+    .plane:not(.piston, .lab-art):not(:active)
     :is(rect, circle, path, ellipse) {
     transition:
       x 0.16s ease-out,
@@ -107,4 +109,42 @@
 :where(.plot-surface, .orbit-globe, .volume-view svg, svg:has(.grip)) * {
   -webkit-user-select: none;
   user-select: none;
+}
+.diagram {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+.diagram .diagram-size {
+  display: none;
+}
+@container (max-width: 419px) {
+  .diagram .diagram-size {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 8px;
+    border-radius: 24px;
+    background: #ecf6f3;
+    color: #14594f;
+    font-size: 13px;
+    min-height: 40px;
+    padding: 0 14px;
+  }
+  .diagram-scroll.enlarged {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-color: #6a9c93 #eef6f5;
+  }
+  .diagram-scroll.enlarged > svg.plane {
+    width: 480px;
+    max-width: none;
+  }
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .grip > circle:first-of-type {
+    stroke: transparent;
+    stroke-width: 16px;
+    vector-effect: non-scaling-stroke;
+  }
 }

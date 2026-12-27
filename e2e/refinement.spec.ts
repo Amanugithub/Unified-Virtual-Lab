@@ -205,3 +205,92 @@ test('the input stays draggable at an excluded root and the pH scale edits conce
   await drag(page, 'Solution pH', 60, 0)
   await expect.poll(async () => Number(await concentration.inputValue())).toBeLessThan(initial)
 })
+
+test('hydraulic press links force, displacement and car lift playback', async ({ page }) => {
+  await page.goto('/#/lab/SIM-PH12-14/explore')
+  const bench = page.locator('.press-bench')
+  await button(page, 'Wide output').click()
+  await expect(bench.locator('b')).toHaveText(['100 N', '100 kPa', '400 N', '4 cm', '×4', '1 cm'])
+  await button(page, 'Car lift · Example 3.8').click()
+  const lift = bench.getByRole('progressbar')
+  await expect(lift).toHaveAttribute('value', '10')
+  await button(page, 'Rewind').click()
+  await expect(lift).toHaveAttribute('value', '0')
+  await button(page, 'Play stroke').click()
+  await expect(lift).not.toHaveAttribute('value', '0')
+  await button(page, 'Pause stroke').click()
+  await page.setViewportSize({ width: 320, height: 780 })
+  expect(await bench.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+  await button(page, 'Equal pistons').click()
+  await drag(page, 'Input piston', 0, 70)
+  await expect(page.locator('#stroke')).toHaveValue('10')
+})
+
+test('phone diagrams enlarge locally and a cart drag scrubs the incoming motion', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('/#/lab/SIM-PH-11/explore')
+  await button(page, 'Enlarge diagram').click()
+  const drawing = page.locator('.diagram-scroll')
+  expect(await drawing.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await drag(page, 'Green cart time', 60, 0)
+  const time = Number(await page.locator('#time').inputValue())
+  expect(time).toBeGreaterThan(-0.8)
+  expect(time).toBeLessThan(0)
+  await button(page, 'Fit diagram').click()
+  await button(page, 'After contact').click()
+  await drag(page, 'Purple cart time', 36, 0)
+  expect(Number(await page.locator('#time').inputValue())).toBeGreaterThan(0)
+})
+
+test('selecting a coefficient updates the counting problem and its parents', async ({ page }) => {
+  await page.goto('/#/lab/SIM-M-12/explore')
+  await button(page, 'Row 4, choose 2, coefficient 6').press('Enter')
+  await expect(page.locator('#n')).toHaveValue('4')
+  await expect(page.locator('#r')).toHaveValue('2')
+  await expect(page.locator('.parent-term')).toHaveText(['3', '3'])
+})
+
+test('conductivity practice separates solids and the water control from the meter', async ({
+  page,
+}) => {
+  await page.goto('/#/lab/SIM-CH12-09/explore')
+  await button(page, 'Swap polarity').click()
+  await expect(page.getByText(/Left cathode/)).toBeVisible()
+  const readings = await page.locator('.metrics').innerText()
+  await page.getByText('Experiment 2.1 · Classify eight samples').click()
+  for (const [i, answer] of [
+    'Metallic conductor',
+    'Strong electrolyte',
+    'Water control',
+    'Weak electrolyte',
+    'Metallic conductor',
+    'Non-electrolyte solute',
+    'Strong electrolyte',
+    'Metallic conductor',
+  ].entries()) {
+    if (i) await button(page, 'Next sample').click()
+    await button(page, 'Classify as ' + answer).click()
+  }
+  await expect(page.getByText('8 of 8 classified correctly')).toBeVisible()
+  expect(await page.locator('.metrics').innerText()).toBe(readings)
+})
+
+test('a hand-picked sample shows bias without replacing the generated draw', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 820 })
+  await page.goto('/#/lab/SIM-M12-21/explore')
+  const readings = page.locator('.metrics')
+  await expect(readings).toBeVisible()
+  const before = await readings.innerText()
+  await expect(page.locator('.plot-axis-title').first()).toHaveText(
+    'Mean error rounded to nearest point',
+  )
+  await button(page, 'Choose my own sample').click()
+  await button(page, 'A row 1, column 1, score 40').click()
+  await button(page, 'B row 7, column 1, score 65').click()
+  await expect(page.getByText(/Your sample · 2 scores · A 1 · B 1 · mean 52.5/)).toBeVisible()
+  await button(page, 'Show generated sample').click()
+  expect(await readings.innerText()).toBe(before)
+})

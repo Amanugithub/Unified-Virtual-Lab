@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { Chart } from '../../framework/Chart'
 import { Handle } from '../../framework/Handle'
 import { fmt } from '../../framework/contracts'
@@ -43,7 +44,7 @@ export default investigation({
       scene: (
         <div className="math-view">
           <strong>{moving ? 'Kinetic friction' : 'Static friction'} · drag the push tip</strong>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 440 384"
             role="img"
@@ -116,7 +117,7 @@ export default investigation({
             <text x="22" y="326">
               {fmt(downhill)} N
             </text>
-          </svg>
+          </Diagram>
           <small>
             Drag the ramp end below. The upper diagram shows the applied push and friction along the
             track. Gravity adds a downhill force.

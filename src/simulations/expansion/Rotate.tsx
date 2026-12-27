@@ -5,12 +5,14 @@ export type V = [number, number, number]
 export type Project = (p: V) => V
 export function Rotate({
   label,
+  initialYaw = 0.47,
   children,
 }: {
   label: string
+  initialYaw?: number
   children: (project: Project) => ReactNode
 }) {
-  const [angles, set] = useState([0.47, 0.3])
+  const [angles, set] = useState([initialYaw, 0.3])
   const [spin, turn] = useState(false)
   const [zoom, magnify] = useState(1)
   useEffect(() => {
@@ -97,7 +99,7 @@ export function Rotate({
         <button onClick={() => face(Math.PI / 2, 0)}>Side view</button>
         <button
           onClick={() => {
-            face(0.47, 0.3)
+            face(initialYaw, 0.3)
             magnify(1)
           }}
         >

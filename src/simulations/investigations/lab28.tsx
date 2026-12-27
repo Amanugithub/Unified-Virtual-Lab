@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { fmt } from '../../framework/contracts'
 import { Formula } from '../../framework/Math'
 import { Handle } from '../../framework/Handle'
@@ -43,7 +44,7 @@ export default investigation({
       scene: (
         <div className="math-view">
           <strong>Drag the mixture divider or set the target mass</strong>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 440 272"
             role="img"
@@ -91,7 +92,7 @@ export default investigation({
             <text x="412" y="254" textAnchor="end">
               {heavy} u
             </text>
-          </svg>
+          </Diagram>
           <Formula
             tex={String.raw`\bar m=${fmt(share / 100)}\cdot${light}+${fmt(1 - share / 100)}\cdot${heavy}`}
           />

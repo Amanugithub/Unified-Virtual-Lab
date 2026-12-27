@@ -196,3 +196,11 @@
   height: 18px;
   cursor: ew-resize;
 }
+.plot-axis-title {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #35534e;
+  line-height: 1.45;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}

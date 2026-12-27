@@ -16,7 +16,18 @@ import '../student/student.css'
 import { useFavorites } from './Library'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigate } from 'react-router'
-import { CircleHelp, X } from 'lucide-react'
+import {
+  Award,
+  BookOpen,
+  ChevronDown,
+  CircleHelp,
+  Compass,
+  Download,
+  GitCompare,
+  LogOut,
+  UserRound,
+  X,
+} from 'lucide-react'
 import { initialFilters } from '../simulations/catalogue'
 import { Catalogue } from './Catalogue'
 import { Workspace, UnknownRoute } from './Workspace'
@@ -26,55 +37,111 @@ import type { Sessions } from '../framework/contracts'
 function Header({ end }: { end: () => void }) {
   const store = useStudent()
   const dialog = useRef<HTMLDialogElement>(null)
+  const { pathname } = useLocation()
+  const topics = [
+    {
+      icon: Compass,
+      title: 'Explore a simulation',
+      text: 'Choose a lab and change one setting. Predict the result, then try it. In timed labs, use Play above the scene or Step to advance one interval.',
+    },
+    {
+      icon: BookOpen,
+      title: 'Follow a guided experiment',
+      text: 'Switch to Experiment to see the required observations. Your settings and readings come with you. Only trials from the current attempt count toward the guide. Ask Orbit for a hint if you get stuck.',
+    },
+    {
+      icon: GitCompare,
+      title: 'Record and compare trials',
+      text: 'Select Record observation, change one setting and record again. Choose Compare trials to line up the two readings. Turn on Differences only to see what changed.',
+    },
+    {
+      icon: Download,
+      title: 'Keep your work',
+      text: store
+        ? 'Open My labs to check sync, review results or manage your notebook. Sign out on shared computers. Reset restores model settings. Clear table removes this lab’s observations.'
+        : 'Download your report before refreshing or ending your session. Both clear your visits, observations and progress. Stars stay on this device. Reset restores model settings. Clear table removes this lab’s observations.',
+    },
+  ]
   return (
-    <header>
-      <div className="wrap bar">
-        <Link to="/" className="brand">
-          <img src="./brand.svg" alt="" width="37" height="37" />
-          Unified Virtual Lab
+    <header className="site-header">
+      <div className="wrap site-nav">
+        <Link
+          to="/"
+          className="lab-brand"
+          aria-label="Unified Virtual Lab"
+          title="Simulation library"
+        >
+          <img src="./brand.svg" alt="" width="38" height="38" />
+          <span>
+            Unified <b>Virtual Lab</b>
+          </span>
         </Link>
-        <div className="header-actions">
+        <div className="header-actions" role="navigation" aria-label="Main">
+          {pathname !== '/student' && (
+            <Link
+              className="nav-award"
+              to="/discoveries"
+              title="My discoveries"
+              aria-label="My discoveries"
+              aria-current={pathname === '/discoveries' ? 'page' : undefined}
+            >
+              <Award size={19} />
+              <span>My discoveries</span>
+            </Link>
+          )}
+          <div className="nav-tools">
+            <SoundSwitch />
+            <button
+              className="help"
+              aria-label="Help"
+              title="Help"
+              aria-haspopup="dialog"
+              onClick={() => dialog.current?.showModal()}
+            >
+              <CircleHelp size={19} />
+              <span>Help</span>
+            </button>
+          </div>
           <Link className="account-link" to="/student">
+            <UserRound size={17} />
             {store ? 'My labs' : 'Sign in'}
           </Link>
-          <button onClick={end}>{store ? 'Sign out' : 'End session'}</button>
-          <SoundSwitch />
-          <button className="help" onClick={() => dialog.current?.showModal()}>
-            <CircleHelp size={19} /> Help
+          <button
+            className="leave-session"
+            title={store ? 'Sign out' : 'End session'}
+            aria-label={store ? 'Sign out' : 'End session'}
+            onClick={end}
+          >
+            <LogOut size={18} />
+            <span>{store ? 'Sign out' : 'End session'}</span>
           </button>
         </div>
-        <dialog ref={dialog} aria-labelledby="help-title">
+        <dialog ref={dialog} aria-labelledby="help-title" className="lab-help">
           <form method="dialog">
             <button aria-label="Close">
-              <X />
+              <X size={20} />
             </button>
           </form>
-          <h2 id="help-title">Using the lab</h2>
-          <SoundSettings />
-          <p>
-            Pick one setting to change. What do you think will happen? Try it in Explore, or follow
-            a guide in Experiment. Your settings and observations move with you.
-          </p>
-          <p>
-            Follow the required observations in Experiment. Only this attempt counts. Ask Orbit for
-            a hint if you get stuck.
-          </p>
-          <p>
-            Use Compare trials to see two observations side by side. Select Differences only to
-            focus on changed readings.
-          </p>
-          <p>
-            Reset restores model settings. Clear table removes this lab’s observations.{' '}
-            {store ? (
-              'Open My labs to check sync, review results or manage your notebook. Sign out on shared computers.'
-            ) : (
-              <>
-                Refresh or end session clears your visits, observations and progress. Starred labs
-                stay on this device until you remove their stars. Download your report before
-                leaving.
-              </>
-            )}
-          </p>
+          <div className="help-lead">
+            <Orbit mood="inspired" />
+            <div>
+              <small>Orbit’s field guide</small>
+              <h2 id="help-title">Using the lab</h2>
+            </div>
+          </div>
+          <div className="help-content">
+            {topics.map(({ icon: Icon, title, text }, i) => (
+              <details key={title} name="lab-tips" open={i === 0}>
+                <summary>
+                  <Icon size={19} />
+                  {title}
+                  <ChevronDown size={18} />
+                </summary>
+                <p>{text}</p>
+              </details>
+            ))}
+            <SoundSettings />
+          </div>
         </dialog>
       </div>
     </header>

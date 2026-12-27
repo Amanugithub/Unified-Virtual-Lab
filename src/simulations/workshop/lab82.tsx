@@ -73,7 +73,14 @@ export default K.investigation({
               move={(x) => ({ shear: (x - 220) / 0.22 })}
             />
           </K.Scene>
-          <K.Play name="Electron drift" param="phase" value={p.phase} end={100} step={0.1} />
+          <K.Play
+            duration={5}
+            name="Electron drift"
+            param="phase"
+            value={p.phase}
+            end={100}
+            step={0.1}
+          />
           <p>
             Drag the upper layer. Pale electrons drift{' '}
             {p.volts > 0 ? 'left' : p.volts < 0 ? 'right' : 'neither way'} against conventional

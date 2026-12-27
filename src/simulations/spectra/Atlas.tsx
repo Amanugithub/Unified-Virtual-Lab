@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { useState, useContext } from 'react'
 import { Edit } from '../../framework/manipulation'
 import { fmt } from '../../framework/contracts'
@@ -33,7 +34,7 @@ export function Atlas({ from, to }: { from: number; to: number }) {
           </button>
         ))}
       </div>
-      <svg
+      <Diagram
         viewBox="0 0 400 98"
         className="plane"
         role="img"
@@ -64,7 +65,7 @@ export function Atlas({ from, to }: { from: number; to: number }) {
         <text x="388" y="85" textAnchor="end">
           {Math.round(right)} nm
         </text>
-      </svg>
+      </Diagram>
       <small>
         Levels up to 6 · each strip has its own wavelength scale. White marks invisible emission
         lines. Dark lines indicate absorption.

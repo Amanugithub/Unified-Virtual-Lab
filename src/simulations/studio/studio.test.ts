@@ -1,7 +1,7 @@
 import { it, expect } from 'vitest'
 import { rotor, machine, capacitor, nucleus, carriers } from './physics'
 import { geometry, lake, crystal, corrosion, chain } from './chemistry'
-import { complex, draw, estimate, truth, finance, triangles, integral } from './maths'
+import { complex, draw, sampleStats, estimate, truth, finance, triangles, integral } from './maths'
 it('matches angular work to kinetic energy for a loaded arm', () => {
   const p = {
     mass: 2,
@@ -168,4 +168,12 @@ it('converges to exact region and washer measures on either side of a crossing',
       })
       expect(r.approx).toBeCloseTo(mode ? r.volume : r.exactArea, 3)
     }
+})
+
+it('compares a manual sample with the same population as a random draw', () => {
+  expect(sampleStats([])).toBeNull()
+  const s = sampleStats([0, 60])!
+  expect(s.mean).toBe(52.5)
+  expect(s.groupB).toBe(1)
+  expect(s.error).toBeCloseTo(-7.4, 10)
 })

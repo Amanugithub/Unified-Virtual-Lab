@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { Handle } from '../../framework/Handle'
 import { Actions } from '../investigations/shared'
 import { TrialSet } from '../TrialSet'
@@ -79,7 +80,7 @@ export default {
       scene: (
         <div className="math-view">
           <strong>{r.status}</strong>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 430 300"
             role="img"
@@ -183,7 +184,7 @@ export default {
             <text x="325" y="261" textAnchor="middle">
               Spring balance
             </text>
-          </svg>
+          </Diagram>
           <small>
             Drag the orange depth control. Watch the spring reading as more of the block enters the
             liquid.

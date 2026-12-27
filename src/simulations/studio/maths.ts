@@ -53,8 +53,13 @@ export function draw(p: Inputs, seed = p.seed) {
   } else if (p.method === 3)
     ids = pick(0, 10, p.groups).flatMap((i) => Array.from({ length: 10 }, (_, j) => 10 * i + j))
   else ids = Array.from({ length: n }, (_, i) => i)
+  return { ids, ...sampleStats(ids)! }
+}
+export function sampleStats(ids: number[]) {
+  if (!ids.length) return null
   const mean = average(ids.map((i) => population[i]))
-  return { ids, mean, error: mean - truth }
+  const groupB = ids.filter((i) => i >= 60).length
+  return { mean, error: mean - truth, groupB }
 }
 export function estimate(p: Inputs) {
   const errors = Array.from({ length: p.trials }, (_, i) => draw(p, p.seed + i).error)

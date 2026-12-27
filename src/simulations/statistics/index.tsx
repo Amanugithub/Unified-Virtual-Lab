@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { Handle } from '../../framework/Handle'
 import { Formula } from '../../framework/Math'
 import { Plane } from '../../framework/Plane'
@@ -36,7 +37,7 @@ export default {
         <div className="math-view">
           <strong>Frequency · 8 observations</strong>
           <small>Drag each observation up or down. Watch the class counts change.</small>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 400 145"
             role="img"
@@ -67,7 +68,7 @@ export default {
                 </text>
               </g>
             ))}
-          </svg>
+          </Diagram>
           <Plane
             label="frequency histogram"
             keys={[

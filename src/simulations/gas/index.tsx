@@ -1,3 +1,5 @@
+import { Diagram } from '../../framework/Diagram'
+import { PlaybackControls } from '../../framework/PlaybackStage'
 import { useState, useRef, useEffect } from 'react'
 import { VolumeView } from '../../framework/VolumeView'
 import { Handle } from '../../framework/Handle'
@@ -39,7 +41,7 @@ function Piston({
   const travel = Math.max(4, height - 17)
   return (
     <>
-      <svg
+      <Diagram
         ref={svg}
         className="plane piston"
         viewBox="0 0 430 302"
@@ -138,12 +140,12 @@ function Piston({
             })}
           />
         )}
-      </svg>
-      <div className="presets">
+      </Diagram>
+      <PlaybackControls>
         <button onClick={() => setPaused(!paused)}>
           {paused ? 'Play particles' : 'Pause particles'}
         </button>
-      </div>
+      </PlaybackControls>
     </>
   )
 }

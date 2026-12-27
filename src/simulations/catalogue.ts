@@ -739,6 +739,7 @@ export const catalogue: Simulation[] = [
 export interface Filters {
   collection?: 'Browse' | 'Favorites' | 'Recently visited' | 'Learning paths'
   path?: number
+  visitedPaths?: boolean
   layout?: 'gallery' | 'compact'
   group?: 'all' | 'method' | 'subject' | 'grade' | 'az'
   subject: Subject | ''

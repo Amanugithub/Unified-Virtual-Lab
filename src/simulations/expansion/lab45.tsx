@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { investigation, whole, choice, Actions, Formula, Scene, task, Pick } from './tools'
+import { Edit } from '../../framework/manipulation'
+import { useContext, useState } from 'react'
+import { investigation, whole, choice, Actions, Formula, task, Pick } from './tools'
 import { arrangements, count } from './maths'
 function Selections({ n, k, ordered }: { n: number; k: number; ordered: boolean }) {
   const [letters, set] = useState(''),
@@ -57,6 +58,34 @@ function Selections({ n, k, ordered }: { n: number; k: number; ordered: boolean 
     </div>
   )
 }
+function Triangle({ n, r }: { n: number; r: number }) {
+  const edit = useContext(Edit)
+  return (
+    <div className="pascal-triangle" role="group" aria-label="Pascal’s triangle">
+      <div>
+        {Array.from({ length: n + 1 }, (_, i) => (
+          <div key={i}>
+            {Array.from({ length: i + 1 }, (_, j) => {
+              const value = count(i, j).combinations
+              return (
+                <button
+                  key={j}
+                  disabled={!i}
+                  aria-label={'Row ' + i + ', choose ' + j + ', coefficient ' + value}
+                  aria-pressed={i === n && j === r}
+                  className={i === n - 1 && r <= n && (j === r || j === r - 1) ? 'parent-term' : ''}
+                  onClick={() => edit({ n: i, r: j })}
+                >
+                  {value}
+                </button>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 export default investigation({
   activity: 'ACT-45',
   source: 'Mathematics 11 §§8.2–8.4 · counting, combinations and binomial theorem',
@@ -99,39 +128,11 @@ export default investigation({
             ]}
           />
           <strong>Pascal’s triangle · row {n}</strong>
-          <Scene label="Selected coefficient in Pascal’s triangle" height={35 + 26 * n}>
-            {Array.from({ length: n + 1 }, (_, i) =>
-              Array.from({ length: i + 1 }, (_, j) => (
-                <g
-                  key={i + '-' + j}
-                  transform={'translate(' + (220 + (j - i / 2) * 32) + ' ' + (17 + 26 * i) + ')'}
-                >
-                  <rect
-                    x="-15"
-                    y="-11"
-                    width="30"
-                    height="22"
-                    rx="6"
-                    fill={
-                      i === n && j === r
-                        ? '#18685e'
-                        : i === n - 1 && (j === r || j === r - 1)
-                          ? '#fac48d'
-                          : 'white'
-                    }
-                  />
-                  <text
-                    textAnchor="middle"
-                    y="4"
-                    style={{ fontSize: 12 }}
-                    className={i === n && j === r ? 'light' : ''}
-                  >
-                    {count(i, j).combinations}
-                  </text>
-                </g>
-              )),
-            )}
-          </Scene>
+          <small>
+            Choose a coefficient below to set both n and r. For an interior term, the two
+            highlighted parents add up to it.
+          </small>
+          <Triangle n={n} r={r} />
           <div className="presets">
             {Array.from({ length: n + 1 }, (_, i) => (
               <Pick key={i} active={i === r} label={'r = ' + i} values={{ r: i }} />

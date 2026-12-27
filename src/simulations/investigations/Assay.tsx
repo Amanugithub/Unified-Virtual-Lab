@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { ParameterSlider } from '../../framework/ParameterSlider'
 import { ControlHelp } from '../../framework/ControlHelp'
 import { fmt, type Definition, type EditorProps } from '../../framework/contracts'
@@ -62,7 +63,7 @@ function Editor({ value, change }: EditorProps) {
           </button>
         ))}
       </div>
-      <svg
+      <Diagram
         className="plane"
         viewBox="0 0 400 215"
         role="img"
@@ -108,7 +109,7 @@ function Editor({ value, change }: EditorProps) {
         <text x="145" y="194">
           Sample {'ABC'[p.sample]}
         </text>
-      </svg>
+      </Diagram>
       <ControlHelp
         label="Dispense NaOH"
         text="Move forward to add base from the burette. Use Repeat sample to start again after overshooting."

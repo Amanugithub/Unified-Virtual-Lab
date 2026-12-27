@@ -50,6 +50,16 @@ Use CSS for presentation and leave the simulation clock, plots and numerical val
 
 After recording two observations, choose **Compare trials**. The latest pair opens first. Select any two different trial numbers and use **Differences only** to hide matching displayed values. Each trial retains its learning mode and attempt. The comparison reads the captured display values, so it keeps their units and precision. Return to **All trials** to inspect the complete table and guide stages.
 
+## Navigation, paths and playback
+
+A [phone audit](mobile-navigation.png) at 360 × 800 found three rows of collection links and a Free Fall play button 1,392 pixels down the page, below both graphs. The library now keeps the four collections together and puts My discoveries in the main navigation. The account overview has its own discoveries link. Sound and Help share a control group. Orbit’s field guide groups instructions by task. The mascot suppresses native selection and tap colour while retaining keyboard focus and expression feedback.
+
+Each of the 18 learning paths previews its first lab. Search matches titles, questions, lab names and topics. Visited paths includes any path with a lab in the current workspace. The guide distinguishes a visit from a completed experiment and marks the first unfinished step. Search and the visited filter survive a round trip through a guide.
+
+Shared playback controls sit above the scene and stay within reach while scrolling through the plots. The controls stop at the end of the scene, before the readings. The sealed flask in Vapor Pressure & Boiling has its own controls beside its separate experiment. Graph tracing and outcome review remain local to the items they control.
+
+Run `npx playwright test e2e/navigation.spec.ts e2e/platform.spec.ts e2e/personality.spec.ts` to check the mobile layout, touch, keyboard, playback and path navigation.
+
 ## Orbit in the lab
 
 Orbit floats beside the favorite star. Select **Try a challenge** to open the goal without moving the workspace. Click outside or press Escape to close the card. Open **Hint** for a clue or **Explain** after solving it. In Experiment mode, open **Ask Orbit for a hint** to check the current setup against the remaining observations. The preview uses the guide’s evidence rules without saving a trial. Recording and completing the experiment remain student actions.
@@ -94,3 +104,7 @@ The speaker beside **Help** turns effects on or off. Open **Help** to adjust vol
 Sound starts muted and stays local to the current session. Refreshing, changing accounts or ending a session restores silence. The browser creates the Web Audio context only after opt-in and closes it on mute. Effects are synthesized locally without audio files or network requests. Visual confirmations and text remain available without sound. The reduced-motion preference independently suppresses decorative animation.
 
 Run `npx playwright test e2e/personality.spec.ts e2e/motion.spec.ts e2e/shell.spec.ts` to verify opt-in, mute, unavailable audio, responsive layout and lab navigation.
+
+## Hydraulic Press
+
+[The car lift in Example 3.8](hydraulic-press.png) uses a separate progress meter to show ten centimetres of lift. Both pistons share one travel scale, so the output moves one hundredth as far as the input. The dial shows the fluid pressure in kPa and adjusts its range automatically. Drag either orange handle to pause playback and inspect the force and distance trade-off.

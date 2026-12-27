@@ -15,7 +15,7 @@ export default investigation({
   activity: 'ACT-33',
   source: 'Physics 11 §4.6 · elastic and inelastic collisions',
   notes:
-    'Two isolated carts move along a frictionless line. The coefficient of restitution sets their separation speed. When the green cart gains on the purple cart they collide at time zero. Otherwise time starts with the carts already apart. Positive velocity points right. Cart widths are schematic.',
+    'Two isolated carts move along a frictionless line. The coefficient of restitution sets their separation speed. When the green cart gains on the purple cart they collide at time zero. Otherwise time starts with the carts already apart. Positive velocity points right. Cart widths are schematic. Playback runs at half speed.',
   fields: [
     field('left', 'Green mass (kg)', 1, 0.5, 5, 0.1),
     field('right', 'Purple mass (kg)', 1, 0.5, 5, 0.1),
@@ -108,6 +108,26 @@ export default investigation({
                 </g>
               )
             })}
+            {[p.u, p.v].map((u, i) => {
+              const v = after ? (i ? r.b : r.a) : u
+              const origin = 220 + (i ? gap : -gap)
+              if (Math.abs(v) < 1e-9) return null
+              return (
+                <Handle
+                  key={i}
+                  label={i ? 'Purple cart time' : 'Green cart time'}
+                  x={origin + v * time * scale}
+                  y={88}
+                  move={(x) => {
+                    const t = (x - origin) / (v * scale)
+                    // Reversing carts can visit the same position twice. Stay on the grabbed branch.
+                    return {
+                      time: !r.approaching ? 2 * t - 1 : after ? Math.max(0, t) : Math.min(0, t),
+                    }
+                  }}
+                />
+              )
+            })}
             <path
               d={
                 'M' +
@@ -126,10 +146,19 @@ export default investigation({
             <path d="M40 180H400" stroke="#154544" strokeDasharray="3 4" pointerEvents="none" />
           </Scene>
           <small>
-            Mass in kg · signed speeds in m/s · orange tick follows the centre of mass. Drag the
-            bottom dial from sticking to elastic.
+            Mass in kg · signed speeds in m/s · orange tick follows the centre of mass. Drag a
+            moving cart to scrub its path up to contact or back from the rebound. Drag the bottom
+            dial from sticking to elastic.
           </small>
-          <Play name="impact" param="time" value={p.time} start={-1} end={1} step={0.02} />
+          <Play
+            duration={r.approaching ? 4 : 2}
+            name="impact"
+            param="time"
+            value={p.time}
+            start={-1}
+            end={1}
+            step={0.02}
+          />
           <Actions
             items={[
               ['Just before', { time: -0.02 }],

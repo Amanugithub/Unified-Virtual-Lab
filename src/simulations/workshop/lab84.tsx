@@ -1,3 +1,4 @@
+import { ConductivityPractice } from './ConductivityPractice'
 import * as K from './bench'
 import * as M from './chemistry'
 export default K.investigation({
@@ -68,10 +69,15 @@ export default K.investigation({
                   key={i}
                   textAnchor="middle"
                   x={
-                    75 +
-                    (w - 30) * ((i * 0.37 + 5 + (free ? (sign * p.volts * p.phase) / 200 : 0)) % 1)
+                    72 +
+                    (w - 24) * ((i * 0.37 + 5 + (free ? (sign * p.volts * p.phase) / 200 : 0)) % 1)
                   }
-                  y={83 + 15 * i}
+                  y={88 + 15 * i}
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 750,
+                    fill: free ? (sign === 1 ? '#60429b' : '#115851') : '#36555d',
+                  }}
                 >
                   {free ? (sign === 1 ? '+' : '−') : '○'}
                 </text>
@@ -105,13 +111,31 @@ export default K.investigation({
             Drag the right plate. The signs indicate mobile ions and rings represent neutral
             molecules. Symbols show species, not counts.
           </p>
-          <K.Play name="Ion motion" param="phase" value={p.phase} end={100} step={0.1} />
+          <K.Play
+            duration={6}
+            name="Ion motion"
+            param="phase"
+            value={p.phase}
+            end={100}
+            step={0.1}
+          />
           <K.Actions
             items={[
               ['Swap polarity', { volts: -p.volts }],
               ['Try sugar', { kind: 3 }],
             ]}
           />
+          <p>
+            {p.volts === 0
+              ? 'No applied voltage. There is no net drift.'
+              : (p.volts > 0
+                  ? 'Left anode (+) · Right cathode (−)'
+                  : 'Left cathode (−) · Right anode (+)') +
+                (r.alpha
+                  ? '. Positive ions drift toward the cathode. Negative ions drift toward the anode.'
+                  : '. Sucrose adds no mobile ions.')}
+          </p>
+          <ConductivityPractice />
           <K.Trend
             title="Conductivity (mS/cm)"
             axis="Concentration (mol/L)"

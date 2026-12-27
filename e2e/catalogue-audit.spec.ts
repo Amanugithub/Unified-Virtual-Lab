@@ -6,7 +6,7 @@ test('all explore scenes fit the viewport and render readings and formulas', asy
   browserName,
 }) => {
   test.setTimeout(180000)
-  const width = browserName === 'chromium' ? 360 : 1280
+  const width = browserName === 'chromium' ? 320 : 1280
   await page.setViewportSize({ width, height: 820 })
   // These scenes use trial runs, wiring, picking or 3D rotation instead.
   const otherControls = [8, 19, 36, 37, 39, 45, 51, 57, 68]

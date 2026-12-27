@@ -1,8 +1,19 @@
 import { useSounds } from './Sounds'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, Star, Check, Route, History, LibraryBig, Award } from 'lucide-react'
-import { catalogue, type Simulation } from '../simulations/catalogue'
+import {
+  ArrowRight,
+  Star,
+  Check,
+  Route,
+  History,
+  LibraryBig,
+  Search,
+  ArrowLeft,
+  ChevronRight,
+} from 'lucide-react'
+import { catalogue, type Filters, type Simulation } from '../simulations/catalogue'
+import { LabDrawing } from '../components/LabPreview'
 import { paths } from './paths'
 import type { Sessions } from '../framework/contracts'
 import './library.css'
@@ -84,18 +95,92 @@ export function LibraryNav({
           </button>
         )
       })}
-      <Link className="discoveries-link" to="/discoveries">
-        <Award size={18} />
-        My discoveries
-      </Link>
     </div>
   )
 }
+export function PathList({
+  sessions,
+  filters,
+  update,
+  open,
+}: {
+  sessions: Sessions
+  filters: Filters
+  update: (filters: Filters) => void
+  open: (index: number) => void
+}) {
+  const { query, visitedPaths = false } = filters
+  const results = paths
+    .map((path, index) => ({ path, index }))
+    .filter(({ path }) => {
+      const keywords = [path.title, path.question, ...path.labs.flatMap((l) => [l.title, l.topic])]
+        .join(' ')
+        .toLowerCase()
+      return (
+        keywords.includes(query.trim().toLowerCase()) &&
+        (!visitedPaths || path.labs.some((l) => sessions.has(l.id)))
+      )
+    })
+  return (
+    <>
+      <div className="path-tools">
+        <label className="search">
+          <Search size={18} />
+          <input
+            type="search"
+            aria-label="Search learning paths"
+            placeholder="Find a path, lab or topic"
+            value={query}
+            onChange={(e) => update({ ...filters, query: e.target.value })}
+          />
+        </label>
+        <button
+          aria-pressed={visitedPaths}
+          onClick={() => update({ ...filters, visitedPaths: !visitedPaths })}
+        >
+          <History size={16} />
+          Visited paths
+        </button>
+        <small role="status">
+          {results.length} of {paths.length} paths
+        </small>
+      </div>
+      {results.length ? (
+        <div className="path-grid">
+          {results.map(({ path, index }) => (
+            <PathCard
+              key={path.title}
+              index={index}
+              sessions={sessions}
+              open={() => open(index)}
+              list
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="panel empty">
+          <h2>No paths found</h2>
+          <button
+            className="primary"
+            onClick={() => {
+              update({ ...filters, query: '', visitedPaths: false })
+            }}
+          >
+            Show all paths
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
+
 export function PathCard({
   index,
   sessions,
   open,
+  list = false,
 }: {
+  list?: boolean
   index: number
   sessions: Sessions
   open: () => void
@@ -104,10 +189,19 @@ export function PathCard({
   const done = path.labs.filter((l) => sessions.get(l.id)?.complete).length
   return (
     <button className={'path-card tone-' + (index % 3)} onClick={open}>
-      <span className="path-tag">
-        <Route size={17} /> Learning path <ArrowRight size={18} />
-      </span>
-      {index === 0 && (
+      {list && (
+        <span className="path-cover" aria-hidden="true">
+          <LabDrawing lab={path.labs[0]} />
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <ArrowRight size={19} />
+        </span>
+      )}
+      {!list && (
+        <span className="path-tag">
+          <Route size={17} /> Learning path <ArrowRight size={18} />
+        </span>
+      )}
+      {!list && index === 0 && (
         <svg className="path-flight" aria-hidden="true">
           <svg viewBox="0 0 350 100" preserveAspectRatio="none">
             <path
@@ -167,20 +261,39 @@ export function PathGuide({
   sessions: Sessions
   back: () => void
 }) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true })
+    if ((heading.current?.getBoundingClientRect().top ?? 0) < 0) window.scrollTo(0, 0)
+  }, [index])
   const { title, question, labs } = paths[index]
   const next = labs.find((l) => !sessions.get(l.id)?.complete)
   return (
     <section className="path-guide">
-      <button onClick={back}>← All paths</button>
-      <h2>{title}</h2>
-      <p>{question}</p>
-      <p>
-        {next
-          ? 'Finish each guided experiment to mark a step complete. Progress lasts for this session.'
-          : 'All steps completed in this session.'}
-      </p>
+      <button onClick={back}>
+        <ArrowLeft size={17} /> All paths
+      </button>
+      <div className="path-intro">
+        <span className="eyebrow">
+          <Route size={17} /> Learning path ·{' '}
+          {labs.filter((l) => sessions.get(l.id)?.complete).length} of {labs.length} complete
+        </span>
+        <h2 ref={heading} tabIndex={-1}>
+          {title}
+        </h2>
+        <p>{question}</p>
+        <p>
+          {next
+            ? 'Complete each experiment to mark its step. You can revisit any lab.'
+            : 'You completed every step. Revisit a lab to test a new idea.'}
+        </p>
+      </div>
       {labs.map((lab, i) => (
-        <Link key={lab.id} to={'/lab/' + lab.id + '/experiment'}>
+        <Link
+          data-step={sessions.get(lab.id)?.complete ? 'done' : lab === next ? 'next' : 'pending'}
+          key={lab.id}
+          to={'/lab/' + lab.id + '/experiment'}
+        >
           <b>
             {sessions.get(lab.id)?.complete ? <Check aria-label="Completed" size={19} /> : i + 1}
           </b>
@@ -191,7 +304,7 @@ export function PathGuide({
           <small>
             {sessions.get(lab.id)?.complete ? 'Review' : lab === next ? 'Next step' : 'Open'}
           </small>
-          <ArrowRight size={17} />
+          <ChevronRight size={17} />
         </Link>
       ))}
     </section>

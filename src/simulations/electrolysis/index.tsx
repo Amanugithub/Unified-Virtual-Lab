@@ -1,3 +1,4 @@
+import { Diagram } from '../../framework/Diagram'
 import { TrialSet } from '../TrialSet'
 import { Plot } from '../../framework/Plot'
 import { Handle } from '../../framework/Handle'
@@ -52,7 +53,7 @@ export default {
             </strong>
             <span>{fmt(charge)} C</span>
           </div>
-          <svg
+          <Diagram
             className="plane"
             viewBox="0 0 420 266"
             role="img"
@@ -125,7 +126,7 @@ export default {
               y={55}
               move={(x) => ({ current: (5 * (x - 154)) / 112 })}
             />
-          </svg>
+          </Diagram>
           <small>Slide the power supply dial to vary the current.</small>
           <strong>{active ? 'Mass at equal charge' : 'No charge passed · no deposit'}</strong>
           <Plot

@@ -97,7 +97,16 @@ export default K.investigation({
               ['Reduce pressure', { external: 10 }],
             ]}
           />
-          {r.boils && <K.Play name="Bubbles" param="phase" value={p.phase} end={100} step={0.1} />}
+          {r.boils && (
+            <K.Play
+              duration={4}
+              name="Bubbles"
+              param="phase"
+              value={p.phase}
+              end={100}
+              step={0.1}
+            />
+          )}
           <K.Trend
             title="Pressure (kPa)"
             axis="Temperature (°C)"
@@ -124,7 +133,14 @@ export default K.investigation({
           <p>
             Rates relative to evaporation. At equilibrium both processes continue at the same rate.
           </p>
-          <K.Play name="Equilibration" param="elapsed" value={p.elapsed} end={180} step={1} />
+          <K.Play
+            inline
+            name="Equilibration"
+            param="elapsed"
+            value={p.elapsed}
+            end={180}
+            step={1}
+          />
           <K.Trend
             title="Sealed pressure (kPa)"
             axis="Time (s)"
