@@ -671,7 +671,7 @@ body:has(.student-page) {
     display: none;
   }
 }
-body:has(.student-page) .header-actions,
+body:has(.student-page, .discoveries) .header-actions,
 .student-page .presets {
   display: flex;
   gap: 14px;

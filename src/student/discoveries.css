@@ -1,0 +1,531 @@
+.collections .discoveries-link {
+  margin-left: auto;
+  padding: 10px 14px;
+  color: #514293;
+  border-radius: 24px;
+  background: #efebff;
+}
+.collections .discoveries-link:hover {
+  background: #e5dfff;
+}
+.discoveries {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-bottom: 48px;
+}
+.progress-back,
+.progress-tools,
+.progress-tools > div,
+.progress-tools label,
+.award-card,
+.award-card :is(b, small),
+.progress-kicker,
+.finished-paths p,
+.badge-preview,
+.badge-preview > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.progress-back,
+.progress-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.progress-back a,
+.discovery-rules summary,
+.next-check,
+.clear-subject {
+  color: var(--green);
+}
+.discoveries h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 20px 0;
+  letter-spacing: -0.045em;
+}
+.progress-banner {
+  background:
+    radial-gradient(ellipse at 80% 130%, #318372, transparent 55%),
+    linear-gradient(104deg, #093d3e, #135854);
+  border-radius: 28px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 26px clamp(20px, 4vw, 48px);
+}
+.progress-banner > div:first-child {
+  min-width: 0;
+  z-index: 1;
+}
+.progress-kicker {
+  color: #acf1d5;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.progress-banner h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.046em;
+  margin: 12px 0 7px;
+}
+.progress-banner p,
+.student-page .progress-banner p {
+  color: #daefea;
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+.progress-banner a {
+  background: #bbf6dd;
+  color: #123f38;
+  padding: 11px 18px;
+  width: fit-content;
+  border-radius: 26px;
+}
+.progress-banner a:hover {
+  background: #e2fff4;
+}
+.progress-planet {
+  width: clamp(160px, 22vw, 260px);
+  flex: none;
+  position: relative;
+  margin-right: 4%;
+}
+.progress-planet::before,
+.progress-planet::after {
+  content: '';
+  position: absolute;
+  inset: 0 -30%;
+  border: 1px solid #b4ffe655;
+  rotate: -19deg;
+  border-radius: 50%;
+  z-index: -1;
+  box-shadow:
+    0 0 0 23px #b4ffe609,
+    0 0 0 50px #b4ffe607;
+}
+.progress-planet::after {
+  inset: 30% -35%;
+  rotate: 17deg;
+  box-shadow: none;
+}
+.progress-planet svg {
+  display: block;
+}
+.progress-banner.short {
+  padding-block: 20px;
+}
+.short .progress-planet {
+  width: 165px;
+}
+.short h2 {
+  font-size: 26px;
+}
+.discoveries > h2 {
+  margin: 28px 0 3px;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+.progress-info,
+.discovery-rules,
+.print-copy p,
+.award-card p,
+.discovery-print small,
+.subject-emblem small {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.progress-info {
+  margin: 0 0 16px;
+}
+.emblem-grid,
+.award-grid,
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.subject-emblem,
+.award-card,
+.discovery-print,
+.discovery-suggestion,
+.badge-preview {
+  background: white;
+  border: 1px solid #dae5e2;
+  border-radius: 21px;
+  padding: 18px;
+  min-width: 0;
+  box-shadow: 0 3px 6px #123c3504;
+}
+.subject-emblem {
+  text-align: left;
+  gap: 14px;
+  position: relative;
+}
+.subject-emblem:hover,
+.subject-emblem[aria-pressed='true'],
+.discovery-suggestion:hover {
+  background: var(--wash);
+  border-color: var(--deep);
+}
+.subject-emblem[aria-pressed='true'] {
+  box-shadow: 0 0 0 1px var(--deep);
+}
+.subject-emblem span {
+  flex: 1;
+  min-width: 0;
+}
+.subject-emblem b {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  color: var(--deep);
+}
+.subject-emblem small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+.subject-emblem .medal[data-earned='false'] {
+  --deep: inherit;
+  --bright: inherit;
+  opacity: 0.76;
+}
+.discoveries progress {
+  display: block;
+  margin: 8px 0;
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border: 0;
+  background: #e7eeec;
+  border-radius: 10px;
+  overflow: hidden;
+  accent-color: var(--deep, var(--green));
+}
+.discoveries progress::-webkit-progress-bar {
+  background: #e7eeec;
+}
+.discoveries progress::-webkit-progress-value {
+  background: var(--deep, var(--green));
+  border-radius: 10px;
+}
+.discoveries progress::-moz-progress-bar {
+  background: var(--deep, var(--green));
+  border-radius: 10px;
+}
+.next-check {
+  width: fit-content;
+  margin-top: 16px;
+}
+.progress-tools {
+  margin: 28px 0 18px;
+  gap: 12px;
+}
+.progress-tools > div {
+  background: #e6eeeb;
+  border-radius: 28px;
+  gap: 1px;
+  padding: 4px;
+}
+.progress-tools button {
+  padding: 10px 16px;
+  border-radius: 24px;
+  font-weight: 650;
+}
+.progress-tools button[aria-pressed='true'] {
+  color: var(--green);
+  background: white;
+  box-shadow: 0 2px 4px #22433912;
+}
+.progress-tools label {
+  border: 1px solid #cddbd6;
+  padding: 10px 14px;
+  border-radius: 22px;
+  color: #496963;
+  background: white;
+  font-size: 14px;
+}
+.progress-tools label:focus-within {
+  outline: 3px solid #156bb1;
+}
+.clear-subject {
+  margin-bottom: 16px;
+}
+.award-card {
+  gap: 16px;
+}
+.award-card > div {
+  flex: 1;
+  min-width: 0;
+}
+.award-card[data-earned='true'] {
+  background: linear-gradient(110deg, #effbf6, white);
+  border-color: #bcdfd3;
+}
+.discoveries h3 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.award-card p {
+  font-size: 13px;
+  margin: 4px 0 9px;
+}
+.award-card b,
+.award-card small,
+.finished-paths p {
+  color: var(--green);
+  font-size: 13px;
+}
+.finished-paths {
+  margin: 22px 0;
+}
+.discovery-print {
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.print-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--deep);
+  padding: 26px 0 8px;
+}
+.print-art > svg {
+  height: 102px;
+  max-width: 95%;
+}
+.print-art span {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  font-weight: 650;
+  font-size: 12px;
+}
+.discovery-print .highlight,
+.discovery-suggestion .highlight {
+  stroke: var(--deep);
+  stroke-width: 4;
+}
+.print-copy {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  flex: 1;
+}
+.print-copy p {
+  margin: 6px 0 10px;
+  white-space: pre-line;
+  max-height: 8em;
+  overflow: auto;
+}
+.print-copy small {
+  font-weight: 600;
+  color: var(--deep);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.print-copy details {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.print-copy summary {
+  font-weight: 600;
+}
+.print-copy dl {
+  max-height: 210px;
+  overflow: auto;
+  margin-bottom: 0;
+}
+.print-copy dl div {
+  justify-content: space-between;
+  align-items: start;
+  border-top: 1px solid #edf0ef;
+  padding: 6px 0;
+}
+.print-copy dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+.print-copy a {
+  margin-top: auto;
+  color: var(--green);
+  width: fit-content;
+}
+.discovery-suggestion {
+  color: var(--deep);
+  padding: 12px;
+}
+.discovery-suggestion svg:first-child {
+  width: 30%;
+  background: var(--wash);
+  border-radius: 12px;
+}
+.discovery-suggestion svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.discovery-rules {
+  margin: 24px 0;
+}
+.discoveries summary {
+  cursor: pointer;
+}
+.discovery-rules summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  width: fit-content;
+  font-weight: 650;
+}
+.badge-preview {
+  gap: 20px;
+  color: var(--green);
+}
+.badge-preview .medal {
+  width: 52px;
+}
+.badge-preview small {
+  display: block;
+}
+.badge-preview > svg {
+  margin-left: auto;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .subject-emblem,
+  .discovery-suggestion {
+    transition:
+      background-color 0.18s,
+      translate 0.18s;
+  }
+  .subject-emblem:hover,
+  .discovery-suggestion:hover {
+    translate: 0 -3px;
+  }
+  .discovery-print,
+  .award-card {
+    animation: reveal-print 0.28s ease-out;
+  }
+  @keyframes reveal-print {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .emblem-grid {
+    gap: 9px;
+  }
+  .subject-emblem {
+    padding: 13px;
+    gap: 8px;
+  }
+  .subject-emblem .medal {
+    width: 54px;
+  }
+  .award-grid,
+  .print-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 750px) {
+  .emblem-grid {
+    grid-template-columns: 1fr;
+  }
+  .subject-emblem {
+    padding: 10px 16px;
+    gap: 16px;
+  }
+  .subject-emblem progress {
+    margin: 4px 0;
+  }
+  .subject-emblem .medal {
+    width: 65px;
+  }
+  .subject-emblem small:last-child {
+    display: none;
+  }
+  .badge-preview {
+    gap: 10px;
+    padding: 14px;
+  }
+  .badge-preview .medal {
+    width: 36px;
+  }
+  .badge-preview .medal:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .collections .discoveries-link {
+    margin: auto;
+    grid-column: 1/-1;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .progress-banner {
+    padding: 20px;
+    display: block;
+  }
+  .progress-banner h2 {
+    max-width: 68%;
+    min-height: 55px;
+  }
+  .progress-planet,
+  .short .progress-planet {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    width: 29%;
+  }
+  .progress-kicker {
+    font-size: 10px;
+  }
+  .progress-tools > div,
+  .progress-tools label {
+    width: 100%;
+  }
+  .progress-tools button {
+    font-size: 13px;
+    flex: 1;
+    justify-content: center;
+    padding: 10px 4px;
+  }
+  .award-grid,
+  .print-grid {
+    grid-template-columns: 1fr;
+  }
+  .progress-banner p,
+  .student-page .progress-banner p {
+    font-size: 14px;
+  }
+  .progress-planet::after {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  body:has(.discoveries) .bar .header-actions {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  body:has(.discoveries) .header-actions .help svg {
+    display: none;
+  }
+  body:has(.discoveries) .header-actions :is(a, button) {
+    white-space: nowrap;
+    padding-inline: 6px;
+  }
+}

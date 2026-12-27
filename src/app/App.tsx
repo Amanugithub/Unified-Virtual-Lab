@@ -1,3 +1,4 @@
+import { Discoveries } from '../student/Discoveries'
 import { Orbit } from '../student/Orbit'
 import {
   ApiError,
@@ -249,6 +250,10 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
                 <AccountForm start={switchAccount} />
               )
             }
+          />
+          <Route
+            path="/discoveries"
+            element={<Discoveries sessions={store?.labs ?? session.labs} />}
           />
           <Route path="*" element={<UnknownRoute />} />
         </Routes>

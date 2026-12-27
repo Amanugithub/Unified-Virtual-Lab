@@ -1,5 +1,7 @@
 # Project status
 
+**Learning rewards** · [My discoveries](design/README.md#learning-rewards) connects all 90 labs to illustrated observation cards, twelve achievement badges and three subject mastery emblems. Guest collections last for the session. Student accounts reuse synced workspaces, notebook entries and server checks.
+
 **Student account extension · DEC-029** — The [student backend](backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.
 
 See the [75-lab refinement audit](experiments/refinement-audit.md) for textbook references, student actions and model limits.

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, Star, Check, Route, History, LibraryBig } from 'lucide-react'
+import { ArrowRight, Star, Check, Route, History, LibraryBig, Award } from 'lucide-react'
 import { catalogue, type Simulation } from '../simulations/catalogue'
 import { paths } from './paths'
 import type { Sessions } from '../framework/contracts'
@@ -79,6 +79,10 @@ export function LibraryNav({
           </button>
         )
       })}
+      <Link className="discoveries-link" to="/discoveries">
+        <Award size={18} />
+        My discoveries
+      </Link>
     </div>
   )
 }

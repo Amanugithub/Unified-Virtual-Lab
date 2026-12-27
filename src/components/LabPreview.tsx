@@ -391,7 +391,6 @@ export function LabTile({ lab }: { lab: Simulation }) {
     observer.observe(link.current!)
     return () => observer.disconnect()
   }, [])
-  const [outline, highlight, track, shape] = sketches[lab.activity] ?? sketches['ACT-05']
   const subject = lab.pairs[0][0]
   const start = () => {
     if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) play(true)
@@ -409,55 +408,7 @@ export function LabTile({ lab }: { lab: Simulation }) {
       onBlur={() => play(false)}
     >
       <div className="sketch" aria-hidden="true">
-        <svg
-          viewBox="0 0 180 90"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d={outline} />
-          <path className="highlight" d={highlight} pathLength="1" />
-          <path d={track} strokeDasharray="1 5" opacity=".36" strokeWidth="1.7" />
-          <g
-            className="traveller"
-            stroke="white"
-            strokeWidth="1.5"
-            transform={
-              moving
-                ? undefined
-                : 'translate(' +
-                  track
-                    .match(/^M([\d.]+) ([\d.]+)/)!
-                    .slice(1)
-                    .join(' ') +
-                  ')'
-            }
-          >
-            {moving && (
-              <animateMotion
-                begin="indefinite"
-                ref={(el) => {
-                  ;(el as SVGAnimationElement | null)?.beginElement?.()
-                }}
-                dur={lab.activity === 'ACT-01' ? '1.1s' : '1.55s'}
-                path={track}
-                fill="freeze"
-              />
-            )}
-            {shape === 'drop' ? (
-              <path d="M0-8Q-11 6 0 7Q11 6 0-8Z" />
-            ) : shape === 'triangle' ? (
-              <path d="M-6 6V-6L6 6Z" />
-            ) : shape === 'box' || shape === 'die' ? (
-              <rect x="-7" y="-7" width="14" height="14" rx="3" />
-            ) : (
-              <circle r={shape === 'ball' ? 7 : 5.5} />
-            )}
-            {shape === 'die' && <path d="M-3 -3h.1M0 0h.1M3 3h.1" strokeWidth="2.5" />}
-          </g>
-        </svg>
+        <LabDrawing lab={lab} moving={moving} />
         <ArrowUpRight className="tile-open" size={19} />
       </div>
       <div className="tile-body">
@@ -469,5 +420,60 @@ export function LabTile({ lab }: { lab: Simulation }) {
         <span className="live-label">Live</span>
       </div>
     </Link>
+  )
+}
+
+export function LabDrawing({ lab, moving = false }: { lab: Simulation; moving?: boolean }) {
+  const [outline, highlight, track, shape] = sketches[lab.activity] ?? sketches['ACT-05']
+  return (
+    <svg
+      viewBox="0 0 180 90"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={outline} />
+      <path className="highlight" d={highlight} pathLength="1" />
+      <path d={track} strokeDasharray="1 5" opacity=".36" strokeWidth="1.7" />
+      <g
+        className="traveller"
+        stroke="white"
+        strokeWidth="1.5"
+        transform={
+          moving
+            ? undefined
+            : 'translate(' +
+              track
+                .match(/^M([\d.]+) ([\d.]+)/)!
+                .slice(1)
+                .join(' ') +
+              ')'
+        }
+      >
+        {moving && (
+          <animateMotion
+            begin="indefinite"
+            ref={(el) => {
+              ;(el as SVGAnimationElement | null)?.beginElement?.()
+            }}
+            dur={lab.activity === 'ACT-01' ? '1.1s' : '1.55s'}
+            path={track}
+            fill="freeze"
+          />
+        )}
+        {shape === 'drop' ? (
+          <path d="M0-8Q-11 6 0 7Q11 6 0-8Z" />
+        ) : shape === 'triangle' ? (
+          <path d="M-6 6V-6L6 6Z" />
+        ) : shape === 'box' || shape === 'die' ? (
+          <rect x="-7" y="-7" width="14" height="14" rx="3" />
+        ) : (
+          <circle r={shape === 'ball' ? 7 : 5.5} />
+        )}
+        {shape === 'die' && <path d="M-3 -3h.1M0 0h.1M3 3h.1" strokeWidth="2.5" />}
+      </g>
+    </svg>
   )
 }

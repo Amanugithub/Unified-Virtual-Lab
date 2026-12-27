@@ -52,10 +52,23 @@ After recording two observations, choose **Compare trials**. The latest pair ope
 
 ## Orbit in the lab
 
-Orbit introduces the optional challenge in a separate card above the simulation and parameter panels. The goal stays visible. Open **Hint** for a clue or **Explain** after solving it. In Experiment mode, open **Ask Orbit for a hint** to check the current setup against the remaining observations. The preview uses the guide’s evidence rules without saving a trial. Recording and completing the experiment remain student actions.
+Orbit floats beside the favorite star. Select **Try a challenge** to open the goal without moving the workspace. Click outside or press Escape to close the card. Open **Hint** for a clue or **Explain** after solving it. In Experiment mode, open **Ask Orbit for a hint** to check the current setup against the remaining observations. The preview uses the guide’s evidence rules without saving a trial. Recording and completing the experiment remain student actions.
 
 In **Compare trials**, Orbit calls out the first changed numeric reading in the selected pair, skipping parameter labels and run numbers. The question invites interpretation without assigning a cause. Prediction and quiz reactions follow the existing answer checks. Text carries the feedback even with motion disabled.
 
 ## Parameter sliders
 
 The labs use option B from the [interactive comparison](sliders.html). The precision ruler marks each decade on logarithmic scales and mirrors a native range input with a 44 px touch area. Numeric entry stays available for precise values. Logarithmic fields position the handle in log space and report the physical value to assistive technology. Playback and camera controls retain their own styling.
+
+## Learning rewards
+
+Open **My discoveries** in the simulation library or **My labs**. The collection shows one illustrated card per lab with a recorded observation or two current passing checks. The most recently visited workspaces come first. Search by title, topic, last trial note or conclusion. A card shows the last recorded trial and links back to the lab. A notebook snapshot can supply evidence when its live workspace is empty. Reopening a card leaves the workspace intact.
+
+Orbit greets students by their display name and local time. The next activity prioritizes finishing a missing check, completing an unfinished investigation and then trying a new lab in the student’s grade. Guests see progress for the current session. Signing in opens the account's own workspace.
+
+- The badge shelf shows twelve goals. Eight use collection evidence, distinct trials, guide completion, conclusions, subject coverage and learning paths. Four use the existing learning summary for passed checks, current mastery and the UTC practice streak.
+- Physics, chemistry and mathematics use distinct emblems. A shared lab counts once in each relevant subject and once in the collection. Guests see collected labs. Signed-in students see verified mastery and earn one through four stars at one lab, five labs, ten labs and all labs in the subject.
+- A record or guide milestone triggers a brief announcement without taking focus. Badges reflect current evidence. A reset, deleted notebook entry, expired streak or changed check result can affect the award. No separate badge history or new personal information is stored.
+- Without the learning summary, the collection remains available from loaded workspaces and notebook entries. Account checks show as unavailable until a successful retry. Reduced motion keeps the text and illustrations while disabling decorative movement.
+
+Run `npm run check`, `npx playwright test e2e/discoveries.spec.ts` and the local student browser test described in [the backend guide](../backend.md) to check progression, session boundaries, accessibility and synchronization.

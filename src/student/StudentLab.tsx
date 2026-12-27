@@ -1,11 +1,30 @@
 import { AnswerOrbit } from '../framework/LabOrbit'
 import { useState } from 'react'
+import { Link } from 'react-router'
+import { Medal } from './Medal'
+import { useSummary } from './useSummary'
+import { catalogue, subjects, type Subject } from '../simulations/catalogue'
 import { BookOpenCheck, NotebookPen } from 'lucide-react'
 import type { Definition, Session } from '../framework/contracts'
-import { catalogue } from '../simulations/catalogue'
 import { problem, useStudent } from './store'
 type Question = { question: string; options: string[] }
 type Result = { passed: boolean; feedback: string }
+function CheckProgress({ lab, quiz }: { lab: string; quiz: boolean }) {
+  const { data } = useSummary()
+  const score = data?.mastery.find((m) => m.lab === lab)?.score
+  const subject = catalogue.find((l) => l.id === lab)?.pairs[0][0] as Subject
+  if (!score) return null
+  return (
+    <Link to={'/discoveries?subject=' + subject} className="check-progress">
+      <Medal id={score === 2 ? subject : 'answer'} earned />
+      <span>
+        {score === 2
+          ? 'Lab mastered · ' + subjects[subject]
+          : '1 of 2 checks passed · Try the ' + (quiz ? 'challenge' : 'quiz') + ' next'}
+      </span>
+    </Link>
+  )
+}
 export function StudentLab({
   def,
   state,
@@ -108,6 +127,9 @@ export function StudentLab({
             </>
           )}
         </p>
+        {typeof result !== 'string' && result.passed && (
+          <CheckProgress lab={def.id} quiz={selection !== undefined} />
+        )}
       </details>
     </>
   )

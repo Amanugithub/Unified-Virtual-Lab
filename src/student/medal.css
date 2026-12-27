@@ -1,0 +1,129 @@
+.tone-P {
+  --deep: #12665d;
+  --bright: #6fe6c3;
+  --wash: #def6ee;
+}
+.tone-M {
+  --deep: #59439e;
+  --bright: #c3b2ff;
+  --wash: #eee9ff;
+}
+.tone-C {
+  --deep: #a44421;
+  --bright: #ffb579;
+  --wash: #ffecdd;
+}
+svg.medal {
+  width: 76px;
+  height: auto;
+  flex: none;
+  overflow: visible;
+  display: block;
+}
+.medal[data-earned='false'] {
+  --deep: #748883;
+  --bright: #e1eae9;
+  opacity: 0.65;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .medal[data-earned='true'] .coin {
+    animation: earn-medal 0.66s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    transform-origin: 50px 46px;
+  }
+  .medal .twinkle {
+    animation: medal-stars 0.86s ease-out;
+  }
+  *:is(button, a, article):is(:hover, :focus-visible) > .medal[data-earned='true'] .coin {
+    rotate: -7deg;
+    transition: rotate 0.22s;
+  }
+  @keyframes earn-medal {
+    0% {
+      transform: scale(0.66) rotate(-18deg);
+    }
+    55% {
+      transform: scale(1.12) rotate(8deg);
+    }
+    80% {
+      transform: scale(0.98) rotate(-3deg);
+    }
+  }
+  @keyframes medal-stars {
+    0%,
+    32% {
+      opacity: 0;
+      scale: 0.7;
+    }
+    65% {
+      opacity: 1;
+      scale: 1.04;
+    }
+  }
+}
+.discovery-credit {
+  color: var(--green);
+  font-size: 13px;
+  width: fit-content;
+  padding-block: 6px;
+}
+.earned-pop {
+  position: fixed;
+  z-index: 105;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #cae4db;
+  border-radius: 24px;
+  box-shadow: 0 10px 40px #0c443128;
+  width: max-content;
+  max-width: 90vw;
+  padding: 12px 24px 12px 14px;
+  color: #113d37;
+}
+.earned-pop .medal {
+  width: 56px;
+}
+.earned-pop small {
+  display: block;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 730;
+  font-size: 11px;
+  color: #176c56;
+  margin-bottom: 3px;
+}
+.earned-pop b {
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .earned-pop {
+    animation: milestone-rise 3.4s ease both;
+  }
+  @keyframes milestone-rise {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    10%,
+    88% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+.check-progress {
+  background: #eaf8f2;
+  border-radius: 18px;
+  padding: 10px;
+  color: var(--green);
+  gap: 10px;
+}
+.check-progress .medal {
+  width: 44px;
+}
