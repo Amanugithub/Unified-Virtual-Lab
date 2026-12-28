@@ -4,7 +4,6 @@
 }
 .site-nav,
 .site-nav .header-actions,
-.nav-tools,
 .help-lead,
 .path-tools {
   display: flex;
@@ -50,26 +49,10 @@
 .site-nav .header-actions .nav-award:is(:hover, [aria-current]) {
   background: #f0edff;
 }
-.nav-tools {
+.site-nav .header-actions .help {
   border: 1px solid #e0eae7;
   border-radius: 26px;
-  padding: 2px;
   background: #f4f8f7;
-}
-.nav-tools button + button {
-  position: relative;
-}
-.nav-tools button + button:before {
-  content: '';
-  position: absolute;
-  left: 0;
-  height: 16px;
-  width: 1px;
-  background: #ceddd8;
-}
-.site-nav .header-actions .sound-switch[aria-pressed='true'] {
-  color: #075349;
-  background: #c1f3de;
 }
 .site-nav .header-actions button:hover {
   background: #e6efec;
@@ -100,7 +83,7 @@
   }
 }
 @media (max-width: 870px) {
-  .site-nav .header-actions span:not(.action-pulse, .sound-error) {
+  .site-nav .header-actions span:not(.action-pulse) {
     display: none;
   }
   .site-nav .header-actions button,
@@ -248,12 +231,6 @@ body:has(.lab-help[open]) {
   font-size: 14px;
   line-height: 1.6;
   color: #466260;
-}
-.lab-help .sound-settings {
-  background: #f1f0fc;
-}
-.lab-help .sound-settings button {
-  float: none;
 }
 @media (max-width: 450px) {
   .help-content {

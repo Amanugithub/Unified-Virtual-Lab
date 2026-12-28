@@ -1,4 +1,3 @@
-import { useSounds } from './Sounds'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import {
@@ -53,7 +52,6 @@ export function Favorite({
   saved: boolean
   toggle: (id: string) => void
 }) {
-  const { play } = useSounds()
   return (
     <button
       type="button"
@@ -61,10 +59,7 @@ export function Favorite({
       aria-pressed={saved}
       title={saved ? 'Remove from favorites' : 'Add to favorites'}
       aria-label={'Favorite ' + lab.title}
-      onClick={() => {
-        toggle(lab.id)
-        if (!saved) play('favorite')
-      }}
+      onClick={() => toggle(lab.id)}
     >
       <Star size={18} fill={saved ? 'currentColor' : 'none'} />
     </button>

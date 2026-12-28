@@ -1,4 +1,3 @@
-import { SoundProvider, SoundSettings, SoundSwitch } from './Sounds'
 import { Discoveries } from '../student/Discoveries'
 import { Orbit } from '../student/Orbit'
 import {
@@ -89,19 +88,16 @@ function Header({ end }: { end: () => void }) {
               <span>My discoveries</span>
             </Link>
           )}
-          <div className="nav-tools">
-            <SoundSwitch />
-            <button
-              className="help"
-              aria-label="Help"
-              title="Help"
-              aria-haspopup="dialog"
-              onClick={() => dialog.current?.showModal()}
-            >
-              <CircleHelp size={19} />
-              <span>Help</span>
-            </button>
-          </div>
+          <button
+            className="help"
+            aria-label="Help"
+            title="Help"
+            aria-haspopup="dialog"
+            onClick={() => dialog.current?.showModal()}
+          >
+            <CircleHelp size={19} />
+            <span>Help</span>
+          </button>
           <Link className="account-link" to="/student">
             <UserRound size={17} />
             {store ? 'My labs' : 'Sign in'}
@@ -140,7 +136,6 @@ function Header({ end }: { end: () => void }) {
                 <p>{text}</p>
               </details>
             ))}
-            <SoundSettings />
           </div>
         </dialog>
       </div>
@@ -265,7 +260,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
     document.documentElement.scrollTop = 0
   }, [pathname])
   return (
-    <SoundProvider key={session.id}>
+    <>
       <a
         href="#content"
         className="skip"
@@ -277,6 +272,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
         Skip to content
       </a>
       <Header
+        key={session.id}
         end={() => {
           if (store) return void logout()
           if (
@@ -330,6 +326,6 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
           <Route path="*" element={<UnknownRoute />} />
         </Routes>
       </main>
-    </SoundProvider>
+    </>
   )
 }

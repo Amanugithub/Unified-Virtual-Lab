@@ -52,7 +52,7 @@ After recording two observations, choose **Compare trials**. The latest pair ope
 
 ## Navigation, paths and playback
 
-A [phone audit](mobile-navigation.png) at 360 × 800 found three rows of collection links and a Free Fall play button 1,392 pixels down the page, below both graphs. The library now keeps the four collections together and puts My discoveries in the main navigation. The account overview has its own discoveries link. Sound and Help share a control group. Orbit’s field guide groups instructions by task. The mascot suppresses native selection and tap colour while retaining keyboard focus and expression feedback.
+A [phone audit](mobile-navigation.png) at 360 × 800 found three rows of collection links and a Free Fall play button 1,392 pixels down the page, below both graphs. The library now keeps the four collections together and puts My discoveries in the main navigation. The account overview has its own discoveries link. Orbit’s field guide groups instructions by task. The mascot suppresses native selection and tap colour while retaining keyboard focus and expression feedback.
 
 Each of the 18 learning paths previews its first lab. Search matches titles, questions, lab names and topics. Visited paths includes any path with a lab in the current workspace. The guide distinguishes a visit from a completed experiment and marks the first unfinished step. Search and the visited filter survive a round trip through a guide.
 
@@ -87,23 +87,19 @@ Orbit greets students by their display name and local time. The next activity pr
 
 Run `npm run check`, `npx playwright test e2e/discoveries.spec.ts` and the local student browser test described in [the backend guide](../backend.md) to check progression, session boundaries, accessibility and synchronization.
 
-## Voice, subject cues and sound
+## Voice and subject cues
 
 Orbit encourages students to predict, change one setting and compare evidence. Messages describe what happened, what remains saved and the next useful action. Keep account and data-loss messages direct. A missed prediction should invite another look at the readings.
 
-Subject cues appear when selecting a subject, entering a workspace, trying a preset and recording an observation. Shared labs display both curriculum labels. Their first listed subject sets the workspace motion and recording sound.
+Subject cues appear when selecting a subject, entering a workspace, trying a preset and recording an observation. Shared labs display both curriculum labels. Their first listed subject sets the workspace motion.
 
-| Subject | Visual cue | Recording sound |
-| --- | --- | --- |
-| Physics | A ball follows a bounce and the panel settles into place | Two soft impacts |
-| Chemistry | Bubbles rise from a flask as the panel appears | Two bubble pops |
-| Mathematics | A point appears along a traced curve | Two drafting clicks |
+| Subject | Visual cue |
+| --- | --- |
+| Physics | A ball bounces as the panel settles into place |
+| Chemistry | Bubbles rise from a flask as the panel appears |
+| Mathematics | A point appears along a traced curve |
 
-The speaker beside **Help** turns effects on or off. Open **Help** to adjust volume and preview each subject. Selecting a subject, starring a lab, recording an observation and completing a guide can play a brief effect. Continuous playback, slider movement and validation errors stay silent.
-
-Sound starts muted and stays local to the current session. Refreshing, changing accounts or ending a session restores silence. The browser creates the Web Audio context only after opt-in and closes it on mute. Effects are synthesized locally without audio files or network requests. Visual confirmations and text remain available without sound. The reduced-motion preference independently suppresses decorative animation.
-
-Run `npx playwright test e2e/personality.spec.ts e2e/motion.spec.ts e2e/shell.spec.ts` to verify opt-in, mute, unavailable audio, responsive layout and lab navigation.
+Reduced motion suppresses decorative animation. Run `npx playwright test e2e/personality.spec.ts e2e/motion.spec.ts e2e/shell.spec.ts` to verify visual feedback, responsive layout and lab navigation.
 
 ## Hydraulic Press
 

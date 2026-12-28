@@ -4,9 +4,9 @@
 
 **[Hydraulic Press](design/README.md#hydraulic-press)** — Drag either piston or play a stroke to compare force and travel. Example 3.8 adds a car platform and lift meter.
 
-**[Navigation and playback](design/README.md#navigation-paths-and-playback)** — The responsive header groups Help and sound settings. All 18 learning paths have illustrated previews and search. Playback controls stay above the scene as students scroll through plots.
+**[Navigation and playback](design/README.md#navigation-paths-and-playback)** — The responsive header keeps Help within reach. All 18 learning paths have illustrated previews and search. Playback controls stay above the scene as students scroll through plots.
 
-**Phase 4 · Personality** — Twelve illustrated labs across [the original series](design/featured-labs.png) and [six new scenes](design/featured-labs-2.png) rotate across visits. [Subject cues and sound](design/README.md#voice-subject-cues-and-sound) add distinct motion and feedback to physics, chemistry and mathematics. The speaker control is muted by default. Help includes volume and previews. [Orbit’s expressions](design/README.md#orbit-in-the-lab) react to challenges, hints and trial recordings. Select Orbit in **My discoveries** to say hello.
+**Phase 4 · Personality** — Twelve illustrated labs across [the original series](design/featured-labs.png) and [six new scenes](design/featured-labs-2.png) rotate across visits. [Subject cues](design/README.md#voice-and-subject-cues) add distinct motion and feedback to physics, chemistry and mathematics. [Orbit’s expressions](design/README.md#orbit-in-the-lab) react to challenges, hints and trial recordings. Select Orbit in **My discoveries** to say hello.
 
 **Learning rewards** · [My discoveries](design/README.md#learning-rewards) connects all 90 labs to illustrated observation cards, twelve achievement badges and three subject mastery emblems. Guest collections last for the session. Student accounts reuse synced workspaces, notebook entries and server checks.
 
