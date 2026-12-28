@@ -98,7 +98,7 @@ export default {
                 <stop offset="1" stopColor="#c36030" />
               </linearGradient>
             </defs>
-            <rect width="430" height="300" rx="16" fill="#eef7f5" />
+            <rect width="430" height="300" rx="16" fill="var(--night-inset, #eef7f5)" />
             <path
               d="M35 115V260Q35 275 50 275H215Q230 275 230 260V115"
               stroke="#407874"
@@ -117,7 +117,7 @@ export default {
               <>
                 <path
                   d={r.tension ? 'M132 64V' + top : 'M132 64Q83 132 132 ' + top}
-                  stroke="#374c49"
+                  stroke="var(--night-muted, #374c49)"
                   strokeWidth="2"
                   fill="none"
                 />
@@ -174,7 +174,7 @@ export default {
             <path d="M292 30V220" stroke="#568e82" strokeWidth="4" />
             {[0, 1, 2, 3, 4, 5].map((n) => (
               <g key={n}>
-                <path d={'M292 ' + (30 + n * 38) + 'h12'} stroke="#163b34" />
+                <path d={'M292 ' + (30 + n * 38) + 'h12'} stroke="var(--night-muted, #163b34)" />
                 <text x="312" y={35 + n * 38}>
                   {fmt((n * max) / 5)} N
                 </text>

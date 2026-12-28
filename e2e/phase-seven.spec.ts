@@ -25,6 +25,15 @@ test('opt-in download opens an unvisited lab offline and can be removed', async 
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByText(/You’re offline/)).toBeVisible()
+  await page.getByRole('button', { name: 'Dark mode' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-mode', 'dark')
+  await expect
+    .poll(() =>
+      page
+        .locator('.wordmark img:visible')
+        .evaluate((img) => (img as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0)
   await page.goto('/#/lab/SIM-CH-05/explore')
   await expect(page.locator('.orbit-globe')).toBeVisible()
   await page.goto('/#/lab/SIM-PH-03/explore')

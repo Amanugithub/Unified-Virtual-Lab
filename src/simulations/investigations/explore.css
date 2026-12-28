@@ -1,11 +1,11 @@
 .explore-kit {
-  background: #f1f7f6;
+  background: var(--night-inset, #f1f7f6);
   padding: clamp(10px, 2vw, 20px);
   border-radius: 20px;
   margin: 12px 0;
   overflow-wrap: anywhere;
   text-align: left;
-  color: #163d3b;
+  color: var(--night-ink, #163d3b);
 }
 .explore-kit label,
 .kit-row {
@@ -17,8 +17,8 @@
   margin: 8px 0;
 }
 .explore-kit input {
-  background: white;
-  border: 1px solid #9fbfb9;
+  background: var(--surface);
+  border: 1px solid var(--night-line, #9fbfb9);
   border-radius: 12px;
   padding: 9px;
   color: inherit;
@@ -28,7 +28,7 @@
 }
 .explore-kit input[type='range'] {
   width: 100%;
-  accent-color: #137360;
+  accent-color: var(--night-mint, #137360);
 }
 .explore-kit button[aria-pressed='true'] {
   background: #11675c;
@@ -39,8 +39,8 @@
   aspect-ratio: 420/300;
   border-radius: 18px;
   background:
-    radial-gradient(#c9ddd7 1px, transparent 1px) 0 0/14px 14px,
-    white;
+    radial-gradient(var(--night-track, #c9ddd7) 1px, transparent 1px) 0 0/14px 14px,
+    var(--surface);
 }
 .circuit-board svg {
   position: absolute;
@@ -51,22 +51,22 @@
   position: absolute;
   transform: translate(-50%, -50%);
   border: 2px solid #105049;
-  background: #e4f6f0;
+  background: var(--night-subtle, #e4f6f0);
   border-radius: 50%;
   width: clamp(34px, 8vw, 46px);
   aspect-ratio: 1;
   padding: 0;
   font-weight: 700;
-  color: #134e46;
+  color: var(--night-mint, #134e46);
 }
 .circuit-board button:hover {
-  background: #fed28e;
-  color: #223;
+  background: var(--night-orange-wash, #fed28e);
+  color: var(--night-ink, #223);
 }
 .kit-row button {
-  border: 1px solid #c6d8d3;
+  border: 1px solid var(--night-line, #c6d8d3);
   border-radius: 14px;
-  background: white;
+  background: var(--surface);
   padding: 8px 12px;
   color: inherit;
 }
@@ -75,12 +75,12 @@
   font-weight: 650;
 }
 .trial-set .kit-row {
-  border-top: 1px solid #d7e5e1;
+  border-top: 1px solid var(--night-line, #d7e5e1);
   padding-top: 8px;
   font-variant-numeric: tabular-nums;
 }
 .trial-set .kit-row button:hover {
-  background: #d5f0e6;
+  background: var(--night-mint-wash, #d5f0e6);
 }
 
 .circuit-board button[data-probe='red'] {

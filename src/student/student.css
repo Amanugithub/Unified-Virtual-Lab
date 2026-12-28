@@ -33,7 +33,7 @@
 .student-card,
 .student-stats > div,
 .student-box {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   padding: clamp(1rem, 3vw, 1.6rem);
   border-radius: 22px;
@@ -52,7 +52,7 @@
   padding: 0.9rem;
   font-size: 0.9rem;
   border-radius: 15px;
-  background: #f3f8f6;
+  background: var(--night-inset, #f3f8f6);
 }
 .student-box summary {
   cursor: pointer;
@@ -79,8 +79,8 @@
   width: 100%;
   min-width: 0;
   border-radius: 0.75rem;
-  border: 1px solid #b8cbc7;
-  background: white;
+  border: 1px solid var(--night-line, #b8cbc7);
+  background: var(--surface);
   font: inherit;
   font-weight: 400;
   color: inherit;
@@ -125,12 +125,12 @@
   font: 600 1.1rem/1.6 monospace;
   overflow-wrap: anywhere;
   user-select: all;
-  background: #def6ed;
+  background: var(--night-mint-wash, #def6ed);
   padding: 1rem;
   border-radius: 1rem;
 }
 .student-page [role='alert'] {
-  color: #902a24;
+  color: var(--night-red, #902a24);
 }
 @media (max-width: 740px) {
   .student-grid {
@@ -141,7 +141,9 @@
   }
 }
 body:has(.student-page) {
-  background: radial-gradient(ellipse at 5% 0, #ddf2ea, transparent 44rem), #f6f8fa;
+  background:
+    radial-gradient(ellipse at 5% 0, var(--night-mint-wash, #ddf2ea), transparent 44rem),
+    var(--night-inset, #f6f8fa);
 }
 .student-page {
   grid-template-columns: minmax(0, 1fr);
@@ -222,7 +224,7 @@ body:has(.student-page) {
   display: grid;
   grid-template-columns: 46% minmax(0, 1fr);
   border-radius: 30px;
-  background: white;
+  background: var(--surface);
   padding: 10px;
   box-shadow: 0 16px 50px #193d3610;
   border: 1px solid var(--line);
@@ -308,7 +310,7 @@ body:has(.student-page) {
 }
 .student-tabs {
   gap: 1.75rem;
-  border-bottom: 1px solid #cfded9;
+  border-bottom: 1px solid var(--night-line, #cfded9);
 }
 .student-page .student-tabs button {
   border-radius: 0;
@@ -330,8 +332,8 @@ body:has(.student-page) {
 }
 .sync-tools button,
 .student-box form button:not(.primary) {
-  border: 1px solid #cdded9;
-  background: white;
+  border: 1px solid var(--night-line, #cdded9);
+  background: var(--surface);
   padding: 0.55rem 1rem;
   border-radius: 24px;
   color: var(--green);
@@ -343,22 +345,22 @@ body:has(.student-page) {
   position: relative;
   overflow: hidden;
   border: 0;
-  background: #d9f3e9;
-  color: #14584b;
+  background: var(--night-mint-wash, #d9f3e9);
+  color: var(--night-mint, #14584b);
 }
 .student-stats > div:nth-child(2),
 .stamp-M {
-  background: #ebe7ff;
-  color: #594c97;
+  background: var(--night-purple-wash, #ebe7ff);
+  color: var(--night-purple, #594c97);
 }
 .student-stats > div:nth-child(3),
 .stamp-P {
-  background: #e0eefe;
-  color: #295d92;
+  background: var(--night-blue-wash, #e0eefe);
+  color: var(--night-blue, #295d92);
 }
 .student-stats > div:last-child {
-  background: #ffe7d9;
-  color: #9a4825;
+  background: var(--night-orange-wash, #ffe7d9);
+  color: var(--night-orange, #9a4825);
 }
 .student-stats svg {
   position: absolute;
@@ -386,8 +388,8 @@ body:has(.student-page) {
   cursor: pointer;
 }
 .student-awards span {
-  background: #fff;
-  border: 1px solid #c4dfd5;
+  background: var(--surface);
+  border: 1px solid var(--night-line, #c4dfd5);
   padding: 6px 12px;
   border-radius: 20px;
   color: var(--green);
@@ -437,7 +439,7 @@ body:has(.student-page) {
 }
 .stamp-C,
 .student-empty > svg:not(.orbit-art) {
-  background: #d9f3e9;
+  background: var(--night-mint-wash, #d9f3e9);
   color: var(--green);
 }
 .student-empty {
@@ -456,7 +458,7 @@ body:has(.student-page) {
   margin-top: 0.5rem;
 }
 .student-box {
-  background: white;
+  background: var(--surface);
   border-radius: 17px;
   padding: 0;
   box-shadow: none;
@@ -485,13 +487,13 @@ body:has(.student-page) {
   transform: rotate(225deg);
 }
 .student-box[open] {
-  border-color: #add4c7;
+  border-color: var(--night-line, #add4c7);
   padding: 0 1rem 1rem;
 }
 .student-box[open] summary {
   margin: 0 -1rem;
   border-radius: 16px 16px 0 0;
-  background: #eaf7f2;
+  background: var(--night-subtle, #eaf7f2);
 }
 .student-box [role='status']:empty,
 .student-page [role='status']:empty {
@@ -500,7 +502,7 @@ body:has(.student-page) {
 .student-box [role='status']:not(:empty) {
   display: block;
   padding: 0.8rem;
-  background: #f3f7fa;
+  background: var(--night-inset, #f3f7fa);
   border-radius: 12px;
 }
 .student-box .presets button {
@@ -535,12 +537,12 @@ body:has(.student-page) {
   font-size: 0.82rem;
 }
 .notebook-entry .presets button:first-child {
-  background: var(--green);
+  background: var(--action);
   color: white;
 }
 .notebook-entry .presets button:last-child,
 .account-settings details:last-child :is(summary, button) {
-  color: #a43f38;
+  color: var(--night-red, #a43f38);
 }
 .grade-field {
   display: grid;
@@ -689,13 +691,13 @@ body:has(.student-page) {
 .student-box .answer-list button:before {
   content: attr(data-letter);
   border-radius: 8px;
-  background: #edf4f1;
+  background: var(--night-subtle, #edf4f1);
   color: var(--green);
   font-weight: 700;
   padding: 0.25rem 0.5rem;
 }
 .student-box .answer-list button[aria-pressed='true'] {
-  background: var(--green);
+  background: var(--action);
   color: #fff;
 }
 .student-box .presets button:disabled {
@@ -755,7 +757,7 @@ body:has(.student-page) {
   flex: none;
   width: 16px;
   height: 16px;
-  border: 1.5px solid #abc0bc;
+  border: 1.5px solid var(--night-line, #abc0bc);
   border-radius: 50%;
 }
 .rule-count {
@@ -765,7 +767,7 @@ body:has(.student-page) {
   font-variant-numeric: tabular-nums;
 }
 .credential-rules [data-state='met'] {
-  color: #116351;
+  color: var(--night-mint, #116351);
 }
 .credential-rules [data-state='met'] .rule-mark {
   background: #13745d;
@@ -773,11 +775,11 @@ body:has(.student-page) {
   color: white;
 }
 .credential-rules [data-state='invalid'] {
-  color: #a43f38;
+  color: var(--night-red, #a43f38);
 }
 .credential-rules [data-state='invalid'] .rule-mark {
-  background: #fff0ea;
-  border-color: #df9c91;
+  background: var(--night-orange-wash, #fff0ea);
+  border-color: var(--night-line, #df9c91);
 }
 .rule-mark svg {
   width: 12px;
@@ -833,7 +835,7 @@ body:has(.student-page) {
   padding: 0.35rem 1.4rem 0.35rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 3rem;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 8px 30px #12403924;
   font-size: 0.94rem;
   color: var(--green);

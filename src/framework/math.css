@@ -13,9 +13,9 @@
   justify-content: center;
   gap: 12px 26px;
   padding: 14px 12px;
-  background: #f5f4ff;
-  color: #40377d;
-  border-top: 1px solid #dfdcf5;
+  background: var(--night-inset, #f5f4ff);
+  color: var(--night-purple, #40377d);
+  border-top: 1px solid var(--night-line, #dfdcf5);
   align-items: center;
   font-size: 16px;
 }

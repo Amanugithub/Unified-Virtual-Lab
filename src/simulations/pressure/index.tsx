@@ -80,7 +80,7 @@ export default {
                 <stop offset="1" stopColor="#157d87" />
               </linearGradient>
             </defs>
-            <rect width="420" height="254" rx="18" fill="#f1f7f6" />
+            <rect width="420" height="254" rx="18" fill="var(--night-inset, #f1f7f6)" />
             <path d={tube} stroke="#557e80" strokeWidth="46" fill="none" />
             <path d={tube} stroke="white" strokeWidth="40" fill="none" />
             <path
@@ -106,7 +106,14 @@ export default {
             </g>
             <path d={`M85 ${left}H231M189 ${right}H335`} stroke="#274b49" strokeDasharray="5 3" />
             <path d={`M210 ${left}V${right}`} stroke="#c45624" strokeWidth="3" />
-            <rect x="161" y="101" width="98" height="30" rx="12" fill="#fff1dd" />
+            <rect
+              x="161"
+              y="101"
+              width="98"
+              height="30"
+              rx="12"
+              fill="var(--night-orange-wash, #fff1dd)"
+            />
             <text x="210" y="121" textAnchor="middle">
               {fmt(p.level)} m
             </text>

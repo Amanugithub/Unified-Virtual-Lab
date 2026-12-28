@@ -105,7 +105,12 @@ export function Circuit({ root, bits, selected, hover, pick }: Props) {
             )
           })}
           <path data-bit={read(root)} d={`M${pin(end)} ${end.y}H${width - 15}`} />
-          <circle cx={width - 15} cy={end.y} r="5" fill={read(root) ? '#11705a' : '#73858a'} />
+          <circle
+            cx={width - 15}
+            cy={end.y}
+            r="5"
+            fill={read(root) ? 'var(--night-mint, #11705a)' : '#73858a'}
+          />
         </svg>
         {nodes.map(({ node, path, x, y }) => {
           const label = name(path),

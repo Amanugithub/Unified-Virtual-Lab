@@ -32,7 +32,7 @@ export function report(
       : []
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
- <title>${name} · Lab report</title>
+ <title>${name} · Lab report · Mukera Labs</title>
  <style>
  body{margin:auto;max-width:760px;padding:28px;font:16px/1.5 system-ui;color:#163b37;overflow-wrap:anywhere}
  header{border-top:5px solid #157963;padding-top:14px}
@@ -41,8 +41,12 @@ export function report(
  th,td{border-bottom:1px solid #cddfd9;padding:7px}th{background:#eff8f6}tr{break-inside:avoid}
  blockquote{margin:12px 0;padding:12px 18px;border-left:4px solid #22806d;background:#f3faf7;white-space:pre-wrap}
  @media screen and (max-width:520px){body{padding:16px}thead{display:none}tr{display:flex;flex-wrap:wrap;margin-bottom:10px}th{flex-basis:100%;text-align:left}td{flex:1;min-width:0}td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:#42615e}}
+ @media screen and (prefers-color-scheme:dark){
+ html{color-scheme:dark;background:#0d191c}body{color:#e3f2ed}small,td[data-label]::before{color:#b3ccc7}
+ th,td{border-color:#36504e}th,blockquote{background:#1b3235}header,blockquote{border-color:#59cfac}
+ }
  @media print{body{padding:0}article{break-inside:avoid}}
- </style><header>Unified Virtual Lab · ${escape(def.activity)} · ${new Date().toISOString().slice(0, 10)}<h1>${name}</h1>
+ </style><header>Mukera Labs · ${escape(def.activity)} · ${new Date().toISOString().slice(0, 10)}<h1>${name}</h1>
  <small>${escape(def.id)} · Model ${escape(def.version)} · ${rows.length} observations</small></header>
  <p>${escape(lab?.objective ?? def.guide.title)}</p>
  ${notebook ? '<h2>' + escape(notebook.title) + '</h2><h3>Hypothesis</h3><blockquote>' + escape(notebook.hypothesis) + '</blockquote><h3>Notebook</h3><blockquote>' + escape(notebook.notes) + '</blockquote>' : ''}

@@ -66,9 +66,20 @@ export default investigation({
             }
           />
           <Scene label="Unit circle and signed sine and cosine projections" height={222}>
-            <circle cx="130" cy="110" r="87" fill="white" stroke="#87a699" strokeWidth="2" />
+            <circle
+              cx="130"
+              cy="110"
+              r="87"
+              fill="var(--surface)"
+              stroke="#87a699"
+              strokeWidth="2"
+            />
             <path d="M20 110H240 M130 7V213" stroke="#758e8c" />
-            <path d={'M130 110L' + x + ' ' + y} stroke="#314455" strokeWidth="3" />
+            <path
+              d={'M130 110L' + x + ' ' + y}
+              stroke="var(--night-muted, #314455)"
+              strokeWidth="3"
+            />
             <path d={'M130 110H' + x} stroke="#684cad" strokeWidth="5" />
             <path d={'M' + x + ' 110V' + y} stroke="#177463" strokeWidth="5" />
             <Handle

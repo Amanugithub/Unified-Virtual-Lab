@@ -66,12 +66,12 @@ function Table({ z, other }: { z: number; other: number }) {
               gridColumn: e.col,
               background:
                 e.row > 7
-                  ? '#fce5c4'
+                  ? 'var(--night-orange-wash, #fce5c4)'
                   : e.col <= 2
-                    ? '#d1eae3'
+                    ? 'var(--night-mint-wash, #d1eae3)'
                     : e.col >= 13
-                      ? '#e5e0f7'
-                      : '#d4e8fa',
+                      ? 'var(--night-purple-wash, #e5e0f7)'
+                      : 'var(--night-blue-wash, #d4e8fa)',
             }}
           >
             <Pick

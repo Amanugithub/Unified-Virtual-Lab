@@ -38,7 +38,12 @@ function Mixing({ p }: { p: import('../../framework/contracts').Inputs }) {
         <div key={label}>
           {label} · {fmt(+t)} °C
           <div
-            style={{ background: '#dfebe8', height: 10, borderRadius: 20, margin: '6px 0 12px' }}
+            style={{
+              background: 'var(--night-track, #dfebe8)',
+              height: 10,
+              borderRadius: 20,
+              margin: '6px 0 12px',
+            }}
           >
             <div
               style={{
@@ -122,7 +127,7 @@ export default {
                 <stop offset="1" stopColor="#459bb5" />
               </linearGradient>
             </defs>
-            <rect width="410" height="278" rx="18" fill="#eff7f4" />
+            <rect width="410" height="278" rx="18" fill="var(--night-inset, #eff7f4)" />
             <ellipse cx="143" cy="237" rx="106" ry="9" fill="#d3e7df" />
             <path
               d="M48 62V215Q48 233 65 233H220Q238 233 238 215V62"

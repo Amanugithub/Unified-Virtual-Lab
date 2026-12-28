@@ -10,7 +10,7 @@ const binary = ['0 · Off', '1 · On']
 const base = { first: 0, last: 1, a: 0, b: 0 }
 const patterns = [base, { ...base, b: 1 }, { ...base, a: 1 }, { ...base, a: 1, b: 1 }]
 const label = (i: number) => 'Inputs ' + ['00', '01', '10', '11'][i]
-const color = (bit: number) => (bit ? '#126958' : '#798b94')
+const color = (bit: number) => (bit ? 'var(--night-mint, #126958)' : '#798b94')
 export default {
   id: 'SIM-M-09',
   activity: 'ACT-19',
@@ -51,7 +51,7 @@ export default {
             aria-label={'First gate ' + mid + ', output ' + out}
             viewBox="0 0 440 192"
           >
-            <rect width="440" height="192" rx="18" fill="#f3f7f6" />
+            <rect width="440" height="192" rx="18" fill="var(--night-inset, #f3f7f6)" />
             <g strokeWidth="3" fill="none">
               <path d="M48 56H112" stroke={color(p.a)} />
               <path d="M48 147H78V84H112M78 147H237V120H264" stroke={color(p.b)} />

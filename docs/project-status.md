@@ -1,5 +1,7 @@
 # Project status
 
+**[Mukera Labs](design/README.md#mukera-labs)** — The new identity appears in the header, startup screen, favicon, page titles, reports and API documentation. The header switches between light and dark themes throughout the platform, including offline labs. Previous project names in the original requirements and historical records refer to the same project.
+
 **[Phase 7 · Performance and accessibility](testing/phase-seven.md)** — Help offers an optional offline download for all 90 labs. Keyboard shortcuts reach search, lab sections and camera controls. Student pages load on demand and offscreen models pause.
 
 **[Phase 6 · Intelligent learning](experiments/phase-six.md)** — All 90 labs offer Orbit practice with model-based predictions, feedback and hands-on checks. The library recommends a next step from practice, guided work and available account results. Practice is session-only.

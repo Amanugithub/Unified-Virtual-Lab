@@ -17,7 +17,7 @@
 .math-view .presets input[type='range'] {
   max-width: 100%;
   flex: 1 1 120px;
-  accent-color: #087760;
+  accent-color: var(--night-mint, #087760);
 }
 .math-view .presets button[aria-pressed='true'] {
   background: #155e57;
@@ -50,7 +50,7 @@
   justify-content: space-around;
   gap: 8px;
   padding: 14px;
-  background: #ebf4f2;
+  background: var(--night-subtle, #ebf4f2);
   border-radius: 14px;
   font-variant-numeric: tabular-nums;
   margin: 10px 0;
@@ -59,7 +59,7 @@
   margin: 12px 0;
   text-align: left;
   line-height: 1.5;
-  background: #f3f3fd;
+  background: var(--night-subtle, #f3f3fd);
   border-radius: 16px;
   padding: 12px;
 }
@@ -71,7 +71,7 @@
   max-width: 100%;
   padding: 8px;
   border-radius: 10px;
-  border: 1px solid #bbcbc7;
+  border: 1px solid var(--night-line, #bbcbc7);
 }
 .lab-art .grip text {
   fill: white;
@@ -92,7 +92,7 @@
   min-height: 35px;
   width: 100%;
   font-weight: 600;
-  color: #163743;
+  color: var(--night-ink, #163743);
   border: none;
   background: transparent;
   border-radius: 7px;
@@ -139,9 +139,9 @@
   min-height: 38px;
   min-width: 32px;
   font-size: 19px;
-  border: 1px solid #bdd1d4;
-  background: white;
-  color: #617479;
+  border: 1px solid var(--night-line, #bdd1d4);
+  background: var(--surface);
+  color: var(--night-muted, #617479);
   border-radius: 9px;
 }
 .spin-grid button[aria-pressed='true'] {
@@ -172,15 +172,15 @@
   border-radius: 9px;
   width: 34px;
   min-height: 34px;
-  background: #edf5f3;
-  color: #22544e;
+  background: var(--night-subtle, #edf5f3);
+  color: var(--night-ink, #22544e);
   font-size: 13px;
   font-weight: 650;
   padding: 0;
 }
 .pascal-triangle button.parent-term {
-  background: #ffd5b1;
-  color: #6c3511;
+  background: var(--night-orange-wash, #ffd5b1);
+  color: var(--night-orange, #6c3511);
 }
 .pascal-triangle button[aria-pressed='true'] {
   background: #18685e;

@@ -61,11 +61,11 @@ export default {
               m.name + ' deposition at the negative cathode. ' + fmt(mass) + ' grams deposited.'
             }
           >
-            <rect width="420" height="266" rx="20" fill="#f1f6f5" />
+            <rect width="420" height="266" rx="20" fill="var(--night-inset, #f1f6f5)" />
             <path
               d="M98 98V33H322V98"
               fill="none"
-              stroke="#35534e"
+              stroke="var(--night-muted, #35534e)"
               strokeWidth="4"
               strokeLinejoin="round"
             />
@@ -74,10 +74,22 @@ export default {
               <text x="210" y="38" fill="white">
                 + {fmt(p.current)} A −
               </text>
-              <text x="98" y="83" stroke="#f1f6f5" strokeWidth="9" paintOrder="stroke">
+              <text
+                x="98"
+                y="83"
+                stroke="var(--night-inset, #f1f6f5)"
+                strokeWidth="9"
+                paintOrder="stroke"
+              >
                 Anode
               </text>
-              <text x="322" y="83" stroke="#f1f6f5" strokeWidth="9" paintOrder="stroke">
+              <text
+                x="322"
+                y="83"
+                stroke="var(--night-inset, #f1f6f5)"
+                strokeWidth="9"
+                paintOrder="stroke"
+              >
                 Cathode
               </text>
             </g>
@@ -109,7 +121,7 @@ export default {
                 <g key={x} transform={'translate(' + x + ' ' + (i === 1 ? 201 : 163) + ')'}>
                   <circle r="21" fill="white" stroke={m.color} strokeWidth="2" />
                   <foreignObject x="-21" y="-11" width="42" height="25">
-                    <div style={{ textAlign: 'center' }}>
+                    <div style={{ textAlign: 'center', color: '#142f31' }}>
                       <Notation text={m.ion} />
                     </div>
                   </foreignObject>
@@ -127,7 +139,9 @@ export default {
               move={(x) => ({ current: (5 * (x - 154)) / 112 })}
             />
           </Diagram>
-          <small>Slide the power supply dial to vary the current.</small>
+          <p>
+            <small>Slide the power supply dial to vary the current.</small>
+          </p>
           <strong>{active ? 'Mass at equal charge' : 'No charge passed · no deposit'}</strong>
           <Plot
             label="equal-charge deposit masses"

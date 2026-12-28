@@ -19,16 +19,16 @@ import { sampleFunction } from '../functions/expression'
 import { approachRows, type Measurement } from './model'
 import { fit, ticks, clamp, type Camera } from './viewport'
 
-const green = '#087563',
-  orange = '#d25015',
-  indigo = '#6246cd',
-  blue = '#487496'
+const green = 'var(--night-mint, #087563)',
+  orange = 'var(--night-orange, #d25015)',
+  indigo = 'var(--night-purple, #6246cd)',
+  blue = 'var(--night-blue, #487496)'
 const layers = [
   ['Curve', green],
   ['Secant', orange],
   ['Tangent', indigo],
   ['Normal', blue],
-  ['Rise & run', '#a16b26'],
+  ['Rise & run', 'var(--night-orange, #a16b26)'],
 ] as const
 export function Graph({ m }: { m: Measurement }) {
   const { a, h, b, ya, yb, fn, tangent, secant, issue } = m
@@ -171,7 +171,7 @@ export function Graph({ m }: { m: Measurement }) {
     const x = first ? a : b,
       y = first ? ya : yb
     if (!inside(x, y)) return null
-    const color = first ? green : orange
+    const color = first ? '#087563' : '#bf4611'
     const direction = first ? -Math.sign(h) : Math.sign(h)
     const lx = clamp(X(x) + direction * (near ? 30 : 22), 14, width - 14)
     const ly = clamp(Y(y) + (first ? -18 : 18), 15, height - 15)
@@ -323,22 +323,22 @@ export function Graph({ m }: { m: Measurement }) {
               y={Y(yt[0])}
               patternUnits="userSpaceOnUse"
             >
-              <path d="M0 1000V0H1000" stroke="#e9efee" strokeWidth="1" fill="none" />
+              <path d="M0 1000V0H1000" stroke="var(--grid-minor)" strokeWidth="1" fill="none" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill={`url(#${id})`} />
           {xt.map((v) => (
-            <path key={v} d={`M${X(v)} 0V${height}`} stroke="#dae6e3" />
+            <path key={v} d={`M${X(v)} 0V${height}`} stroke="var(--grid-major)" />
           ))}
           {yt.map((v) => (
-            <path key={v} d={`M0 ${Y(v)}H${width}`} stroke="#dae6e3" />
+            <path key={v} d={`M0 ${Y(v)}H${width}`} stroke="var(--grid-major)" />
           ))}
           <path
             d={
               (axisY ? `M0 ${y0}H${width - 5}m-7 -4l7 4-7 4` : '') +
               (axisX ? `M${x0} ${height}V5m-4 7l4-7 4 7` : '')
             }
-            stroke="#748f8b"
+            stroke="var(--axis)"
             strokeWidth="1.5"
             fill="none"
           />

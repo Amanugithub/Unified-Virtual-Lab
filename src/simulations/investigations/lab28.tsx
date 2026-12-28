@@ -50,7 +50,7 @@ export default investigation({
             role="img"
             aria-label="Isotope abundance and mean mass ruler"
           >
-            <rect width="440" height="272" rx="20" fill="#eff7f3" />
+            <rect width="440" height="272" rx="20" fill="var(--night-inset, #eff7f3)" />
             {Array.from({ length: 100 }, (_, i) => (
               <circle
                 key={i}

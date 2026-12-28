@@ -25,13 +25,13 @@
   flex: 1 1 200px;
   min-width: 0;
   padding: 12px;
-  background: #edf7f3;
-  color: #155b50;
+  background: var(--night-subtle, #edf7f3);
+  color: var(--night-mint, #155b50);
   border-radius: 16px;
 }
 .matrix-pair > div + div {
-  background: #f1effb;
-  color: #584599;
+  background: var(--night-subtle, #f1effb);
+  color: var(--night-purple, #584599);
 }
 .matrix-size label,
 .matrix-size > div {
@@ -51,7 +51,7 @@
   font: inherit;
   text-align: center;
   padding: 9px 2px;
-  border: 1px solid #c3d9d4;
+  border: 1px solid var(--night-line, #c3d9d4);
   border-radius: 9px;
 }
 .matrix-editor .dropdown {

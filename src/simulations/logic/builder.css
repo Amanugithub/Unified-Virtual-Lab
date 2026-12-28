@@ -2,28 +2,28 @@
   display: block;
   width: 100%;
   height: 100%;
-  color: #284f89;
-  --tint: #e1efff;
+  color: var(--night-blue, #284f89);
+  --tint: var(--night-blue-wash, #e1efff);
 }
 .symbol-OR {
-  color: #126451;
-  --tint: #d9f6e8;
+  color: var(--night-mint, #126451);
+  --tint: var(--night-mint-wash, #d9f6e8);
 }
 .symbol-NOT {
-  color: #983c1b;
-  --tint: #ffead6;
+  color: var(--night-orange, #983c1b);
+  --tint: var(--night-orange-wash, #ffead6);
 }
 .symbol-NOR {
-  color: #7a385f;
-  --tint: #fbe0f0;
+  color: var(--night-pink, #7a385f);
+  --tint: var(--night-pink-wash, #fbe0f0);
 }
 .symbol-NAND {
-  color: #59419b;
-  --tint: #ece4ff;
+  color: var(--night-purple, #59419b);
+  --tint: var(--night-purple-wash, #ece4ff);
 }
 .symbol-XOR {
-  color: #785114;
-  --tint: #fff3c6;
+  color: var(--night-gold, #785114);
+  --tint: var(--night-gold-wash, #fff3c6);
 }
 .builder,
 .logic-practice {
@@ -53,18 +53,18 @@
   padding: 8px 10px;
   font-size: 13px;
   gap: 5px;
-  border: 1px solid #cbded7;
-  background: white;
+  border: 1px solid var(--night-line, #cbded7);
+  background: var(--surface);
   border-radius: 12px;
   float: none;
   justify-content: center;
-  color: #194e45;
+  color: var(--night-mint, #194e45);
 }
 .builder-launch .builder-start,
 .builder button[aria-pressed='true'],
 .logic-practice button[aria-pressed='true'],
 .logic-practice .primary {
-  background: var(--green);
+  background: var(--action);
   color: white;
 }
 .builder button:enabled:hover,
@@ -116,8 +116,8 @@
 }
 .palette button[aria-pressed='true'],
 .gate-options button[aria-pressed='true'] {
-  background: #eee9ff;
-  color: #453480;
+  background: var(--night-purple-wash, #eee9ff);
+  color: var(--night-purple, #453480);
   border-color: #5b4da0;
   box-shadow: inset 0 0 0 1px #5b4da0;
 }
@@ -125,14 +125,14 @@
   display: grid;
   place-items: center;
   border-radius: 10px;
-  background: #eaf3f1;
+  background: var(--night-subtle, #eaf3f1);
   width: 30px;
   height: 30px;
   font-size: 16px;
 }
 .tool-hint {
   margin: 10px 0;
-  color: #425b5b;
+  color: var(--night-muted, #425b5b);
   font-size: 13px;
   min-height: 40px;
 }
@@ -143,7 +143,7 @@
 }
 .switches {
   margin: 8px 0 0;
-  background: #eef6f3;
+  background: var(--night-subtle, #eef6f3);
   border-radius: 16px 16px 0 0;
   padding: 10px 12px;
 }
@@ -177,12 +177,12 @@
 .switches span {
   margin-left: auto;
   font-weight: 720;
-  color: #145447;
+  color: var(--night-mint, #145447);
 }
 .circuit-scroll {
   background:
-    radial-gradient(#c6dbd5 0.9px, transparent 1px) 0 0/15px 15px,
-    #f5faf8;
+    radial-gradient(var(--night-mint-wash, #c6dbd5) 0.9px, transparent 1px) 0 0/15px 15px,
+    var(--night-inset, #f5faf8);
   border-radius: 0 0 16px 16px;
   overflow: auto;
   padding: 8px 4px;
@@ -199,7 +199,7 @@
   display: block;
 }
 .wires path[data-bit='1'] {
-  stroke: #11705a;
+  stroke: var(--night-mint, #11705a);
   stroke-width: 4;
 }
 .circuit .logic-part,
@@ -219,16 +219,16 @@
 .circuit button.logic-part[aria-pressed='true'],
 .logic-part[data-hover='true'],
 .builder .logic-part:hover {
-  outline: 2px dashed #634db0;
+  outline: 2px dashed var(--night-purple, #634db0);
   outline-offset: 2px;
-  background: #ede8ff66;
+  background: var(--night-purple-wash, #ede8ff66);
 }
 .terminal,
 .signal-name {
   display: inline-block;
   padding: 4px 6px;
-  background: white;
-  border: 1px solid #b0c4bf;
+  background: var(--surface);
+  border: 1px solid var(--night-line, #b0c4bf);
   border-radius: 10px;
   font-weight: 650;
   white-space: nowrap;
@@ -257,8 +257,8 @@
   position: fixed;
   transform: translate(-50%, -110%) rotate(-4deg);
   pointer-events: none;
-  background: white;
-  color: #145447;
+  background: var(--surface);
+  color: var(--night-mint, #145447);
   z-index: 140;
   text-align: center;
   width: 84px;
@@ -299,8 +299,8 @@
   padding: 12px;
   margin-bottom: 14px;
   border-radius: 12px;
-  background: #f5f3ff;
-  color: #493989;
+  background: var(--night-subtle, #f5f3ff);
+  color: var(--night-purple, #493989);
   font-size: 16px;
 }
 .trace ol {
@@ -321,7 +321,7 @@
   cursor: pointer;
 }
 .trace tbody tr:hover {
-  background: #eaf5f2;
+  background: var(--night-subtle, #eaf5f2);
 }
 .trace td button {
   border: none;
@@ -369,11 +369,11 @@
 }
 .logic-practice td button[aria-invalid='true'] {
   border-color: #be5849;
-  color: #a1321e;
-  background: #fff0ea;
+  color: var(--night-orange, #a1321e);
+  background: var(--night-orange-wash, #fff0ea);
 }
 .logic-practice td button[data-correct='true'] {
-  background: #dff8ef;
+  background: var(--night-mint-wash, #dff8ef);
   color: var(--green);
 }
 .gate-options {
@@ -382,8 +382,8 @@
   gap: 4px;
 }
 .lesson-feedback {
-  background: #eef6f3;
-  color: #224d46;
+  background: var(--night-subtle, #eef6f3);
+  color: var(--night-ink, #224d46);
   margin: 12px 0;
   padding: 10px 12px;
   border-radius: 12px;
@@ -435,13 +435,13 @@
 }
 
 .challenges {
-  background: #f5f3ff;
+  background: var(--night-subtle, #f5f3ff);
   border-radius: 14px;
   padding: 10px 12px;
   margin: 12px 0;
 }
 .challenges summary {
-  color: #51418a;
+  color: var(--night-purple, #51418a);
 }
 .challenge-pairs {
   display: grid;
@@ -454,11 +454,11 @@
   font-size: 12px;
 }
 .challenge-pairs button[data-match='false'] {
-  color: #99421f;
-  background: #fff4eb;
+  color: var(--night-orange, #99421f);
+  background: var(--night-inset, #fff4eb);
 }
 
 [data-placing='true'] .logic-part:not([data-hover='true']) {
-  outline: 1.5px dashed #877ab8;
+  outline: 1.5px dashed var(--night-purple, #877ab8);
   outline-offset: 1px;
 }

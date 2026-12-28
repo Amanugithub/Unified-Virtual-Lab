@@ -69,7 +69,7 @@ if (!production) {
   const doc = SwaggerModule.createDocument(
     app,
     new DocumentBuilder()
-      .setTitle('Unified Virtual Lab')
+      .setTitle('Mukera Labs')
       .setDescription('Student API. See docs/backend.md for payloads and sync rules.')
       .setVersion('1')
       .addCookieAuth('uvl')

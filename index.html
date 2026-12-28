@@ -4,7 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="./brand.svg" />
-    <title>Unified Virtual Lab</title>
+    <meta name="theme-color" content="#f8faf9" />
+    <script>
+      // Apply the saved choice before the first paint, even on a slow connection.
+      let appearance
+      try {
+        appearance = localStorage.getItem('mukera.theme')
+      } catch {}
+      const dark =
+        appearance === 'dark' ||
+        (appearance !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+      document.documentElement.dataset.mode = dark ? 'dark' : 'light'
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#0d191c' : '#f8faf9'
+    </script>
+    <title>Mukera Labs</title>
     <style>
       #root:not(:empty) + #lab-start {
         display: none;
@@ -22,9 +35,42 @@
           sans-serif;
         letter-spacing: -0.045em;
       }
+      html[data-mode='dark'] {
+        color-scheme: dark;
+        background: #0d191c;
+      }
+      [data-mode='dark'] #lab-start {
+        background: radial-gradient(ellipse at 50% 43%, #153933, transparent 68%), #0d191c;
+        color: #ddfff6;
+      }
+      [data-mode='dark'] #lab-start .load-track {
+        background: #2a4949;
+      }
+      [data-mode='dark'] #lab-start .load-track::before {
+        background: #72debc;
+      }
+      [data-mode='dark'] #load-grid circle {
+        fill: #45746c;
+      }
+      [data-mode='dark'] #lab-start > svg > ellipse {
+        fill: #254441;
+      }
       #lab-start svg {
         width: min(390px, 94vw, 70vh);
         height: auto;
+      }
+      .startup-brand {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .startup-brand img:nth-child(2),
+      [data-mode='dark'] .startup-brand img:last-child {
+        display: block;
+      }
+      .startup-brand img:last-child,
+      [data-mode='dark'] .startup-brand img:nth-child(2) {
+        display: none;
       }
       #lab-start .load-track {
         width: 128px;
@@ -87,7 +133,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <div id="lab-start" role="status" aria-label="Loading Unified Virtual Lab">
+    <div id="lab-start" role="status" aria-label="Loading Mukera Labs">
       <svg viewBox="0 0 400 260" fill="none" aria-hidden="true">
         <defs>
           <pattern id="load-grid" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -120,7 +166,16 @@
         <use href="#load-bob" x="236" y="62" color="#76d9bc" />
         <g id="load-right"><use href="#load-bob" x="272" y="62" color="#a59cf8" /></g>
       </svg>
-      Unified Virtual Lab
+      <div class="startup-brand">
+        <img width="36" height="36" src="./brand.svg" alt="" />
+        <img width="166" height="28" src="/src/app/brand/Mukera-labs.svg" alt="Mukera Labs" />
+        <img
+          width="166"
+          height="28"
+          src="/src/app/brand/Mukera-labs-reverse.svg"
+          alt="Mukera Labs"
+        />
+      </div>
       <div class="load-track" aria-hidden="true"></div>
     </div>
     <script type="module" src="/src/main.tsx"></script>

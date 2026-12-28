@@ -16,7 +16,7 @@ test('build from one input, meet a target, trace a row and redo an edit', async 
   await button('5.32').click()
   await button('Trace 01').click()
   await expect(page.locator('.trace tr[aria-current] td')).toHaveText(['0', '1', '0', '0', '1'])
-  await expect(page.locator('.trace')).toContainText('NAND (0, 0)')
+  await expect(page.locator('.math-view.trace')).toContainText('NAND (0, 0)')
   await button('A 0').click()
   await expect(page.locator('.trace tr[aria-current] td')).toHaveText(['1', '1', '0', '0', '1'])
 })

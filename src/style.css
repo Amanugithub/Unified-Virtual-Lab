@@ -79,7 +79,7 @@ a:hover {
 }
 :focus-visible,
 .search:focus-within {
-  outline: 3px solid #156bb1;
+  outline: 3px solid var(--night-blue, #156bb1);
   outline-offset: 3px;
 }
 main:focus,
@@ -95,7 +95,7 @@ main:focus,
   top: -80px;
   left: 12px;
   padding: 12px;
-  background: white;
+  background: var(--surface);
   z-index: 2;
 }
 .skip:focus {
@@ -103,7 +103,7 @@ main:focus,
   top: 8px;
 }
 header {
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .title,
@@ -115,7 +115,7 @@ dl div {
 }
 .back {
   min-height: 44px;
-  color: #395653;
+  color: var(--night-muted, #395653);
 }
 main.wrap {
   padding: 30px 0 70px;
@@ -154,7 +154,7 @@ main.wrap {
   justify-content: center;
   border-radius: 50%;
   color: var(--green);
-  background: #ffffffeb;
+  background: var(--night-glass, #ffffffeb);
   box-shadow: 0 2px 8px #163b3426;
 }
 .eyebrow {
@@ -176,7 +176,7 @@ main.wrap {
 }
 .primary {
   display: inline-flex;
-  background: var(--green);
+  background: var(--action);
   color: white;
   padding: 12px 20px;
   border-radius: 28px;
@@ -205,8 +205,8 @@ h2 {
 .search,
 .subjects button,
 .grade {
-  background: white;
-  border: 1px solid #d7e1de;
+  background: var(--surface);
+  border: 1px solid var(--night-line, #d7e1de);
   border-radius: 30px;
   font-size: 14px;
   min-height: 44px;
@@ -221,7 +221,7 @@ input {
   width: 100%;
 }
 input::placeholder {
-  color: #5b6e70;
+  color: var(--night-muted, #5b6e70);
 }
 .filters {
   margin: 20px 0 14px;
@@ -238,7 +238,7 @@ input::placeholder {
   border-color: var(--green);
 }
 .subjects [aria-pressed='true'] {
-  background: var(--green);
+  background: var(--action);
   color: white;
   border-color: var(--green);
 }
@@ -256,7 +256,7 @@ input::placeholder {
 dialog {
   border: 1px solid var(--line);
   border-radius: 21px;
-  background: white;
+  background: var(--surface);
   box-shadow: 0 5px 16px #193e3105;
 }
 .catalogue {
@@ -272,7 +272,7 @@ dialog {
   border-radius: 16px;
 }
 .catalogue a:hover {
-  background: #eff6f2;
+  background: var(--night-subtle, #eff6f2);
 }
 strong {
   font-size: 17px;
@@ -294,16 +294,16 @@ strong {
   place-items: center;
 }
 .P {
-  --tint: #e7f2fe;
-  --tone: #215f94;
+  --tint: var(--night-blue-wash, #e7f2fe);
+  --tone: var(--night-blue, #215f94);
 }
 .C {
-  --tint: #fff0de;
-  --tone: #93480e;
+  --tint: var(--night-orange-wash, #fff0de);
+  --tone: var(--night-orange, #93480e);
 }
 .M {
-  --tint: #f1ebfe;
-  --tone: #62469d;
+  --tint: var(--night-purple-wash, #f1ebfe);
+  --tone: var(--night-purple, #62469d);
 }
 .symbol,
 .subject {
@@ -364,7 +364,7 @@ dialog button {
   margin-top: 10px;
 }
 nav {
-  background: #e6eeeb;
+  background: var(--night-subtle, #e6eeeb);
   border-radius: 30px;
   padding: 4px;
   gap: 0;
@@ -374,7 +374,7 @@ nav a {
   border-radius: 30px;
 }
 nav .active {
-  background: white;
+  background: var(--surface);
   box-shadow: 0 2px 6px #10242612;
   color: var(--green);
 }

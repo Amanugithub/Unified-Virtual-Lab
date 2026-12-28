@@ -32,15 +32,15 @@
   display: flex;
   flex-direction: column;
   text-align: center;
-  background: #f1f5f5;
+  background: var(--night-subtle, #f1f5f5);
   border-radius: 9px;
   padding: 6px 0;
   font-weight: 600;
   font-size: 13px;
 }
 .chance-grid > span[data-hit='true'] {
-  background: #d0f4e7;
-  color: #0d5c4a;
+  background: var(--night-mint-wash, #d0f4e7);
+  color: var(--night-mint, #0d5c4a);
 }
 .chance-grid small {
   font-weight: 500;
@@ -49,7 +49,7 @@
 .trial-strip {
   padding: 14px;
   border-radius: 18px;
-  background: #f1f6f5;
+  background: var(--night-subtle, #f1f6f5);
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 6px;
@@ -61,13 +61,13 @@
 .trial-strip input {
   width: 100%;
   min-width: 0;
-  accent-color: #106859;
+  accent-color: var(--night-mint, #106859);
 }
 .trial-face {
   grid-area: 1/2/3/3;
   font-size: 28px;
   font-weight: 700;
-  color: #5b439d;
+  color: var(--night-purple, #5b439d);
 }
 .trial-face span {
   font-size: 44px;
@@ -94,7 +94,7 @@
 .event-venn {
   width: 100%;
   max-width: 435px;
-  background: #f6f8fa;
+  background: var(--night-inset, #f6f8fa);
   border-radius: 15px;
   margin: auto;
 }

@@ -1,11 +1,11 @@
 .slope-view {
   padding: 0 18px 18px;
   min-width: 0;
-  color: #213f3c;
+  color: var(--night-ink, #213f3c);
 }
 .slope-custom {
   margin: 12px 18px 0;
-  border: 1px solid #d8e4e0;
+  border: 1px solid var(--night-line, #d8e4e0);
   border-radius: 14px;
   overflow: hidden;
 }
@@ -16,7 +16,7 @@
   gap: 8px;
   font-size: 14px;
   padding: 10px 13px;
-  color: #175a4d;
+  color: var(--night-mint, #175a4d);
   font-weight: 600;
 }
 .slope-custom > summary:after {
@@ -44,17 +44,17 @@
   overflow-x: auto;
   display: block;
   font-size: 19px;
-  color: #0b6656;
+  color: var(--night-mint, #0b6656);
 }
 .slope-view button {
   justify-content: center;
   font-size: 13px;
   font-weight: 600;
   padding: 7px 9px;
-  background: #fff;
-  border: 1px solid #d4e1dd;
+  background: var(--surface);
+  border: 1px solid var(--night-line, #d4e1dd);
   border-radius: 11px;
-  color: #224d47;
+  color: var(--night-ink, #224d47);
   min-height: 34px;
   transition:
     background 0.16s,
@@ -66,12 +66,12 @@
 }
 .slope-view button:hover,
 .slope-tools button[aria-pressed='true'] {
-  background: #dcf3ea;
-  border-color: #7bbba6;
+  background: var(--night-mint-wash, #dcf3ea);
+  border-color: var(--night-line, #7bbba6);
 }
 .slope-view .plot-key button[aria-pressed='false'] {
-  background: #f3f5f5;
-  color: #667471;
+  background: var(--night-subtle, #f3f5f5);
+  color: var(--night-muted, #667471);
   border-style: dashed;
 }
 .slope-view button:disabled {
@@ -81,15 +81,15 @@
 .slope-view .plot-surface {
   border-radius: 16px;
   overflow: hidden;
-  background: #fafdfc;
-  box-shadow: 0 0 0 1px #d9e8e4;
+  background: var(--night-inset, #fafdfc);
+  box-shadow: 0 0 0 1px var(--night-line, #d9e8e4);
 }
 .slope-graph .tick {
-  fill: #59746f;
+  fill: var(--night-muted, #59746f);
   font-size: 12px;
   font-weight: 500;
   paint-order: stroke;
-  stroke: #fafdfc;
+  stroke: var(--night-inset, #fafdfc);
   stroke-width: 4;
   stroke-linejoin: round;
 }
@@ -119,7 +119,7 @@
 .slope-tip,
 .slope-view p {
   font-size: 13px;
-  color: #4e6764;
+  color: var(--night-muted, #4e6764);
   line-height: 1.55;
 }
 .slope-actions {
@@ -129,7 +129,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-radius: 15px;
-  background: #f3f7f6;
+  background: var(--night-inset, #f3f7f6);
   gap: 8px;
   padding: 12px;
   font-size: 13px;
@@ -185,10 +185,10 @@
   margin-bottom: 12px;
 }
 .slope-strip > span:nth-child(3) b {
-  color: #ab4117;
+  color: var(--night-orange, #ab4117);
 }
 .slope-strip span:last-child b {
-  color: #5635ae;
+  color: var(--night-purple, #5635ae);
 }
 .slope-strip .approach {
   background: #146858;
@@ -202,8 +202,8 @@
 }
 .slope-view .limit-table {
   font-size: 14px;
-  color: #214940;
-  background: #f5f9f8;
+  color: var(--night-ink, #214940);
+  background: var(--night-inset, #f5f9f8);
   padding: 12px;
   border-radius: 12px;
   margin-bottom: 14px;
@@ -227,7 +227,7 @@
   overflow-wrap: anywhere;
 }
 .limit-table button[aria-pressed='true'] {
-  background: #d9f5e8;
+  background: var(--night-mint-wash, #d9f5e8);
   border-color: #297a65;
 }
 .slope-view .grip:hover circle:nth-of-type(2) {
@@ -259,7 +259,7 @@
 .slope-lines {
   margin-top: 14px;
   font-size: 14px;
-  color: #35554d;
+  color: var(--night-muted, #35554d);
 }
 .slope-lines summary {
   font-weight: 600;
@@ -277,8 +277,8 @@
   padding: 5px 0;
 }
 .slope-lines div:first-of-type {
-  color: #ae451a;
+  color: var(--night-orange, #ae451a);
 }
 .slope-lines div:nth-of-type(2) {
-  color: #5d42b6;
+  color: var(--night-purple, #5d42b6);
 }

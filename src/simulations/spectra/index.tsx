@@ -93,7 +93,7 @@ export default {
                   ))}
                 </linearGradient>
               </defs>
-              <rect width="440" height="254" rx="16" fill="#f0f7f5" />
+              <rect width="440" height="254" rx="16" fill="var(--night-inset, #f0f7f5)" />
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <g key={n} transform={'translate(0 ' + y(n) + ')'}>
                   <foreignObject x="10" y="-11" width="55" height="26">

@@ -28,10 +28,10 @@
   cursor: grabbing;
 }
 .parameter-slider:has(input:focus-visible) {
-  outline: 3px solid #156bb1;
+  outline: 3px solid var(--night-blue, #156bb1);
 }
 .parameter-slider:has([aria-invalid='true']) {
-  --rail-color: #942b24;
+  --rail-color: var(--night-red, #942b24);
 }
 /* Match the native thumb's travel so the visible grip stays under the pointer. */
 .parameter-slider input::-webkit-slider-thumb {
@@ -63,14 +63,14 @@
     linear-gradient(to right, var(--rail-color) calc(var(--handle) / 2), transparent 0),
     linear-gradient(to right, var(--rail-color) var(--position), transparent 0) center /
       calc(100% - var(--handle)) 100% no-repeat,
-    #e1ebe8;
+    var(--night-subtle, #e1ebe8);
 }
 .precision-rail i {
   position: absolute;
   top: 8px;
   height: 5px;
   width: 1px;
-  background: #aec2bd;
+  background: var(--night-track, #aec2bd);
 }
 .precision-rail .major {
   height: 10px;
@@ -89,7 +89,8 @@
   height: 25px;
   border-radius: 8px 8px 6px 6px;
   background:
-    linear-gradient(#c3f7e2, #c3f7e2) center / 2px 13px no-repeat,
+    linear-gradient(var(--night-mint-wash, #c3f7e2), var(--night-mint-wash, #c3f7e2)) center / 2px
+      13px no-repeat,
     var(--rail-color);
   outline: 2px solid white;
   box-shadow: 0 2px 5px #123e3533;

@@ -48,7 +48,7 @@ const preset = investigation({
             role="img"
             aria-label="Switch, battery and two adjustable resistors"
           >
-            <rect width="440" height="298" rx="18" fill="#f1f7f5" />
+            <rect width="440" height="298" rx="18" fill="var(--night-inset, #f1f7f5)" />
             <g stroke={color} fill="none" strokeWidth="3.5" strokeLinejoin="round">
               <path d={'M65 47H33V205H211M229 205H409V47H117M65 47L117 ' + (p.open ? 19 : 47)} />
               <path d="M211 185v40M229 195v20" />

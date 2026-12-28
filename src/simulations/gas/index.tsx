@@ -61,7 +61,7 @@ function Piston({
             <stop offset="1" stopColor="#0b443c" />
           </radialGradient>
         </defs>
-        <rect width="430" height="302" rx="20" fill="#eff7f4" />
+        <rect width="430" height="302" rx="20" fill="var(--night-inset, #eff7f4)" />
         <ellipse cx="198" cy="275" rx="133" ry="15" fill="#ccdeda" />
         <path d="M87 38V260a111 17 0 0 0 222 0V38" fill="white" stroke="#56928f" strokeWidth="3" />
         <ellipse

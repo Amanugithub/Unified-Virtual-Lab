@@ -103,7 +103,7 @@ export function VolumeView(model: Model) {
             lift(Math.max(0, Math.min(65, elevation + Math.round((y - e.clientY) / 2))))
           }}
         >
-          <rect width="410" height="312" rx="20" fill="#ebf5f2" />
+          <rect width="410" height="312" rx="20" fill="var(--night-inset, #ebf5f2)" />
           <GroundGrid project={project} light />
           <polygon points={path(ring(74, 0))} fill="#b2d7cd" />
           {ring(74, 0).map(([x, , z], i) => (

@@ -9,7 +9,7 @@
 .deposit-row > div,
 .deposit-row > div > div {
   border-radius: 10px;
-  background: #e3eeeb;
+  background: var(--night-subtle, #e3eeeb);
   height: 12px;
 }
 .deposit-row > span:last-child {

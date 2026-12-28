@@ -226,9 +226,9 @@ export default {
           </Plane>
           <small>Drag either arrow tip to change its components.</small>
           <p>
-            <b style={{ color: '#125c50' }}>A</b> {describe(a)}
+            <b style={{ color: 'var(--green)' }}>A</b> {describe(a)}
             <br />
-            <b style={{ color: '#6150b7' }}>B</b> {describe(b)}
+            <b style={{ color: 'var(--night-purple, #6150b7)' }}>B</b> {describe(b)}
           </p>
           {project ? (
             <>

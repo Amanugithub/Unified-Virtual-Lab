@@ -72,6 +72,7 @@ test('notes, numeric changes and a standalone report follow the selected trials'
   await click('Download report')
   const file = await download
   const html = await readFile(await file.path(), 'utf8')
+  expect(html).toContain('Lab report · Mukera Labs')
   expect(html).toContain('Trial 1 → Trial 3')
   expect(html).toContain('Higher releases took longer.')
   expect(html).toContain('&lt;script&gt;')

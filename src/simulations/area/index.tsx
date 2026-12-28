@@ -113,7 +113,11 @@ export default {
                       <path
                         key={i}
                         d={'M' + x(l) + ' ' + y(0) + 'V' + y(f(l)) + arc(l, r) + 'V' + y(0) + 'Z'}
-                        fill={f((l + r) / 2) < 0 ? '#efbea2' : '#a0ddd1'}
+                        fill={
+                          f((l + r) / 2) < 0
+                            ? 'var(--night-orange-wash, #efbea2)'
+                            : 'var(--night-mint-wash, #a0ddd1)'
+                        }
                       />
                     )
                   })}

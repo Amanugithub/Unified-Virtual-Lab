@@ -347,13 +347,13 @@ export function Plane({
               height={spacing(yt, top - bottom, h)}
               patternUnits="userSpaceOnUse"
             >
-              <path d="M0 500V0H500" stroke="#e4efeb" fill="none" />
+              <path d="M0 500V0H500" stroke="var(--grid-minor)" fill="none" />
             </pattern>
           </defs>
           <rect x={l} y={t} width={w} height={h} fill={`url(#${id}minor)`} />
           {xs.map((n, i) => (
             <g key={n}>
-              <path d={`M${x(n)} ${t}V${b}`} stroke={n ? '#d8e7e2' : '#74938c'} />
+              <path d={`M${x(n)} ${t}V${b}`} stroke={n ? 'var(--grid-major)' : 'var(--axis)'} />
               <text x={xTicks[i].center} y={b + 18} textAnchor="middle">
                 {xTicks[i].label}
               </text>
@@ -361,7 +361,7 @@ export function Plane({
           ))}
           {yt.map((n, i) => (
             <g key={n}>
-              <path d={`M${l} ${y(n)}H${r}`} stroke={n ? '#d8e7e2' : '#74938c'} />
+              <path d={`M${l} ${y(n)}H${r}`} stroke={n ? 'var(--grid-major)' : 'var(--axis)'} />
               <text
                 x={l - 7}
                 y={y(n) + 4}
@@ -375,7 +375,7 @@ export function Plane({
           ))}
           {bounded ? (
             <>
-              <path d={`M${l} ${t}V${b}H${r}`} stroke="#74938c" fill="none" />
+              <path d={`M${l} ${t}V${b}H${r}`} stroke="var(--axis)" fill="none" />
               {yLabel && (
                 <foreignObject x={l} y="0" width={w} height="24">
                   <Notation text={yLabel} />
@@ -392,7 +392,9 @@ export function Plane({
               </foreignObject>
             </>
           )}
-          <g clipPath={`url(#${id})`}>{shapes}</g>
+          <g className="plot-data" clipPath={`url(#${id})`}>
+            {shapes}
+          </g>
           {progressX !== null &&
             trace?.(progressX).map(
               ([a, v], i) =>

@@ -1,4 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" fill="none">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #sky stop:first-child { stop-color: #10273e }
+      #sky stop:last-child { stop-color: #45647a }
+      [fill="#fff5cf"] { fill: #dfede6; r: 46px; cy: 92px }
+      [fill="#fffbe8"] { opacity: .12 }
+      [fill="#b0cead"] { fill: #365665 }
+      [fill="#85b6a3"] { fill: #254653 }
+      [fill="#569684"] { fill: #23464b }
+      [fill="#357967"] { fill: #143a40 }
+      [fill="#246054"] { fill: #0e3034 }
+      [fill="#164a43"] { fill: #0b2429 }
+      [stroke="#214c47"], [stroke="#204943"], [stroke="#285b52"] { stroke: #9ccbc0 }
+      [fill="#214c47"] { fill: #9ccbc0 }
+    }
+  </style>
   <defs>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#bce1da"/><stop offset=".75" stop-color="#f9edc5"/></linearGradient>
     <radialGradient id="sphere" cx=".3" cy=".2" r=".8"><stop stop-color="#ffc481"/><stop offset=".6" stop-color="#ed703c"/><stop offset="1" stop-color="#c2471a"/></radialGradient>

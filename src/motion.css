@@ -137,7 +137,7 @@
     position: absolute;
     inset: 4px 50% 4px 4px;
     border-radius: inherit;
-    background: white;
+    background: var(--surface);
     box-shadow: 0 2px 6px #10242612;
     transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.32, 1);
   }
@@ -238,5 +238,5 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--green);
+  background: var(--action);
 }
