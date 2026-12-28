@@ -1,4 +1,4 @@
-import { useSounds } from './Sounds'
+import { NextLab } from '../learning/NextLab'
 import { Orbit as GuideOrbit } from '../student/Orbit'
 import {
   LibraryNav,
@@ -60,7 +60,6 @@ export function Catalogue({
   filters: Filters
   onChange: (v: Filters) => void
 }) {
-  const { play } = useSounds()
   const { favorites, toggle, temporary } = library
   const current = filters.collection ?? 'Browse'
   const recent = Array.from(sessions.keys()).reverse()
@@ -146,6 +145,7 @@ export function Catalogue({
               <PathCard index={0} sessions={sessions} open={() => choose('Learning paths', 0)} />
             </div>
           )}
+          {!active && current === 'Browse' && <NextLab sessions={sessions} />}
           <div className="library-tools">
             <div className="filters">
               <div role="group" aria-label="Subject" className="subjects">
@@ -156,10 +156,7 @@ export function Catalogue({
                       key={key}
                       aria-pressed={filters.subject === key}
                       data-subject={key}
-                      onClick={() => {
-                        if (key && key !== filters.subject) play(key)
-                        onChange({ ...filters, subject: key })
-                      }}
+                      onClick={() => onChange({ ...filters, subject: key })}
                     >
                       <Icon size={17} />
                       {key ? subjects[key] : 'All subjects'}

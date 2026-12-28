@@ -1,4 +1,3 @@
-import { useSounds } from '../app/Sounds'
 import { SubjectMark } from '../components/SubjectMark'
 import type { Subject } from '../simulations/catalogue'
 import { Milestone } from '../student/Milestone'
@@ -42,7 +41,6 @@ export function Lab({
   guided: boolean
   objective: string
 }) {
-  const { play } = useSounds()
   const student = useContext(StudentContext)
   const [state, set] = useState(() => sessions.get(def.id) ?? fresh(def))
   const [draft, setDraft] = useState(state.custom ?? '')
@@ -185,7 +183,6 @@ export function Lab({
   }
   function capture() {
     const row = observation()
-    play(subject)
     setRecorded(rows.length + 1)
     set((s) => ({ ...s, rows: [...s.rows, row], trialNote: '' }))
   }
@@ -290,10 +287,7 @@ export function Lab({
                   <button
                     className="primary"
                     disabled={missing || invalid}
-                    onClick={() => {
-                      play('complete')
-                      set((s) => ({ ...s, complete: true }))
-                    }}
+                    onClick={() => set((s) => ({ ...s, complete: true }))}
                   >
                     <Check size={16} />
                     I’ve answered the question
@@ -331,6 +325,15 @@ export function Lab({
       )}
       {challenge && (
         <Challenge
+          setup={{
+            def,
+            inputs,
+            readings,
+            latest,
+            custom: !!custom,
+            time,
+            load: (p) => change(drafts(p), true),
+          }}
           challenge={challenge}
           invalid={invalid}
           recordIssue={recordIssue}

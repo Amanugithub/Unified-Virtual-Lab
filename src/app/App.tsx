@@ -1,4 +1,4 @@
-import { SoundProvider, SoundSettings, SoundSwitch } from './Sounds'
+import { CoachSession } from '../learning/CoachSession'
 import { Discoveries } from '../student/Discoveries'
 import { Orbit } from '../student/Orbit'
 import {
@@ -21,6 +21,7 @@ import {
   BookOpen,
   ChevronDown,
   CircleHelp,
+  Lightbulb,
   Compass,
   Download,
   GitCompare,
@@ -53,6 +54,11 @@ function Header({ end }: { end: () => void }) {
       icon: GitCompare,
       title: 'Record and compare trials',
       text: 'Select Record observation, change one setting and record again. Choose Compare trials to line up the two readings. Turn on Differences only to see what changed.',
+    },
+    {
+      icon: Lightbulb,
+      title: 'Practice with Orbit',
+      text: 'Open Try a challenge and select Practice with Orbit. Predict a reading, find an input and test it in the lab. Orbit’s pick helps you resume from the library. Practice resets on refresh or sign-out and never changes your mastery score.',
     },
     {
       icon: Download,
@@ -89,19 +95,16 @@ function Header({ end }: { end: () => void }) {
               <span>My discoveries</span>
             </Link>
           )}
-          <div className="nav-tools">
-            <SoundSwitch />
-            <button
-              className="help"
-              aria-label="Help"
-              title="Help"
-              aria-haspopup="dialog"
-              onClick={() => dialog.current?.showModal()}
-            >
-              <CircleHelp size={19} />
-              <span>Help</span>
-            </button>
-          </div>
+          <button
+            className="help"
+            aria-label="Help"
+            title="Help"
+            aria-haspopup="dialog"
+            onClick={() => dialog.current?.showModal()}
+          >
+            <CircleHelp size={19} />
+            <span>Help</span>
+          </button>
           <Link className="account-link" to="/student">
             <UserRound size={17} />
             {store ? 'My labs' : 'Sign in'}
@@ -140,7 +143,6 @@ function Header({ end }: { end: () => void }) {
                 <p>{text}</p>
               </details>
             ))}
-            <SoundSettings />
           </div>
         </dialog>
       </div>
@@ -265,7 +267,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
     document.documentElement.scrollTop = 0
   }, [pathname])
   return (
-    <SoundProvider key={session.id}>
+    <>
       <a
         href="#content"
         className="skip"
@@ -277,6 +279,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
         Skip to content
       </a>
       <Header
+        key={session.id}
         end={() => {
           if (store) return void logout()
           if (
@@ -291,45 +294,47 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
         }}
       />
       <main ref={main} className="wrap" tabIndex={-1} id="content">
-        <Routes key={session.id}>
-          <Route
-            path="/"
-            element={
-              <Catalogue
-                library={library}
-                sessions={store?.labs ?? session.labs}
-                filters={filters}
-                onChange={setFilters}
-              />
-            }
-          />
-          <Route
-            path="/lab/:id/:mode"
-            element={
-              <Workspace
-                pathIndex={filters.path}
-                library={library}
-                sessions={store?.labs ?? session.labs}
-              />
-            }
-          />
-          <Route
-            path="/student"
-            element={
-              store ? (
-                <Dashboard store={store} exit={exit} />
-              ) : (
-                <AccountForm start={switchAccount} />
-              )
-            }
-          />
-          <Route
-            path="/discoveries"
-            element={<Discoveries sessions={store?.labs ?? session.labs} />}
-          />
-          <Route path="*" element={<UnknownRoute />} />
-        </Routes>
+        <CoachSession key={session.id}>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Catalogue
+                  library={library}
+                  sessions={store?.labs ?? session.labs}
+                  filters={filters}
+                  onChange={setFilters}
+                />
+              }
+            />
+            <Route
+              path="/lab/:id/:mode"
+              element={
+                <Workspace
+                  pathIndex={filters.path}
+                  library={library}
+                  sessions={store?.labs ?? session.labs}
+                />
+              }
+            />
+            <Route
+              path="/student"
+              element={
+                store ? (
+                  <Dashboard store={store} exit={exit} />
+                ) : (
+                  <AccountForm start={switchAccount} />
+                )
+              }
+            />
+            <Route
+              path="/discoveries"
+              element={<Discoveries sessions={store?.labs ?? session.labs} />}
+            />
+            <Route path="*" element={<UnknownRoute />} />
+          </Routes>
+        </CoachSession>
       </main>
-    </SoundProvider>
+    </>
   )
 }
