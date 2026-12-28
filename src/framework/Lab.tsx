@@ -325,6 +325,15 @@ export function Lab({
       )}
       {challenge && (
         <Challenge
+          setup={{
+            def,
+            inputs,
+            readings,
+            latest,
+            custom: !!custom,
+            time,
+            load: (p) => change(drafts(p), true),
+          }}
           challenge={challenge}
           invalid={invalid}
           recordIssue={recordIssue}

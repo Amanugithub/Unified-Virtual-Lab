@@ -1,5 +1,7 @@
 # Project status
 
+**[Phase 6 · Intelligent learning](experiments/phase-six.md)** — All 90 labs offer Orbit practice with model-based predictions, feedback and hands-on checks. The library recommends a next step from practice, guided work and available account results. Practice is session-only.
+
 **[Phase 5 · Interaction and curriculum audit](experiments/phase-five.md)** — All 90 labs have a recorded interaction and parameter-limit checks. Mobile diagrams can enlarge locally. Students can scrub cart collisions, choose binomial coefficients, compare hand-picked samples and classify materials by conductivity.
 
 **[Hydraulic Press](design/README.md#hydraulic-press)** — Drag either piston or play a stroke to compare force and travel. Example 3.8 adds a car platform and lift meter.

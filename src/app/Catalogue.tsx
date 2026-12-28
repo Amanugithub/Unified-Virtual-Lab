@@ -1,3 +1,4 @@
+import { NextLab } from '../learning/NextLab'
 import { Orbit as GuideOrbit } from '../student/Orbit'
 import {
   LibraryNav,
@@ -144,6 +145,7 @@ export function Catalogue({
               <PathCard index={0} sessions={sessions} open={() => choose('Learning paths', 0)} />
             </div>
           )}
+          {!active && current === 'Browse' && <NextLab sessions={sessions} />}
           <div className="library-tools">
             <div className="filters">
               <div role="group" aria-label="Subject" className="subjects">
