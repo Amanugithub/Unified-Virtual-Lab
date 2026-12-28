@@ -15,8 +15,16 @@ export function Rotate({
   const [angles, set] = useState([initialYaw, 0.3])
   const [spin, turn] = useState(false)
   const [zoom, magnify] = useState(1)
+  const viewport = useRef<HTMLDivElement>(null)
+  const [visible, show] = useState(true)
   useEffect(() => {
-    if (!spin) return
+    if (!spin || !viewport.current || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => show(entry.isIntersecting))
+    observer.observe(viewport.current)
+    return () => observer.disconnect()
+  }, [spin])
+  useEffect(() => {
+    if (!spin || !visible) return
     let frame = 0,
       last = performance.now()
     function step(now: number) {
@@ -34,23 +42,29 @@ export function Rotate({
       cancelAnimationFrame(frame)
       document.removeEventListener('visibilitychange', pause)
     }
-  }, [spin])
+  }, [spin, visible])
   function face(a: number, b: number) {
     turn(false)
     set([a, b])
   }
   const anchor = useRef<number[]>([])
   const [a, b] = angles
+  const ca = Math.cos(a),
+    sa = Math.sin(a),
+    cb = Math.cos(b),
+    sb = Math.sin(b)
   const project: Project = ([x, y, z]) => {
-    const u = x * Math.cos(a) - z * Math.sin(a),
-      v = x * Math.sin(a) + z * Math.cos(a)
-    return [220 + u, 160 - y * Math.cos(b) + v * Math.sin(b), v * Math.cos(b) + y * Math.sin(b)]
+    const u = x * ca - z * sa,
+      v = x * sa + z * ca
+    return [220 + u, 160 - y * cb + v * sb, v * cb + y * sb]
   }
   const id = useId()
   return (
     <>
       <div
         className="orbit-globe"
+        ref={viewport}
+        aria-describedby={id + '-help'}
         role="group"
         aria-label={label}
         tabIndex={0}
@@ -66,6 +80,23 @@ export function Rotate({
           }
         }}
         onKeyDown={(e) => {
+          if (e.altKey || e.metaKey || e.ctrlKey) return
+          if (e.key === 'Home') {
+            e.preventDefault()
+            face(initialYaw, 0.3)
+            magnify(1)
+            return
+          }
+          if (['+', '=', '-'].includes(e.key)) {
+            e.preventDefault()
+            magnify((z) =>
+              Math.min(
+                2,
+                Math.max(0.7, Math.round((z + (e.key === '-' ? -0.05 : 0.05)) * 100) / 100),
+              ),
+            )
+            return
+          }
           const i = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key)
           if (i < 0) return
           turn(false)
@@ -120,7 +151,9 @@ export function Rotate({
         />
         <small>{Math.round(zoom * 100)}%</small>
       </div>
-      <small>Rotate the model by dragging it or focusing it and using arrow keys.</small>
+      <small id={id + '-help'}>
+        Drag or use arrow keys to rotate. Use + and − to zoom and Home to reset.
+      </small>
     </>
   )
 }

@@ -2,10 +2,13 @@ import { expect, test, type Page } from '@playwright/test'
 
 // Traverse the actual focus order, without Playwright moving focus to a locator.
 async function activate(page: Page, name: string, reverse = false) {
-  const control = page.getByRole(name === 'Elapsed time in seconds' ? 'slider' : 'button', {
-    name,
-    exact: true,
-  })
+  const control = page.getByRole(
+    name.startsWith('Jump to ') ? 'link' : name === 'Elapsed time in seconds' ? 'slider' : 'button',
+    {
+      name,
+      exact: true,
+    },
+  )
   const focused = control.and(page.locator(':focus'))
   for (let i = 0; i < 55; i++) {
     if (await focused.count()) {
@@ -137,6 +140,8 @@ for (const [id, trials] of Object.entries(workflows)) {
   test(id + ' completes the guided observations with keyboard alone', async ({ page }) => {
     await page.goto('/#/lab/' + id + '/experiment')
     await page.locator('.instruction').waitFor()
+    // Bypass the counting lab's long grid of selectable outcomes.
+    if (id === 'SIM-M-12') await activate(page, 'Jump to parameters')
     for (const [i, actions] of trials.entries()) {
       for (const [j, action] of actions.entries()) {
         await activate(page, action, (i > 0 && j === 0) || action === 'Elapsed time in seconds')

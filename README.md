@@ -16,7 +16,7 @@ The team has [checked curriculum evidence and calculations](docs/curriculum/cons
 
 [ACT-61–75](docs/experiments/frontier.md) adds five labs per subject and three paths through the new material.
 
-[Phase 3](docs/experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. For guests, only starred lab IDs persist in browser storage. Download a report before ending a session.
+[Phase 3](docs/experiments/phase-three.md) adds help beside parameter controls, a revised Ball Trajectory display, favorites, recent visits, 18 learning paths and printable reports. Guest work stays in memory. [Phase 7](docs/testing/phase-seven.md) adds an optional download of all 90 labs under Help, plus keyboard shortcuts and 3D rendering improvements. Download a report before ending a session.
 
 [Phase 2](docs/experiments/phase-two.md) revisits ACT-31–60 with eight expanded investigations and 22 prediction exercises. The guide includes worked examples, screenshots and model limits.
 

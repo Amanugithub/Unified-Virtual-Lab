@@ -202,6 +202,21 @@ export function Lab({
   )
   return (
     <>
+      {['Simulation', 'Parameters', 'Observations'].map((name) => (
+        <a
+          className="skip"
+          key={name}
+          href={'#' + name}
+          onClick={(e) => {
+            e.preventDefault()
+            const target = document.getElementById(name)
+            target?.focus({ preventScroll: true })
+            target?.scrollIntoView({ block: 'start' })
+          }}
+        >
+          Jump to {name.toLowerCase()}
+        </a>
+      ))}
       {guided && (
         <section className="panel guide" data-subject={subject}>
           <span
@@ -341,7 +356,7 @@ export function Lab({
         />
       )}
       <div className="workspace live" data-subject={subject}>
-        <section className="panel display" aria-label="Simulation">
+        <section id="Simulation" tabIndex={-1} className="panel display" aria-label="Simulation">
           {def.extendTrials && (
             <div className="presets trial-buttons">
               {[1, 10, 100].map((n) => (
@@ -438,7 +453,7 @@ export function Lab({
             <Equations activity={def.activity} inputs={inputs} />
           )}
         </section>
-        <section className="panel settings">
+        <section id="Parameters" tabIndex={-1} aria-label="Parameters" className="panel settings">
           <div className="settings-head">
             <h2>{clock ? 'Initial conditions' : 'Parameters'}</h2>
             <button onClick={() => change(drafts(defaults(def)), true)}>

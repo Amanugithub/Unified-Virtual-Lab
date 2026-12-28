@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router'
 import { usePractice } from '../learning/CoachSession'
-import { LiveHint, Practice, type Setup } from '../learning/Coach'
+import { LiveHint, Practice, type Setup } from '../learning/PracticePanel'
 import { lessons } from '../learning/lessons'
 import { question, compareSetup } from '../learning/coach'
 import { Notation } from './Math'

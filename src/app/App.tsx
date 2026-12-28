@@ -1,5 +1,6 @@
+import { deferred } from './deferred'
+import { OfflineLabs, ConnectionNotice } from './Offline'
 import { CoachSession } from '../learning/CoachSession'
-import { Discoveries } from '../student/Discoveries'
 import { Orbit } from '../student/Orbit'
 import {
   ApiError,
@@ -10,8 +11,6 @@ import {
   useStudent,
   type Student,
 } from '../student/store'
-import { AccountForm } from '../student/account'
-import { Dashboard } from '../student/Dashboard'
 import '../student/student.css'
 import { useFavorites } from './Library'
 import { useEffect, useRef, useState } from 'react'
@@ -21,6 +20,7 @@ import {
   BookOpen,
   ChevronDown,
   CircleHelp,
+  Keyboard,
   Lightbulb,
   Compass,
   Download,
@@ -34,6 +34,13 @@ import { Catalogue } from './Catalogue'
 import { Workspace, UnknownRoute } from './Workspace'
 
 import type { Sessions } from '../framework/contracts'
+const Discoveries = deferred(() =>
+  import('../student/Discoveries').then((module) => module.Discoveries),
+)
+const Dashboard = deferred(() => import('../student/Dashboard').then((module) => module.Dashboard))
+const AccountForm = deferred(() =>
+  import('../student/account').then((module) => module.AccountForm),
+)
 
 function Header({ end }: { end: () => void }) {
   const store = useStudent()
@@ -44,6 +51,11 @@ function Header({ end }: { end: () => void }) {
       icon: Compass,
       title: 'Explore a simulation',
       text: 'Choose a lab and change one setting. Predict the result, then try it. In timed labs, use Play above the scene or Step to advance one interval.',
+    },
+    {
+      icon: Keyboard,
+      title: 'Keyboard shortcuts',
+      text: 'Press Alt + Shift + F to search the library. In a lab, Tab to the jump links for the simulation, parameters or observations. Focus a spin model to rotate with arrow keys, zoom with + and − or reset with Home.',
     },
     {
       icon: BookOpen,
@@ -143,6 +155,7 @@ function Header({ end }: { end: () => void }) {
                 <p>{text}</p>
               </details>
             ))}
+            {import.meta.env.PROD && <OfflineLabs />}
           </div>
         </dialog>
       </div>
@@ -161,7 +174,7 @@ export function App() {
   const [store, setStore] = useState<StudentStore | null>(null)
   const [loading, wait] = useState(() => {
     try {
-      return !!localStorage.getItem(marker)
+      return navigator.onLine && !!localStorage.getItem(marker)
     } catch {
       return false
     }
@@ -262,7 +275,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
     const title = main.current?.querySelector('h1')?.textContent
-    document.title = title + ' · Unified Virtual Lab'
+    document.title = (title ?? 'Loading page') + ' · Unified Virtual Lab'
     main.current?.focus({ preventScroll: true })
     document.documentElement.scrollTop = 0
   }, [pathname])
@@ -293,6 +306,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
           navigate('/', { replace: true })
         }}
       />
+      <ConnectionNotice />
       <main ref={main} className="wrap" tabIndex={-1} id="content">
         <CoachSession key={session.id}>
           <Routes>

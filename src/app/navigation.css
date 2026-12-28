@@ -549,3 +549,20 @@ body:has(.lab-help[open]) {
     grid-column: 3;
   }
 }
+.offline-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: space-between;
+  padding: 0 1rem 1rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.connection-note {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  background: #e0f6ee;
+  color: #13483f;
+  text-align: center;
+}
