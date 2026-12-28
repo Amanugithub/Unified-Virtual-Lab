@@ -1,3 +1,4 @@
+import { Sunset, Flask, Polar, Compass, Foam, Dice } from './FeaturedExperiments'
 // All artwork shares a 400 × 320 canvas. Keep the lower edge clear for navigation.
 function Stars() {
   return (
@@ -573,6 +574,12 @@ function MatrixGrid() {
 }
 
 const artwork = {
+  sunset: Sunset,
+  flask: Flask,
+  polar: Polar,
+  compass: Compass,
+  foam: Foam,
+  dice: Dice,
   harbour: Harbour,
   spectra: Spectra,
   summit: Summit,

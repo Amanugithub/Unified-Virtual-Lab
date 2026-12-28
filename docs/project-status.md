@@ -1,5 +1,7 @@
 # Project status
 
+The [homepage carousel](design/README.md#e--catalogue-and-workspace) now rotates through 18 featured labs with replayable animations and static reduced-motion views.
+
 **[Mukera Labs](design/README.md#mukera-labs)** — The new identity appears in the header, startup screen, favicon, page titles, reports and API documentation. The header switches between light and dark themes throughout the platform, including offline labs. Previous project names in the original requirements and historical records refer to the same project.
 
 **[Phase 7 · Performance and accessibility](testing/phase-seven.md)** — Help offers an optional offline download for all 90 labs. Keyboard shortcuts reach search, lab sections and camera controls. Student pages load on demand and offscreen models pause.
