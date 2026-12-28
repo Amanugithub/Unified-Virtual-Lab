@@ -33,7 +33,7 @@ export const Observations = memo(function Observations({
   return (
     <section className="panel readings">
       <div className="settings-head">
-        <h2 ref={heading} tabIndex={-1}>
+        <h2 id="Observations" ref={heading} tabIndex={-1}>
           Observations ({rows.length})
         </h2>
         {!!rows.length && (

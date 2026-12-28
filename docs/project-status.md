@@ -1,5 +1,7 @@
 # Project status
 
+**[Phase 7 · Performance and accessibility](testing/phase-seven.md)** — Help offers an optional offline download for all 90 labs. Keyboard shortcuts reach search, lab sections and camera controls. Student pages load on demand and offscreen models pause.
+
 **[Phase 6 · Intelligent learning](experiments/phase-six.md)** — All 90 labs offer Orbit practice with model-based predictions, feedback and hands-on checks. The library recommends a next step from practice, guided work and available account results. Practice is session-only.
 
 **[Phase 5 · Interaction and curriculum audit](experiments/phase-five.md)** — All 90 labs have a recorded interaction and parameter-limit checks. Mobile diagrams can enlarge locally. Students can scrub cart collisions, choose binomial coefficients, compare hand-picked samples and classify materials by conductivity.

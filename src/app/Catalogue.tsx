@@ -1,3 +1,4 @@
+import { useRef, useEffect, memo } from 'react'
 import { NextLab } from '../learning/NextLab'
 import { Orbit as GuideOrbit } from '../student/Orbit'
 import {
@@ -24,6 +25,7 @@ import {
   type Subject,
 } from '../simulations/catalogue'
 
+const Tile = memo(LabTile)
 const icons = { P: Orbit, M: ChartSpline, C: FlaskConical }
 const keys = ['', 'P', 'C', 'M'] as const
 
@@ -60,6 +62,26 @@ export function Catalogue({
   filters: Filters
   onChange: (v: Filters) => void
 }) {
+  const search = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    function shortcut(event: KeyboardEvent) {
+      if (
+        event.altKey &&
+        event.shiftKey &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        event.code === 'KeyF' &&
+        search.current &&
+        !document.querySelector('dialog[open]')
+      ) {
+        event.preventDefault()
+        search.current.focus()
+        search.current.select()
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [])
   const { favorites, toggle, temporary } = library
   const current = filters.collection ?? 'Browse'
   const recent = Array.from(sessions.keys()).reverse()
@@ -96,6 +118,9 @@ export function Catalogue({
           <label className="search">
             <Search size={19} />
             <input
+              ref={search}
+              aria-keyshortcuts="Alt+Shift+F"
+              title="Search simulations (Alt + Shift + F)"
               aria-label="Search simulations"
               type="search"
               placeholder="Search simulations or topics"
@@ -235,7 +260,7 @@ export function Catalogue({
                   <ul className="catalogue">
                     {labs.map((lab, index) => (
                       <li key={lab.id} style={{ animationDelay: Math.min(index, 6) * 35 + 'ms' }}>
-                        <LabTile lab={lab} />
+                        <Tile lab={lab} />
                         <Favorite lab={lab} saved={favorites.includes(lab.id)} toggle={toggle} />
                       </li>
                     ))}

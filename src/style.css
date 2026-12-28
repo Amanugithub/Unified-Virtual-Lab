@@ -83,7 +83,7 @@ a:hover {
   outline-offset: 3px;
 }
 main:focus,
-input:focus {
+.search input:focus {
   outline: none;
 }
 .wrap {
@@ -91,7 +91,7 @@ input:focus {
   margin: auto;
 }
 .skip {
-  position: absolute;
+  position: fixed;
   top: -80px;
   left: 12px;
   padding: 12px;
@@ -99,6 +99,7 @@ input:focus {
   z-index: 2;
 }
 .skip:focus {
+  z-index: 1000;
   top: 8px;
 }
 header {

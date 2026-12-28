@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef } from 'react'
+import type { Project } from './Rotate'
 import { Occupancy } from './Occupancy'
 import { investigation, Actions, whole, choice, task, Pick, Formula } from './tools'
 import { Rotate } from './Rotate'
@@ -74,19 +76,7 @@ export default investigation({
                         </g>
                       )
                     })}
-                    {dots.map(({ pos, phase }, i) => {
-                      const [x, y, z] = project(pos)
-                      return (
-                        <circle
-                          key={i}
-                          cx={x}
-                          cy={y}
-                          r={1.7 + z / 240}
-                          fill={p.colour && !phase ? '#ffb278' : i % 2 ? '#9be9da' : '#62cad9'}
-                          opacity={0.62 + z / 500}
-                        />
-                      )
-                    })}
+                    <CloudLayer dots={dots} project={project} signed={!!p.colour} />
                     <circle cx="220" cy="160" r="4" fill="#ffd184" />
                   </>
                 )}
@@ -151,3 +141,40 @@ export default investigation({
     }
   },
 })
+
+// Keep the axes and camera in SVG, but paint the thousand samples in a single layer.
+function CloudLayer({
+  dots,
+  project,
+  signed,
+}: {
+  dots: ReturnType<typeof cloud>
+  project: Project
+  signed: boolean
+}) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  useLayoutEffect(() => {
+    const pen = canvas.current?.getContext('2d')
+    if (!pen) return
+    pen.setTransform(2, 0, 0, 2, 0, 0)
+    pen.clearRect(0, 0, 440, 320)
+    dots.forEach(({ pos, phase }, i) => {
+      const [x, y, z] = project(pos)
+      pen.fillStyle = signed && !phase ? '#ffb278' : i % 2 ? '#9be9da' : '#62cad9'
+      pen.globalAlpha = 0.62 + z / 500
+      pen.beginPath()
+      pen.arc(x, y, 1.7 + z / 240, 0, 2 * Math.PI)
+      pen.fill()
+    })
+  }, [dots, project, signed])
+  return (
+    <foreignObject width="440" height="320" pointerEvents="none">
+      <canvas
+        ref={canvas}
+        width="880"
+        height="640"
+        style={{ display: 'block', width: 440, height: 320 }}
+      />
+    </foreignObject>
+  )
+}
