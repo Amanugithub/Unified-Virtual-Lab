@@ -70,7 +70,7 @@ const normal = investigation({
             role="img"
             aria-label="Burette and flask showing indicator colour"
           >
-            <rect width="440" height="222" rx="20" fill="#f1f7f5" />
+            <rect width="440" height="222" rx="20" fill="var(--night-inset, #f1f7f5)" />
             <path d="M78 12V175L90 194 102 175V12" stroke="#355453" fill="white" strokeWidth="3" />
             <rect x="80" y={h} width="20" height={175 - h} fill="#63c3d4" />
             {[0, 10, 20, 30, 40, 50].map((v) => (

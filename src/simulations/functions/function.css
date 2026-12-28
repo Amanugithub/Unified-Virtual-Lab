@@ -1,5 +1,5 @@
 .function-editor {
-  background: #f3f7f6;
+  background: var(--night-inset, #f3f7f6);
   padding: 16px 20px;
   font-size: 14px;
   color: var(--muted);
@@ -8,15 +8,15 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #bdd6cf;
+  border: 1px solid var(--night-line, #bdd6cf);
   border-radius: 14px;
   padding: 8px 12px;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   font-size: 16px;
 }
 .function-line:focus-within {
-  outline: 2px solid #156bb1;
+  outline: 2px solid var(--night-blue, #156bb1);
   outline-offset: 2px;
 }
 .function-line:has([aria-invalid='true']) {

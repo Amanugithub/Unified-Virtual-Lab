@@ -16,7 +16,7 @@
 .group-controls {
   flex-wrap: wrap;
   gap: 4px;
-  color: #536c69;
+  color: var(--night-muted, #536c69);
 }
 .group-controls svg {
   margin-right: 4px;
@@ -30,11 +30,11 @@
 }
 .browse-bar button:hover,
 .group-controls [aria-pressed='true'] {
-  background: #e0efea;
-  color: #145e50;
+  background: var(--night-subtle, #e0efea);
+  color: var(--night-mint, #145e50);
 }
 .layout-controls {
-  background: #edf1ef;
+  background: var(--night-subtle, #edf1ef);
   border-radius: 12px;
   padding: 3px;
   gap: 1px;
@@ -43,9 +43,9 @@
   padding: 8px 11px;
 }
 .layout-controls [aria-pressed='true'] {
-  background: white;
+  background: var(--surface);
   box-shadow: 0 2px 6px #123f351c;
-  color: #11604e;
+  color: var(--night-mint, #11604e);
 }
 .shelves h2 {
   font-size: 21px;
@@ -55,8 +55,8 @@
 .shelves h2 span {
   font-size: 13px;
   font-weight: 500;
-  background: #e7efec;
-  color: #496861;
+  background: var(--night-subtle, #e7efec);
+  color: var(--night-muted, #496861);
   padding: 4px 9px;
   border-radius: 20px;
 }
@@ -82,8 +82,8 @@
   padding: 9px 9px 16px;
   height: 100%;
   border-radius: 22px;
-  border: 1px solid #dce7e4;
-  background: white;
+  border: 1px solid var(--night-line, #dce7e4);
+  background: var(--surface);
   box-shadow: 0 3px 8px #244c4505;
   transition:
     transform 0.22s,
@@ -128,7 +128,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  background: #ffffffc4;
+  background: var(--night-glass, #ffffffc4);
   border-radius: 50%;
   width: 30px;
   height: 30px;
@@ -142,7 +142,7 @@
 }
 .lab-tile:is(:hover, :focus-visible) .tile-open {
   transform: rotate(45deg);
-  background: white;
+  background: var(--surface);
 }
 .lab-tile .tile-body,
 .lab-tile .tile-foot {
@@ -181,7 +181,7 @@
   align-items: center;
   gap: 4px;
   background: none;
-  color: #16745d;
+  color: var(--night-mint, #16745d);
   font-size: 11px;
   padding: 0;
 }

@@ -1,17 +1,17 @@
 .tone-P {
-  --deep: #12665d;
+  --deep: var(--night-mint, #12665d);
   --bright: #6fe6c3;
-  --wash: #def6ee;
+  --wash: var(--night-mint-wash, #def6ee);
 }
 .tone-M {
-  --deep: #59439e;
+  --deep: var(--night-purple, #59439e);
   --bright: #c3b2ff;
-  --wash: #eee9ff;
+  --wash: var(--night-purple-wash, #eee9ff);
 }
 .tone-C {
-  --deep: #a44421;
+  --deep: var(--night-orange, #a44421);
   --bright: #ffb579;
-  --wash: #ffecdd;
+  --wash: var(--night-orange-wash, #ffecdd);
 }
 svg.medal {
   width: 76px;
@@ -21,7 +21,7 @@ svg.medal {
   display: block;
 }
 .medal[data-earned='false'] {
-  --deep: #748883;
+  --deep: var(--night-muted, #748883);
   --bright: #e1eae9;
   opacity: 0.65;
 }
@@ -76,14 +76,14 @@ svg.medal {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #fff;
-  border: 1px solid #cae4db;
+  background: var(--surface);
+  border: 1px solid var(--night-line, #cae4db);
   border-radius: 24px;
   box-shadow: 0 10px 40px #0c443128;
   width: max-content;
   max-width: 90vw;
   padding: 12px 24px 12px 14px;
-  color: #113d37;
+  color: var(--night-ink, #113d37);
 }
 .earned-pop .medal {
   width: 56px;
@@ -94,7 +94,7 @@ svg.medal {
   text-transform: uppercase;
   font-weight: 730;
   font-size: 11px;
-  color: #176c56;
+  color: var(--night-mint, #176c56);
   margin-bottom: 3px;
 }
 .earned-pop b {
@@ -118,7 +118,7 @@ svg.medal {
   }
 }
 .check-progress {
-  background: #eaf8f2;
+  background: var(--night-subtle, #eaf8f2);
   border-radius: 18px;
   padding: 10px;
   color: var(--green);

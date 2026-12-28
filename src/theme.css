@@ -1,0 +1,142 @@
+/* The root owns the palette so dialogs, popovers and menus mounted on body inherit it. */
+:root {
+  color-scheme: light;
+  --surface: white;
+  --subtle: #f4f8f7;
+  --action: #125c50;
+  --grid-minor: #e4efeb;
+  --grid-major: #d8e7e2;
+  --axis: #74938c;
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --bg: #0d191c;
+  --surface: #152629;
+  --subtle: #1e3235;
+  --action: #116b59;
+  --ink: #e9f4f2;
+  --muted: #b2c9c6;
+  --green: #75e3be;
+  --line: #32494b;
+  --night-ink: var(--ink);
+  --night-muted: var(--muted);
+  --night-line: var(--line);
+  --night-subtle: var(--subtle);
+  --night-inset: #102023;
+  --night-track: #475e60;
+  --night-glass: #192d30ef;
+  --night-blue: #8acbff;
+  --night-purple: #c6b5ff;
+  --night-mint: var(--green);
+  --night-orange: #ffbb87;
+  --night-gold: #f7df88;
+  --night-gold-wash: #41381c;
+  --night-pink: #ffaade;
+  --night-red: #ff9c99;
+  --night-mint-wash: #153f38;
+  --night-purple-wash: #332e50;
+  --night-orange-wash: #472f24;
+  --night-pink-wash: #462d41;
+  --night-blue-wash: #1c364d;
+  --grid-minor: #1b3135;
+  --grid-major: #2c484d;
+  --axis: #8aa9a7;
+}
+[data-mode='dark'] body:has(.library-heading, .student-page) {
+  background:
+    radial-gradient(ellipse at 4% 0, #113b33, transparent 480px),
+    radial-gradient(ellipse at 96% 60px, #252746, transparent 540px), var(--bg);
+}
+[data-mode='dark'] :is(.panel, dialog, .student-card, .student-box, .menu) {
+  box-shadow: 0 8px 24px #030e101f;
+}
+[data-mode='dark'] :is(input, textarea, select) {
+  caret-color: var(--green);
+}
+[data-mode='dark'] :is(input, textarea)::placeholder {
+  color: #98b2b0;
+}
+[data-mode='dark'] .parameter-tip {
+  background:
+    radial-gradient(#395254 0.8px, transparent 1px) 0 0/13px 13px,
+    #20373a;
+  box-shadow: 0 12px 32px #0006;
+}
+[data-mode='dark'] .precision-rail::after {
+  outline-color: var(--surface);
+}
+[data-mode='dark'] .precision-rail i {
+  background: #5f7a79;
+}
+[data-mode='dark'] .precision-rail .major {
+  background: #a7bdb9;
+}
+[data-mode='dark'] .gallery .lab-tile .sketch {
+  background:
+    radial-gradient(
+      circle at 50% 100%,
+      color-mix(in srgb, var(--tone) 12%, transparent),
+      transparent 70%
+    ),
+    var(--tint);
+}
+[data-mode='dark'] .path-cover {
+  background:
+    radial-gradient(#ffffff16 1px, transparent 1.4px) 0 0/14px 14px,
+    var(--wash);
+}
+[data-mode='dark'] .site-header .theme-toggle[aria-pressed='true'] {
+  color: var(--green);
+  background: var(--night-mint-wash);
+}
+[data-mode='dark'] .site-header .theme-toggle:hover {
+  background: #2b4a48;
+}
+[data-mode='dark']
+  :is(
+    .field input[type='number'],
+    input:not([type]),
+    .student-form :is(input, textarea, select),
+    .trial-note input,
+    .report-tools textarea
+  ) {
+  background-color: var(--night-inset);
+  border-color: #557174;
+}
+/* Instrument surfaces change with the theme. Keep reagent, spectrum and indicator colours intact. */
+[data-mode='dark'] .display svg.lab-art {
+  background:
+    radial-gradient(#52696c44 1px, transparent 1.2px) 0 0 / 18px 18px,
+    linear-gradient(145deg, #162f33, #0f2026);
+  border-color: var(--line);
+}
+[data-mode='dark'] .display .lab-art text:not(.light),
+[data-mode='dark'] .display .diagram svg.plane text:not([fill], .light) {
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: #14272b;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+[data-mode='dark']
+  .display
+  svg.lab-art
+  :is(line, polyline, path)[stroke]:not([stroke='none'], [stroke='white'], [stroke^='url']) {
+  filter: brightness(1.65);
+}
+/* Match series colours to their legend swatches without changing the grid. */
+[data-mode='dark'] .graph-frame .plot-key i,
+[data-mode='dark'] .graph-frame .plot-data {
+  filter: brightness(1.75) saturate(0.9);
+}
+[data-mode='dark'] .ball-field {
+  --sky-top: #162b43;
+  --sky-bottom: #345568;
+  --moon: #e1edf2;
+  --hill-far: #304e65;
+  --hill-mid: #224459;
+  --hill-near: #21505b;
+  --hill-front: #1b434a;
+  --grass: #11343a;
+  --trees: #31716a;
+}

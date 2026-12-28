@@ -151,8 +151,8 @@
 .discovery-print,
 .discovery-suggestion,
 .badge-preview {
-  background: white;
-  border: 1px solid #dae5e2;
+  background: var(--surface);
+  border: 1px solid var(--night-line, #dae5e2);
   border-radius: 21px;
   padding: 18px;
   min-width: 0;
@@ -198,13 +198,13 @@
   height: 7px;
   appearance: none;
   border: 0;
-  background: #e7eeec;
+  background: var(--night-subtle, #e7eeec);
   border-radius: 10px;
   overflow: hidden;
   accent-color: var(--deep, var(--green));
 }
 .discoveries progress::-webkit-progress-bar {
-  background: #e7eeec;
+  background: var(--night-subtle, #e7eeec);
 }
 .discoveries progress::-webkit-progress-value {
   background: var(--deep, var(--green));
@@ -223,7 +223,7 @@
   gap: 12px;
 }
 .progress-tools > div {
-  background: #e6eeeb;
+  background: var(--night-subtle, #e6eeeb);
   border-radius: 28px;
   gap: 1px;
   padding: 4px;
@@ -235,19 +235,19 @@
 }
 .progress-tools button[aria-pressed='true'] {
   color: var(--green);
-  background: white;
+  background: var(--surface);
   box-shadow: 0 2px 4px #22433912;
 }
 .progress-tools label {
-  border: 1px solid #cddbd6;
+  border: 1px solid var(--night-line, #cddbd6);
   padding: 10px 14px;
   border-radius: 22px;
-  color: #496963;
-  background: white;
+  color: var(--night-muted, #496963);
+  background: var(--surface);
   font-size: 14px;
 }
 .progress-tools label:focus-within {
-  outline: 3px solid #156bb1;
+  outline: 3px solid var(--night-blue, #156bb1);
 }
 .clear-subject {
   margin-bottom: 16px;
@@ -260,8 +260,8 @@
   min-width: 0;
 }
 .award-card[data-earned='true'] {
-  background: linear-gradient(110deg, #effbf6, white);
-  border-color: #bcdfd3;
+  background: linear-gradient(110deg, var(--night-inset, #effbf6), var(--surface));
+  border-color: var(--night-line, #bcdfd3);
 }
 .discoveries h3 {
   font-size: 17px;
@@ -344,7 +344,7 @@
 .print-copy dl div {
   justify-content: space-between;
   align-items: start;
-  border-top: 1px solid #edf0ef;
+  border-top: 1px solid var(--night-line, #edf0ef);
   padding: 6px 0;
 }
 .print-copy dd {

@@ -2,7 +2,7 @@
   display: grid;
   gap: 8px;
   padding: 12px 14px;
-  background: var(--bench-bg, #edf5f3);
+  background: var(--bench-bg, var(--night-subtle, #edf5f3));
   border-radius: 16px;
   margin: 10px 0;
   font-size: 0.86rem;
@@ -18,7 +18,7 @@
   text-align: right;
 }
 .bench-meters > div > div {
-  background: #dce9e7;
+  background: var(--night-subtle, #dce9e7);
   border-radius: 8px;
   overflow: hidden;
 }
@@ -36,8 +36,8 @@
 .workshop .bench-note {
   padding: 12px 15px;
   border-radius: 14px;
-  background: #f2effc;
-  color: #48377b;
+  background: var(--night-subtle, #f2effc);
+  color: var(--night-purple, #48377b);
   line-height: 1.5;
 }
 .workshop .bench-eq {

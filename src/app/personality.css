@@ -26,16 +26,19 @@
   height: 23px;
 }
 [data-subject='P'] {
-  --accent-ink: #215f94;
-  --accent-wash: #e7f2fe;
+  --subject-button: #215f94;
+  --accent-ink: var(--night-blue, #215f94);
+  --accent-wash: var(--night-blue-wash, #e7f2fe);
 }
 [data-subject='C'] {
-  --accent-ink: #93480e;
-  --accent-wash: #fff0de;
+  --subject-button: #93480e;
+  --accent-ink: var(--night-orange, #93480e);
+  --accent-wash: var(--night-orange-wash, #fff0de);
 }
 [data-subject='M'] {
-  --accent-ink: #62469d;
-  --accent-wash: #f1ebfe;
+  --subject-button: #62469d;
+  --accent-ink: var(--night-purple, #62469d);
+  --accent-wash: var(--night-purple-wash, #f1ebfe);
 }
 .guide[data-subject] .guide-progress {
   background: var(--accent-ink);
@@ -46,7 +49,7 @@
   border-color: var(--accent-ink);
 }
 .subjects button[data-subject]:not([data-subject=''])[aria-pressed='true'] {
-  background: var(--accent-ink);
+  background: var(--subject-button);
   border-color: var(--accent-ink);
   color: white;
 }

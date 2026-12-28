@@ -1,3 +1,4 @@
+import { Brand, ThemeToggle } from './Brand'
 import { deferred } from './deferred'
 import { OfflineLabs, ConnectionNotice } from './Offline'
 import { CoachSession } from '../learning/CoachSession'
@@ -83,16 +84,8 @@ function Header({ end }: { end: () => void }) {
   return (
     <header className="site-header">
       <div className="wrap site-nav">
-        <Link
-          to="/"
-          className="lab-brand"
-          aria-label="Unified Virtual Lab"
-          title="Simulation library"
-        >
-          <img src="./brand.svg" alt="" width="38" height="38" />
-          <span>
-            Unified <b>Virtual Lab</b>
-          </span>
+        <Link to="/" className="lab-brand" aria-label="Mukera Labs" title="Simulation library">
+          <Brand />
         </Link>
         <div className="header-actions" role="navigation" aria-label="Main">
           {pathname !== '/student' && (
@@ -107,6 +100,7 @@ function Header({ end }: { end: () => void }) {
               <span>My discoveries</span>
             </Link>
           )}
+          <ThemeToggle />
           <button
             className="help"
             aria-label="Help"
@@ -275,7 +269,7 @@ function Shell({ switchAccount }: { switchAccount: (s: StudentStore | null) => v
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
     const title = main.current?.querySelector('h1')?.textContent
-    document.title = (title ?? 'Loading page') + ' · Unified Virtual Lab'
+    document.title = (title ?? 'Loading page') + ' · Mukera Labs'
     main.current?.focus({ preventScroll: true })
     document.documentElement.scrollTop = 0
   }, [pathname])

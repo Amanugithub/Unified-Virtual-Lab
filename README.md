@@ -1,12 +1,12 @@
-# Unified Virtual Lab
+# Mukera Labs
+
+Mukera Labs is an Ethiopian software engineering capstone for Grade 11–12 mathematics, physics and chemistry. Explore 90 interactive labs, run guided experiments and save reports. The [appearance toggle](docs/design/README.md#mukera-labs) in the header follows the device theme until you choose light or dark mode.
 
 **Student account extension · DEC-029** — The [student backend](docs/backend.md) adds optional username accounts, single-use recovery codes, cross-device workspaces, personal notebooks, reports and learning checks for all 90 labs. Earlier browser-only storage rules still describe guest sessions. Teacher workflows remain outside this extension.
 
 With Node 24 and local PostgreSQL tools installed, run `npm ci --ignore-scripts`, then `npm run api:local` and `npm run dev -- --strictPort` in separate terminals. Open [Sign in](http://localhost:5173/#/student) to create an account.
 
 See the [75-lab refinement audit](docs/experiments/refinement-audit.md) for textbook references, student actions and model limits.
-
-**Unified Virtual Lab: An Interactive Simulation Platform for Grade 11–12 Science and Mathematics** is an Ethiopian software engineering capstone. Students will use a browser to explore mathematics, physics and chemistry and carry out guided investigations.
 
 ## Current stage
 

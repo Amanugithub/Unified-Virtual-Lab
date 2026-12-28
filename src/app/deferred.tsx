@@ -9,7 +9,7 @@ export function deferred<P extends object>(load: () => Promise<ComponentType<P>>
           function Ready(props: P) {
             useEffect(() => {
               const heading = document.querySelector('main h1')
-              if (heading) document.title = heading.textContent + ' · Unified Virtual Lab'
+              if (heading) document.title = heading.textContent + ' · Mukera Labs'
             }, [])
             return <Page {...props} />
           }

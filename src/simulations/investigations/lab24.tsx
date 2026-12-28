@@ -50,7 +50,7 @@ export default investigation({
             role="img"
             aria-label="Forces in track coordinates and adjustable ramp below"
           >
-            <rect width="440" height="384" rx="18" fill="#eef7f3" />
+            <rect width="440" height="384" rx="18" fill="var(--night-inset, #eef7f3)" />
             <path d="M15 155H425" stroke="#516968" strokeWidth="6" />
             <rect x="164" y="70" width="112" height="82" rx="10" fill="#e9bc78" stroke="#aa6e30" />
             <g textAnchor="middle">

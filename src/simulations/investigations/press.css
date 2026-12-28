@@ -1,6 +1,6 @@
 .press-bench {
-  background: linear-gradient(135deg, #f1faf7, #e2efef);
-  border: 1px solid #d7e7e4;
+  background: linear-gradient(135deg, var(--night-inset, #f1faf7), var(--night-subtle, #e2efef));
+  border: 1px solid var(--night-line, #d7e7e4);
   border-radius: 22px;
   overflow: hidden;
   max-width: 580px;
@@ -23,13 +23,13 @@
   justify-items: center;
   align-content: start;
   gap: 3px;
-  color: #155e54;
+  color: var(--night-mint, #155e54);
 }
 .press-values div:last-child {
-  color: #5c479b;
+  color: var(--night-purple, #5c479b);
 }
 .press-values div:nth-child(2) {
-  color: #254c57;
+  color: var(--night-ink, #254c57);
   justify-self: center;
 }
 .press-values span {
@@ -47,12 +47,12 @@
 }
 .press-values small,
 .press-hint {
-  color: #48666b;
+  color: var(--night-muted, #48666b);
   font-size: clamp(11px, 2.8cqw, 14px);
 }
 .press-travel {
   padding: 10px 0 14px;
-  background: #ffffff91;
+  background: var(--night-glass, #ffffff91);
 }
 .press-travel b {
   font-size: clamp(12px, 3.2cqw, 18px);
@@ -83,10 +83,10 @@
   padding: 7px 4%;
   font-size: clamp(11px, 2.7cqw, 15px);
   font-weight: 650;
-  color: #254c57;
+  color: var(--night-ink, #254c57);
   font-variant-numeric: tabular-nums;
 }
 .press-lift progress {
   width: 100%;
-  accent-color: #6247ab;
+  accent-color: var(--night-purple, #6247ab);
 }

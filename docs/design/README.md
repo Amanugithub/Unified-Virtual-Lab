@@ -2,6 +2,14 @@
 
 The [first concepts](catalogue/index.html), [interactive studies](round-2/index.html) and [illustrated catalogue](round-3/index.html) are historical design references. Their sample topics and calculations are outside the release specification. The team lead requested a professional, rounded design with fewer illustrations and minimal glow. Use the running shell as the current design reference.
 
+## Mukera Labs
+
+Use the original curious eyes mark with the rounded Mukera wordmark and mint Labs badge (option B). On narrow phones, show the eyes and Mukera with the full name available to screen readers. The eyes follow the pointer and blink. Touch input does not move the eyes and reduced motion keeps them still. Orbit remains the learning companion.
+
+The header’s sun or moon button changes the theme without resetting the current lab. On first visit, the startup screen and app follow the device setting. An explicit choice is stored as `mukera.theme` in this browser and shared across tabs on the same origin. With storage blocked, the button still works for the open page. The choice is independent of student accounts. Existing favorites, sessions and offline downloads keep their original identifiers.
+
+Use the shared palette in `src/theme.css` for surfaces, controls, labels, plot axes and grids. Keep scientific reference colors such as the pH scale independent of the theme. Standalone HTML reports follow the viewer’s device theme and print on white paper.
+
 ## E · Catalogue and workspace
 
 The [featured lab card](featured-labs.png) cycles through Free Fall, pH & Indicators, Planar Vectors, Planetary Orbits, Molecule Builder and Conic Sections, followed by [six more scenes](featured-labs-2.png) for Buoyancy, Hydrogen Spectra, Triangle Solver, Circular Motion, Crystal Structures and Matrix Studio. The browser remembers the last featured lab ID locally and advances on the next load. Returning from a lab or clearing filters keeps the selection. Without storage, the initial selection is random. Previous and next controls switch labs on demand so the question stays still while students read. Reduced motion keeps the illustrations and hides replay. Follow with a searchable [gallery](exploration-gallery.png) and [compact list](exploration-compact.png). Support grouping by activity, subject and grade, plus alphabetical ordering. Hide the feature during filtering to prevent nonmatching results. Give shared investigations one row with paired subject and grade labels. Keep search and filters when returning. Each investigation has a subject symbol and its own animated diagram. Keep the diagram static when reduced motion is preferred.

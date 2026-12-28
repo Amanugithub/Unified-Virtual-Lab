@@ -1,6 +1,6 @@
 .ball-field {
   position: relative;
-  background: #ccece8;
+  background: var(--night-mint-wash, #ccece8);
 }
 .ball-field .plot-surface > svg {
   width: 100%;
@@ -15,11 +15,11 @@
   flex-wrap: wrap;
   padding: 14px 20px 0;
   font-size: 14px;
-  color: #16473f;
+  color: var(--night-ink, #16473f);
 }
 .ball-caption strong {
   padding: 5px 12px;
-  background: #ffffffcc;
+  background: var(--night-glass, #ffffffcc);
   border-radius: 18px;
 }
 .ball-components {
@@ -34,15 +34,15 @@
 .ball-components strong {
   display: block;
   font-size: 18px;
-  color: #125c50;
+  color: var(--night-mint, #125c50);
   font-variant-numeric: tabular-nums;
 }
 .ball-components div:last-child strong {
-  color: #6550a1;
+  color: var(--night-purple, #6550a1);
 }
 .ground-note {
   padding: 12px 20px;
-  background: #fff1d4;
+  background: var(--night-orange-wash, #fff1d4);
   font-size: 14px;
 }
 @media (max-width: 600px) {
@@ -62,11 +62,11 @@
 }
 .ball-caption button {
   font-size: 13px;
-  border: 1px solid #90beb4;
+  border: 1px solid var(--night-line, #90beb4);
   border-radius: 14px;
   padding: 6px 10px;
-  background: white;
-  color: #16473f;
+  background: var(--surface);
+  color: var(--night-ink, #16473f);
 }
 .ball-caption button[aria-pressed='true'] {
   background: #126751;
@@ -75,22 +75,22 @@
 .flight-graph {
   margin-top: 12px;
   padding: 3px 16px;
-  background: white;
+  background: var(--surface);
 }
 .ball-field {
   container-type: inline-size;
-  border: 1px solid #d6e7e3;
+  border: 1px solid var(--night-line, #d6e7e3);
   border-radius: 20px;
   overflow: hidden;
-  background: #f8fbfa;
+  background: var(--night-inset, #f8fbfa);
 }
 .ball-caption {
   padding: 12px 16px;
-  background: #fff;
+  background: var(--surface);
 }
 .ball-caption strong {
-  background: #def3eb;
-  color: #126550;
+  background: var(--night-mint-wash, #def3eb);
+  color: var(--night-mint, #126550);
   font-size: 13px;
 }
 .ball-caption strong:before {
@@ -122,7 +122,7 @@
 }
 .ball-components {
   margin-top: 12px;
-  border: 1px solid #dfebe7;
+  border: 1px solid var(--night-line, #dfebe7);
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
 }

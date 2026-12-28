@@ -1,4 +1,4 @@
-# Contributing to Unified Virtual Lab
+# Contributing to Mukera Labs
 
 Use Node 24 and npm from the repository root. Install the pinned dependency tree with `npm ci --ignore-scripts`. Start Vite with `npm run dev`. Run `npm run format` on app code and `npm run check` before review. Do not format the historical design studies, imported catalogues or textbook records as application code.
 

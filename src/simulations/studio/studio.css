@@ -12,7 +12,7 @@
 .study-bars div div {
   height: 9px;
   border-radius: 10px;
-  background: #e2ece9;
+  background: var(--night-subtle, #e2ece9);
   margin-top: 4px;
 }
 .study-ledger {
@@ -28,15 +28,15 @@
 }
 .study-ledger :is(td, th) {
   padding: 6px;
-  border-bottom: 1px solid #dbeaeb;
+  border-bottom: 1px solid var(--night-line, #dbeaeb);
 }
 .study-ledger th {
   position: sticky;
   top: 0;
-  background: #eef6f5;
+  background: var(--night-subtle, #eef6f5);
 }
 .study-ledger tr.current {
-  background: #fbe4c5;
+  background: var(--night-orange-wash, #fbe4c5);
 }
 @media (prefers-reduced-motion: no-preference) {
   .study-bars div div div {
@@ -61,9 +61,9 @@
 .design-choice {
   padding: 6px 10px;
   border-radius: 10px;
-  border: 1px solid #b6d8d4;
-  background: white;
-  color: #174e50;
+  border: 1px solid var(--night-line, #b6d8d4);
+  background: var(--surface);
+  color: var(--night-mint, #174e50);
   font: inherit;
   cursor: pointer;
 }
@@ -87,16 +87,16 @@
   font-size: 13px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  color: #174d43;
-  background: #d6ede6;
+  color: var(--night-mint, #174d43);
+  background: var(--night-mint-wash, #d6ede6);
   opacity: 1;
 }
 .survey-grid button:disabled {
   cursor: default;
 }
 .survey-grid button[data-stratum='B'] {
-  color: #503487;
-  background: #e6def3;
+  color: var(--night-purple, #503487);
+  background: var(--night-purple-wash, #e6def3);
 }
 .survey-grid button[aria-pressed='true'] {
   color: white;

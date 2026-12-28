@@ -1,8 +1,9 @@
 /* Catalogue surfaces. Keep workspace controls independent of the library theme. */
 body:has(.library-heading) {
   background:
-    radial-gradient(ellipse at 8% 0, #ddf2ea, transparent 480px),
-    radial-gradient(ellipse at 93% 170px, #e8e8fa, transparent 490px), #f6f8fa;
+    radial-gradient(ellipse at 8% 0, var(--night-mint-wash, #ddf2ea), transparent 480px),
+    radial-gradient(ellipse at 93% 170px, var(--night-subtle, #e8e8fa), transparent 490px),
+    var(--night-inset, #f6f8fa);
 }
 .library-heading h1 {
   font-size: clamp(29px, 3.5vw, 43px);
@@ -10,8 +11,8 @@ body:has(.library-heading) {
   line-height: 1.15;
 }
 .library-heading .search {
-  background: white;
-  border-color: #cedfdd;
+  background: var(--surface);
+  border-color: var(--night-line, #cedfdd);
   box-shadow: 0 3px 10px #173f3c08;
 }
 .library-heading .search:focus-within {
@@ -170,7 +171,7 @@ body:has(.library-heading) {
 .library-tools .results [role='status'] {
   font-weight: 650;
   font-size: 15px;
-  color: #274544;
+  color: var(--night-ink, #274544);
 }
 .library-tools .browse-bar {
   grid-column: 2;
@@ -179,22 +180,22 @@ body:has(.library-heading) {
   gap: 18px;
 }
 .library-tools .subjects button:not([aria-pressed='true']) {
-  background: white;
+  background: var(--surface);
 }
 .library-tools .subjects button:nth-child(2):not([aria-pressed='true']) svg {
-  color: #1f70b1;
+  color: var(--night-blue, #1f70b1);
 }
 .library-tools .subjects button:nth-child(3):not([aria-pressed='true']) svg {
-  color: #bd5119;
+  color: var(--night-orange, #bd5119);
 }
 .library-tools .subjects button:nth-child(4):not([aria-pressed='true']) svg {
-  color: #7353bf;
+  color: var(--night-purple, #7353bf);
 }
 .library-tools .group-controls button[aria-pressed='true'] {
-  background: #daebe6;
+  background: var(--night-subtle, #daebe6);
 }
 .shelves.gallery .catalogue a.lab-tile {
-  border-color: #dae4e6;
+  border-color: var(--night-line, #dae4e6);
   box-shadow: 0 5px 12px -7px #2f555332;
   padding: 8px 8px 17px;
   border-radius: 23px;
@@ -203,7 +204,7 @@ body:has(.library-heading) {
 .gallery .lab-tile .sketch {
   height: 140px;
   background:
-    radial-gradient(circle at 55% 115%, #ffffff93, transparent 70%),
+    radial-gradient(circle at 55% 115%, var(--night-glass, #ffffff93), transparent 70%),
     linear-gradient(128deg, var(--tint), color-mix(in srgb, var(--tone) 17%, var(--tint)));
   isolation: isolate;
 }

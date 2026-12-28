@@ -298,7 +298,7 @@ export function Wiring({ net, values, commit, toggle }: Props) {
                 const path = curve(source.point, pin.point)
                 return (
                   <g key={key(pin.jack)}>
-                    <path d={path} stroke="#f5faf8" strokeWidth="7" />
+                    <path d={path} stroke="var(--night-inset, #f5faf8)" strokeWidth="7" />
                     <path className="cable" data-bit={values[pin.from]} d={path} strokeWidth="3" />
                   </g>
                 )
@@ -306,7 +306,7 @@ export function Wiring({ net, values, commit, toggle }: Props) {
               {start && preview && 'jack' in preview.action && (
                 <path
                   d={curve(start.point, preview.point)}
-                  stroke="#6f54b5"
+                  stroke="var(--night-purple, #6f54b5)"
                   strokeWidth="3"
                   strokeDasharray="6 4"
                 />

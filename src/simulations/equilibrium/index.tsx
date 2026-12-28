@@ -24,7 +24,7 @@ function Particles({ a, b }: { a: number; b: number }) {
         'Schematic proportions. Circles A: ' + fmt(a) + ' mol/L. Squares B: ' + fmt(b) + ' mol/L.'
       }
     >
-      <rect width="434" height="98" rx="16" fill="#edf6f2" />
+      <rect width="434" height="98" rx="16" fill="var(--night-inset, #edf6f2)" />
       {a + b > 0 &&
         Array.from({ length: 36 }, (_, i) => {
           const x = 18 + (i % 12) * 36 + 3 * Math.sin(i * 9),

@@ -26,7 +26,7 @@
   padding: 6px 9px;
 }
 .io-controls {
-  background: #f1f6f4;
+  background: var(--night-subtle, #f1f6f4);
   border-radius: 16px;
   padding: 8px 12px;
   font-size: 13px;
@@ -69,14 +69,14 @@
   overflow: auto;
   max-height: 550px;
   border-radius: 16px;
-  background: #f4f9f7;
-  border: 1px solid #d6e4df;
+  background: var(--night-inset, #f4f9f7);
+  border: 1px solid var(--night-line, #d6e4df);
 }
 .wire-board {
   position: relative;
   margin: auto;
   user-select: none;
-  background: radial-gradient(#c6dad4 1px, transparent 1px) 0 0/16px 16px;
+  background: radial-gradient(var(--night-track, #c6dad4) 1px, transparent 1px) 0 0/16px 16px;
 }
 .wire-board > svg {
   fill: none;
@@ -84,10 +84,10 @@
   pointer-events: none;
 }
 .cable {
-  stroke: #829899;
+  stroke: var(--night-muted, #829899);
 }
 .cable[data-bit='1'] {
-  stroke: #0d846a;
+  stroke: var(--night-mint, #0d846a);
 }
 .cable:not([data-bit]) {
   stroke-dasharray: 5 5;
@@ -102,13 +102,13 @@
   font-size: 15px;
 }
 .wire-board .result-bit {
-  background: #e7edef;
-  border: 1px solid #bacfc9;
+  background: var(--night-subtle, #e7edef);
+  border: 1px solid var(--night-line, #bacfc9);
   border-radius: 30px;
 }
 .wire-board .result-bit[data-bit='1'] {
-  background: #c5f3d8;
-  color: #115941;
+  background: var(--night-mint-wash, #c5f3d8);
+  color: var(--night-mint, #115941);
   border-color: #5eb48a;
 }
 .wire-board button.wire-chip,
@@ -126,7 +126,7 @@
   padding: 0;
 }
 .wire-board button.wire-chip[aria-pressed='true'] {
-  outline: 2px dashed #7361bb;
+  outline: 2px dashed var(--night-purple, #7361bb);
   outline-offset: 4px;
 }
 .wire-chip span {
@@ -136,7 +136,7 @@
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  background: white;
+  background: var(--surface);
   padding: 1px 7px;
   border-radius: 8px;
 }
@@ -169,7 +169,7 @@
   background: #274f53;
 }
 .wire-board button.jack[data-connected='true']:after {
-  background: #d2e5df;
+  background: var(--night-mint, #d2e5df);
 }
 .wire-board button.jack[data-ready='true']:after {
   border-color: #6850ac;
@@ -179,7 +179,7 @@
 .wire-board button.jack:hover:after {
   background: #8256d4;
   border-color: #543694;
-  box-shadow: 0 0 0 4px #d8cafa;
+  box-shadow: 0 0 0 4px var(--night-line, #d8cafa);
 }
 .board-key {
   justify-content: space-between;
@@ -202,7 +202,7 @@
 .open-pin,
 .prediction {
   padding: 12px 14px;
-  background: #f3f1fe;
+  background: var(--night-subtle, #f3f1fe);
   border-radius: 16px;
   margin: 14px 0;
 }
@@ -217,8 +217,8 @@
   color: var(--muted);
 }
 .open-pin {
-  background: #fff5e8;
-  color: #783f12;
+  background: var(--night-orange-wash, #fff5e8);
+  color: var(--night-orange, #783f12);
 }
 .test-output {
   justify-content: space-between;
@@ -264,8 +264,8 @@
   }
 }
 .wire-prompt {
-  background: #f1efff;
-  color: #483989;
+  background: var(--night-subtle, #f1efff);
+  color: var(--night-purple, #483989);
   border-radius: 14px;
   padding: 10px 13px;
   margin: 0 0 12px;

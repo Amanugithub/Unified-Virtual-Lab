@@ -18,18 +18,24 @@ function Landscape() {
   return (
     <g aria-hidden="true">
       <circle cx="523" cy="76" r="48" fill="#fff" opacity=".33" />
-      <circle cx="523" cy="76" r="33" fill="#fff9da" />
+      <circle cx="523" cy="76" r="33" fill="var(--moon, #fff9da)" />
       <path
         fill="#fff"
         opacity=".74"
         d="M112 75q4-8 17-7 16-24 35-2 18-4 23 9ZM398 107q6-9 16-6 14-19 30 0 14-1 15 6Z"
       />
       <path
-        fill="#d6e9e6"
+        fill="var(--hill-far, #d6e9e6)"
         d="M0 212Q94 151 173 195T334 211L448 169Q474 159 514 183L640 161V280H0Z"
       />
-      <path fill="#bddfd6" d="M0 213Q108 185 227 225T481 215Q546 181 640 197V280H0Z" />
-      <path fill="#99cbbb" d="M0 221Q70 207 216 246T500 233Q594 206 640 228V280H0Z" />
+      <path
+        fill="var(--hill-mid, #bddfd6)"
+        d="M0 213Q108 185 227 225T481 215Q546 181 640 197V280H0Z"
+      />
+      <path
+        fill="var(--hill-near, #99cbbb)"
+        d="M0 221Q70 207 216 246T500 233Q594 206 640 228V280H0Z"
+      />
       {[
         [13, 243, 1.4],
         [38, 242, 1],
@@ -42,11 +48,11 @@ function Landscape() {
       ].map(([x, y, r]) => (
         <g key={x} transform={`translate(${x} ${y}) scale(${r})`}>
           <path d="M0 5V-16" stroke="#578f82" strokeWidth="2" />
-          <path fill="#72af9c" d="M0-35L-9-15H-6L-13-4H13L6-15H9Z" />
+          <path fill="var(--trees, #72af9c)" d="M0-35L-9-15H-6L-13-4H13L6-15H9Z" />
         </g>
       ))}
-      <path d="M0 235Q122 256 294 254T640 229V280H0Z" fill="#80bca3" />
-      <path d="M0 254Q158 235 374 256T640 248V280H0Z" fill="#5fa68a" />
+      <path d="M0 235Q122 256 294 254T640 229V280H0Z" fill="var(--hill-front, #80bca3)" />
+      <path d="M0 254Q158 235 374 256T640 248V280H0Z" fill="var(--grass, #5fa68a)" />
       <path d="M0 273H640" stroke="#d7efb5" strokeWidth="3" />
     </g>
   )
@@ -146,8 +152,8 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
         <Plot
           label="flight path"
           keys={[
-            ['Path', '#185d55', 'dash'],
-            ['Travelled', '#114f46'],
+            ['Path', 'var(--night-mint, #185d55)', 'dash'],
+            ['Travelled', 'var(--night-mint, #114f46)'],
             ['Ball', '#cf5a21'],
           ]}
           bounds={[x0 / 640, 40 / 342, Math.max(x0 + 1, endX) / 640, 280 / 342]}
@@ -163,8 +169,8 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
           >
             <defs>
               <linearGradient id={id + 'sky'} x2="0" y2="1">
-                <stop stopColor="#dff2ff" />
-                <stop offset="1" stopColor="#fff9e8" />
+                <stop stopColor="var(--sky-top, #dff2ff)" />
+                <stop offset="1" stopColor="var(--sky-bottom, #fff9e8)" />
               </linearGradient>
               <radialGradient id={id + 'ball'} cx=".3" cy=".2" r=".82">
                 <stop stopColor="#ffc274" />
@@ -179,15 +185,25 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
               <stop stopColor="#0e9682" stopOpacity=".18" />
               <stop offset="1" stopColor="#0e9682" stopOpacity=".01" />
             </linearGradient>
-            <rect y="280" width="640" height="62" fill="#f8fbfa" />
-            <g className="flight-rulers" fill="#345b61" textAnchor="middle">
-              <path d="M60 34V280H604" fill="none" stroke="#42796e" strokeWidth="1.25" />
+            <rect y="280" width="640" height="62" fill="var(--night-inset, #f8fbfa)" />
+            <g className="flight-rulers" fill="var(--night-ink, #345b61)" textAnchor="middle">
+              <path
+                d="M60 34V280H604"
+                fill="none"
+                stroke="var(--night-muted, #42796e)"
+                strokeWidth="1.25"
+              />
               {Array.from({ length: Math.floor(540 / spacing) + 1 }, (_, i) => (
                 <g key={i} transform={'translate(' + (x0 + i * spacing) + ' 280)'}>
                   {i > 0 && (
-                    <path d="M0 0V-244" stroke="#356768" opacity=".18" strokeDasharray="3 5" />
+                    <path
+                      d="M0 0V-244"
+                      stroke="var(--night-muted, #356768)"
+                      opacity=".18"
+                      strokeDasharray="3 5"
+                    />
                   )}
-                  <path d="M0 0v6" stroke="#42796e" />
+                  <path d="M0 0v6" stroke="var(--night-muted, #42796e)" />
                   <text y="22">{fmt(i * tick)}</text>
                 </g>
               ))}
@@ -196,13 +212,18 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
               </text>
               {Array.from({ length: Math.floor(235 / spacing) }, (_, i) => (
                 <g key={i} transform={'translate(0 ' + (y0 - (i + 1) * spacing) + ')'}>
-                  <path d="M55 0H604" stroke="#356768" opacity=".32" strokeDasharray="3 5" />
+                  <path
+                    d="M55 0H604"
+                    stroke="var(--night-muted, #356768)"
+                    opacity=".32"
+                    strokeDasharray="3 5"
+                  />
                   <text
                     x="49"
                     y="4"
                     textAnchor="end"
                     paintOrder="stroke"
-                    stroke="#eef8fa"
+                    stroke="var(--sky-top, #eef8fa)"
                     strokeWidth="3"
                   >
                     {fmt((i + 1) * tick)}
@@ -217,12 +238,12 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
             <path
               d={arc(path.sample(path.duration))}
               fill="none"
-              stroke="#185d55"
+              stroke="var(--night-mint, #185d55)"
               strokeWidth="3"
               strokeDasharray="5 7"
               strokeLinecap="round"
             />
-            <path d={arc(s)} fill="none" stroke="#114f46" strokeWidth="3.5" />
+            <path d={arc(s)} fill="none" stroke="var(--night-mint, #114f46)" strokeWidth="3.5" />
             <circle
               cx={x0 + path.vx * path.peakTime * scale}
               cy={top}
@@ -231,11 +252,16 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
               stroke="#185d55"
               strokeWidth="3"
             />
-            <path d={`M${x} ${y}V280`} stroke="#924423" strokeWidth="2" strokeDasharray="4 4" />
+            <path
+              d={`M${x} ${y}V280`}
+              stroke="var(--night-orange, #924423)"
+              strokeWidth="2"
+              strokeDasharray="4 4"
+            />
             <path
               d={`M${endX} 280v-26l18 6-18 7`}
               fill="#f68746"
-              stroke="#69361f"
+              stroke="var(--night-orange, #69361f)"
               strokeWidth="2"
             />
             <ellipse
@@ -243,7 +269,7 @@ export function Field({ path, s }: { path: Flight; s: Sample }) {
               cy="280"
               rx={11 + Math.min(10, (s.y * scale) / 20)}
               ry="3"
-              fill="#123b34"
+              fill="var(--night-ink, #123b34)"
               opacity={0.37 - (0.21 * s.y) / Math.max(1, path.peak)}
             />
             {Array.from({ length: 4 }, (_, i) =>
@@ -287,10 +313,10 @@ export function Components({ s, path }: { s: Sample; path: Flight }) {
     <div className="ball-components">
       <svg viewBox="-55 -55 110 110" aria-hidden="true">
         <path d="M-53 0H53M0 -53V53" stroke="#b8d4cc" strokeDasharray="3 3" />
-        <path d={`M0 0H${dx}V${dy}Z`} fill="#dff3eb" stroke="#78a69d" />
+        <path d={`M0 0H${dx}V${dy}Z`} fill="var(--night-mint-wash, #dff3eb)" stroke="#78a69d" />
         {[
-          { v: dx, turn: 0, color: '#125c50' },
-          { v: dy, turn: 90, color: '#6550a1' },
+          { v: dx, turn: 0, color: 'var(--night-mint, #125c50)' },
+          { v: dy, turn: 90, color: 'var(--night-purple, #6550a1)' },
         ].map(
           ({ v, turn, color }) =>
             Math.abs(v) > 1 && (
@@ -306,7 +332,7 @@ export function Components({ s, path }: { s: Sample; path: Flight }) {
               </g>
             ),
         )}
-        <circle r="3" fill="#163d39" />
+        <circle r="3" fill="var(--night-ink, #163d39)" />
       </svg>
       <div>
         Horizontal velocity<strong>{fmt(s.vx)} m/s</strong>

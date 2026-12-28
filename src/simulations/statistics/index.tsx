@@ -108,7 +108,7 @@ export default {
                         width={x(low + p.width) - x(low)}
                         y={y(amount)}
                         height={y(0) - y(amount)}
-                        fill="#a2dacf"
+                        fill="var(--night-mint-wash, #a2dacf)"
                         stroke="white"
                       />
                       {count > 0 && t === 1 && x(p.width) - x(0) > 22 && (
