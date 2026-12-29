@@ -225,6 +225,21 @@ const equations: Record<string, string[]> = {
   'ACT-103': ['U=r^{-12}-2ar^{-6},\\quad D=a^2'],
   'ACT-104': ['\\xi_{\\rm max}=\\min(n_{\\rm acid},n_{\\rm base})'],
   'ACT-105': ['n=Q/(zF)'],
+  'ACT-106': ['N_{\\rm links}=N_{\\rm monomers}-1'],
+  'ACT-107': ['\\varepsilon=\\Delta L/L_0'],
+  'ACT-108': ['N_0=N_{\\rm soil}+N_{\\rm plants}+N_{\\rm water}+N_{\\rm air}'],
+  'ACT-109': ['\\sigma T^4(1-\\epsilon/2)=S(1-\\alpha)/4'],
+  'ACT-110': ['\\mathrm{pH}=-\\log_{10}[\\mathrm{H}^+]'],
+  'ACT-111': ['E_{\\rm kWh}=P_{\\rm kW}t_{\\rm h}'],
+  'ACT-112': ['Q=(m_{\\rm in}-m_{\\rm out})c^2'],
+  'ACT-113': ['N=N_0 t\\,2^{-n}/r^2'],
+  'ACT-114': ['T=\\sum_i r_i B_i'],
+  'ACT-115': ['m_{\\rm collected}=m_{\\rm theoretical}Y/100'],
+  'ACT-116': ['Q_c=K_c\\quad(\\text{equilibrium})'],
+  'ACT-117': ['m=\\eta n_e M/z'],
+  'ACT-118': ['PV=nRT'],
+  'ACT-119': ['n_{\\rm soda}=\\min(n_{\\rm salt}/2,n_{\\rm limestone})'],
+  'ACT-120': ['m_{\\rm in}+m_{\\rm added}=m_{\\rm out}+m_{\\rm lost}'],
   'ACT-90': ['\\max(ax+by),\\quad 2x+y\\le H,\\ x+2y\\le S'],
   'ACT-75': ['C=qp+F'],
   'ACT-01': ['y=y_0+v_0t-\\tfrac12gt^2', 'v=v_0-gt'],
@@ -269,11 +284,13 @@ const equations: Record<string, string[]> = {
 }
 export function Equations({ activity, inputs }: { activity: string; inputs: Inputs }) {
   const all =
-    activity === 'ACT-85' && inputs.kind === 2
-      ? ['SO_3^{2-}+2OH^-\\rightarrow SO_4^{2-}+H_2O+2e^-']
-      : activity === 'ACT-90' && inputs.mode
-        ? ['\\min C=\\sum_{i,j} c_{ij}x_{ij}', 'x_{ij}\\ge 0']
-        : equations[activity]
+    activity === 'ACT-110' && inputs.mode
+      ? [inputs.mode === 1 ? '\\ce{NO2 + h\\nu -> NO + O}' : '\\ce{O3 + O -> 2O2}']
+      : activity === 'ACT-85' && inputs.kind === 2
+        ? ['SO_3^{2-}+2OH^-\\rightarrow SO_4^{2-}+H_2O+2e^-']
+        : activity === 'ACT-90' && inputs.mode
+          ? ['\\min C=\\sum_{i,j} c_{ij}x_{ij}', 'x_{ij}\\ge 0']
+          : equations[activity]
   const formulas =
     activity === 'ACT-92'
       ? [all[inputs.mode === 0 ? inputs.reverse : inputs.mode + 1]]

@@ -110,6 +110,6 @@ test('students can greet Orbit with touch or keyboard without changing progress'
     expect(await face.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0)
   }
   await expect(face).toHaveAttribute('data-mood', 'curious')
-  await expect(page.locator('.progress-kicker')).toContainText('0 of 105 discoveries')
+  await expect(page.locator('.progress-kicker')).toContainText('0 of 120 discoveries')
   await page.close()
 })

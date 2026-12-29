@@ -70,26 +70,12 @@ let temporaryMode: boolean | undefined
 export function ThemeToggle() {
   const [dark, setDark] = useState(() => document.documentElement.dataset.mode === 'dark')
   useEffect(() => {
-    const media = window.matchMedia?.('(prefers-color-scheme: dark)')
-    function sync() {
-      if (temporaryMode !== undefined) return
-      let saved
-      try {
-        saved = localStorage.getItem(key)
-      } catch {
-        // The device setting still works without browser storage.
-      }
-      setDark(saved === 'dark' || (saved !== 'light' && !!media?.matches))
-    }
     function changed(event: StorageEvent) {
-      if (!event.key || event.key === key) sync()
+      if (temporaryMode !== undefined || (event.key !== null && event.key !== key)) return
+      if (event.storageArea === localStorage) setDark(event.newValue === 'dark')
     }
-    media?.addEventListener('change', sync)
     window.addEventListener('storage', changed)
-    return () => {
-      media?.removeEventListener('change', sync)
-      window.removeEventListener('storage', changed)
-    }
+    return () => window.removeEventListener('storage', changed)
   }, [])
   useEffect(() => {
     document.documentElement.dataset.mode = dark ? 'dark' : 'light'

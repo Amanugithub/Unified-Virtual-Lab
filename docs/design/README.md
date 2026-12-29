@@ -6,7 +6,7 @@ The [first concepts](catalogue/index.html), [interactive studies](round-2/index.
 
 Use the original curious eyes mark with the rounded Mukera wordmark and mint Labs badge (option B). On narrow phones, show the eyes and Mukera with the full name available to screen readers. The eyes follow the pointer and blink. Touch input does not move the eyes and reduced motion keeps them still. Orbit remains the learning companion.
 
-The header’s sun or moon button changes the theme without resetting the current lab. On first visit, the startup screen and app follow the device setting. An explicit choice is stored as `mukera.theme` in this browser and shared across tabs on the same origin. With storage blocked, the button still works for the open page. The choice is independent of student accounts. Existing favorites, sessions and offline downloads keep their original identifiers.
+The header’s sun or moon button changes the theme without resetting the current lab. The startup screen and app default to light mode on every device. An explicit choice is stored as `mukera.theme` in this browser and shared across tabs on the same origin. With storage blocked, the button still works for the open page. The choice is independent of student accounts. Existing favorites, sessions and offline downloads keep their original identifiers.
 
 Use the shared palette in `src/theme.css` for surfaces, controls, labels, plot axes and grids. Keep scientific reference colors such as the pH scale independent of the theme. Standalone HTML reports follow the viewer’s device theme and print on white paper.
 
