@@ -54,6 +54,17 @@ const routes: [string, string, number[]][] = [
     [79, 80, 86, 83, 84],
   ],
   ['Balancing quantities', 'How do constraints determine a solution?', [85, 87, 88, 89, 90]],
+  [
+    'Electronics and energy',
+    'How do circuits switch, convert and deliver electrical energy?',
+    [91, 92, 93, 94, 95],
+  ],
+  ['Mechanics and fluids', 'How do motion and forces change with position?', [96, 97, 98, 99, 100]],
+  [
+    'Molecular and chemical behaviour',
+    'How do electrons shape bonding and reactions?',
+    [101, 102, 103, 104, 105],
+  ],
 ]
 export const paths = routes.map(([title, question, steps]) => ({
   title,

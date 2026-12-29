@@ -1,0 +1,37 @@
+.electronics .lab-art .trace-on {
+  stroke: var(--night-mint, #0a7868);
+}
+.electronics .lab-art .trace-off {
+  stroke: var(--night-track, #83969c);
+}
+.electronics .lab-art .pulse-wire {
+  stroke: var(--night-inset, #ffefbb);
+  stroke-dasharray: 3 14;
+}
+.electronics .lab-art text {
+  font-variant-numeric: tabular-nums;
+  font-weight: 620;
+  font-size: 14px;
+}
+.instrument-note {
+  padding: 12px 15px;
+  background: var(--night-mint-wash, #e4f6ef);
+  color: var(--night-ink, #194841);
+  line-height: 1.5;
+  border-radius: 14px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.instrument-note strong {
+  color: var(--night-mint, #07604c);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-wire {
+    animation: signal-travel 0.65s linear infinite;
+  }
+  @keyframes signal-travel {
+    to {
+      stroke-dashoffset: -17;
+    }
+  }
+}

@@ -20,39 +20,67 @@ const cases: [string, string, number, number][] = [
   ['Price', 'price', 25, 0],
   ['Production plan', 'x', 36, 0],
 ]
-test('all 15 workshops support direct edits and mobile comparisons', async ({ page }) => {
-  test.setTimeout(120000)
-  for (const [index, [handle, key, dx, dy]] of cases.entries()) {
-    const lab = catalogue[index + 75]
-    await test.step(lab.title, async () => {
-      const href = '#/lab/' + lab.id + '/explore'
-      await page.goto('/' + href)
-      await expect(page.locator('nav a.active')).toHaveAttribute('href', href)
-      const field = page.locator('#' + key)
-      const initial = await field.inputValue()
-      const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
-      await click('Record observation')
-      const el = page.locator('[data-handle="' + handle + '"]')
-      await el.scrollIntoViewIfNeeded()
-      const box = (await el.boundingBox())!
-      const x = box.x + box.width / 2,
-        y = box.y + box.height / 2
-      await page.mouse.move(x, y)
-      await page.mouse.down()
-      await page.mouse.move(x + dx, y + dy, { steps: 6 })
-      await page.mouse.up()
-      await expect(field, lab.title).not.toHaveValue(initial)
-      expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('')
-      await click('Record observation')
-      await click('Compare trials')
-      await expect(page.locator('.comparison')).toBeVisible()
-      await expect(page.locator('.katex-error')).toHaveCount(0)
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-        360,
-      )
-    })
-  }
-})
+const electronics: typeof cases = [
+  ['Gap (mm)', 'gap', 32, 0],
+  ['Series Ω', 'ohms', 38, 0],
+  ['Filter µF', 'cap', 46, 0],
+  ['Bias µA', 'bias', 32, 0],
+  ['Load A', 'amps', 38, 0],
+]
+const mechanics: typeof cases = [
+  ['Angle °', 'angle', 40, 0],
+  ['Radius m', 'radius', -34, 0],
+  ['Altitude', 'height', 36, 0],
+  ['kg/m³', 'density', 36, 0],
+  ['Heat K', 'temp', 34, 0],
+]
+const molecular: typeof cases = [
+  ['Nucleus Z', 'z', 35, 0],
+  ['Extra p', 'mix', 65, 0],
+  ['Move molecule', 'distance', 30, 0],
+  ['Transfer %', 'progress', 31, 0],
+  ['Charge C', 'charge', 34, 0],
+]
+for (const [name, offset, rows] of [
+  ['workshops', 75, cases],
+  ['electronics', 90, electronics],
+  ['mechanics', 95, mechanics],
+  ['molecular', 100, molecular],
+] as const) {
+  test(name + ' support direct edits and mobile comparisons', async ({ page }) => {
+    test.setTimeout(120000)
+    for (const [index, [handle, key, dx, dy]] of rows.entries()) {
+      const lab = catalogue[index + offset]
+      await test.step(lab.title, async () => {
+        const href = '#/lab/' + lab.id + '/explore'
+        await page.goto('/' + href)
+        await expect(page.locator('nav a.active')).toHaveAttribute('href', href)
+        const field = page.locator('#' + key)
+        const initial = await field.inputValue()
+        const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
+        await click('Record observation')
+        const el = page.locator('[data-handle="' + handle + '"]')
+        await el.scrollIntoViewIfNeeded()
+        const box = (await el.boundingBox())!
+        const x = box.x + box.width / 2,
+          y = box.y + box.height / 2
+        await page.mouse.move(x, y)
+        await page.mouse.down()
+        await page.mouse.move(x + dx, y + dy, { steps: 6 })
+        await page.mouse.up()
+        await expect(field, lab.title).not.toHaveValue(initial)
+        expect(await page.evaluate(() => window.getSelection()?.toString())).toBe('')
+        await click('Record observation')
+        await click('Compare trials')
+        await expect(page.locator('.comparison')).toBeVisible()
+        await expect(page.locator('.katex-error')).toHaveCount(0)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          360,
+        )
+      })
+    }
+  })
+}
 test('hidden range, alkaline equation and freight solution use real observations', async ({
   page,
 }) => {

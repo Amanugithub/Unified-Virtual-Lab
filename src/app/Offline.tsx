@@ -1,3 +1,4 @@
+import { catalogue } from '../simulations/catalogue'
 import { ChevronDown, CloudDownload } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
@@ -77,8 +78,8 @@ export function OfflineLabs() {
         <ChevronDown size={18} />
       </summary>
       <p>
-        Download all 90 labs for this browser. Only public files are stored. Sign in and sync
-        online. Reloading clears guest work.
+        Download all {catalogue.length} labs for this browser. Only public files are stored. Sign in
+        and sync online. Reloading clears guest work.
       </p>
       <div className="offline-actions">
         <span role="status">

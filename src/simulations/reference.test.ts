@@ -104,6 +104,8 @@ it.each(Object.entries(registry))(
         lab.activity,
       ),
     ).toThrow(id)
-    expect(() => checkDefinition({ ...def, activity: 'ACT-99' }, id, lab.activity)).toThrow(id)
+    expect(() => checkDefinition({ ...def, activity: 'ACT-MISMATCH' }, id, lab.activity)).toThrow(
+      id,
+    )
   },
 )

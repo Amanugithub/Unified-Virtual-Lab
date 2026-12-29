@@ -98,6 +98,21 @@ const examples: Inputs[] = [
   { angle: 45, trial: 4.95 },
   { discount: 20, units: 67 },
   { mode: 1, ship: 10 },
+  { device: 1, ms: 100 },
+  { mode: 2, volts: 9 },
+  { bridge: 1, cap: 1000 },
+  { bias: 30, swing: 20 },
+  { kind: 2, cells: 6, hydrogen: 50, hours: 4 },
+  { angle: 150 },
+  { speed: -1, accel: 1 },
+  { radius: 2, mass: 4 },
+  { density: 1100 },
+  { device: 1, temp: 550 },
+  { z: 6, mask: 95 },
+  { mix: 0 },
+  { kind: 2, distance: 0.833 },
+  { lens: 2, example: 2, progress: 100 },
+  { solution: 1, charge: 200 },
 ]
 for (const [i, { id, activity }] of catalogue.entries()) {
   it(activity + ' has a reachable independent challenge', async () => {
