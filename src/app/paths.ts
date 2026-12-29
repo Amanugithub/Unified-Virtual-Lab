@@ -65,6 +65,21 @@ const routes: [string, string, number[]][] = [
     'How do electrons shape bonding and reactions?',
     [101, 102, 103, 104, 105],
   ],
+  [
+    'Materials and environmental science',
+    'How do molecular changes affect materials, ecosystems and the atmosphere?',
+    [106, 107, 108, 109, 110],
+  ],
+  [
+    'Applied science and everyday decisions',
+    'How can measurements and calculations guide a choice?',
+    [111, 112, 113, 114, 115],
+  ],
+  [
+    'Industrial chemistry',
+    'How do chemical changes and material recovery shape industrial output?',
+    [116, 117, 118, 119, 120],
+  ],
 ]
 export const paths = routes.map(([title, question, steps]) => ({
   title,

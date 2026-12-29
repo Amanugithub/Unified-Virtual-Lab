@@ -11,9 +11,7 @@
       try {
         appearance = localStorage.getItem('mukera.theme')
       } catch {}
-      const dark =
-        appearance === 'dark' ||
-        (appearance !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+      const dark = appearance === 'dark'
       document.documentElement.dataset.mode = dark ? 'dark' : 'light'
       document.querySelector('meta[name="theme-color"]').content = dark ? '#0d191c' : '#f8faf9'
     </script>

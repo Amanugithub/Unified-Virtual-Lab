@@ -113,6 +113,21 @@ const examples: Inputs[] = [
   { kind: 2, distance: 0.833 },
   { lens: 2, example: 2, progress: 100 },
   { solution: 1, charge: 200 },
+  { kind: 1, links: 9 },
+  { heat: 100, load: 100, cross: 100 },
+  { rain: 70, cover: 100, day: 30 },
+  { absorption: 90, albedo: 37 },
+  { mode: 2, time: 24, catalyst: 5 },
+  { first: 3, second: 7, power: 2 },
+  { reverse: 1, stage: 100, answer: 2 },
+  { layers: 2 },
+  { gross: 12000, deduction: 4000 },
+  { route: 3, yieldPct: 75 },
+  { kind: 1, left: 1, right: 1, product: 8 },
+  { kind: 1, charge: 8, efficiency: 100 },
+  { ammonia: 95, lift: 10, time: 18 },
+  { stone: 10, salt: 20, recycle: 95 },
+  { cullet: 100 },
 ]
 for (const [i, { id, activity }] of catalogue.entries()) {
   it(activity + ' has a reachable independent challenge', async () => {

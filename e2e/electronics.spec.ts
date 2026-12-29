@@ -1,7 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 const open = (page: Page, id: string) => page.goto('/#/lab/SIM-' + id + '/explore')
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
-test.use({ viewport: { width: 360, height: 800 }, colorScheme: 'dark', reducedMotion: 'reduce' })
+test.use({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce' })
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('mukera.theme', 'dark'))
+})
 test('bell interruption and switch release preserve earlier observations', async ({ page }) => {
   await open(page, 'PH12-27')
   await press(page, 'Try bell')

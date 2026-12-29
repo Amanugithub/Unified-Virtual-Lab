@@ -1,16 +1,17 @@
 import { expect, test } from '@playwright/test'
 
-test('follows the device until a keyboard choice, then syncs across tabs and reloads', async ({
+test('starts light on dark devices and syncs manual choices across tabs and reloads', async ({
   page,
   context,
 }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/')
   const mode = page.getByRole('button', { name: 'Dark mode' })
-  await expect(mode).toHaveAttribute('aria-pressed', 'true')
+  await expect(mode).toHaveAttribute('aria-pressed', 'false')
   await expect(page).toHaveTitle(/Mukera Labs$/)
-  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'light')
   await page.emulateMedia({ colorScheme: 'light' })
+  await page.emulateMedia({ colorScheme: 'dark' })
   await expect(mode).toHaveAttribute('aria-pressed', 'false')
   expect(await page.evaluate(() => localStorage.getItem('mukera.theme'))).toBeNull()
 
@@ -62,7 +63,7 @@ test('compact header fits with reduced motion and uses the reverse wordmark', as
   await page.setViewportSize({ width: 320, height: 640 })
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.goto('/')
-  await expect(page.locator('.wordmark img:last-child')).toBeVisible()
+  await expect(page.locator('.wordmark img:first-child')).toBeVisible()
   await expect(page.locator('.curious-eyes ellipse').first()).toHaveCSS('animation-name', 'none')
   await page.mouse.move(284, 320)
   expect(
@@ -71,7 +72,7 @@ test('compact header fits with reduced motion and uses the reverse wordmark', as
   await expect(page.getByRole('button', { name: 'Dark mode' })).toBeInViewport({ ratio: 1 })
   await expect(page.getByRole('link', { name: 'Sign in' })).toBeInViewport({ ratio: 1 })
   await page.getByRole('button', { name: 'Dark mode' }).click()
-  await expect(page.locator('.wordmark img:first-child')).toBeVisible()
+  await expect(page.locator('.wordmark img:last-child')).toBeVisible()
   expect(await page.locator('.site-header').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(
     320,
   )

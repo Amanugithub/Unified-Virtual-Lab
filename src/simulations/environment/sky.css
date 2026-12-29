@@ -1,0 +1,26 @@
+@media (prefers-reduced-motion: no-preference) {
+  .field-drop {
+    animation: field-rain 1.45s linear infinite;
+  }
+  @keyframes field-rain {
+    from {
+      translate: 5px -12px;
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      translate: -6px 32px;
+      opacity: 0;
+    }
+  }
+  .infrared-beam {
+    animation: radiation-flow 1.3s linear infinite;
+  }
+  @keyframes radiation-flow {
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
+}

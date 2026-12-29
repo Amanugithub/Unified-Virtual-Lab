@@ -33,6 +33,7 @@ export function Trend({
   curves,
   set,
   discrete = false,
+  includeZero = true,
 }: {
   title: string
   axis: string
@@ -42,6 +43,7 @@ export function Trend({
   curves: [string, (x: number) => number][]
   set?: [string, string]
   discrete?: boolean
+  includeZero?: boolean
 }) {
   const n = discrete ? max - min : 180
   const lines = curves.map(([name, f], i) => ({
@@ -53,8 +55,8 @@ export function Trend({
     }),
   }))
   const ys = lines.flatMap((l) => l.points.map((v) => v[1])),
-    lo = Math.min(0, ...ys),
-    hi = Math.max(0, ...ys),
+    lo = Math.min(includeZero ? 0 : Infinity, ...ys),
+    hi = Math.max(includeZero ? 0 : -Infinity, ...ys),
     pad = (hi - lo || 1) * 0.09
   return (
     <Chart

@@ -41,11 +41,35 @@ const molecular: typeof cases = [
   ['Transfer %', 'progress', 31, 0],
   ['Charge C', 'charge', 34, 0],
 ]
+const environment: typeof cases = [
+  ['Links', 'links', 36, 0],
+  ['Pull', 'load', -35, 0],
+  ['Cover %', 'cover', 40, 0],
+  ['IR %', 'absorption', -40, 0],
+  ['Step', 'time', 38, 0],
+]
+const applied: typeof cases = [
+  ['Hours', 'hours', 36, 0],
+  ['Events', 'events', 35, 0],
+  ['Layers', 'layers', 35, 0],
+  ['Pay', 'gross', 36, 0],
+  ['Yield %', 'yieldPct', -42, 0],
+]
+const industrial: typeof cases = [
+  ['Litres', 'volume', 35, 0],
+  ['mol e⁻', 'charge', 35, 0],
+  ['NH₃ %', 'ammonia', -33, 0],
+  ['Salt mol', 'salt', 36, 0],
+  ['Batch kg', 'feed', 35, 0],
+]
 for (const [name, offset, rows] of [
   ['workshops', 75, cases],
   ['electronics', 90, electronics],
   ['mechanics', 95, mechanics],
   ['molecular', 100, molecular],
+  ['environment', 105, environment],
+  ['applied', 110, applied],
+  ['industrial', 115, industrial],
 ] as const) {
   test(name + ' support direct edits and mobile comparisons', async ({ page }) => {
     test.setTimeout(120000)

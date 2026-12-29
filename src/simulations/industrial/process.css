@@ -1,0 +1,17 @@
+.industrial-flow {
+  stroke-dasharray: 6 7;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .industrial-flow {
+    animation: industrial-circulation 1.2s linear infinite;
+  }
+  @keyframes industrial-circulation {
+    to {
+      stroke-dashoffset: -26;
+    }
+  }
+  .factory-sample {
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.2, 1);
+  }
+}
