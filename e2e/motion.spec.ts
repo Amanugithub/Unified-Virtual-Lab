@@ -113,6 +113,12 @@ test('featured labs rotate across visits and stay selected during a lab visit', 
     'SIM-PH-05',
     'SIM-CH-14',
     'SIM-M-14',
+    'SIM-PH12-04',
+    'SIM-CH12-07',
+    'SIM-M-16',
+    'SIM-PH12-21',
+    'SIM-CH12-24',
+    'SIM-M-13',
   ]
   for (const id of ids) {
     await expect(open).toHaveAttribute('href', '#/lab/' + id + '/explore')
@@ -197,5 +203,30 @@ test('the buoy bobs without distortion and the wheel keeps its cabins upright', 
     if (selector === '.buoy-bob')
       for (let i = 0; i < 3; i++)
         await page.getByRole('button', { name: 'Next featured lab' }).click()
+  }
+})
+
+test('new featured scenes replay and leave room for navigation on a phone', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.addInitScript(() => localStorage.setItem('uvl.lastFeature', 'SIM-M-14'))
+  await page.goto('/')
+  const card = page.getByRole('region', { name: 'Featured lab' })
+  for (const scene of [
+    'launch-rise',
+    'burette-drop',
+    'quarter-turn',
+    'needle-align',
+    'foam-lift',
+    'dice-roll',
+  ]) {
+    const part = card.locator('.' + scene).first()
+    await expect(part).toBeAttached()
+    await card.getByRole('button', { name: /Replay/ }).click()
+    await expect.poll(() => part.evaluate((el) => el.getAnimations()[0]?.playState)).toBe('running')
+    const link = await card.getByRole('link').boundingBox()
+    const nav = await card.locator('.feature-controls').boundingBox()
+    expect(link!.x + link!.width).toBeLessThan(nav!.x)
+    await card.getByRole('button', { name: 'Next featured lab' }).click()
   }
 })

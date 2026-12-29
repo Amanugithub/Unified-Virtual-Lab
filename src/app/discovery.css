@@ -33,6 +33,10 @@ body:has(.library-heading) {
   margin-bottom: 22px;
 }
 .discovery .feature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   background: #0e4544;
   color: white;
   box-shadow: 0 9px 18px -12px #10373266;
@@ -51,26 +55,10 @@ body:has(.library-heading) {
 .discovery .feature::before {
   background: linear-gradient(105deg, #103f41 15%, #0d4243e6 35%, transparent 66%);
 }
-.discovery .feature .eyebrow {
-  color: #a5f5da;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font-size: 11px;
-}
-.discovery .eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  background: #79ebc5;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px #83ecc325;
-  margin-right: 5px;
-}
 .discovery .feature h2 {
   font-size: clamp(42px, 4.6vw, 62px);
   line-height: 1.08;
-  margin: 13px 0 8px;
+  margin: 0 0 10px;
 }
 .discovery .feature p {
   color: #e1f5ef;
@@ -311,9 +299,6 @@ body:has(.library-heading) {
   .discovery .feature p {
     max-width: 57%;
     font-size: 14px;
-  }
-  .discovery .feature .eyebrow {
-    font-size: 10px;
   }
   .discovery .path-card {
     padding: 13px 18px;
