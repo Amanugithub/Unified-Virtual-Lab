@@ -202,6 +202,29 @@ const equations: Record<string, string[]> = {
   'ACT-87': ['2RCOO^-+Ca^{2+}\\rightarrow (RCOO)_2Ca\\downarrow'],
   'ACT-88': ['t_*=(P-A)\\cdot\\hat u,\\quad F=A+t_*\\hat u'],
   'ACT-89': ['\\Pi=q[p(1-d)-c]-F'],
+  'ACT-91': ['I=V(1-e^{-t/\\tau})/R'],
+  'ACT-92': [
+    'I=\\max(0,(V_s-V_f)/R)',
+    'I=0',
+    'V_R=\\min(V_s,I_{ph}R)',
+    'V_L=\\min(V_Z,V_s R_L/(R+R_L))',
+  ],
+  'ACT-93': ['V_C=V_0e^{-t/(RC)}'],
+  'ACT-94': ['I_E=I_B+I_C,\\quad I_C=\\beta I_B\\; (\\text{active})'],
+  'ACT-95': ['P=IV,\\quad t=Q/I'],
+  'ACT-96': ['\\vec A\\cdot\\vec B=AB\\cos\\theta', '|\\vec A\\times\\vec B|=AB\\sin\\theta'],
+  'ACT-97': ['v=r(\\omega_0+\\alpha t)'],
+  'ACT-98': ['g=GM/(R+h)^2'],
+  'ACT-99': ['P_g=g\\sum_i\\rho_i h_i', 'F_b=g\\sum_i\\rho_i V_{\\rm displaced,i}'],
+  'ACT-100': ['P_{\\rm abs}=P_g+P_{\\rm atm}', 'P_{\\rm abs}V=nRT'],
+  'ACT-101': [
+    'N_e=Z\\quad(\\text{neutral atom})',
+    'N_{\\rm max}=2(2\\ell+1)\\quad(\\text{subshell})',
+  ],
+  'ACT-102': ['\\cos\\theta=-1/(n-1)'],
+  'ACT-103': ['U=r^{-12}-2ar^{-6},\\quad D=a^2'],
+  'ACT-104': ['\\xi_{\\rm max}=\\min(n_{\\rm acid},n_{\\rm base})'],
+  'ACT-105': ['n=Q/(zF)'],
   'ACT-90': ['\\max(ax+by),\\quad 2x+y\\le H,\\ x+2y\\le S'],
   'ACT-75': ['C=qp+F'],
   'ACT-01': ['y=y_0+v_0t-\\tfrac12gt^2', 'v=v_0-gt'],
@@ -252,21 +275,23 @@ export function Equations({ activity, inputs }: { activity: string; inputs: Inpu
         ? ['\\min C=\\sum_{i,j} c_{ij}x_{ij}', 'x_{ij}\\ge 0']
         : equations[activity]
   const formulas =
-    activity === 'ACT-66' && inputs.tube
-      ? ['F_y=e(vB-E)']
-      : activity === 'ACT-24' && inputs.angle
-        ? ['N=mg\\cos\\theta', 'F_{net}=F+mg\\sin\\theta-f']
-        : activity === 'ACT-73'
-          ? [all[inputs.rule]]
-          : activity === 'ACT-62' && inputs.release
-            ? ['\\mathbf a=0', '\\mathbf r=\\mathbf r_0+t\\mathbf v_0']
-            : activity === 'ACT-07' && inputs.minimize
-              ? ['\\min(ux+vy)', all[1]]
-              : activity === 'ACT-18'
-                ? [all[inputs.kind], all[2]]
-                : activity === 'ACT-13' && inputs.from === inputs.to
-                  ? [all[0]]
-                  : all
+    activity === 'ACT-92'
+      ? [all[inputs.mode === 0 ? inputs.reverse : inputs.mode + 1]]
+      : activity === 'ACT-66' && inputs.tube
+        ? ['F_y=e(vB-E)']
+        : activity === 'ACT-24' && inputs.angle
+          ? ['N=mg\\cos\\theta', 'F_{net}=F+mg\\sin\\theta-f']
+          : activity === 'ACT-73'
+            ? [all[inputs.rule]]
+            : activity === 'ACT-62' && inputs.release
+              ? ['\\mathbf a=0', '\\mathbf r=\\mathbf r_0+t\\mathbf v_0']
+              : activity === 'ACT-07' && inputs.minimize
+                ? ['\\min(ux+vy)', all[1]]
+                : activity === 'ACT-18'
+                  ? [all[inputs.kind], all[2]]
+                  : activity === 'ACT-13' && inputs.from === inputs.to
+                    ? [all[0]]
+                    : all
   return (
     formulas && (
       <div className="equations" aria-label="Model equations">

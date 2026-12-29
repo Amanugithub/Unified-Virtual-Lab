@@ -1,6 +1,6 @@
 # Student accounts and personal labs
 
-This extension adds optional accounts to all 90 labs. Students can keep using the guest library. A guest's stars stay on that device and guest trials last until the tab reloads or the session ends. Signing in closes the guest session without uploading it. Download guest reports first. There are no teacher accounts, classes, assignments or shared notebooks.
+This extension adds optional accounts to all 105 labs. Students can keep using the guest library. A guest's stars stay on that device and guest trials last until the tab reloads or the session ends. Signing in closes the guest session without uploading it. Download guest reports first. There are no teacher accounts, classes, assignments or shared notebooks.
 
 ## Run on this workstation
 
@@ -79,7 +79,7 @@ Design references include [OWASP password storage](https://cheatsheetseries.owas
 
 ## Verification
 
-- `npm run check` checks formatting, lint, unit tests and frontend build. The 90 challenge fixtures also exercise the grading model and quiz metadata.
+- `npm run check` checks formatting, lint, unit tests and frontend build. The 105 challenge fixtures also exercise the grading model and quiz metadata.
 - `npm run test:e2e` runs the guest suite against a production frontend preview.
 - With DATABASE_URL set to a migrated test database, run `npm run api:build` and `npm run api:test`. The test launches its own API on port 4311 and creates randomly named test users.
 - With Vite and the API running, run `npx playwright install chromium` and `npm run api:browser`. This test signs in from two browser contexts, records offline work, downloads a report, resolves concurrent edits and deletes its account.

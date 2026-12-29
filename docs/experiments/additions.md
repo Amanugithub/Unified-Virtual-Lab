@@ -1,6 +1,6 @@
 # Additional catalogue investigations
 
-The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All 76 additions use the existing guest workflow.
+The first six optional entries follow the [backlog order](mvp-backlog.md#integration-order-and-optional-scope) and [verified alternatives](../curriculum/consolidated/verification-results.md#six-alternatives). The 14 required [SRS cases](../requirements/srs.md) remain the baseline. All 91 additions use the existing guest workflow.
 
 | Activity | Simulation | Pair | Candidates |
 | --- | --- | --- | --- |
@@ -80,8 +80,23 @@ The first six optional entries follow the [backlog order](mvp-backlog.md#integra
 | ACT-88 | SIM-M-06 | M11 | M-06 |
 | ACT-89 | SIM-M-27 | M12 | M-27 |
 | ACT-90 | SIM-M12-24 | M12 | M12-24 |
+| ACT-91 | SIM-PH12-27 | P12 | PH12-27 |
+| ACT-92 | SIM-PH12-29 | P12 | PH12-29, PH12-31 |
+| ACT-93 | SIM-PH12-30 | P12 | PH12-30 |
+| ACT-94 | SIM-PH12-32 | P12 | PH12-32, PH12-33 |
+| ACT-95 | SIM-CH12-17 | C12 | CH12-17 |
+| ACT-96 | SIM-PH-02 | P11 | PH-02 |
+| ACT-97 | SIM-PH12-06 | P12 | PH12-06 |
+| ACT-98 | SIM-PH12-10 | P12 | PH12-10 |
+| ACT-99 | SIM-PH12-13 | P12 | PH12-13 |
+| ACT-100 | SIM-PH12-20 | P12 | PH12-20 |
+| ACT-101 | SIM-CH-06 | C11 | CH-06 |
+| ACT-102 | SIM-CH-12 | C11 | CH-12 |
+| ACT-103 | SIM-CH-10 | C11 | CH-10 |
+| ACT-104 | SIM-CH12-01 | C12 | CH12-01 |
+| ACT-105 | SIM-CH12-10 | C12 | CH12-10 |
 
-See [investigations 21–30](refinement.md), [investigations 31–45](expansion.md), [investigations 46–60](studio.md), [investigations 61–75](frontier.md) and [investigations 76–90](workshop.md) for sources, limits and checks.
+See [investigations 21–30](refinement.md), [investigations 31–45](expansion.md), [investigations 46–60](studio.md), [investigations 61–75](frontier.md), [investigations 76–90](workshop.md), [investigations 91–95](electronics.md) and [investigations 96–105](expansion-105.md) for sources, limits and checks.
 
 ## ACT-15 · Electrolysis
 

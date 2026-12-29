@@ -25,6 +25,21 @@ async function activate(page: Page, name: string, reverse = false) {
 }
 
 const workflows: Record<string, string[][]> = {
+  'SIM-PH12-27': [['Small gap'], ['Wide gap']],
+  'SIM-PH12-29': [['Red lamp'], ['Blue lamp']],
+  'SIM-PH12-30': [['Half-wave trace'], ['Bridge trace'], ['Smoothed bridge']],
+  'SIM-PH12-32': [['Active stage'], ['Driven hard']],
+  'SIM-CH12-17': [['Two cells'], ['Four cells']],
+  'SIM-PH-02': [['Acute pair'], ['Right angle']],
+  'SIM-PH12-06': [['Outer marker'], ['Inner marker']],
+  'SIM-PH12-10': [['Earth surface'], ['Twice the distance']],
+  'SIM-PH12-13': [['Upper boundary'], ['Lower boundary']],
+  'SIM-PH12-20': [['Closed vessel'], ['Valve open']],
+  'SIM-CH-06': [['Nitrogen atom'], ['Oxygen atom']],
+  'SIM-CH-12': [['Planar carbon'], ['Tetrahedral carbon']],
+  'SIM-CH-10': [['Nonpolar pair'], ['Polar pair']],
+  'SIM-CH12-01': [['Hydronium formation'], ['Lone pair donation']],
+  'SIM-CH12-10': [['Inert anode'], ['Soluble anode']],
   'SIM-PH-09': [['Smooth slope'], ['Rough slope']],
   'SIM-PH-05': [['Small orbit'], ['Large orbit']],
   'SIM-PH-15': [['Melting ice'], ['Heating water']],
