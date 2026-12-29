@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router'
-import { catalogue, subjects } from '../simulations/catalogue'
+import { catalogue } from '../simulations/catalogue'
 import './featured.css'
 
 // A missing illustration must never prevent opening a lab.
@@ -20,6 +20,12 @@ const features = [
   ['SIM-PH-05', 'What keeps a moving object on a circular path?', 'fair'],
   ['SIM-CH-14', 'How many unit cells share a corner atom?', 'lattice'],
   ['SIM-M-14', 'How do two columns turn a square into a parallelogram?', 'mosaic'],
+  ['SIM-PH12-04', 'Can two different launch angles land the ball in the same spot?', 'sunset'],
+  ['SIM-CH12-07', 'How much base will neutralise the acid in this flask?', 'flask'],
+  ['SIM-M-16', 'What happens to a point when you multiply it by i?', 'polar'],
+  ['SIM-PH12-21', 'How does a compass needle turn as you move it around a magnet?', 'compass'],
+  ['SIM-CH12-24', 'Why does soap struggle to lather in hard water?', 'foam'],
+  ['SIM-M-13', 'Are you more likely to roll a seven or a six with two dice?', 'dice'],
 ] as const
 
 // Keep the selection through filters and lab visits. Advance on the next page load.
@@ -40,7 +46,6 @@ export function FeaturedScene() {
   const [run, replay] = useState(0)
   const [id, question, theme] = features[index]
   const lab = catalogue.find((entry) => entry.id === id)!
-  const pair = lab.pairs[0]
   useEffect(() => {
     current = index
     try {
@@ -63,9 +68,6 @@ export function FeaturedScene() {
         <Tower key={run} />
       )}
       <div aria-live="polite" aria-atomic="true">
-        <div className="eyebrow">
-          Featured lab <span>·</span> {subjects[pair[0] as keyof typeof subjects]} {pair.slice(1)}
-        </div>
         <h2>{lab.title}</h2>
         <p>{question}</p>
       </div>

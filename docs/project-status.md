@@ -1,6 +1,7 @@
 # Project status
 
 **Simulation expansion** — The catalogue now includes 105 labs across 21 learning paths. The latest 15 cover [mechanics and fluids, molecular and chemical behaviour](experiments/expansion-105.md) and [electronics and energy](experiments/electronics.md).
+The [homepage carousel](design/README.md#e--catalogue-and-workspace) now rotates through 18 featured labs with replayable animations and static reduced-motion views.
 
 **[Mukera Labs](design/README.md#mukera-labs)** — The new identity appears in the header, startup screen, favicon, page titles, reports and API documentation. The header switches between light and dark themes throughout the platform, including offline labs. Previous project names in the original requirements and historical records refer to the same project.
 
